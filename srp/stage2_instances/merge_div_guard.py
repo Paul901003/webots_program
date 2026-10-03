@@ -30,7 +30,10 @@ import eval_merge_rules as RU
 import viewpoints as VP
 
 THETAS = [float(x) for x in os.environ.get("THETAS", "0.4,0.5,0.6").split(",")]
-SPAN_THR = 0.6
+# ★ 2026-10-02:原本寫死 0.6,從未掃過。診斷(RESULT_diag_nest_signal 的分佈表)顯示
+#   span_frac 幾乎二元:=1.0 的對裡 1340 正/136 負(prec 0.908),<1.0 的區間幾乎全是負類。
+#   0.6 會把 [0.5,0.9) 共 38 正/381 負放進候選邊。改成可用 env 掃,預設值不變。
+SPAN_THR = float(os.environ.get("SPAN_THR", "0.6"))
 
 
 def group_div(occ, labels, gids):

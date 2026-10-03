@@ -34,7 +34,11 @@ import camera as cam
 import masks as MK
 import viewpoints as VP
 
-CAP = REPO / "data" / "captures_fast"
+# ★ 2026-10-02:原本寫死 captures_fast。NK 實驗的位姿在 data/captures_NONKINEMATIC_el{20,30}/,
+#   env 傳了 CAPTURES_ROOT 卻不被讀 → 13 視角只找到 3~4 個位姿、其餘在下方靜默 continue,
+#   span 訊號與候選邊集(adj→conn3d)基準被截斷,且 el90 讀到手臂版位姿(roll/yaw 差 6.2°/9.6°)。
+#   預設值不變,既有 root 重跑結果相同。
+CAP = Path(os.environ.get("CAPTURES_ROOT", str(REPO / "data" / "captures_fast")))
 HULL = os.environ.get("HULL_ROOT_NAME", "srp_hull_mv2_v12_am1_photo")   # env 覆蓋:am1 vs am1_photo(無光雕);merge_div 經 RU.HULL 沿用
 KB = 7
 SPAN_COV = 0.6
@@ -83,10 +87,12 @@ def signals(scene, views, bg, offs, ker):
     adj = set()
     steps = defaultdict(list)
     span_hit = defaultdict(int); covis = defaultdict(int)
+    n_pose = 0
     for vn in views:
         pf = sdir / f"{vn}_pose.json"
         if not pf.is_file():
             continue
+        n_pose += 1
         km = MK.kept_object_masks(G.MV2 / scene / vn)
         n2m = {n: m for m, n in km}
         allkept = [m for m, _ in km]
@@ -142,6 +148,10 @@ def signals(scene, views, bg, offs, ker):
                     if int((m & gmask[a]).sum()) >= SPAN_COV * aA and int((m & gmask[b]).sum()) >= SPAN_COV * aB:
                         span_hit[key] += 1
                         break
+    if n_pose < len(views):        # ★ fail loud:缺位姿會讓訊號基準不一致(見檔首 CAP 註解),不可靜默跳過
+        raise FileNotFoundError(
+            f"{scene}: 需要 {len(views)} 個視角的位姿,在 {sdir} 只找到 {n_pose} 個。"
+            f"請設 CAPTURES_ROOT 指向正確的拍攝根目錄。")
     plane_med = {k: float(np.median(v)) for k, v in steps.items()}
     span_frac = {k: span_hit[k] / covis[k] for k in adj if covis[k] > 0}
     # 3D 連通閘門:候選對的 voxel 必須 3D 相鄰才可併(bbox 內判,省記憶體)

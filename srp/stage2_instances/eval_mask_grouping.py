@@ -28,6 +28,7 @@
 用法: ./eval_mask_grouping.py <root1> [root2 ...]   (不給場景=全 303 多物場;n1 排除)
 輸出:每 root 一行總表 + per-object CSV(eval_mask_grouping_<root>.csv);唯讀,不動任何現有檔。
 """
+import os
 import sys
 import json
 import glob
@@ -45,7 +46,10 @@ import viewpoints as VP     # selected_view_names
 from labels import LABELS, label_dir
 
 EVAL = REPO / "data" / "eval"
-MV2 = EVAL / "mobilesamv2_fast"
+# ★ 2026-10-01:遮罩根目錄原本寫死 "mobilesamv2_fast",用別的資料集時無法指定,
+#   而 stkb 場景在舊 root 裡【剛好存在】→ 不報錯、默默讀到錯的 12 視角遮罩。
+#   加 env 覆寫(與 SELECT_X_TAG / SELECT_N_VIEWS 同慣例);不設時值與以前完全相同。
+MV2 = EVAL / os.environ.get("MV2_ROOT", "mobilesamv2_fast")
 GEX = {"skillet_lid", "windex_bottle", "colored_wood_blocks", "dice"}
 COV_THR = 0.5
 GROUPS = ["n3", "n4", "n5", "occ3", "occ4", "occ5", "stack3", "stack4", "stack5"]  # 排除 n1 單物
