@@ -46,7 +46,13 @@ def group_div(occ, labels, gids):
         if keep.sum() < 20:
             out[k] = 0.0; continue
         u = grad[keep] / mag[keep, None]
-        out[k] = float(1 - np.linalg.norm(u.mean(0)))
+        # ★ 2026-10-04:clip 到 [0,1]。法向完全同向時 ‖mean‖ 浮點上可能算成
+        #   1.0000000000000011 → 1-它 = -1.11e-15 → `div >= 0.0` 為 False
+        #   → θ=0 時該群不被判 complete、守衛不拒絕 → 「θ=0 = 完全不合併」失效
+        #   (實測 occb4_scene0288 群3;occb 1640 場中 1 場)。
+        #   只影響 div ∈ [-1e-15, 0) 的群,且只在 θ=0 改變行為(θ≥0.2 時兩者都 < θ),
+        #   所以對既有 root 在實際操作點的可重現性無影響。
+        out[k] = float(min(1.0, max(0.0, 1 - np.linalg.norm(u.mean(0)))))
     return out
 
 

@@ -40,7 +40,9 @@ FEATS_B = ["span_frac", "nest_or", "nest_dir", "cont_med", "covis",
            "div_min", "div_max", "nvox_min", "nvox_max", "nvox_ratio", "bnd_njump_deg"]
 
 
-def build(pairs_csv):
+def build(pairs_csv, base_root=None):
+    """base_root:該批配對所屬場景的語意分群 root 名(None = env BASE_ROOT)。
+    ★ 2026-10-04:訓練集與測試集可來自不同 root(stkb 訓練 / occb·nb 測試)。"""
     R = list(csv.DictReader(open(HERE / pairs_csv)))
     bys = defaultdict(list)
     for r in R:
@@ -48,7 +50,7 @@ def build(pairs_csv):
     print(f"  [{pairs_csv}] {len(bys)} 場 / {len(R)} 對,算 3D 特徵 ...", flush=True)
     F = {}
     for i, (sc, ps) in enumerate(sorted(bys.items())):
-        F[sc] = DL.scene_feats(sc, ps)
+        F[sc] = DL.scene_feats(sc, ps, base_root=base_root)
         if (i + 1) % 200 == 0:
             print(f"      {i+1}/{len(bys)}", flush=True)
     rows = []
@@ -71,9 +73,15 @@ def main():
     ap.add_argument("--train-pairs", default="diag_nest_signal_base_pairs.csv")
     ap.add_argument("--test-pairs", default="diag_nest_signal_heldout_pairs.csv")
     ap.add_argument("--out", default="pair_score_gbm_heldout.csv")
+    ap.add_argument("--train-base-root", default=None,
+                    help="訓練配對所屬場景的語意分群 root(預設用 env BASE_ROOT)")
+    ap.add_argument("--test-base-root", default=None,
+                    help="測試配對所屬場景的語意分群 root(預設用 env BASE_ROOT)")
     a = ap.parse_args()
-    print("[訓練集]"); rtr, Xtr, ytr, ntr = build(a.train_pairs)
-    print("[測試集]"); rte, Xte, yte, nte = build(a.test_pairs)
+    print(f"[訓練集] base_root={a.train_base_root or DL.BASE}")
+    rtr, Xtr, ytr, ntr = build(a.train_pairs, a.train_base_root)
+    print(f"[測試集] base_root={a.test_base_root or DL.BASE}")
+    rte, Xte, yte, nte = build(a.test_pairs, a.test_base_root)
     # NaN 用【訓練集】的中位數填補(不可用測試集統計,那是洩漏)
     med = np.nanmedian(Xtr, axis=0)
     Xtr = np.where(np.isnan(Xtr), med, Xtr)

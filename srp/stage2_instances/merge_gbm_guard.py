@@ -71,7 +71,13 @@ def group_div(occ, labels, gids):
         if keep.sum() < 20:
             out[k] = 0.0; continue
         u = grad[keep] / mag[keep, None]
-        out[k] = float(1 - np.linalg.norm(u.mean(0)))
+        # ★ 2026-10-04:clip 到 [0,1]。法向完全同向時 ‖mean‖ 浮點上可能算成
+        #   1.0000000000000011 → 1-它 = -1.11e-15 → `div >= 0.0` 為 False
+        #   → θ=0 時該群不被判 complete、守衛不拒絕 → 「θ=0 = 完全不合併」失效
+        #   (實測 occb4_scene0288 群3;occb 1640 場中 1 場)。
+        #   只影響 div ∈ [-1e-15, 0) 的群,且只在 θ=0 改變行為(θ≥0.2 時兩者都 < θ),
+        #   所以對既有 root 在實際操作點的可重現性無影響。
+        out[k] = float(min(1.0, max(0.0, 1 - np.linalg.norm(u.mean(0)))))
     return out
 
 
@@ -142,11 +148,28 @@ def main():
     # ★ 場景不在 CSV = 該場「0 個 3D 相鄰對」(所有群在 3D 上都分開,本來就不需合併)。
     #   這是合法狀態,不是錯誤:實測 294 場中有 1 場(stkb4_scene0170,3 群全分開)。
     #   但必須【計數回報】,否則若哪天是真的缺資料就會被默默吃掉。
-    n_nopair = sum(1 for s_ in scenes if s_ not in PROB)
+    nopair = [s_ for s_ in scenes if s_ not in PROB]
     print(f"場景={len(scenes)},θ={THETAS},PROB_THR={PROB_THR},配對分數={PAIR_SCORE}", flush=True)
-    print(f"  其中 0 個相鄰對的場(不合併,照樣寫出)= {n_nopair}", flush=True)
-    if n_nopair > len(scenes) * 0.05:
-        raise ValueError(f"{n_nopair}/{len(scenes)} 場沒有相鄰對,超過 5% → 可能是 {PAIR_SCORE} 不完整")
+    print(f"  其中 0 個相鄰對的場(不合併,照樣寫出)= {len(nopair)}", flush=True)
+    # ★ 2026-10-04:原本是「缺的場 > 5% 就 raise」。那個 5% 是照 stkb(1/1562=0.06%)拍的,
+    #   occb 有 101/1640=6.2% 的場【合法地】沒有候選邊(遮擋場,群體在 3D 上彼此分離),
+    #   直接被擋下跑不動。5% 只是比例代理,不是真正要檢查的條件 ——
+    #   真正該斷言的是:缺的場必須【真的】conn3d==0。所以改成對每個缺的場重算
+    #   RU.signals() 並斷言 conn3d 為空;只要有一場 >0 就是 CSV 真的漏了,立刻 raise。
+    #   代價只在缺的場上(occb 101 場、stkb 1 場),且無魔術常數。
+    if nopair:
+        print(f"  → 逐場重算 signals() 驗證這 {len(nopair)} 場真的 0 候選邊…", flush=True)
+        leak = []
+        for s_ in nopair:
+            bg_ = M.baseline_groups(s_, views)
+            _a, _p, _s, c3_ = RU.signals(s_, views, bg_, offs, ker)
+            if len(c3_) > 0:
+                leak.append((s_, len(c3_)))
+        if leak:
+            raise ValueError(
+                f"{len(leak)}/{len(nopair)} 個不在 {PAIR_SCORE} 的場其實有候選邊 → CSV 真的不完整。"
+                f"前 10 個(場, conn3d 邊數):{leak[:10]}")
+        print(f"  ✓ {len(nopair)}/{len(nopair)} 場驗證通過(conn3d 全為 0)", flush=True)
     for i, sc in enumerate(scenes):
         try:
             bg = M.baseline_groups(sc, views)

@@ -57,10 +57,13 @@ BASE = os.environ.get("BASE_ROOT", "srp_hull_semcluster_reNNfpSd_am1_stkb")
 HULL = os.environ.get("HULL_ROOT_NAME", "srp_hull_mv2_v12_am1")
 
 
-def scene_feats(sc, pairs):
-    """回 {(x,y): dict};算 div / nvox / 交界法向夾角。pairs=該場要算的 (x,y) 清單。"""
+def scene_feats(sc, pairs, base_root=None):
+    """回 {(x,y): dict};算 div / nvox / 交界法向夾角。pairs=該場要算的 (x,y) 清單。
+    base_root:該場的語意分群 root 名。預設 None = 用 env BASE_ROOT。
+    ★ 2026-10-04 新增:訓練集與測試集可能來自【不同的 semcluster root】
+      (例如 stkb 訓練、occb 測試),原本只有單一全域 BASE 會去錯的 root 找檔案。"""
     occ = np.load(EVAL / HULL / sc / "hull.npz")["occupancy"]
-    labels = np.load(EVAL / BASE / sc / "instances.npz")["labels"]
+    labels = np.load(EVAL / (base_root or BASE) / sc / "instances.npz")["labels"]
     gids = [int(k) for k in np.unique(labels) if k > 0]
     div = MD.group_div(occ, labels, gids)
     g0, g1, g2 = np.gradient(occ.astype(float))
