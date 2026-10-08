@@ -14,6 +14,23 @@ H = Path(__file__).resolve().parent
 NK = H.parents[0] / "nk_lowel"
 HELD = {l.strip() for l in open(NK / "scenes_stkb_heldout1268.txt") if l.strip()}
 TAUS = (2.5, 5.0, 10.0, 20.0)
+# ★ GT 採樣的已知偏差註記 —— 寫在產生腳本裡,確保每次重產都帶著(直接改 md 會被覆蓋)
+SAMPLING_NOTE = """
+## ⚠ GT 採樣的已知偏差
+
+本報告的 precision / recall / RMSE 都建立在「GT CAD 網格表面隨機採樣 **50000** 點/物體」之上。
+採樣的可重現性與密度已量測(腳本 `diag_sampling_convergence.py`,結果
+`RESULT_sampling_convergence.md`,逐場原始數據 `sampling_*_perscene.csv`)。要點:
+
+| 項目 | 結論 |
+|---|---|
+| **seed** | 2026-10-08 前 `sample_surface` **未傳 seed**,用 numpy 全域狀態 → 那時產生的數字**不可逐位元重現**。實測 seed 變異極小:precision 全距 ≤ **0.0003**、recall ≤ **0.0015**、RMSE ≤ **0.018 mm** → 不影響結論。`eval_geom3d.py` 已加 `MESH_SEED`(預設 0) |
+| **點數(precision)** | precision 隨採樣點數**單調上升**,到 200k 仍未收斂(stkb:25k 0.6629 → 50k 0.6639 → 100k 0.6646 → 200k 0.6649)。機制:precision 分母是預測方塊數(固定),GT 點越密則最近 GT 點越近 → `dP` 下降 → precision 上升。**這是系統性偏差,不是雜訊** |
+| 偏差量級 | 50k→100k 差 **0.0004–0.0007**;25k→200k 共差 **0.0020**(stkb)。對照三方法的 precision 差距 **0.0137**(stkb)→ 偏差約為方法差距的 **15%**,方向對所有方法一致,**排序不受影響** |
+| **點數(recall / RMSE)** | 50k→100k 的變化**小於** seed 雜訊 → 50k 對這兩項已足夠 |
+| **定案** | **維持 50000 點**(使用者 2026-10-08 決定)。本報告的 precision 應理解為「系統性偏低約 0.001–0.002 的值」 |
+"""
+
 PQ = (10, 25, 50, 75, 90)
 # (組, 場景清單(None=stkb 用 held-out 限制), [(root, 設定)])
 SETTINGS = ["不合併(θ=0)", "手工 SPAN>0.99, θ=0.60", "GBM 機率>0.70, θ=1.01"]
@@ -288,6 +305,7 @@ for gname, _scf, roots in GROUPS:
              f"{vp}({vp/tp*100:.1f}%) | **{1-vp/tp:.1%}** | {si(GG,'fov_reject')} | "
              f"{si(GG,'n_views')//len(GG)} | {si(ME,'n_pair')} |")
 
+L.append(SAMPLING_NOTE)
 out = H / "RESULT_geom3d.md"
 out.write_text("\n".join(L) + "\n", encoding="utf-8")
 print("\n".join(L[L.index("\n## 全資料彙總(三組合併)\n") if "\n## 全資料彙總(三組合併)\n" in L else 0:]))

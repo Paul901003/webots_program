@@ -105,7 +105,11 @@ EVAL = REPO / "data" / "eval"
 CAPT = REPO / "data" / "captures_fast"
 HULL_ROOT = EVAL / os.environ.get("HULL_ROOT_NAME", "srp_hull_mv2_v12_am1")
 GEX = {"skillet_lid", "windex_bottle", "colored_wood_blocks", "dice"}
-N_MESH_PTS = 50000
+N_MESH_PTS = int(os.environ.get("N_MESH_PTS", "50000"))
+# ★ 2026-10-08:原本 sample_surface 沒傳 seed → trimesh 內部用 np.random 全域狀態
+#   → 每次跑的 GT 採樣點不同 → 數字不是逐位元可重現。已 commit 的 geom3d 數字受此影響。
+#   改為顯式傳入,預設 0。
+MESH_SEED = int(os.environ.get("MESH_SEED", "0"))
 TAUS_MM = (2.5, 5.0, 10.0, 20.0)
 PCTS = (10, 25, 50, 75, 90)                # 距離百分位(實測中位數 3.2mm 遠小於 RMSE 11.5mm)
 RAY_EPS = 2e-3                             # 射線起點外推 2mm,避免自碰
@@ -292,7 +296,7 @@ def process(scene, root, taus_m):
     # 採樣時保留 face index → 取法向(可見判定要用)
     pts, nrm = {}, {}
     for n in names:
-        q, fid = trimesh.sample.sample_surface(mws[n], N_MESH_PTS)
+        q, fid = trimesh.sample.sample_surface(mws[n], N_MESH_PTS, seed=MESH_SEED)
         pts[n] = np.asarray(q, float); nrm[n] = mws[n].face_normals[fid]
 
     # ---- 可見表面判定(只用 GT 網格 + 相機位置,不碰預測)----
@@ -318,6 +322,7 @@ def process(scene, root, taus_m):
            "n_surf_vox": len(vox), "n_pred_vox": int((pred > 0).sum()),
            "n_pred_grp": int(len([k for k in np.unique(pred) if k > 0])),
            "n_views": len(cams), "n_gt_pts": n_pt_all, "n_gt_pts_vis": n_pt_vis,
+           "mesh_seed": MESH_SEED, "n_mesh_pts": N_MESH_PTS,
            "invis_frac": round(1 - n_pt_vis / max(n_pt_all, 1), 4),
            "fov_reject": nrej}
 
@@ -410,7 +415,8 @@ def main():
     if not scenes:      # ★ 斷言 G 的 0==0 會通過,之後才在寫 CSV 時炸 IndexError → 這裡先擋
         raise SystemExit(f"[FAIL] {a.scenes} 讀到 0 場,不是有效的場景清單")
     print(f"root={a.root}  hull={HULL_ROOT.name}  場數={len(scenes)}  "
-          f"tau={list(TAUS_MM)}mm  GEX={sorted(GEX)}", flush=True)
+          f"tau={list(TAUS_MM)}mm  GEX={sorted(GEX)}  "
+          f"GT採樣={N_MESH_PTS}點/物體  seed={MESH_SEED}", flush=True)
     rows = []; t0 = time.time()
     for i, sc in enumerate(scenes):
         rows.append(process(sc, a.root, taus_m))
