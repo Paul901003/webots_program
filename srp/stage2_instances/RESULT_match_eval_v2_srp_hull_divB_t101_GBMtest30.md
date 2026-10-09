@@ -1,4 +1,4 @@
-# 對應式評估 v2(找到/沒找到/過切/沒分開):srp_hull_divB_t101_HOGBM30
+# 對應式評估 v2(找到/沒找到/過切/沒分開):srp_hull_divB_t101_GBMtest30
 
 - 程式 `match_eval_v2.py`;索引 `build_vis_index_v2.py`(objs=category_id)。
 - **判定邏輯與 v1 完全相同**,唯一差別是 GT 實例身分改用索引,修掉 v1 的撞名覆蓋。
