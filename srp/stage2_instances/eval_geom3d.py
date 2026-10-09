@@ -354,7 +354,7 @@ def process(scene, root, taus_m):
             a, b, p95, mx = rmse_stats(dP, dQ)
             # 真實→預測 RMSE 的可見版
             bv = float(np.sqrt((dQ[vb] ** 2).mean())) if (dQ is not None and vb.any()) else np.nan
-            # 天花板:GT 網格自己體素化成同一 5mm 外殼(不填實心)→ 方塊中心
+            # 參照值:GT 網格自己體素化成同一 5mm 外殼(不填實心)→ 方塊中心
             fl = {t: (np.nan,) * 3 for t in taus_m}; fl_vis = {t: np.nan for t in taus_m}
             fa = fb = fbv = np.nan
             sc_ = shell_centers(pts[nm], gm, vs, surf.shape)
@@ -380,7 +380,7 @@ def process(scene, root, taus_m):
             row[f"B_{k}@{tm}"] = AVG([p["res"][t][i] for p in perobj if ok(p["res"][t][i])])
         # 實測 recall(★可見表面分母)
         row[f"B_re_vis@{tm}"] = AVG([p["res_vis"][t] for p in perobj if ok(p["res_vis"][t])])
-        # 天花板(形狀完美 = GT 網格自己體素化)precision / recall / F
+        # 參照值(形狀完全正確 = GT 網格自己體素化)precision / recall / F
         for i, k in enumerate(("pr", "re", "f")):
             row[f"CEIL_{k}@{tm}"] = AVG([p["fl"][t][i] for p in perobj if ok(p["fl"][t][i])])
         row[f"CEIL_re_vis@{tm}"] = AVG([p["fl_vis"][t] for p in perobj if ok(p["fl_vis"][t])])
@@ -462,14 +462,14 @@ def main():
 
     print(f"\n★ 排除項:每物體有 {MN('invis_frac_perobj'):.1%} 的表面在 12 視角下【永遠看不到】"
           f"(底面/朝內面/被壓住)。全場聚合 {MN('invis_frac'):.1%}。"
-          f"\n  → recall 必須看【可見分母】那一欄;全表面分母那一欄的天花板受此限制。"
+          f"\n  → recall 必須看【可見分母】那一欄;全表面分母那一欄的參照值受此限制。"
           f"\n  視野裁切剔除 {S('fov_reject')} 個(點,視角)組合。可見判定已獨立驗證,"
           f"見 verify_visibility.py")
 
     print(f"\n### 逐物體 precision / recall / F @tau(配對=遮罩對應;分母={S('n_perobj')} 個物體)")
-    print("| tau(mm) | precision 實測 | precision 天花板 | recall【可見分母】實測 | "
-          "recall【可見分母】天花板 | 達成率 | recall(全表面分母)實測 | "
-          "recall(全表面分母)天花板 | F 實測 | F 天花板 |")
+    print("| tau(mm) | precision 實測 | precision 參照值 | recall【可見分母】實測 | "
+          "recall【可見分母】參照值 | 達成率 | recall(全表面分母)實測 | "
+          "recall(全表面分母)參照值 | F 實測 | F 參照值 |")
     print("|---|---|---|---|---|---|---|---|---|---|")
     for t in TAUS_MM:
         rv, cv = MN(f'B_re_vis@{t}'), MN(f'CEIL_re_vis@{t}')

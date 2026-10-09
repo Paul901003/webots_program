@@ -220,16 +220,17 @@ for gname, _n, _o, _s, _r in GROUPS:
                    f"{nss} | " + ("– (無 on 對)" if prr == 0 else f"{nss/prr*100:.1f}%")
                  + f" | {iv:.1%} |")
 
-# ---- 天花板 ----
-L.append("\n## 表四:天花板(形狀完美時能拿到多少)—— 用來判讀上面的數字\n")
+# ---- 參照值 ----
+L.append("\n## 表四:參照值(形狀完全正確時這套指標給出的值)—— 用來判讀上面的數字\n")
+L.append("> 參照值 = 形狀完全正確、只剩 5mm 離散誤差時這套指標給出的【實測值】。對 recall 實質是上限;對 precision 並非嚴格下界,故不稱「天花板/理論極限」。\n")
 L.append("> GT 網格**自己**體素化到同一 5mm 網格(只標外殼、不填實心)→ 方塊中心 → "
          "對原網格採樣點算同樣的 precision/recall/F。全資料池化。\n")
-L.append("| τ(mm) | precision 天花板 | recall(可見)天花板 | F 天花板 | 量化是否構成限制 |")
+L.append("| τ(mm) | precision 參照值 | recall(可見)參照值 | F 參照值 | 量化是否構成限制 |")
 L.append("|---|---|---|---|---|")
 GG0 = [r for g in GROUPS for r in D[(g[0], 0)]["gg"]]
 for t in TAUS:
     cp, cr, cf = (wmn(GG0, f"CEIL_pr@{t}"), wmn(GG0, f"CEIL_re_vis@{t}"), wmn(GG0, f"CEIL_f@{t}"))
-    lim = "**是**(此 τ 的數字受量化壓低)" if min(cp, cr) < 0.99 else "否(天花板=1,數字即真實表現)"
+    lim = "**是**(此 τ 的數字受量化壓低)" if min(cp, cr) < 0.99 else "否(參照值=1,數字即真實表現)"
     L.append(f"| {t} | {cp:.4f} | {cr:.4f} | {cf:.4f} | {lim} |")
 
 # ---- 定義與排除項 ----
