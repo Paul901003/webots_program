@@ -1,0 +1,60 @@
+{
+  "script": "build_pair_features.py",
+  "when": "2026-10-10T04:49:41",
+  "hull_root": "srp_hull_mv2_v12_am1",
+  "base_root": {
+    "stkb": "srp_hull_semcluster_reNNfpSd_am1_stkb",
+    "occb": "srp_hull_semcluster_reNNfpSd_am1_occb",
+    "nb": "srp_hull_semcluster_reNNfpSd_am1_nb"
+  },
+  "feats": [
+    "span_frac",
+    "nest_or",
+    "nest_dir",
+    "cont_med",
+    "covis",
+    "div_min",
+    "div_max",
+    "nvox_min",
+    "nvox_max",
+    "nvox_ratio",
+    "bnd_njump_deg"
+  ],
+  "sources": [
+    {
+      "file": "diag_nest_signal_base_pairs.csv",
+      "group": "stkb",
+      "pairs": 2171,
+      "scenes": 293
+    },
+    {
+      "file": "diag_nest_signal_heldout_pairs.csv",
+      "group": "stkb",
+      "pairs": 9933,
+      "scenes": 1267
+    },
+    {
+      "file": "diag_nest_signal_occb_pairs.csv",
+      "group": "occb",
+      "pairs": 8299,
+      "scenes": 1539
+    },
+    {
+      "file": "diag_nest_signal_nb_pairs.csv",
+      "group": "nb",
+      "pairs": 8688,
+      "scenes": 1570
+    }
+  ],
+  "n_pairs": 29091,
+  "n_scenes": 4669,
+  "n_pos": 24643,
+  "n_neg": 4448,
+  "nan_bnd_njump_deg": {
+    "stkb": 297,
+    "occb": 147,
+    "nb": 268
+  },
+  "nan_note": "bnd_njump_deg 的缺值為既有設計(交界<5 voxel 或梯度退化);本檔原樣存空欄,填補由階段 2 逐 fold 以訓練列中位數進行",
+  "secs": 1624.9
+}
