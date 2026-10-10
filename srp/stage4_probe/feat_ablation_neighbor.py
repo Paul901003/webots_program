@@ -60,19 +60,19 @@ from sklearn.metrics import roc_auc_score
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 H2 = REPO / "srp" / "stage2_instances"
+import sys
+sys.path.insert(0, str(H2))
+import nb_feats as NBF                       # ★ 鄰域特徵的唯一實作(由本檔抽出,行為未改)
 LISTS = ["srp/nk_lowel/scenes_stkb_heldout1268.txt",
          "srp/nk_lowel/scenes_occb.txt", "srp/nk_lowel/scenes_nb.txt"]
 FEATS = ["span_frac", "nest_or", "nest_dir", "cont_med", "covis",
          "div_min", "div_max", "nvox_min", "nvox_max", "nvox_ratio", "bnd_njump_deg"]
-NB = ["deg_min", "deg_max", "nb_span_max_min", "nb_span_max_max",
-      "nb_div_min_min", "nb_div_min_max", "comp_n_grp", "comp_n_vox"]
+NB = NBF.NB_COLS
 HP = dict(max_iter=300, learning_rate=0.06, max_depth=4, random_state=0)
-NANOK = set(["bnd_njump_deg", "nb_span_max_min", "nb_span_max_max",
-             "nb_div_min_min", "nb_div_min_max"])
+NANOK = {"bnd_njump_deg"} | NBF.NB_NAN_OK
 
 
-def fv(v):
-    return np.nan if v in ("", "nan", "NaN") else float(v)
+fv = NBF.fv
 
 
 def oof(X, y, sc, folds):
@@ -123,66 +123,11 @@ def main():
                          f"正 {int(y.sum())} / 負 {int((1-y).sum())}")
     print(f"母體 {len(R)} 對 / {len(set(sc))} 場  正 {int(y.sum())} 負 {int((1-y).sum())}")
 
-    # ---- (c) 鄰域欄位:全部由同場其他列算 ----
-    byscene = defaultdict(list)
-    for i, r in enumerate(R):
-        byscene[r["scene"]].append(i)
-    deg = defaultdict(int); inc = defaultdict(list)      # (場,gid) → 度數 / 相鄰邊索引
-    for i, r in enumerate(R):
-        for g in (r["gid_x"], r["gid_y"]):
-            deg[(r["scene"], g)] += 1; inc[(r["scene"], g)].append(i)
-    # 連通元件(以候選邊為邊)
-    comp_of = {}; comp_grp = {}; comp_vox = {}
-    for s, idxs in byscene.items():
-        par = {}
-        def find(x):
-            par.setdefault(x, x)
-            while par[x] != x:
-                par[x] = par[par[x]]; x = par[x]
-            return x
-        for i in idxs:
-            gx, gy = R[i]["gid_x"], R[i]["gid_y"]
-            ra, rb = find(gx), find(gy)
-            if ra != rb:
-                par[ra] = rb
-        gv = {}
-        for i in idxs:
-            # 用 nvox_min/max 還原兩群的 voxel 數(哪個對應哪個 gid 未知 → 取和的一半為近似不可行)
-            # → 改用「該邊兩群 voxel 數之和」的最大值做為群 voxel 的保守代表
-            gv[R[i]["gid_x"]] = max(gv.get(R[i]["gid_x"], 0), float(R[i]["nvox_max"]))
-            gv[R[i]["gid_y"]] = max(gv.get(R[i]["gid_y"], 0), float(R[i]["nvox_max"]))
-        agg_g = defaultdict(int); agg_v = defaultdict(float)
-        for g in {R[i]["gid_x"] for i in idxs} | {R[i]["gid_y"] for i in idxs}:
-            rt = find(g); agg_g[rt] += 1; agg_v[rt] += gv.get(g, 0.0)
-        for i in idxs:
-            rt = find(R[i]["gid_x"]); comp_of[i] = rt
-            comp_grp[i] = agg_g[rt]; comp_vox[i] = agg_v[rt]
+    # ---- (c) 鄰域欄位:呼叫共用實作(含順序不變斷言)----
+    XN, nb_cols = NBF.neighbor_feats(R)
+    if nb_cols != NB:
+        raise SystemExit(f"[FAIL] 鄰域欄序不符:{nb_cols} vs {NB}")
 
-    def nb_stat(i, g, col, how):
-        """該群【其他】鄰邊在 col 欄的 max/min。無其他鄰邊 → NaN。"""
-        vs = [fv(R[j][col]) for j in inc[(R[i]["scene"], g)] if j != i]
-        vs = [v for v in vs if np.isfinite(v)]
-        if not vs:
-            return np.nan
-        return max(vs) if how == "max" else min(vs)
-
-    rows = []
-    for i, r in enumerate(R):
-        dx, dy = deg[(r["scene"], r["gid_x"])], deg[(r["scene"], r["gid_y"])]
-        sx, sy = nb_stat(i, r["gid_x"], "span_frac", "max"), nb_stat(i, r["gid_y"], "span_frac", "max")
-        vx, vy = nb_stat(i, r["gid_x"], "div_min", "min"), nb_stat(i, r["gid_y"], "div_min", "min")
-        def mm(p, q, f):
-            if np.isnan(p) and np.isnan(q):
-                return np.nan, np.nan
-            if np.isnan(p):
-                return q, q
-            if np.isnan(q):
-                return p, p
-            return (min(p, q), max(p, q))
-        s_mn, s_mx = mm(sx, sy, min); v_mn, v_mx = mm(vx, vy, min)
-        rows.append([min(dx, dy), max(dx, dy), s_mn, s_mx, v_mn, v_mx,
-                     comp_grp[i], comp_vox[i]])
-    XN = np.array(rows, float)
     X11 = np.array([[fv(r[c]) for c in FEATS] for r in R], float)
 
     # 斷言:NaN 只在允許的欄
@@ -192,13 +137,7 @@ def main():
     for j, c in enumerate(NB):
         if c not in NANOK and not np.isfinite(XN[:, j]).all():
             raise SystemExit(f"[FAIL] {c} 有缺值")
-    # 斷言:順序不變(抽 200 對,交換 gid_x/gid_y 後 min/max 欄位不變)
-    rng = np.random.default_rng(0)
-    for i in rng.choice(len(R), 200, replace=False):
-        r = R[i]
-        dx, dy = deg[(r["scene"], r["gid_x"])], deg[(r["scene"], r["gid_y"])]
-        if (min(dx, dy), max(dx, dy)) != (XN[i, 0], XN[i, 1]):
-            raise SystemExit(f"[FAIL] 順序不變檢查失敗 @ {i}")
+    # 順序不變斷言已在 NBF.neighbor_feats() 內執行(抽 200 對)
 
     gkf = GroupKFold(n_splits=5)
     folds = list(gkf.split(X11, y, groups=sc))

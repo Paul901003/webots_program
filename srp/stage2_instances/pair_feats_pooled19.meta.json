@@ -1,0 +1,41 @@
+{
+  "script": "build_pair_features_nb.py",
+  "when": "2026-10-10T14:14:50",
+  "src": "pair_feats_pooled.csv",
+  "n_pairs": 29091,
+  "n_scenes": 4669,
+  "feats11": [
+    "span_frac",
+    "nest_or",
+    "nest_dir",
+    "cont_med",
+    "covis",
+    "div_min",
+    "div_max",
+    "nvox_min",
+    "nvox_max",
+    "nvox_ratio",
+    "bnd_njump_deg"
+  ],
+  "feats_nb": [
+    "deg_min",
+    "deg_max",
+    "nb_span_max_min",
+    "nb_span_max_max",
+    "nb_div_min_min",
+    "nb_div_min_max",
+    "comp_n_grp",
+    "comp_n_vox"
+  ],
+  "nan_feats11": {
+    "bnd_njump_deg": 712
+  },
+  "nan_nb": {
+    "nb_span_max_min": 5471,
+    "nb_span_max_max": 5471,
+    "nb_div_min_min": 5471,
+    "nb_div_min_max": 5471
+  },
+  "note": "鄰域欄位由 nb_feats.neighbor_feats() 算;comp_n_vox 為近似值(pair CSV 無 gid→voxel 數對應,用各群鄰邊 nvox_max 的最大值代表,會高估)",
+  "evidence": "RESULT_feat_ablation_neighbor.md:26920 對母體上 11→19 欄 AUC 0.9752→0.9827(+0.0075,95% CI [+0.0054,+0.0097])"
+}

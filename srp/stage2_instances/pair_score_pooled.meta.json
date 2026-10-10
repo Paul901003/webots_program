@@ -1,6 +1,6 @@
 {
   "script": "split_pooled_prob.py",
-  "when": "2026-10-10T05:52:33",
+  "when": "2026-10-10T14:11:44",
   "src": "pair_score_gbm_pooled.csv",
   "variant": "V0",
   "src_col": "prob_V0",

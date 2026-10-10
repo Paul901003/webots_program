@@ -17,9 +17,12 @@
   - 每一列的 group 必須與場景名前綴一致
   - 機率必須落在 [0,1]
   - 每組輸出的場景集合必須是該組場景清單的子集(清單檔存在時才查)
-輸出:pair_score_pooled_{stkb,occb,nb}.csv  欄位 scene,gid_x,gid_y,same_obj,prob
-      另寫 pair_score_pooled.meta.json 記 variant/列數/場數/來源
+輸出:<prefix>_{stkb,occb,nb}.csv  欄位 scene,gid_x,gid_y,same_obj,prob
+      另寫 <prefix>.meta.json 記 variant/列數/場數/來源
+      prefix 預設 pair_score_pooled(= 原行為);--out-prefix 可改,供 19 欄版等變體用,
+      避免覆寫既有檔(加這個參數時以預設值重跑並逐行 diff,確認原行為未變)
 用法:./split_pooled_prob.py [--variant V0] [--src pair_score_gbm_pooled.csv]
+                             [--out-prefix pair_score_pooled]
 """
 import argparse
 import csv
@@ -39,6 +42,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--variant", default="V0", choices=["V0", "V1", "V2", "V3"])
     ap.add_argument("--src", default="pair_score_gbm_pooled.csv")
+    ap.add_argument("--out-prefix", default="pair_score_pooled")
     a = ap.parse_args()
     col = f"prob_{a.variant}"
 
@@ -69,7 +73,7 @@ def main():
             extra = [s for s in scs if s not in allow]
             if extra:
                 raise SystemExit(f"[FAIL] {g}: {len(extra)} 場不在 {lp.name},例:{extra[:3]}")
-        out = HERE / f"pair_score_pooled_{g}.csv"
+        out = HERE / f"{a.out_prefix}_{g}.csv"
         with open(out, "w", newline="") as fh:
             w = csv.writer(fh)
             w.writerow(["scene", "gid_x", "gid_y", "same_obj", "prob"])
@@ -82,7 +86,7 @@ def main():
         print(f"  [{g}] {len(rows)} 對 / {len(scs)} 場 → {out.name}")
     if tot != len(R):
         raise SystemExit(f"[FAIL] 三份合計 {tot} 列,輸入 {len(R)} 列")
-    (HERE / "pair_score_pooled.meta.json").write_text(
+    (HERE / f"{a.out_prefix}.meta.json").write_text(
         json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"✓ 三份合計 {tot} == 輸入 {len(R)}  變體={a.variant}")
 
