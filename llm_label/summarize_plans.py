@@ -7,7 +7,9 @@
     under   = 有物體 on 在目標上（最短 3 步）
     partial = 沒被壓，但 1–11 個視角有物體擋（最短 1 步，需選對視角）
     free    = 沒被壓，12 視角都沒被擋（最短 1 步）
-  長度差 = 最終可行計畫的原子步數 − optimal_len（只在最終可行的題上算）。
+  長度差 = 最終可行計畫長度 − optimal_len（只在最終可行的題上算）。長度單位隨檢查器：
+    plan_check（舊）= 原子步數 n_atomic；plan_check_prim / plan_check_sayplan = 高階步數 n_high（不含 done），
+    optimal_len 與之同單位（各自 BFS）。
   失敗原因類別：取每輪 check.feedback 的關鍵字（JSON/unknown/clear/accessible/gripper_empty/in_gripper/not hold target）。
 用法：llm_label/summarize_plans.py [--root llm_label_plan_stkb3]
 """
@@ -18,10 +20,15 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 SG_ROOT = REPO / "data" / "eval" / "llm_label_sg_perview"
-CATS = [("JSON", "not a non-empty JSON list"), ("format", "unknown"), ("format", "step is not"),
+CATS = [("JSON", "not a non-empty JSON list"), ("JSON", "no non-empty JSON list"),
+        ("format", "unknown"), ("format", "step is not"), ("format", "is not allowed"),
         ("format", "destination must"), ("clear", "violates clear"), ("accessible", "violates accessible"),
         ("gripper_empty", "violates gripper_empty"), ("in_gripper", "violates in_gripper"),
-        ("not_hold_target", "does not hold the target")]
+        ("not_hold_target", "does not hold the target"),
+        # plan_check_prim / plan_check_sayplan（2026-10-12 加）
+        ("open_midair", "violates open"), ("descend", "violates descend"), ("close", "violates close"),
+        ("lift", "violates lift"), ("in_workspace", "violates in_workspace"),
+        ("no_done", "does not end with done"), ("done_position", "exactly once")]
 
 
 def cat(fb):
@@ -56,7 +63,8 @@ def main():
                 s["n"] += 1; s["first"] += t["first_feasible"]; s["final"] += t["feasible"]
                 s["rounds"].append(t["n_rounds"])
                 if t["feasible"]:
-                    s["gap"].append(t["rounds"][-1]["check"]["n_atomic"] - t["optimal_len"])
+                    ck = t["rounds"][-1]["check"]
+                    s["gap"].append((ck["n_high"] if "n_high" in ck else ck["n_atomic"]) - t["optimal_len"])
             for i, r in enumerate(t["rounds"]):
                 if not r["check"]["feasible"]:
                     c = cat(r["check"]["feedback"])
