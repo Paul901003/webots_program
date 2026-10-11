@@ -8,6 +8,23 @@
 
 ---
 
+## ★ 平行工作規則(本 worktree 專用,2026-10-11 建立)
+
+本題目在獨立 worktree 進行,與 srp 合併分類器主線(另一個對話)同時開發:
+
+| 項目 | 值 |
+|---|---|
+| 本 worktree | `/home/cho/webots_program_arm`,分支 `arm-ros2-capture`(自 `d309d42` 分出) |
+| 主線 worktree | `/home/cho/webots_program`,分支 `srp-merge-classifier`(**不要在那邊改檔/commit**) |
+| `data/` | symlink → `/home/cho/webots_program/data`(**兩邊共用同一份實體資料**) |
+
+1. **既有 `data/` 一律唯讀**:`captures*`、`labels/`、既有 `data/eval/*` root 只讀不寫;**禁止對既有 root 下 `FORCE=1`**。
+2. **新輸出一律寫新 root**,前綴 `llm_label_`(例 `data/eval/llm_label_<方法>/`);寫之前先確認該 root 不存在。
+3. **GPU / Webots 一次一邊**:開 Webots 或跑重 GPU 前先確認主線沒在用(`ps` + `nvidia-smi`;不可用 `pgrep -f`)。
+4. commit 只 `git add` 自己的檔,不用 `-A` / `commit -a`。
+
+---
+
 ## 0. 三個 Python 直譯器(最常踩的坑)
 
 | 用途 | 直譯器 | 為什麼 |
