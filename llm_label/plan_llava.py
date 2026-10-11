@@ -16,6 +16,10 @@
 輸出（新 root，<scene> 已存在則 raise）：data/eval/llm_label_plan_stkb3/<scene>/plans.json
   每題：target、gt_name、optimal_len、rounds[{prompt_tokens, raw, plan, check}]、first_feasible、feasible、n_rounds；build_meta。
 用法：llm_label/plan_llava.py stkb3_scene0001 [...]
+變體（2026-10-11 加，預設行為不變）：
+  --goal  在任務句後加目標狀態句 GOAL_TMPL（「The task is done when O<i> is held in the gripper.」），
+          唯一變因；輸出改寫到 --out-root（預設仍 llm_label_plan_stkb3）。
+  例：llm_label/plan_llava.py --goal --out-root llm_label_plan_stkb3_goal stkb3_scene0001 ...
 """
 import argparse
 import datetime
@@ -31,12 +35,13 @@ sys.path.insert(0, str(REPO / "llm_label"))
 import plan_check as PC                       # noqa: E402
 
 SG_ROOT = REPO / "data" / "eval" / "llm_label_sg_perview"
-OUT_ROOT = REPO / "data" / "eval" / "llm_label_plan_stkb3"
+OUT_ROOT_DEFAULT = "llm_label_plan_stkb3"
 MODEL = "llava-hf/llama3-llava-next-8b-hf"
 MAX_NEW = 400
 MAX_ROUNDS = 6
 CTX_LIMIT = 8192
 TASK_TMPL = "Pick up O{i} ({noun})."
+GOAL_TMPL = " The task is done when O{i} is held in the gripper."
 
 SYSTEM = """You control a robot arm with a two-finger gripper. Objects are on a table and are observed from 12 camera views.
 Plan the full sequence of actions to complete the task, in one answer.
@@ -94,7 +99,11 @@ def parse(txt):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("scenes", nargs="+")
+    ap.add_argument("--goal", action="store_true")
+    ap.add_argument("--out-root", default=OUT_ROOT_DEFAULT)
     a = ap.parse_args()
+    OUT_ROOT = REPO / "data" / "eval" / a.out_root
+    tmpl = TASK_TMPL + (GOAL_TMPL if a.goal else "")
     for sc in a.scenes:
         if not (SG_ROOT / sc / "scene_graph.json").is_file():
             raise FileNotFoundError(SG_ROOT / sc / "scene_graph.json")
@@ -112,7 +121,7 @@ def main():
         recs = []
         for n in sg["nodes"]:
             t = n["id"]
-            task = TASK_TMPL.format(i=t, noun=gt_noun(n["name"]))
+            task = tmpl.format(i=t, noun=gt_noun(n["name"]))
             turns = [("user", f"{SYSTEM}\n\n{stext}\n\nTask: {task}")]
             rounds = []
             for r in range(MAX_ROUNDS):
@@ -140,7 +149,7 @@ def main():
             script="llm_label/plan_llava.py", built=datetime.datetime.now().isoformat(timespec="seconds"),
             model=MODEL, quant="bnb 4bit nf4, compute fp16", decode=f"greedy, max_new_tokens={MAX_NEW}",
             text_only=True, max_rounds=MAX_ROUNDS, ctx_limit=CTX_LIMIT,
-            task_template=TASK_TMPL + " (本實驗自訂模板；目標直接給 GT 節點)", system=SYSTEM,
+            task_template=tmpl + " (本實驗自訂模板；目標直接給 GT 節點)", goal_sentence=a.goal, system=SYSTEM,
             checker="llm_label/plan_check.py", scene_graph=str((SG_ROOT / sc / "scene_graph.json").relative_to(REPO)),
             scene_graph_meta=sg["build_meta"], transformers=__import__("transformers").__version__))
         (OUT_ROOT / sc / "plans.json").write_text(json.dumps(res, indent=1, ensure_ascii=False))
