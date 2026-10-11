@@ -15,6 +15,10 @@
   每題：target、task、optimal_len（高階步）、optimal_prim、rounds[{prompt_tokens, raw, plan, check(含 prims)}]、
         first_feasible、feasible、n_rounds；build_meta。
 用法：llm_label/plan_llava_prim.py stkb3_scene0001
+變體（2026-10-12 加，預設行為不變）：
+  --fmt-noexample  輸出格式段改為 FMT_NOEXAMPLE（只給 {"plan": [<step>, ...]} + 每種 step 的欄位，
+                   不示範 pick→place 順序），唯一變因；輸出寫到 --out-root。
+  例：llm_label/plan_llava_prim.py --fmt-noexample --out-root llm_label_plan_stkb3_prim_noex stkb3_scene0001
 """
 import argparse
 import datetime
@@ -30,7 +34,7 @@ sys.path.insert(0, str(REPO / "llm_label"))
 import plan_check_prim as PC                  # noqa: E402
 import plan_llava as PL                       # noqa: E402  (scene_text / chat / parse / 模型設定)
 
-OUT_ROOT = REPO / "data" / "eval" / "llm_label_plan_stkb3_prim"
+OUT_ROOT_DEFAULT = "llm_label_plan_stkb3_prim"
 TASK_TMPL = ("Pick up O{i} ({noun}). The task is done when O{i} is held in the gripper "
              "and lifted to 0.35 m above the table.")
 
@@ -47,12 +51,23 @@ Allowed actions: pick, place (no other actions).
 
 Answer only with JSON:
 {"plan": [{"action": "pick", "target": "O<id>", "view": "<view name>"}, {"action": "place", "target": "O<id>", "destination": "table"}]}"""
+FMT_EXAMPLE = SYSTEM.split("Answer only with JSON:")[1]
+FMT_NOEXAMPLE = """
+{"plan": [<step>, <step>, ...]}
+where each <step> is exactly one of:
+  pick step:  {"action": "pick", "target": "O<id>", "view": "<view name>"}
+  place step: {"action": "place", "target": "O<id>", "destination": "table"}
+Use as many steps as the task needs, in execution order."""
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("scenes", nargs="+")
+    ap.add_argument("--fmt-noexample", action="store_true")
+    ap.add_argument("--out-root", default=OUT_ROOT_DEFAULT)
     a = ap.parse_args()
+    OUT_ROOT = REPO / "data" / "eval" / a.out_root
+    system = SYSTEM.replace(FMT_EXAMPLE, FMT_NOEXAMPLE) if a.fmt_noexample else SYSTEM
     for sc in a.scenes:
         if not (PL.SG_ROOT / sc / "scene_graph.json").is_file():
             raise FileNotFoundError(PL.SG_ROOT / sc / "scene_graph.json")
@@ -71,7 +86,7 @@ def main():
         for n in sg["nodes"]:
             t = n["id"]
             task = TASK_TMPL.format(i=t, noun=PL.gt_noun(n["name"]))
-            turns = [("user", f"{SYSTEM}\n\n{stext}\n\nTask: {task}")]
+            turns = [("user", f"{system}\n\n{stext}\n\nTask: {task}")]
             rounds = []
             for r in range(PL.MAX_ROUNDS):
                 inp = tok(PL.chat(turns), return_tensors="pt").to("cuda:0")
@@ -100,7 +115,7 @@ def main():
             script="llm_label/plan_llava_prim.py", built=datetime.datetime.now().isoformat(timespec="seconds"),
             model=PL.MODEL, quant="bnb 4bit nf4, compute fp16", decode=f"greedy, max_new_tokens={PL.MAX_NEW}",
             text_only=True, max_rounds=PL.MAX_ROUNDS, ctx_limit=PL.CTX_LIMIT,
-            task_template=TASK_TMPL + " (本實驗自訂模板；目標直接給 GT 節點)", system=SYSTEM,
+            task_template=TASK_TMPL + " (本實驗自訂模板；目標直接給 GT 節點)", system=system, fmt_noexample=a.fmt_noexample,
             checker="llm_label/plan_check_prim.py", prep_z_m=PC.PREP_Z, ws_center=PC.WS_CENTER, ws_r=PC.WS_R,
             scene_graph=str((PL.SG_ROOT / sc / "scene_graph.json").relative_to(REPO)),
             scene_graph_meta=sg["build_meta"], transformers=__import__("transformers").__version__))
