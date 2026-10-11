@@ -36,3 +36,6 @@ Thumbs.db
 urdfs/
 
 data/
+
+# GNN checkpoint 權重(每個 9 MB,可由 train.py 重跑產生)
+srp/stage5_gnn/*.pt

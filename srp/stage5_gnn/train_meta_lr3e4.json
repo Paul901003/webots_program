@@ -1,0 +1,71 @@
+{
+  "script": "train.py",
+  "when": "2026-10-11T12:21:30",
+  "device": "cuda",
+  "epochs": 100,
+  "lr": 0.0003,
+  "dim": 128,
+  "layers": 2,
+  "folds": 5,
+  "batch_scenes": 16,
+  "seed": 0,
+  "val_frac": 0.1,
+  "patience": 0,
+  "sched": "cosine",
+  "plateau_patience": 10,
+  "tag": "lr3e4",
+  "best_val_loss_per_fold": [
+    0.073763,
+    0.042064,
+    0.050656,
+    0.062418,
+    0.057948
+  ],
+  "early_stop_epochs": [
+    {
+      "fold": 0,
+      "epoch": 28,
+      "val_loss": 0.073763
+    },
+    {
+      "fold": 1,
+      "epoch": 23,
+      "val_loss": 0.042064
+    },
+    {
+      "fold": 2,
+      "epoch": 37,
+      "val_loss": 0.050656
+    },
+    {
+      "fold": 3,
+      "epoch": 39,
+      "val_loss": 0.062418
+    },
+    {
+      "fold": 4,
+      "epoch": 22,
+      "val_loss": 0.057948
+    }
+  ],
+  "batches_merged_small": 41,
+  "tail_edges_untrained": 41,
+  "lr_t_max": 100,
+  "ckpts": [
+    "srp/stage5_gnn/ckpt_lr3e4_fold0.pt",
+    "srp/stage5_gnn/ckpt_lr3e4_fold1.pt",
+    "srp/stage5_gnn/ckpt_lr3e4_fold2.pt",
+    "srp/stage5_gnn/ckpt_lr3e4_fold3.pt",
+    "srp/stage5_gnn/ckpt_lr3e4_fold4.pt"
+  ],
+  "out_csv": "srp/stage2_instances/pair_score_gnn_lr3e4.csv",
+  "n_pairs": 29091,
+  "n_scenes": 4669,
+  "n_pos": 24643,
+  "n_neg": 4448,
+  "oof_auc": 0.991744,
+  "secs": 1705.0,
+  "swap_asymmetry_mean_abs_diff": 0.003088,
+  "loss": "BCEWithLogitsLoss only (no L_area / no L_feat / no semantic class)",
+  "cache": "data/eval/gnn_edge_cache"
+}

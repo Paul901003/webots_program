@@ -40,6 +40,13 @@ FEATS11 = ["span_frac", "nest_or", "nest_dir", "cont_med", "covis",
 FEATS = FEATS11 + NBF.NB_COLS                       # 19 欄
 NANOK = {"bnd_njump_deg"} | NBF.NB_NAN_OK
 HP = dict(max_iter=300, learning_rate=0.06, max_depth=4, random_state=0)
+# ★ 2026-10-11:max_iter=300 是當初在 stkb 293 場(2171 對)上定的。
+#   在現在的 29091 對上【實測訓練不足】:sklearn 的內建早停(early_stopping='auto',
+#   n>10000 時自動開啟、內部切 10% 驗證、連續 10 次不改善才停)在 max_iter=300 時
+#   【沒有觸發】—— 跑滿 300 棵,且最後 30 棵的內部驗證分數仍 +0.00167 在進步。
+#   放寬到 1000 後它自己停在第 550 棵(最佳 @540),驗證分數 -0.1128 → -0.1071。
+#   → 對照組沒訓練完就比,「GNN 贏」站不住。--max-iter 讓 sklearn 自己決定棵數。
+#   ⚠ 這是修設置錯誤,不是調參:判準是 sklearn 內部早停,不是測試分數。
 VAR = [("V0", None, False)]                         # 只跑 V0
 
 
@@ -72,6 +79,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--feats", default="pair_feats_pooled19.csv")
     ap.add_argument("--boot", type=int, default=2000)
+    ap.add_argument("--max-iter", type=int, default=0,
+                    help="0 = 用 HP 的 300(原行為);>0 覆蓋,交由 sklearn 內建早停決定實際棵數")
+    ap.add_argument("--out-tag", default="", help="輸出檔名的後綴,避免覆寫既有結果")
     ap.add_argument("--folds", type=int, default=5)
     a = ap.parse_args()
 
@@ -108,6 +118,11 @@ def main():
           f"  逐 fold 用該 fold 訓練列的中位數填補")
 
     # ---- 四變體 × 5-fold OOF ----
+    hp = dict(HP)
+    if a.max_iter:
+        hp["max_iter"] = a.max_iter
+    print(f"  超參:{hp}")
+    n_iters = []
     gkf = GroupKFold(n_splits=a.folds)
     folds = list(gkf.split(X, y, groups=sc))
     for tr, te in folds:
@@ -123,18 +138,21 @@ def main():
                 raise SystemExit("[FAIL] 某特徵在訓練列全為 NaN,無法填補")
             Xtr = np.where(np.isnan(X[tr]), med, X[tr])
             Xte = np.where(np.isnan(X[te]), med, X[te])
-            m = HistGradientBoostingClassifier(class_weight=cw, **HP)
+            m = HistGradientBoostingClassifier(class_weight=cw, **hp)
             m.fit(Xtr, y[tr], sample_weight=(wsc[tr] if usew else None))
             oof[te] = m.predict_proba(Xte)[:, 1]; cnt[te] += 1
+            n_iters.append(int(m.n_iter_))
         if (cnt != 1).any():
             raise SystemExit(f"[FAIL] {nm}: 有配對被預測 {sorted(set(cnt.tolist()))} 次")
         if not np.isfinite(oof).all():
             raise SystemExit(f"[FAIL] {nm}: OOF 有 NaN")
         P[nm] = oof
+        print(f"    實際棵數 n_iter_ = {n_iters[-a.folds:]}"
+              f"(上限 {hp['max_iter']};若全部等於上限 = 仍未訓練完)", flush=True)
         print(f"  {nm}  class_weight={cw}  sample_weight={'1/場對數' if usew else '無'}"
               f"  → 全體 AUC {auc(y, oof):.4f}")
 
-    out = HERE / "pair_score_gbm_pooled19.csv"
+    out = HERE / f"pair_score_gbm_pooled19{a.out_tag}.csv"
     with open(out, "w", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["scene", "group", "gid_x", "gid_y", "same_obj"] + [f"prob_{n}" for n, _, _ in VAR])
@@ -235,7 +253,7 @@ def main():
           "或梯度退化(`diag_pair_learnability.scene_feats()`) |",
           "| 沒有候選對的場 | occb 101 場、nb 126 場【合法地】沒有 3D 連通相鄰對(已逐場驗證 "
           "conn3d==0),因此不在母體內 —— 這不是過濾,是這些場沒有要判斷的對 |"]
-    p = HERE / "RESULT_pooled19_gbm.md"
+    p = HERE / f"RESULT_pooled19_gbm{a.out_tag}.md"
     p.write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n" + "\n".join(L[L.index("\n## AUC(5-fold GroupKFold out-of-fold,按【場】切)\n"):]))
     print(f"\n[存檔] {out}\n[存檔] {p}")

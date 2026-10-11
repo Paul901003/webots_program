@@ -1,0 +1,21 @@
+{
+  "script": "train.py",
+  "when": "2026-10-10T17:53:20",
+  "device": "cuda",
+  "epochs": 60,
+  "lr": 0.001,
+  "dim": 128,
+  "layers": 2,
+  "folds": 5,
+  "batch_scenes": 16,
+  "seed": 0,
+  "n_pairs": 29091,
+  "n_scenes": 4669,
+  "n_pos": 24643,
+  "n_neg": 4448,
+  "oof_auc": 0.992651,
+  "secs": 1044.2,
+  "swap_asymmetry_mean_abs_diff": 0.001466,
+  "loss": "BCEWithLogitsLoss only (no L_area / no L_feat / no semantic class)",
+  "cache": "data/eval/gnn_edge_cache"
+}

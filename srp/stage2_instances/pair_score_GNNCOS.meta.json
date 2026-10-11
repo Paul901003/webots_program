@@ -1,0 +1,31 @@
+{
+  "script": "split_pooled_prob.py",
+  "when": "2026-10-10T22:33:23",
+  "src": "pair_score_gnn_cosine.csv",
+  "variant": "V0",
+  "src_col": "prob_V0",
+  "n_src_rows": 29091,
+  "groups": {
+    "stkb": {
+      "file": "pair_score_GNNCOS_stkb.csv",
+      "n_pairs": 12104,
+      "n_scenes": 1560,
+      "n_pos": 7908,
+      "n_neg": 4196
+    },
+    "occb": {
+      "file": "pair_score_GNNCOS_occb.csv",
+      "n_pairs": 8299,
+      "n_scenes": 1539,
+      "n_pos": 8164,
+      "n_neg": 135
+    },
+    "nb": {
+      "file": "pair_score_GNNCOS_nb.csv",
+      "n_pairs": 8688,
+      "n_scenes": 1570,
+      "n_pos": 8571,
+      "n_neg": 117
+    }
+  }
+}
