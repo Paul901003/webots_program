@@ -18,6 +18,11 @@
 輸入：data/eval/llm_label_sg_perview/<scene>/scene_graph.json（測試場景 + 範例場景 0021/0022）
 輸出（新 root，<scene> 已存在則 raise）：data/eval/llm_label_plan_stkb3_sayplan/<scene>/plans.json
 用法：llm_label/plan_llava_sayplan.py stkb3_scene0001
+變體（2026-10-12 加，預設行為不變；每個變體是相對預設的單一變因，使用者指示兩項分開跑）：
+  --ex2-view   範例 2 改用 EX_VIEW 場景（stkb3_scene0023）中「未被壓、views[0] 被擋、其他視角可抓」的目標，
+               BFS 最短計畫因此使用 views[0] 以外的視角（示範換視角）；chain_of_thought 模板改為點出被擋視角。
+  --json-hint  JSON 解析失敗且輸出含 `\_` 時，回饋改為明確指出 `\_` 不是合法 JSON 跳脫（只改回饋文字，解析器不放寬）。
+  --out-root   輸出 root 名（預設 llm_label_plan_stkb3_sayplan）
 """
 import argparse
 import datetime
@@ -34,10 +39,13 @@ import plan_check_prim as PCP                 # noqa: E402
 import plan_check_sayplan as PC               # noqa: E402
 import plan_llava as PL                       # noqa: E402  (chat / gt_noun / 模型設定)
 
-OUT_ROOT = REPO / "data" / "eval" / "llm_label_plan_stkb3_sayplan"
+OUT_ROOT_DEFAULT = "llm_label_plan_stkb3_sayplan"
 MAX_NEW = 800
 EX_UNDER = "stkb3_scene0021"
 EX_FREE = "stkb3_scene0022"
+EX_VIEW = "stkb3_scene0023"
+JSON_HINT = ('output is not valid JSON: "\\_" is not a valid JSON escape; '
+             'write view names with plain underscores, e.g. view_el30_az135')
 TASK_TMPL = ("Pick up O{i} ({noun}). The task is done when O{i} is held in the gripper "
              "and lifted to 0.35 m above the table.")
 
@@ -83,7 +91,7 @@ def planner(cot, reason, plan):
     return json.dumps({"chain_of_thought": cot, "reasoning": reason, "plan": plan})
 
 
-def examples():
+def examples(ex2_view=False):
     out = []
     # 範例 1：被壓目標（naive → 回饋 → 最短計畫）
     sg, s0 = PCP.load_sg(PL.SG_ROOT / EX_UNDER / "scene_graph.json")
@@ -113,6 +121,30 @@ def examples():
             f"then pick O{t} from a view where nothing blocks it -> O{t} is held above the table -> done",
             "I will generate a task plan using the scene graph and the feedback from the simulator", opt),
         "Scene Graph Simulator: Plan Verified"]))
+    if ex2_view:
+        # 範例 2（--ex2-view）：未被壓、views[0] 被擋、其他視角可抓 → 最短計畫用別的視角
+        sg, s0 = PCP.load_sg(PL.SG_ROOT / EX_VIEW / "scene_graph.json")
+        N, v0 = len(sg["nodes"]), sg["views"][0]
+        cand = [x for x in range(N) if not any(sg["on"][z][x] for z in range(N))
+                and any(sg["blocks_access"][v0][z][x] for z in range(N))
+                and not all(any(sg["blocks_access"][v][z][x] for z in range(N)) for v in sg["views"])]
+        if not cand:
+            raise ValueError(f"{EX_VIEW}: 無符合 ex2-view 條件的節點")
+        t = cand[0]
+        bl = ", ".join(f"O{z}" for z in range(N) if sg["blocks_access"][v0][z][t])
+        opt = PC.optimal_plan(sg, s0, t)
+        if opt[0]["view"] == v0:
+            raise ValueError("ex2-view 範例最短計畫仍用 views[0]")
+        out.append("\n".join([
+            f"Instruction: {TASK_TMPL.format(i=t, noun=PL.gt_noun(sg['nodes'][t]['name']))}",
+            f"3D Scene Graph: {sg_json(sg)}",
+            "Planner: " + planner(
+                f"the task is to pick up O{t} -> nothing is ontop_of O{t} -> {bl} blocks O{t} in {v0} -> "
+                f"choose a view where nothing blocks O{t}: {opt[0]['view']} -> pick O{t} from {opt[0]['view']} -> "
+                f"O{t} is held above the table -> done",
+                "I will generate a task plan using the scene graph", opt),
+            "Scene Graph Simulator: Plan Verified"]))
+        return out
     # 範例 2：未被壓、12 視角皆不被擋
     sg, s0 = PCP.load_sg(PL.SG_ROOT / EX_FREE / "scene_graph.json")
     N = len(sg["nodes"])
@@ -133,8 +165,8 @@ def examples():
     return out
 
 
-def build_prompt(sg, t):
-    ex = examples()
+def build_prompt(sg, t, ex2_view=False):
+    ex = examples(ex2_view)
     task = TASK_TMPL.format(i=t, noun=PL.gt_noun(sg["nodes"][t]["name"]))
     body = (HEADER + "\n\n" + "\n\n".join(f"Example {k + 1}:\n{e}" for k, e in enumerate(ex))
             + f"\n\nNow solve the new task.\nInstruction: {task}\n3D Scene Graph: {sg_json(sg)}")
@@ -144,9 +176,13 @@ def build_prompt(sg, t):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("scenes", nargs="+")
+    ap.add_argument("--ex2-view", action="store_true")
+    ap.add_argument("--json-hint", action="store_true")
+    ap.add_argument("--out-root", default=OUT_ROOT_DEFAULT)
     a = ap.parse_args()
+    OUT_ROOT = REPO / "data" / "eval" / a.out_root
     for sc in a.scenes:
-        if sc in (EX_UNDER, EX_FREE):
+        if sc in (EX_UNDER, EX_FREE, EX_VIEW):
             raise ValueError(f"{sc} 是範例場景，不可當測試題")
         if not (PL.SG_ROOT / sc / "scene_graph.json").is_file():
             raise FileNotFoundError(PL.SG_ROOT / sc / "scene_graph.json")
@@ -163,7 +199,7 @@ def main():
         recs = []
         for n in sg["nodes"]:
             t = n["id"]
-            body, task = build_prompt(sg, t)
+            body, task = build_prompt(sg, t, a.ex2_view)
             turns = [("user", body)]
             rounds = []
             for r in range(PL.MAX_ROUNDS):
@@ -177,6 +213,8 @@ def main():
                 raw = tok.decode(g[0, Lt:], skip_special_tokens=True).strip()
                 plan = PL.parse(raw)
                 ck = PC.check(plan, sg, s0, t)
+                if a.json_hint and plan is None and "\\_" in raw:
+                    ck["feedback"] = JSON_HINT
                 rounds.append(dict(prompt_tokens=Lt, out_tokens=n_out, raw=raw, plan=plan, check=ck))
                 print(f"{sc} O{t} r{r + 1} tok={Lt} out={n_out} feasible={ck['feasible']} plan={json.dumps(plan)} "
                       f"fb={ck['feedback']}", flush=True)
@@ -193,7 +231,8 @@ def main():
             model=PL.MODEL, quant="bnb 4bit nf4, compute fp16", decode=f"greedy, max_new_tokens={MAX_NEW}",
             text_only=True, max_rounds=PL.MAX_ROUNDS, ctx_limit=PL.CTX_LIMIT,
             prompt_basis="SayPlan arXiv 2307.06135v2 App. J/L structure (adapted, not verbatim)",
-            header=HEADER, example_scenes=[EX_UNDER, EX_FREE], examples=examples(),
+            header=HEADER, example_scenes=[EX_UNDER, EX_VIEW if a.ex2_view else EX_FREE], examples=examples(a.ex2_view),
+            ex2_view=a.ex2_view, json_hint=a.json_hint, json_hint_text=JSON_HINT if a.json_hint else None,
             task_template=TASK_TMPL + " (本實驗自訂模板；目標直接給 GT 節點)",
             checker="llm_label/plan_check_sayplan.py (+ plan_check_prim.py)",
             scene_graph=str((PL.SG_ROOT / sc / "scene_graph.json").relative_to(REPO)),

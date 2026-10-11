@@ -20,7 +20,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 SG_ROOT = REPO / "data" / "eval" / "llm_label_sg_perview"
-CATS = [("JSON", "not a non-empty JSON list"), ("JSON", "no non-empty JSON list"),
+CATS = [("JSON", "not a non-empty JSON list"), ("JSON", "no non-empty JSON list"), ("JSON", "is not valid JSON"),
         ("format", "unknown"), ("format", "step is not"), ("format", "is not allowed"),
         ("format", "destination must"), ("clear", "violates clear"), ("accessible", "violates accessible"),
         ("gripper_empty", "violates gripper_empty"), ("in_gripper", "violates in_gripper"),
