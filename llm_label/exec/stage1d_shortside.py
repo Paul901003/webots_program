@@ -17,6 +17,11 @@
   全部通過時同目錄 traj_webots_d.json（事件格式同 export_traj.py，供 controllers/llm_label_traj_viewer 用 TRAJ_FILE 指定）
 需求：已啟動 planning_bridge_launch、shell 已 source ROS2。
 用法：llm_label/exec/stage1d_shortside.py stkb3_scene0001 0
+變體（2026-10-20 加，預設行為不變）：
+  --axes short,long  夾取軸候選依序嘗試：short = 水平 OBB 短邊、long = 長邊（使用者決定：短邊不可達時改夾長邊）；
+                     每個軸要求物體沿該軸寬度 ≤ MAX_GRASP_W(0.12 m，開口 0.14 m 留 2 cm）才嘗試；
+                     接近方向 = 視線扣掉該軸分量、閉合 = 該軸；每個軸內同樣做 δ 上抬搜尋，第一個全通過者採用。
+  --tag e            輸出改為 stage1<tag>.json / traj_webots_<tag>.json（預設 d）
 """
 import argparse
 import datetime
@@ -34,6 +39,7 @@ import stage1c_moveit as C                    # noqa: E402
 
 EM, PCP, REPO = S1.EM, S1.PCP, S1.REPO
 PAD_HALF = 0.035
+MAX_GRASP_W = 0.12
 MIN_PROJ = 0.1
 
 
@@ -48,9 +54,14 @@ def entry_point(mesh, c, u):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("scene"); ap.add_argument("target", type=int)
+    ap.add_argument("--axes", default="short")
+    ap.add_argument("--tag", default="d")
     a = ap.parse_args()
+    axes_order = a.axes.split(",")
+    if not set(axes_order) <= {"short", "long"}:
+        raise ValueError(f"--axes 只能是 short/long：{a.axes}")
     d1 = S1.OUT_ROOT / a.scene / f"O{a.target}"
-    out, out_traj = d1 / "stage1d.json", d1 / "traj_webots_d.json"
+    out, out_traj = d1 / f"stage1{a.tag}.json", d1 / f"traj_webots_{a.tag}.json"
     for f in (out, out_traj):
         if f.exists():
             raise FileExistsError(f"{f} 已存在，不覆蓋")
@@ -94,23 +105,34 @@ def main():
                 c = pos[x]
                 s, ext = S1.short_axis_xy(mesh[x])
                 u0 = -S1.unit(cam[st["view"]] - c)
-                uc = u0 - np.dot(u0, s) * s
-                if np.linalg.norm(uc) < MIN_PROJ:
-                    raise ValueError(f"{tag}: 視線與短邊近乎平行，|u−(u·s)s|={np.linalg.norm(uc):.3f}")
-                u = uc / np.linalg.norm(uc); k = s; aa = -u
-                e = entry_point(mesh[x], c, u)
-                depth = float(min(PAD_HALF, np.linalg.norm(c - e)))
-                g0 = e + depth * u
-                top = float(mesh[x].vertices[:, 2].max())
-                deltas = np.arange(0.0, max(0.0, top - g0[2] - 0.01) + 1e-9, C.DELTA_STEP)
-                res = None
-                for dlt in deltas:
-                    g = g0 + np.array([0, 0, dlt]); p_pre = g + B.APPROACH_D * aa
-                    res = C.try_pose_line(V, p_pre, g, u, k, q_prev, log)
-                    print(f"  {tag} δ={dlt:.3f}: ok={res['ok']} IK候選={res['n_ik_cands']}", flush=True)
+                axis_try, res = [], None
+                for an in axes_order:
+                    ax = s if an == "short" else np.array([-s[1], s[0], 0.0])
+                    w = float(np.ptp(mesh[x].vertices @ ax))
+                    if (an == "short" and len(axes_order) > 1 or an == "long") and w > MAX_GRASP_W:
+                        axis_try.append(dict(axis=an, width=w, skipped="width > MAX_GRASP_W")); continue
+                    uc = u0 - np.dot(u0, ax) * ax
+                    if np.linalg.norm(uc) < MIN_PROJ:
+                        raise ValueError(f"{tag}: 視線與{an}軸近乎平行，|u−(u·a)a|={np.linalg.norm(uc):.3f}")
+                    u = uc / np.linalg.norm(uc); k = ax; aa = -u
+                    e = entry_point(mesh[x], c, u)
+                    depth = float(min(PAD_HALF, np.linalg.norm(c - e)))
+                    g0 = e + depth * u
+                    top = float(mesh[x].vertices[:, 2].max())
+                    deltas = np.arange(0.0, max(0.0, top - g0[2] - 0.01) + 1e-9, C.DELTA_STEP)
+                    for dlt in deltas:
+                        g = g0 + np.array([0, 0, dlt]); p_pre = g + B.APPROACH_D * aa
+                        res = C.try_pose_line(V, p_pre, g, u, k, q_prev, log)
+                        print(f"  {tag} 軸={an} δ={dlt:.3f}: ok={res['ok']} IK候選={res['n_ik_cands']}", flush=True)
+                        if res["ok"]:
+                            break
+                    axis_try.append(dict(axis=an, width=w, ok=res["ok"], n_delta=int(np.searchsorted(deltas, dlt) + 1)))
                     if res["ok"]:
                         break
+                if res is None:
+                    raise ValueError(f"{tag}: 沒有任何夾取軸可嘗試 {axis_try}")
                 rec["info"] = dict(view=st["view"], centroid=c.tolist(), short_axis=s.tolist(), obb_xy_extents=ext,
+                                   axis_tries=axis_try, grasp_axis=axis_try[-1]["axis"],
                                    view_dir=u0.tolist(), approach_dir=u.tolist(),
                                    deviation_deg=float(np.degrees(np.arccos(np.clip(np.dot(u0, u), -1, 1)))),
                                    close_axis=k.tolist(), entry_point=e.tolist(), depth=depth, delta=float(dlt),
@@ -163,7 +185,7 @@ def main():
         n_checks = V.n_checks
         V.close()
     meta = dict(script="llm_label/exec/stage1d_shortside.py", built=datetime.datetime.now().isoformat(timespec="seconds"),
-                approach="u_C = normalize(u - (u·s)s), close k = s (short side)", pad_half=PAD_HALF,
+                approach="u_C = normalize(u - (u·a)a), close k = a; a tried in order " + a.axes, max_grasp_w=MAX_GRASP_W, pad_half=PAD_HALF,
                 validity="MoveIt /check_state_validity group ur5e_arm", n_validity_checks=n_checks,
                 approach_d=B.APPROACH_D, delta_step=C.DELTA_STEP, d_tcp=S1.D_TCP, d_tcp_status="待驗證",
                 plan_source=str((S1.PLAN_ROOT / a.scene / "plans.json").relative_to(REPO)))

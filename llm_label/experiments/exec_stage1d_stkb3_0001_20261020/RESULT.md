@@ -28,3 +28,29 @@
 - 物體質心離肩水平 0.82–0.88 m，在手臂可達範圍邊緣。O1 短邊方向 ≈ 世界 x（−1.0, 0.03, 0）＝ 指向/背離手臂，
   與短邊垂直的接近方向不能從手臂側伸過來，toolSlot 需到 0.93 m，12 個視角皆無 IK 解。
 - stage1b 可達的姿態都是從手臂側往外接近（toolSlot 0.69–0.70 m）。
+
+---
+
+# 短邊不可達改夾長邊（`--axes short,long --tag e`）+ MoveIt/Webots 夾爪模型一致性 — 2026-10-20
+
+指令：`llm_label/exec/stage1d_shortside.py stkb3_scene0001 0 --axes short,long --tag e` → `.../O0/stage1e.json`（all_ok = false）
+- pick(O1)：短邊（寬 0.048 m）δ 15 個全 0 IK；長邊（寬 0.093 m ≤ 0.12）接近 (0.936, −0.028, −0.351)（偏轉 34.4°），
+  δ 17 個每個有 IK 解，但 34 個候選全部在預備點 MoveIt 碰撞。接觸對次數：camera_link↔wrist_1_link 17、forearm_link↔left_inner_knuckle 15、
+  forearm_link↔左/右 inner_finger_pad 各 14、camera_link↔forearm_link 12、forearm_link↔right_inner_knuckle 8、左/右 inner_finger_pad↔wrist_1_link 各 7。
+
+## MoveIt 與 Webots 夾爪模型一致性（`llm_label/exec/diag_moveit_fk.py`，只印）
+同一組關節角，MoveIt /compute_fk vs Webots 鏈（webots_tool_slot_transform_world → Ry(π/2)Rx(−π/2) 夾爪掛載）：
+
+| 關節角 | 項目 | Webots 鏈 | MoveIt |
+|---|---|---|---|
+| home [0,-90,90,-90,-90,0] | toolSlot / tool0 原點 | (0.092, 0.134, 0.488) | (0.092, 0.133, 0.488) |
+| home | 夾爪根 x/y/z 軸 | (−1,0,0)/(0,1,0)/(0,0,−1) | (−1,0,0)/(0,1,0)/(0,0,−1) |
+| home | TCP（toolSlot +y 0.177）/ 兩指墊中點 | (0.092, 0.134, 0.311) | (0.092, 0.133, 0.311) |
+| stage1b pick(O1) 預備點 | toolSlot / tool0 原點 | (0.271, 0.150, 0.205) | (0.271, 0.150, 0.205) |
+| stage1b pick(O1) 預備點 | 夾爪根 x 軸 | (−0.014, −0.455, 0.890) | (−0.014, −0.455, 0.890) |
+| stage1b pick(O1) 預備點 | 夾爪根 y 軸 | (−0.655, −0.668, −0.352) | (−0.655, −0.668, −0.352) |
+| stage1b pick(O1) 預備點 | 夾爪根 z 軸 | (0.756, −0.588, −0.289) | (0.756, −0.588, −0.289) |
+| stage1b pick(O1) 預備點 | TCP / 兩指墊中點 | (0.404, 0.046, 0.154) | (0.405, 0.046, 0.153) |
+
+- 事實：兩模型夾爪根位姿一致（位置差 ≤ 1 mm、軸到小數第 3 位相同）；D_TCP = 0.177 m 與 MoveIt URDF 的兩指墊中點一致（差 ≤ 1 mm）。
+- 因此 MoveIt 的「手指↔前臂」碰撞不是 MoveIt/Webots 夾爪掛載不一致造成的（掛載已驗證一致）；Webots proto 內指墊實際位置仍未直接量測。
