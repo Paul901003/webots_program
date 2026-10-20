@@ -83,3 +83,10 @@
 - FCL 與 MoveIt 都同意的真實碰撞：camera_link↔wrist_1_link（sgn1_0、pick(O0) 兩姿態）；pick(O0) 手指↔桌面（FCL）。
 - MoveIt 為何回報不存在的接觸：成因未查【待驗證假設：MoveIt 碰撞環境中夾爪（mimic 關節）連桿的變換與 compute_fk 不一致】。
 - 影響：stage1c / stage1d / stage1e 以 MoveIt 判定拒絕的候選，部分是誤判，結論需以 FCL 重檢。
+
+## 更正（2026-10-20，使用者指出 FCL 並非完全正確）
+- 上節「MoveIt 回報不存在的接觸」的說法撤回。正確陳述：**MoveIt /check_state_validity 與本專案 trimesh/python-fcl 直接量測結果不一致，
+  哪一方正確未驗證**。
+- move_group 未設定 `collision_detector` 參數（`ros2 param get` 回 "Parameter not set"）→ 使用 MoveIt 預設碰撞檢測器
+  【MoveIt 2 預設為 FCL，依文件，待核對】→ 兩邊可能都是 FCL，差異來源（輸入位姿/網格處理/ACM/狀態）未查。
+- FCL 網格對網格以三角面 BVH 檢查表面相交，一個網格完整包在另一個網格內部時不會回報碰撞【一般已知限制，本專案未實測】。
