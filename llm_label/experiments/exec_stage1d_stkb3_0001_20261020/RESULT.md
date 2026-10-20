@@ -54,3 +54,32 @@
 
 - 事實：兩模型夾爪根位姿一致（位置差 ≤ 1 mm、軸到小數第 3 位相同）；D_TCP = 0.177 m 與 MoveIt URDF 的兩指墊中點一致（差 ≤ 1 mm）。
 - 因此 MoveIt 的「手指↔前臂」碰撞不是 MoveIt/Webots 夾爪掛載不一致造成的（掛載已驗證一致）；Webots proto 內指墊實際位置仍未直接量測。
+
+---
+
+# MoveIt /check_state_validity 與 FCL 直接量測不一致 — 2026-10-20
+
+方法：同一份 URDF（move_group robot_description）碰撞網格、同一組 MoveIt /compute_fk 連桿位姿，以 FCL（trimesh CollisionManager）
+直接做自碰撞，扣掉 SRDF disable_collisions；對照 MoveIt /check_state_validity（group ur5e_arm）。
+工具：llm_label/exec/diag_urdf_links.py → diag_moveit_fk_all.py → diag_fcl_vs_moveit.py；diag_check_validity.py；diag_validity_full.py。
+
+| 姿態 | FCL 直接量測（扣 SRDF 免檢查） | MoveIt 判定與前幾個接觸對 |
+|---|---|---|
+| home | 無 | valid |
+| 長邊 IK 解 sgn1_0 | camera_link↔wrist_1_link | invalid：camera_link↔wrist_1_link、forearm_link↔左右指節/指墊 |
+| 長邊 IK 解 sgn-1_1 | 無 | invalid：camera_link↔forearm_link、forearm_link↔左指墊/指節 |
+| stage1b pick(O1) 預備點 | 無 | invalid：forearm_link↔右手指各部 |
+| stage1b pick(O1) 下探末端 | 無 | invalid：forearm_link↔左右指節 |
+| stage1b place(O1) 預備點 | 無 | invalid：upper_arm_link↔左右手指 |
+| stage1b place(O1) 下探末端 | 無 | invalid：upper_arm_link↔左右手指 |
+| stage1b pick(O0) 預備點 | camera_link↔wrist_1_link、右指墊↔table_link | invalid：camera_link↔wrist_1_link、forearm_link↔左手指 |
+| stage1b pick(O0) 下探末端 | camera_link↔wrist_1_link、右手指 4 部位↔table_link | invalid：O0↔右指墊/指節、wrist_1↔camera、forearm_link↔forearm_link … |
+
+另：前臂網格 ↔ 夾爪各部位最短距離（sgn1_0）0.114–0.277 m，相機 0.070 m（diag，只印）。
+夾爪關節明確設 0 與只給手臂 6 關節，MoveIt 判定與接觸對完全相同（diag_validity_full.py）。全零姿態 MoveIt 回報 forearm_link↔forearm_link 等同名接觸對。
+
+## 事實
+- MoveIt 回報的「手臂連桿 ↔ 夾爪手指」接觸，在同網格、同位姿的 FCL 直接量測中都不存在；stage1b 的 pick(O1)、place(O1) 4 個姿態 FCL 無碰撞。
+- FCL 與 MoveIt 都同意的真實碰撞：camera_link↔wrist_1_link（sgn1_0、pick(O0) 兩姿態）；pick(O0) 手指↔桌面（FCL）。
+- MoveIt 為何回報不存在的接觸：成因未查【待驗證假設：MoveIt 碰撞環境中夾爪（mimic 關節）連桿的變換與 compute_fk 不一致】。
+- 影響：stage1c / stage1d / stage1e 以 MoveIt 判定拒絕的候選，部分是誤判，結論需以 FCL 重檢。
