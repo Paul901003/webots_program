@@ -6,6 +6,8 @@ world：worlds/llm_label_pose_viewer.wbt（UR5e 為 supervisor，selfCollision T
   POSE_FILE  stage1b.json 路徑（預設 data/eval/llm_label_exec_stkb3/stkb3_scene0001/O0/stage1b.json）
              取每個高階步的 prep_ik.joint_deg 與 descend_line.q_end；最前面加 home [0,-90,90,-90,-90,0]
              （同 ycb_supervisor_four_view_multi.HOME_POSE_DEG）。
+             2026-10-21 加：若檔案含 "poses"（[{name, joint_deg, ...}]，如 diag_export_rejected_poses.py 輸出），
+             則改讀此清單（最前面同樣加 home），其餘欄位原樣附到輸出紀錄。
   OUT_FILE   輸出 JSON（預設 POSE_FILE 同目錄 webots_pose_check.json；已存在則不覆蓋、直接結束並印出）
   HOLD_SEC   每個姿態停留秒數（預設 5）
   SHOT_DIR   若設定：每個姿態停留結束時以 Supervisor.exportImage 存 3D 視窗截圖 <序號>_<姿態>.png
@@ -61,7 +63,11 @@ def main():
 
     d = json.load(open(pose_file))
     poses = [("home", HOME_DEG)]
-    for st in d["steps"]:
+    extra = {}
+    for p_ in d.get("poses", []):
+        poses.append((p_["name"], p_["joint_deg"]))
+        extra[p_["name"]] = {k: v for k, v in p_.items() if k not in ("name", "joint_deg")}
+    for st in d.get("steps", []):
         tag = "%s(%s)" % (st["action"]["action"], st["action"]["target"])
         if st.get("prep_ik", {}).get("joint_deg"):
             poses.append((tag + " prep", st["prep_ik"]["joint_deg"]))
@@ -107,6 +113,7 @@ def main():
             contacts[lab] = contacts.get(lab, 0) + 1
         rec = dict(pose=name, cmd_deg=q, actual_deg=actual, max_err_deg=err, reached=err < TOL_DEG,
                    move_time_s=round(move_t, 2), n_contact_points=len(cps), contact_nodes=contacts)
+        rec.update(extra.get(name, {}))
         if grip is not None:
             rec["gripper_pos"] = list(grip.getPosition())
             rec["gripper_R_rowmajor"] = list(grip.getOrientation())
