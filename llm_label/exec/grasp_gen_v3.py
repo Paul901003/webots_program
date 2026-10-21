@@ -19,6 +19,8 @@
 變體（2026-10-22 使用者定案「夾東西當然要碰到目標物」）：--closing-allow-target → 合爪全程允許夾爪↔目標接觸
   （桌面、其他物體仍不允許）。第一次執行（v3_faithful）的規則會拒絕 Webots 已實際夾起的 O1 候選（見 RESULT）。
   ROS_DOMAIN_ID=58 llm_label/exec/grasp_gen_v3.py stkb3_scene0001 --tag v3_faithful_c1 --closing-allow-target
+變體（2026-10-22 使用者定案）：--closing-raise-support → 合爪過程夾爪碰「支撐物」（on[目標][Z]=1）也比照碰桌面上抬 5 mm 重試
+  （上限同：開爪指墊最低點 ≤ 物體頂面 − MIN_OVERLAP）。例：0021 鮪魚罐疊在木塊上，指墊合爪時碰木塊。
 """
 import argparse
 import datetime
@@ -35,6 +37,7 @@ import grasp_gen as GG                         # noqa: E402
 S1, B, C, D, G = GG.S1, GG.B, GG.C, GG.D, GG.G
 CLOSE_STEP = 0.05
 CLOSING_ALLOW_TARGET = False      # --closing-allow-target 設為 True
+CLOSING_RAISE_SUPPORT = False     # --closing-raise-support 設為 True
 
 
 def load_scene(scene):
@@ -45,6 +48,12 @@ def load_scene(scene):
 
 def touches(contacts, a, b):
     return any(a in (c1, c2) and b in (c1, c2) for c1, c2, _ in contacts)
+
+
+def has_support_gripper(contacts, supports):
+    """合爪過程夾爪 ↔ 支撐物（scene_graph on[目標][Z]=1）接觸。"""
+    ids = {f"O{z}" for z in supports}
+    return any((c1 in ids or c2 in ids) and (c1 in F.GRIPPER_LINKS or c2 in F.GRIPPER_LINKS) for c1, c2, _ in contacts)
 
 
 def has_table_gripper(contacts):
@@ -76,12 +85,14 @@ def try_ik(S, x, oid, mesh_x, meshes, supports, g, u, k, q, objs_all):
     bad = [i for i, v in enumerate(rm) if not v["valid"]]
     if bad:
         return False, dict(stage="closing_moveit", finger=mids[bad[0]], close=fc, width=width,
-                           table=has_table_gripper(rm[bad[0]]["contacts"]), contacts=rm[bad[0]]["contacts"][:6])
+                           table=has_table_gripper(rm[bad[0]]["contacts"]),
+                           support=has_support_gripper(rm[bad[0]]["contacts"], supports), contacts=rm[bad[0]]["contacts"][:6])
     S.acm([(l, oid) for l in F.GRIPPER_LINKS])
     rf = S.check([dict(q=q_g, finger=fc)])[0]
     S.acm()
     if not rf["valid"]:
         return False, dict(stage="closed_moveit", close=fc, width=width, table=has_table_gripper(rf["contacts"]),
+                           support=has_support_gripper(rf["contacts"], supports),
                            contacts=rf["contacts"][:6])
     att = F.attached(S, oid, mesh_x, C.BASE, q_g, fc)
     S.scene([], [oid])
@@ -126,7 +137,8 @@ def eval_cand(S, x, oid, cand, c, mesh_x, meshes, supports, objs_all):
                                 entry=e.tolist(), depth=depth, n_rejected=len(rejected_all) + len(rejected),
                                 rejected=(rejected_all + rejected)[:20], **rec)
                 rejected.append(rec)
-                retry |= rec["stage"] in ("closing_moveit", "closed_moveit") and rec.get("table", False)
+                retry |= rec["stage"] in ("closing_moveit", "closed_moveit") and (
+                    rec.get("table", False) or (CLOSING_RAISE_SUPPORT and rec.get("support", False)))
         rejected_all += rejected
         if not retry:
             return dict(ok=False, reason="no_valid_ik" if not rejected_all else "all_rejected", grasp_point=g.tolist(),
@@ -141,8 +153,11 @@ def main():
     ap.add_argument("--closing-allow-target", action="store_true",
                     help="合爪中途也允許夾爪↔目標接觸（使用者 2026-10-22 定案；預設 False = 第一次執行的規則）")
     a = ap.parse_args()
-    global CLOSING_ALLOW_TARGET
+    ap.add_argument("--closing-raise-support", action="store_true",
+                    help="合爪過程夾爪碰支撐物也比照碰桌面上抬夾取點（使用者 2026-10-22 定案；預設 False）")
+    global CLOSING_ALLOW_TARGET, CLOSING_RAISE_SUPPORT
     CLOSING_ALLOW_TARGET = a.closing_allow_target
+    CLOSING_RAISE_SUPPORT = a.closing_raise_support
     out = GG.OUT_ROOT / a.scene / f"grasp_cands_{a.tag}.json"
     if out.exists():
         raise FileExistsError(f"{out} 已存在，不覆蓋")
@@ -196,7 +211,8 @@ def main():
         built=datetime.datetime.now().isoformat(timespec="seconds"), moveit=mv, n_validity_checks=n_checks,
         candidate_rules="同 grasp_gen.py", max_w=GG.MAX_W, thetas=GG.THETAS, pad_half=GG.PAD_HALF, pad_box=GG.PAD_BOX,
         open_half=GG.OPEN_HALF, table_clear=GG.TABLE_CLEAR, min_overlap=GG.MIN_OVERLAP, d_step=GG.D_STEP,
-        approach_d=B.APPROACH_D, close_step=CLOSE_STEP, closing_allow_target=CLOSING_ALLOW_TARGET, slice_n=F.SLICE_N, bisect_tol=F.BISECT_TOL,
+        approach_d=B.APPROACH_D, close_step=CLOSE_STEP, closing_allow_target=CLOSING_ALLOW_TARGET,
+        closing_raise_support=CLOSING_RAISE_SUPPORT, slice_n=F.SLICE_N, bisect_tol=F.BISECT_TOL,
         objects="GT 網格（annotations actual 擺位）；Bullet 對 world 網格轉凸包、附著網格原樣",
         acm="基準(move_group 啟動時,去 O*) + table_link↔各物體；合爪角另允許夾爪連桿↔目標；抬起另允許目標↔table、目標↔支撐物",
         lift="目標附著 tool0、finger=合爪角、touch_links=夾爪全部連桿",
