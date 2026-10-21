@@ -47,3 +47,13 @@ gap = 左 pad 局部 z 軸上兩 pad 中心距 − 0.0075（pad 厚）。
   若擋住的是兩組獨立接觸，拿掉一個不會解開 → 數據與「外指節 ↔ 內指節的碰撞外形互擋」一致（左右各一對或其中一側，未區分）。
 - 兩者是同一側四連桿的兩根平行連桿。真實夾爪是否在 0.317 rad 處接觸**未驗證**（未比對實體網格），
   但 proto 與 URDF 的關節範圍都設計為可到 0 rad。
+
+## 夾持力（2026-10-21）
+
+- 原廠 2F-140 夾持力 10–125 N（Robotiq 手冊 Table 5-1）；Webots 官方 proto 手指馬達 maxTorque 0.12 N·m，
+  以 URDF 連桿幾何（指墊約 0.085 m/rad）**估算**指墊力約 1.4 N（未在 Webots 量測）。官方 proto 由 PR #6165（2023-06，TIAGo 用）加入，PR 未討論力矩或與實機比對。
+- selfCollision FALSE + 官方夾爪：糖盒（0.514 kg）合起後抬起未被帶起（位移 −0.016, −0.004, +0.004 m）；杯子抬起 0.074 m。
+- 使用者選擇調高力矩：`protos/llm_label/Robotiq2f140GripperLL.proto`（官方 R2025a 複製，只改 PROTO 名稱、兩指 maxTorque 0.12→0.85、
+  網格/BrushedAluminium 改指官方網址），world `worlds/llm_label_traj_viewer_noselfcol_ll.wbt`。
+- 虛擬螢幕驗證（traj_moveit_O1_v2_bullet_acm，輸出於 scratchpad，未入 data）：下探到位、糖盒位移 (−0.0248, −0.0011, +0.0917) m
+  ——被夾起（抬起 0.1 m 沿 75° 接近方向，理論垂直 0.0966、水平 0.0259）。其他物體位移 0。
