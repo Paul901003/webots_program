@@ -1,0 +1,67 @@
+#VRML_SIM R2025a utf8
+# llm_label_gripper_contact.wbt — 同 llm_label_gripper_test.wbt 只換 controller 為 llm_label_gripper_contact（讀夾爪自碰撞接觸點）；原說明：複製自 llm_label_traj_viewer.wbt，只換 controller 為 llm_label_gripper_test（2026-10-21，量測夾爪張開角度與指墊淨寬；不生成物體）
+# 手臂/夾爪/相機掛載逐字複製 worlds/ycb_supervisor_four_view_capture_multi.wbt（UR5e translation、toolSlot 內
+# IntelRealsenseD455 與 Pose{Ry(π/2)}→Robotiq2f140Gripper{Rx(−π/2)}），差異只有：
+#   UR5e.controller = "llm_label_traj_viewer"、supervisor TRUE（讀接觸點與節點位姿）、selfCollision TRUE（UR5e proto 預設即 TRUE，寫明）；
+#   相機 controller "<none>"（不拍照）；夾爪加 DEF GRIPPER（讀夾爪根節點位姿）；Viewpoint 同拍攝 world（orientation 1 0 -1 3.14、position 0 0 5.5）；不放 supervisor Robot；YCB 物體由 controller 依 annotations 生成。
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "../protos/blank_floor.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/universal_robots/protos/UR5e.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/devices/robotiq/protos/Robotiq2f140Gripper.proto"
+EXTERNPROTO "../protos/IntelRealsenseD455.proto"
+
+WorldInfo {
+  basicTimeStep 16
+  defaultDamping Damping {
+    linear 0.5
+    angular 0.5
+  }
+  contactProperties [
+    ContactProperties {
+      coulombFriction [ 1 ]
+      bounce 0
+      bounceVelocity 0
+      softCFM 0.0001
+    }
+  ]
+}
+Viewpoint {
+  orientation 1 0 -1 3.14
+  position 0 0 5.5
+  followType "None"
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+  luminosity 1.2
+  castShadows FALSE
+}
+blank_floor {
+}
+DEF UR5E UR5e {
+  translation -0.4 0 0
+  controller "llm_label_gripper_contact"
+  supervisor TRUE
+  selfCollision TRUE
+  toolSlot [
+    DEF UR5E_CAMERA IntelRealsenseD455 {
+      translation 0 -0.03 0.1
+      rotation 0 0 1 1.5708
+      controller "<none>"
+      resolution "HD"
+      minRange 0.3
+      maxRange 3.0
+      fps 30
+    }
+    Pose {
+      rotation 0 1 0 1.5707996938995747
+      children [
+        DEF GRIPPER Robotiq2f140Gripper {
+          rotation 1 0 0 -1.5707996938995747
+        }
+      ]
+    }
+  ]
+}
