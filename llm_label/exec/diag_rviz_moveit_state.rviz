@@ -1,0 +1,51 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 0.1
+      Plane Cell Count: 20
+      Reference Frame: <Fixed Frame>
+    - Class: moveit_rviz_plugin/RobotState
+      Name: MoveIt RobotState (collision)
+      Enabled: true
+      Robot Description: robot_description
+      Robot State Topic: /llm_label_diag/display_robot_state
+      Robot Root Link: world
+      Robot Alpha: 0.6
+      Show All Links: true
+      Show Highlights: true
+      Visual Enabled: false
+      Collision Enabled: true
+    - Class: rviz_default_plugins/MarkerArray
+      Name: MoveIt contacts
+      Enabled: true
+      Topic:
+        Value: /llm_label_diag/contacts
+        Depth: 5
+        Durability Policy: Volatile
+        Reliability Policy: Reliable
+  Enabled: true
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: world
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 1.6
+      Focal Point:
+        X: 0.6
+        Y: 0
+        Z: 0.3
+      Name: Current View
+      Pitch: 0.35
+      Yaw: 4.0
