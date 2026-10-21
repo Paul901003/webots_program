@@ -4,7 +4,8 @@
   當時夾爪哪個零件離物體最近。不判斷原因，只記錄數據。
 world：worlds/llm_label_traj_probe.wbt（= llm_label_traj_viewer.wbt 只換 controller 名稱）。
 輸入（env）：TRAJ_FILE（必填）、OUT_FILE（必填，已存在則不覆蓋直接結束）、SPEED（預設 0.3）、EVERY（每幾個 timestep 記一筆，預設 1）
-夾爪零件：啟動時以 getFromId 掃描全部節點，取 Solid 中 getBaseNodeField("name") 含 pad/finger/knuckle 者（印出找到的名稱）。
+夾爪零件：從 UR5E.toolSlot 沿節點樹走訪夾爪，取名稱含 pad/finger/knuckle 的 Solid（印出找到的名稱；找不到指墊則 raise）。
+  （2026-10-21 前用 getFromId 掃描，找不到 PROTO 內部節點，舊輸出 parts_found 皆空、open_gap 為 null。）
 記錄（OUT_FILE JSON）：
   parts_found：零件名稱清單
   open_gap：夾爪張開、移到預備點後，左右 inner finger pad 中心沿 pad 法向（pad 局部 z 軸）距離減 pad 厚 0.0075 的值
@@ -56,15 +57,39 @@ def main():
         n.getField("rotation").setSFRotation([float(v) for v in o.get("rotation_axis_angle", [0, 1, 0, 0])])
         nodes[o["name"]] = n
 
-    parts = {}
-    for i in range(1, 20000):
-        n = sv.getFromId(i)
-        if n is None or n.getTypeName() != "Solid":
-            continue
-        f = n.getBaseNodeField("name")
-        nm = f.getSFString() if f is not None else ""
-        if any(k in nm for k in KEYS):
-            parts[nm if nm not in parts else "%s#%d" % (nm, i)] = n
+    # 2026-10-21 修正：原以 getFromId(1..20000) 掃描，找不到夾爪 PROTO 內部 Solid（舊輸出 parts_found 皆為空）；
+    # 改同 llm_label_gripper_test.find_pads：從 UR5E.toolSlot 找夾爪節點，沿 children / endPoint 逐層走訪
+    # （PROTO 節點用 getBaseNodeField、其內部一般節點用 getField）。
+    def fld(n, name):
+        return n.getBaseNodeField(name) if n.isProto() else n.getField(name)
+
+    ts_f = sv.getFromDef("UR5E").getField("toolSlot")
+    stack, grip_node = [ts_f.getMFNode(i) for i in range(ts_f.getCount())], None
+    while stack:
+        n = stack.pop()
+        if n.getTypeName().startswith("Robotiq2f140Gripper"):
+            grip_node = n; break
+        f = n.getField("children")
+        if f is not None:
+            stack += [f.getMFNode(i) for i in range(f.getCount())]
+    if grip_node is None:
+        raise RuntimeError("找不到夾爪節點")
+    parts, stack = {}, [grip_node]
+    while stack:
+        n = stack.pop()
+        for fname in ("children", "endPoint"):
+            f = fld(n, fname)
+            if f is None:
+                continue
+            kids = [f.getMFNode(i) for i in range(f.getCount())] if fname == "children" else [f.getSFNode()]
+            stack += [k for k in kids if k is not None]
+        if n.getTypeName() == "Solid":
+            nf = fld(n, "name")
+            nm = nf.getSFString() if nf is not None else ""
+            if any(k in nm for k in KEYS):
+                parts[nm if nm not in parts else "%s#%d" % (nm, len(parts))] = n
+    if not any("inner finger pad" in k for k in parts):
+        raise RuntimeError("找不到指墊：%s" % sorted(parts))
     print("[probe] 夾爪零件 %d 個：%s" % (len(parts), sorted(parts)), flush=True)
 
     motors = [sv.getDevice(j) for j in JOINTS]
@@ -151,7 +176,7 @@ def main():
                                                    {k: [round(v, 3) for v in n.getPosition()] for k, n in nodes.items()}), flush=True)
     json.dump(dict(traj_file=traj_file, scene=scene, parts_found=sorted(parts), open_gap=open_gap, events=log,
                    samples=samples, build_meta=dict(controller="controllers/llm_label_traj_probe/llm_label_traj_probe.py",
-                                                    world="worlds/llm_label_traj_probe.wbt", speed=speed, every=every,
+                                                    world=os.path.relpath(sv.getWorldPath(), REPO), speed=speed, every=every,
                                                     pad_thickness=PAD_T, close_pos=CLOSE_POS)),
               open(out_file, "w"))
     print("[probe] 寫入 %s（%d 筆）；完成，模擬暫停" % (out_file, len(samples)), flush=True)
