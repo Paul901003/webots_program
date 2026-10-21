@@ -12,20 +12,28 @@
       → 每組關節角：GetStateValidity(group = "ur5e_arm"，SRDF 定義；夾爪關節取 move_group 目前狀態預設值）
         回 {"results": [{"valid": bool, "contacts": [[body1, body2, depth], ...]}, ...]}
 啟動完成印 "READY"。
+選項（環境變數，2026-10-21 加）：LLM_ALLOW_TABLE_OBJECTS=1 → 每次 scene 指令後，讀出 move_group 目前完整 ACM，
+  設定「table_link ↔ 本服務加入且仍存在的每個物體」為允許接觸、移除已刪物體的條目，再整份送回。
+  （實測：is_diff 只送部分條目會取代整個 ACM，故必須讀出整份再改；整份送回時 SRDF 的 3 組「零件對自己」項會消失，其餘 45 組零件對保留。）
+  未設定＝原行為（不動 ACM）。
 """
 import json
 import math
+import os
 import sys
 
 import rclpy
 from geometry_msgs.msg import Pose
-from moveit_msgs.msg import CollisionObject, PlanningScene, RobotState
-from moveit_msgs.srv import ApplyPlanningScene, GetStateValidity
+from moveit_msgs.msg import (AllowedCollisionEntry, AllowedCollisionMatrix, CollisionObject, PlanningScene,
+                             PlanningSceneComponents, RobotState)
+from moveit_msgs.srv import ApplyPlanningScene, GetPlanningScene, GetStateValidity
 from sensor_msgs.msg import JointState
 from shape_msgs.msg import SolidPrimitive
 
 J = ["shoulder_pan_joint", "shoulder_lift_joint", "elbow_joint", "wrist_1_joint", "wrist_2_joint", "wrist_3_joint"]
 GROUP = "ur5e_arm"
+TABLE = "table_link"
+ALLOW_TABLE_OBJECTS = os.environ.get("LLM_ALLOW_TABLE_OBJECTS") == "1"
 
 
 def call(node, client, req):
@@ -41,7 +49,8 @@ def main():
     node = rclpy.create_node("llm_label_validity_server")
     cs = node.create_client(ApplyPlanningScene, "/apply_planning_scene")
     cv = node.create_client(GetStateValidity, "/check_state_validity")
-    for c in (cs, cv):
+    cg = node.create_client(GetPlanningScene, "/get_planning_scene")
+    for c in (cs, cv, cg):
         if not c.wait_for_service(timeout_sec=30.0):
             print(json.dumps({"error": "service not available"}), flush=True)
             return
@@ -59,6 +68,24 @@ def main():
             ps.orientation.w = 1.0
             co.primitives = [p]; co.primitive_poses = [ps]
             sc.world.collision_objects.append(co)
+        return bool(call(node, cs, ApplyPlanningScene.Request(scene=sc)).success)
+
+    def sync_acm(present_ids, removed_ids):
+        """讀出完整 ACM → 移除 removed_ids 條目 → table_link ↔ present_ids 設為允許 → 整份送回。"""
+        r = GetPlanningScene.Request(); r.components.components = PlanningSceneComponents.ALLOWED_COLLISION_MATRIX
+        a = call(node, cg, r).scene.allowed_collision_matrix
+        names = list(a.entry_names)
+        allow = {(names[i], names[j]) for i in range(len(names)) for j in range(len(names)) if a.entry_values[i].enabled[j]}
+        names = [x for x in names if x not in removed_ids]
+        for x in [TABLE] + sorted(present_ids):
+            if x not in names:
+                names.append(x)
+        for o in present_ids:
+            allow |= {(TABLE, o), (o, TABLE)}
+        m = AllowedCollisionMatrix(); m.entry_names = names
+        m.entry_values = [AllowedCollisionEntry(enabled=[(x, y) in allow for y in names]) for x in names]
+        m.default_entry_names = list(a.default_entry_names); m.default_entry_values = list(a.default_entry_values)
+        sc = PlanningScene(); sc.is_diff = True; sc.allowed_collision_matrix = m
         return bool(call(node, cs, ApplyPlanningScene.Request(scene=sc)).success)
 
     print("READY", flush=True)
@@ -83,6 +110,8 @@ def main():
             present = (present or set()) - set(d.get("remove", []))
             ok = ok and apply(d.get("objects", []), [])
             present |= {o["id"] for o in d.get("objects", [])}
+            if ALLOW_TABLE_OBJECTS:
+                ok = ok and sync_acm(present, set(d.get("remove", [])) - present)
             print(json.dumps({"ok": ok, "skipped": skipped}), flush=True)
         elif d["cmd"] == "check":
             out = []

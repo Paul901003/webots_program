@@ -24,6 +24,8 @@ import argparse
 import datetime
 import json
 import math
+import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -121,6 +123,19 @@ def eval_cand(V, cand, c, mesh_x, q_prev, log):
                 prep=p_pre.tolist(), delta=dlt, rejected=rejected[:20], n_rejected=len(rejected))
 
 
+def moveit_info():
+    """記錄所連 move_group 的設定（provenance）：ROS_DOMAIN_ID、collision_detector、URDF 是否為 arm worktree 相機修正版。"""
+    def get(name):
+        r = subprocess.run(["ros2", "param", "get", "/move_group", name, "--hide-type"], capture_output=True, text=True, timeout=30)
+        return r.stdout.strip() if r.returncode == 0 else None
+    cd = get("collision_detector")
+    desc = get("robot_description") or ""
+    return dict(ros_domain_id=os.environ.get("ROS_DOMAIN_ID", "0"),
+                allow_table_objects=os.environ.get("LLM_ALLOW_TABLE_OBJECTS") == "1",
+                collision_detector=cd if cd and "not set" not in cd else "FCL（參數未設定＝MoveIt 預設）",
+                urdf="llm_label/moveit/ur5e_2f140_camfix.urdf.xacro" if "arm worktree 修正" in desc else "其他（非 camfix）")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("scene")
@@ -149,6 +164,8 @@ def main():
             res.append(dict(id=f"O{i}", size=(hi - lo).tolist(), position=((lo + hi) / 2 - C.BASE).tolist()))
         return res
 
+    mv_info = moveit_info()
+    print("MoveIt:", mv_info, flush=True)
     V = C.Validity()
     result = {}
     try:
@@ -190,7 +207,7 @@ def main():
         open_half_status="近似（未量測 Webots 開爪指墊位置）", table_clear=TABLE_CLEAR, min_overlap=MIN_OVERLAP, d_step=D_STEP,
         approach_d=B.APPROACH_D, validity="MoveIt /check_state_validity group ur5e_arm", n_validity_checks=n_checks,
         camera_up="Webots chain camera z > prep TCP z", d_tcp=S1.D_TCP,
-        scene_state="initial (annotations actual)")), indent=1, ensure_ascii=False))
+        scene_state="initial (annotations actual)", moveit=mv_info)), indent=1, ensure_ascii=False))
     print(f"寫入 {out}；MoveIt 檢查 {n_checks} 次")
 
 

@@ -37,3 +37,23 @@ FCL 與 Bullet 對照組（明顯真碰撞）：
 **未知**：FCL 為何產生此回報；Bullet 為何對部分表面點不命中（待驗證假設：Bullet 對網格的處理方式不同於 FCL，例如凸包或接觸邊界設定——未查證）。
 
 資料：`data/eval/llm_label_geo_stkb3/stkb3_scene0001/moveit_probe_O0_long_th90_k+1_camfix_r010.json`（FCL 全格點）。工具：`llm_label/exec/diag_rviz_moveit_state.py`、`diag_probe_moveit_geometry.py`、`diag_check_validity.py`。
+
+## 3. 改用 Bullet（使用者決定）與「桌面 ↔ 場景物體」ACM
+
+- `grasp_cands_v2_bullet.json`（Bullet、未設 ACM）：**不可使用**。Bullet 把「場景物體外框底面貼桌面（深度 0）」判為碰撞，
+  任何有其他物體的場景都 invalid，blockers 被這些接觸污染（O0←O1,O2；O1←O0,O2；O2←O0）。FCL 不把深度 0 算碰撞。
+- ACM 驗證（domain 58 Bullet move_group）：
+  - `is_diff` 只送 `[table_link, X]` 兩條目 → ACM 被整份取代（22 名稱／45 零件對 → 2 名稱／1 對），home 立刻報相鄰零件自撞。必須讀出整份再改。
+  - 整份原樣送回：SRDF 48 組中 3 組「零件對自己」（upper_arm、base_link_inertia、shoulder_link）消失，其餘 45 組零件對保留（不影響碰撞判定）。
+  - `moveit_validity_server.py` 新選項 `LLM_ALLOW_TABLE_OBJECTS=1`：場景 {O1,O2} → ACM 47 對（45 + table↔O1、table↔O2）；
+    改場景 {O0,O1} → O2 條目移除、table↔O0/O1。三姿態：home valid；手肘對折 170 invalid（自撞照抓）；O0_short_th90_k+1 invalid（只回報 knuckle ↔ O1）。
+- `grasp_cands_v2_bullet_acm.json`（Bullet + camfix URDF + ACM；MoveIt 檢查 83 次）：
+
+| 物體 | 結果 | 選中候選 | 被拒（前面的候選） |
+|---|---|---|---|
+| O0 008_pudding_box | 有可行 | short θ=45 h+1，夾取點 (0.481, −0.012, 0.045) | short θ90/75/60 h+1：inner_knuckle ↔ O1（預備點或下探段）；θ75/60 h−1：無 IK |
+| O1 004_sugar_box | 有可行 | long θ=75 h+1，夾取點 (0.466, −0.012, 0.176) | short 全部 7 個、long θ90：無 IK |
+| O2 065-a_cups | 有可行 | short θ=90 h+1，夾取點 (0.395, −0.200, 0.042) | （第一個即通過） |
+
+  注意：場景圖 `on`：O1 在 O0 上。O0 的夾取在幾何／碰撞上可行，但物理上 O1 壓在上面——這由規劃層的 `on` 前置條件處理，grasp_gen 不檢查。
+  FCL 版（`grasp_cands_v2.json`）：O0、O1 無可行，O2 可行；差異來自 FCL 的「前臂 ↔ 手指」回報與相機掛載錯誤（第 1、2 節）。
