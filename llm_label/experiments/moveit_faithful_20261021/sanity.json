@@ -1,0 +1,70 @@
+{
+ "gap_home": {
+  "finger0": 0.12853462668069077,
+  "finger0317": 0.07452379686540514,
+  "webots": [
+   0.1285,
+   0.0749
+  ]
+ },
+ "world": [
+  "O0",
+  "O1",
+  "O2"
+ ],
+ "o1_q": [
+  -10.429778982346226,
+  -45.660774029086745,
+  52.79989065993452,
+  -111.97455632512347,
+  -87.7589094576446,
+  -8.398171163266252
+ ],
+ "o1_width": 0.0909884480851047,
+ "o1_width_slices": [
+  0.09013007441855811,
+  0.08997226002823033,
+  0.09040124758943294,
+  0.0909884480851047,
+  0.08756587224660183
+ ],
+ "o1_close": 0.22626953125,
+ "o1_close_gap": 0.09100339697277987,
+ "c_open_world": {
+  "valid": true,
+  "contacts": []
+ },
+ "a_attached_no_extra": {
+  "valid": true,
+  "contacts": []
+ },
+ "b_attached_extra": {
+  "valid": true,
+  "contacts": []
+ },
+ "shift": 0.02,
+ "d_shift_no_extra": {
+  "valid": false,
+  "contacts": [
+   [
+    "O1",
+    "O0",
+    -0.0073
+   ]
+  ]
+ },
+ "e_shift_extra": {
+  "valid": true,
+  "contacts": []
+ },
+ "build_meta": {
+  "script": "llm_label/exec/diag_faithful_sanity.py",
+  "server": "llm_label/exec/moveit_faithful_server.py",
+  "moveit": {
+   "ros_domain_id": "58",
+   "collision_detector": "Bullet",
+   "urdf": "llm_label/moveit/ur5e_2f140_camfix.urdf.xacro"
+  },
+  "scene": "stkb3_scene0001"
+ }
+}
