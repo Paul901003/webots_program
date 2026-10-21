@@ -57,3 +57,16 @@ FCL 與 Bullet 對照組（明顯真碰撞）：
 
   注意：場景圖 `on`：O1 在 O0 上。O0 的夾取在幾何／碰撞上可行，但物理上 O1 壓在上面——這由規劃層的 `on` 前置條件處理，grasp_gen 不檢查。
   FCL 版（`grasp_cands_v2.json`）：O0、O1 無可行，O2 可行。兩版差了 URDF（camfix）、偵測器（Bullet）、ACM 三項；FCL 版被拒姿態中含第 1、2 節的回報，但**逐筆對照未做**，不把差異全歸因於此。
+
+## 4. MoveIt 規劃完整夾取路徑（plan_grasp_moveit.py，Bullet + camfix + ACM，domain 58）
+
+| 物體 | home→預備點（plan_kinematic_path） | 下探（compute_cartesian_path） | 抬起 | 下探終點 vs grasp_gen 關節最大差 |
+|---|---|---|---|---|
+| O2 065-a_cups | ok，37 點，終點 vs q_prep 0.056° | ok，fraction 1.000，7 點 | ok，1.000，7 點 | 0.006° |
+| O1 004_sugar_box | ok，23 點 | ok，1.000，6 點 | ok，1.000，6 點 | 0.004° |
+| O0 008_pudding_box | ok，31 點 | ok，1.000，7 點 | ok，1.000，7 點 | 0.012° |
+
+O2 直線檢查（tool0 FK）：下探總長 0.1000 m、各點偏離直線最大 3e-5 m；相鄰點距離 0.0004–0.0346 m（MoveIt 回傳點不等距；
+Webots 逐點以關節空間移動，點間是否仍為直線**未檢查**）；相鄰點關節最大跳動 4.23°。
+場景：home→預備點含目標物；下探/抬起不含目標物、未附著（限制同 grasp_gen）。
+Webots 軌跡：`traj_moveit_<Oi>_v2_bullet_acm.json`（export_plan_traj.py）。
