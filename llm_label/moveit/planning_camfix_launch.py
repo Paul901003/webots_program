@@ -35,11 +35,15 @@ def generate_launch_description():
         parameters=[moveit_config.robot_description],
     )
 
+    # 可選：環境變數 LLM_COLLISION_DETECTOR（例 Bullet）設定 move_group 的 collision_detector；未設定＝MoveIt 預設（FCL）
+    mg_params = [moveit_config.to_dict()]
+    if os.environ.get("LLM_COLLISION_DETECTOR"):
+        mg_params.append({"collision_detector": os.environ["LLM_COLLISION_DETECTOR"]})
     move_group = Node(
         package="moveit_ros_move_group",
         executable="move_group",
         output="screen",
-        parameters=[moveit_config.to_dict()],
+        parameters=mg_params,
     )
 
     planning_bridge = Node(
