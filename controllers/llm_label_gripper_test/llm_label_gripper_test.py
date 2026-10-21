@@ -5,7 +5,8 @@ world：worlds/llm_label_gripper_test.wbt（= llm_label_traj_probe.wbt 只換 co
 輸入（env）：OUT_FILE（必填，已存在則不覆蓋直接結束）、POSES_JSON（選填，[[名稱, [6 關節角 deg]], ...]；預設 home 與兩個預備點）
 每個姿態：手臂移到該姿態（夾爪維持張開指令）→ 等 1 s → 合起（0.7）等 3 s → 張開（0.0）等 3 s；
   合起/張開期間每個 timestep 記錄：兩指感測值、兩指墊位姿、指墊內側淨寬（左 pad 局部 z 軸上的中心距 − 厚 0.0075）。
-指墊節點：從 UR5E.toolSlot 找到夾爪節點，以 getBaseNodeField 沿 children / endPoint 逐層走訪，取名稱含 "inner finger pad" 的 Solid。
+指墊節點：從 UR5E.toolSlot 找到夾爪節點，沿 children / endPoint 逐層走訪（PROTO 節點用 getBaseNodeField、其內部一般節點用 getField；
+  第一版全用 getBaseNodeField，內部節點報錯「not a PROTO node」而找不到指墊，2026-10-21 修正），取名稱含 "inner finger pad" 的 Solid。
 """
 import json
 import math
@@ -39,13 +40,13 @@ def find_pads(sv):
     while stack:
         n = stack.pop()
         for fname in ("children", "endPoint"):
-            f = n.getBaseNodeField(fname)
+            f = n.getBaseNodeField(fname) if n.isProto() else n.getField(fname)   # PROTO 內部的一般節點用 getField
             if f is None:
                 continue
             kids = [f.getMFNode(i) for i in range(f.getCount())] if fname == "children" else [f.getSFNode()]
             stack += [k for k in kids if k is not None]
         if n.getTypeName() == "Solid":
-            nf = n.getBaseNodeField("name")
+            nf = n.getBaseNodeField("name") if n.isProto() else n.getField("name")
             nm = nf.getSFString() if nf is not None else ""
             if "inner finger pad" in nm:
                 pads[nm] = n
