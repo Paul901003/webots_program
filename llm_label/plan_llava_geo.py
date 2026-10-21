@@ -1,0 +1,193 @@
+#!/home/cho/.pyenv/versions/llava/bin/python3
+"""plan_llava_geo.py — SayPlan 式 prompt 讓 LLaVA-NeXT 8B（純文字）一次輸出計畫；檢查器在 pick 時才呼叫 MoveIt（按需驗證）
+
+使用者 2026-10-22 確認（規格二修訂版）：
+  第一輪只給感知層資訊：節點（O<i> + GT 名詞）與 ontop_of；不給 blocks_access、每視角關係、姿態座標。
+  動作 pick(<object>) / place(<object>, "table") / done()，前置條件寫在動作說明（第一輪就給，沿用基準）。
+  檢查器 = plan_check_geo（pick 時呼叫 grasp oracle＝grasp_gen_v3 規則，場景＝在場物體）。
+  無解：規劃前對目標跑 oracle(目標, 只剩目標) → 不可夾則回覆「無法完成規劃」，不呼叫 LLM。
+沿用 plan_llava_sayplan.py（HEAD 版本，不 import；工作區該檔有本對話前就存在的未提交修改，不動）：
+  模型 / 4bit / greedy / MAX_NEW 800 / 最多 6 輪 / 回饋格式（assistant 原文 + user「Scene Graph Simulator (Feedback): "..."」）/
+  範例做法（範例 1 = stkb3_scene0021 被壓目標：naive [pick, done] → 真實回饋 → BFS 最短計畫；範例 2 = stkb3_scene0022
+  未被壓且最短計畫為 [pick, done] 的目標；chain_of_thought 為固定模板句）。
+與基準不同（多變因）：動作集（無視角）、場景圖內容（只有 ontop_of）、可夾性來源（MoveIt oracle）、
+  任務句改為「The task is done when O<i> is held in the gripper.」（基準句的「lifted to 0.35 m」是舊展開的預備點高度，不再成立）。
+限制：place 後物體自 MoveIt 場景移除（假設放到不擋路處）；不在 Webots 執行。
+輸入：data/eval/llm_label_sg_perview/<scene>/scene_graph.json（只用 nodes、on、centroid）；GT 網格/擺位（oracle 內）
+輸出（新 root，<scene> 已存在則 raise）：data/eval/llm_label_plan_stkb3_geo/<scene>/plans.json
+需求：shell 已 source ROS2、ROS_DOMAIN_ID=58（Bullet + camfix move_group 已啟動）。
+用法：ROS_DOMAIN_ID=58 llm_label/plan_llava_geo.py stkb3_scene0001
+"""
+import argparse
+import datetime
+import json
+import sys
+from pathlib import Path
+
+import torch
+from transformers import AutoProcessor, BitsAndBytesConfig, LlavaNextForConditionalGeneration
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO / "llm_label"))
+import plan_check_geo as PC                   # noqa: E402
+import plan_llava as PL                       # noqa: E402  (chat / parse / gt_noun / 模型設定)
+
+OUT_ROOT = REPO / "data" / "eval" / "llm_label_plan_stkb3_geo"
+MAX_NEW = 800
+EX_UNDER = "stkb3_scene0021"
+EX_FREE = "stkb3_scene0022"
+TASK_TMPL = "Pick up O{i} ({noun}). The task is done when O{i} is held in the gripper."
+
+HEADER = """Agent Role: You are an excellent graph planning agent. Given a graph representation of a tabletop scene, you can use this graph to generate a step-by-step task plan that a robot arm with a two-finger gripper can follow to solve a given instruction.
+Environment Functions:
+pick(<object>): Grasp <object> and lift it. Only possible if the gripper holds nothing and no object is ontop_of <object>. The motion planner must also find a collision-free grasp; if another object is in the way, the simulator will report it.
+place(<object>, "table"): Put the grasped <object> on a free spot of the table.
+done(): Call when the task is completed.
+Environment State:
+ontop_of(<object>): Object is located on <object>
+Output Response Format:
+{"chain_of_thought": break your problem down into a series of intermediate reasoning steps,
+ "reasoning": justify the plan,
+ "plan": [{"action": "pick", "target": "O<id>"} | {"action": "place", "target": "O<id>", "destination": "table"} | {"action": "done"}, ...]}
+Ensure the response can be parsed by Python json.loads."""
+
+
+def sg_json(sg):
+    N = len(sg["nodes"])
+    nodes = [{"id": f"O{n['id']}", "name": PL.gt_noun(n["name"]),
+              "state": [f"ontop_of(O{b})" for b in range(N) if sg["on"][n["id"]][b]]} for n in sg["nodes"]]
+    return json.dumps({"nodes": nodes}, separators=(", ", ": "))
+
+
+def planner(cot, reason, plan):
+    return json.dumps({"chain_of_thought": cot, "reasoning": reason, "plan": plan})
+
+
+def examples(proc):
+    out, logs = [], {}
+    sg, s0 = PC.load_sg(PL.SG_ROOT / EX_UNDER / "scene_graph.json")
+    N = len(sg["nodes"])
+    under = [x for x in range(N) if any(sg["on"][z][x] for z in range(N))]
+    if len(under) != 1:
+        raise ValueError(f"{EX_UNDER}: 被壓節點數 {len(under)} != 1")
+    t = under[0]
+    tops = [z for z in range(N) if sg["on"][z][t]]
+    orc = PC.Oracle(proc, EX_UNDER)
+    naive = [dict(action="pick", target=f"O{t}"), dict(action="done")]
+    fb = PC.check(naive, sg, s0, t, orc)
+    if fb["feasible"]:
+        raise ValueError("範例 1 naive 計畫竟可行")
+    opt = PC.optimal_plan(sg, s0, t, orc)
+    if opt is None:
+        raise ValueError(f"範例 1（{EX_UNDER} O{t}）BFS 無解")
+    logs[EX_UNDER] = orc.log
+    tz = ", ".join(f"O{z}" for z in tops)
+    out.append("\n".join([
+        f"Instruction: {TASK_TMPL.format(i=t, noun=PL.gt_noun(sg['nodes'][t]['name']))}",
+        f"3D Scene Graph: {sg_json(sg)}",
+        "Planner: " + planner(f"the task is to pick up O{t} -> pick O{t} -> O{t} is held -> done",
+                              "I will generate a task plan using the scene graph", naive),
+        f"Scene Graph Simulator (Feedback): \"{fb['feedback']}\"",
+        "Planner: " + planner(f"the feedback says {tz} is ontop_of O{t} -> pick {tz} and place it on the table first -> "
+                              f"then pick O{t} -> O{t} is held -> done",
+                              "I will generate a task plan using the scene graph and the feedback from the simulator", opt),
+        "Scene Graph Simulator: Plan Verified"]))
+    sg, s0 = PC.load_sg(PL.SG_ROOT / EX_FREE / "scene_graph.json")
+    N = len(sg["nodes"])
+    orc = PC.Oracle(proc, EX_FREE)
+    t, opt = None, None
+    for x in range(N):
+        if any(sg["on"][z][x] for z in range(N)):
+            continue
+        p = PC.optimal_plan(sg, s0, x, orc)
+        if p is not None and len(p) == 2:
+            t, opt = x, p; break
+    logs[EX_FREE] = orc.log
+    if t is None:
+        raise ValueError(f"{EX_FREE}: 無未被壓且最短計畫為 [pick, done] 的節點")
+    out.append("\n".join([
+        f"Instruction: {TASK_TMPL.format(i=t, noun=PL.gt_noun(sg['nodes'][t]['name']))}",
+        f"3D Scene Graph: {sg_json(sg)}",
+        "Planner: " + planner(f"the task is to pick up O{t} -> nothing is ontop_of O{t} -> pick O{t} -> O{t} is held -> done",
+                              "I will generate a task plan using the scene graph", opt),
+        "Scene Graph Simulator: Plan Verified"]))
+    return out, logs
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("scenes", nargs="+")
+    a = ap.parse_args()
+    for sc in a.scenes:
+        if sc in (EX_UNDER, EX_FREE):
+            raise ValueError(f"{sc} 是範例場景，不可當測試題")
+        if not (PL.SG_ROOT / sc / "scene_graph.json").is_file():
+            raise FileNotFoundError(PL.SG_ROOT / sc / "scene_graph.json")
+        if (OUT_ROOT / sc).exists():
+            raise FileExistsError(f"{OUT_ROOT / sc} 已存在，不覆蓋")
+    proc = PC.OracleProc()
+    try:
+        ex, ex_logs = examples(proc)
+        print(f"範例產生完成：oracle 呼叫 {sum(len(v) for v in ex_logs.values())}、"
+              f"MoveIt 檢查 {sum(r['n_checks'] for v in ex_logs.values() for r in v)}", flush=True)
+        hp = AutoProcessor.from_pretrained(PL.MODEL, local_files_only=True)
+        q = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.float16)
+        model = LlavaNextForConditionalGeneration.from_pretrained(
+            PL.MODEL, local_files_only=True, quantization_config=q, device_map="cuda:0").eval()
+        tok = hp.tokenizer
+        for sc in a.scenes:
+            sg, s0 = PC.load_sg(PL.SG_ROOT / sc / "scene_graph.json")
+            recs = []
+            for n in sg["nodes"]:
+                t = n["id"]
+                task = TASK_TMPL.format(i=t, noun=PL.gt_noun(n["name"]))
+                ref = PC.Oracle(proc, sc)                         # 無解判定 + BFS（參考用）
+                if PC.unsolvable(t, ref):
+                    recs.append(dict(target=t, gt_name=n["name"], task=task, unsolvable=True, result="無法完成規劃",
+                                     oracle_ref=ref.log, n_checks_ref=ref.n_checks()))
+                    print(f"{sc} O{t}：只剩目標仍不可夾 → 無法完成規劃", flush=True); continue
+                opt = PC.optimal_plan(sg, s0, t, ref)
+                body = (HEADER + "\n\n" + "\n\n".join(f"Example {k + 1}:\n{e}" for k, e in enumerate(ex))
+                        + f"\n\nNow solve the new task.\nInstruction: {task}\n3D Scene Graph: {sg_json(sg)}")
+                turns, rounds = [("user", body)], []
+                orc = PC.Oracle(proc, sc)                         # LLM 計畫檢查觸發的呼叫（另計）
+                for r in range(PL.MAX_ROUNDS):
+                    inp = tok(PL.chat(turns), return_tensors="pt").to("cuda:0")
+                    Lt = int(inp["input_ids"].shape[1])
+                    if Lt + MAX_NEW > PL.CTX_LIMIT:
+                        raise ValueError(f"{sc} O{t} round {r + 1}: prompt {Lt} + {MAX_NEW} > {PL.CTX_LIMIT}")
+                    with torch.inference_mode():
+                        g = model.generate(**inp, max_new_tokens=MAX_NEW, do_sample=False)
+                    n_out = int(g.shape[1] - Lt)
+                    raw = tok.decode(g[0, Lt:], skip_special_tokens=True).strip()
+                    plan = PL.parse(raw)
+                    ck = PC.check(plan, sg, s0, t, orc)
+                    rounds.append(dict(prompt_tokens=Lt, out_tokens=n_out, raw=raw, plan=plan, check=ck))
+                    print(f"{sc} O{t} r{r + 1} tok={Lt} out={n_out} feasible={ck['feasible']} plan={json.dumps(plan)} "
+                          f"fb={ck['feedback']}", flush=True)
+                    if ck["feasible"]:
+                        break
+                    turns += [("assistant", raw), ("user", f"Scene Graph Simulator (Feedback): \"{ck['feedback']}\"")]
+                recs.append(dict(target=t, gt_name=n["name"], task=task, unsolvable=False,
+                                 optimal_len=None if opt is None else len(opt) - 1, optimal_plan=opt,
+                                 first_feasible=rounds[0]["check"]["feasible"], feasible=rounds[-1]["check"]["feasible"],
+                                 n_rounds=len(rounds), rounds=rounds, oracle_llm=orc.log, n_checks_llm=orc.n_checks(),
+                                 oracle_ref=ref.log, n_checks_ref=ref.n_checks()))
+            (OUT_ROOT / sc).mkdir(parents=True)
+            (OUT_ROOT / sc / "plans.json").write_text(json.dumps(dict(scene=sc, tasks=recs, build_meta=dict(
+                script="llm_label/plan_llava_geo.py", built=datetime.datetime.now().isoformat(timespec="seconds"),
+                model=PL.MODEL, quant="bnb 4bit nf4, compute fp16", decode=f"greedy, max_new_tokens={MAX_NEW}",
+                text_only=True, max_rounds=PL.MAX_ROUNDS, ctx_limit=PL.CTX_LIMIT,
+                prompt_basis="plan_llava_sayplan.py（HEAD）結構；SayPlan arXiv 2307.06135v2 App. J/L（adapted）",
+                header=HEADER, task_template=TASK_TMPL, example_scenes=[EX_UNDER, EX_FREE], examples=ex, example_oracle=ex_logs,
+                checker="llm_label/plan_check_geo.py", oracle="llm_label/exec/grasp_oracle.py（grasp_gen_v3 --closing-allow-target 規則）",
+                scene_graph=str((PL.SG_ROOT / sc / "scene_graph.json").relative_to(REPO)), scene_graph_meta=sg.get("build_meta"),
+                limits="place 後物體自 MoveIt 場景移除；不在 Webots 執行",
+                transformers=__import__("transformers").__version__)), indent=1, ensure_ascii=False))
+            print(f"寫入 {OUT_ROOT / sc / 'plans.json'}", flush=True)
+    finally:
+        proc.close()
+
+
+if __name__ == "__main__":
+    main()
