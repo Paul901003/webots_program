@@ -19,7 +19,9 @@
   任務句改為「The task is done when O<i> is held in the gripper.」（基準句的「lifted to 0.35 m」是舊展開的預備點高度，不再成立）。
 限制：place 後物體自 MoveIt 場景移除（假設放到不擋路處）；不在 Webots 執行。
 輸入：data/eval/llm_label_sg_perview/<scene>/scene_graph.json（只用 nodes、on、centroid）；GT 網格/擺位（oracle 內）
-輸出（新 root，<scene> 已存在則 raise）：data/eval/llm_label_plan_stkb3_geo_ex2/<scene>/plans.json
+輸出（新 root，<scene> 已存在則 raise）：data/eval/llm_label_plan_stkb3_geo_ex2_plain/<scene>/plans.json
+HEADER 末加「Write plain text, not Markdown: never put a backslash before an underscore.」（使用者 2026-10-22 確認；
+  兩範例版 commit 1ae2736 的輸出 llm_label_plan_stkb3_geo_ex2 18/18 輪寫成 `\_` 致 JSON 失敗；SayPlan 與基準皆無此句）。
 需求：shell 已 source ROS2、ROS_DOMAIN_ID=58（Bullet + camfix move_group 已啟動）。
 用法：ROS_DOMAIN_ID=58 llm_label/plan_llava_geo.py stkb3_scene0001
       --show-prompt：只印各題第一輪完整 prompt（含 chat 包裝）後結束；不載模型、不寫檔（仍需 MoveIt 產生範例）
@@ -38,7 +40,7 @@ sys.path.insert(0, str(REPO / "llm_label"))
 import plan_check_geo as PC                   # noqa: E402
 import plan_llava as PL                       # noqa: E402  (chat / parse / gt_noun / 模型設定)
 
-OUT_ROOT = REPO / "data" / "eval" / "llm_label_plan_stkb3_geo_ex2"
+OUT_ROOT = REPO / "data" / "eval" / "llm_label_plan_stkb3_geo_ex2_plain"
 MAX_NEW = 800
 EX_UNDER = "stkb3_scene0021"
 EX_FREE = "stkb3_scene0021"                    # 範例 2 與範例 1 同場景（不同目標）
@@ -56,7 +58,8 @@ Output Response Format:
 {"chain_of_thought": break your problem down into a series of intermediate reasoning steps,
  "reasoning": justify the plan,
  "plan": [{"action": "pick", "target": "O<id>"} | {"action": "place", "target": "O<id>", "destination": "table"} | {"action": "done"}, ...]}
-Ensure the response can be parsed by Python json.loads."""
+Ensure the response can be parsed by Python json.loads.
+Write plain text, not Markdown: never put a backslash before an underscore."""
 
 
 def sg_json(sg):
