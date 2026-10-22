@@ -22,6 +22,7 @@
 輸出（新 root，<scene> 已存在則 raise）：data/eval/llm_label_plan_stkb3_geo_g3/<scene>/plans.json
 g3（使用者 2026-10-22「單純任務規劃失敗照實回報」「BFS 整個拿掉」）：刪除規劃前無解判定與 BFS；每題直接迭代規劃，
   6 輪皆不可行 → result「規劃失敗」並記最後計畫與回饋。範例改讀 g2 輸出的固定文字（不再於執行時以 BFS 產生）。
+  --out-root（2026-10-22，stkb4–6 擴充用）：輸出 root 名，預設不變。
   g2 的 t_unsolvable / t_bfs 欄位不再存在；t_total ＝ 迭代規劃（Σ t_gen + t_check + tokenize 等）。
 g2（使用者 2026-10-22 確認）：只換夾取規則（oracle 開 --entry-hull、--clear-support）；prompt/範例/LLM 同 commit a905e5d。
   範例文字須與 PREV_ROOT 任一 plans.json 的 build_meta.examples 相同，否則 raise。
@@ -141,7 +142,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("scenes", nargs="+")
     ap.add_argument("--show-prompt", action="store_true")
+    ap.add_argument("--out-root", default=OUT_ROOT.name, help="data/eval 下的輸出 root 名（預設 llm_label_plan_stkb3_geo_g3）")
     a = ap.parse_args()
+    global OUT_ROOT
+    OUT_ROOT = REPO / "data" / "eval" / a.out_root
     for sc in a.scenes:
         if sc == EX_UNDER:
             raise ValueError(f"{sc} 是範例場景，不可當測試題")
