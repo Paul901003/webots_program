@@ -9,7 +9,9 @@
   長度差 = 最終可行計畫 n_high − optimal_len（只在最終可行題上算；高階步數，不含 done）。
   不可行輪次原因：check.feedback 關鍵字，須唯一歸類，否則 raise。
   另計：raw 含 `\\_` 的輪數；oracle 呼叫 / MoveIt 檢查（LLM 側 oracle_llm、參考側 oracle_ref 分開合計）。
-用法：llm_label/summarize_plans_geo.py --root llm_label_plan_stkb3_geo_ex2_plain [--baseline llm_label_plan_stkb3_sayplan]
+  --per-task（2026-10-22 使用者要求「統計每個任務規劃次數和耗時」）：逐題列 生成次數、oracle 呼叫 / MoveIt 檢查（參考側、LLM 側）、
+    耗時（t_unsolvable、t_bfs、Σt_gen、Σt_check、t_total；舊版無計時欄位印 —），並依層列平均 / 最大。
+用法：llm_label/summarize_plans_geo.py --root llm_label_plan_stkb3_geo_ex2_plain [--baseline llm_label_plan_stkb3_sayplan] [--per-task]
 """
 import argparse
 import collections
@@ -87,15 +89,56 @@ def show(name, files, geo):
     print("其他：", dict(extra))
 
 
+def per_task(files):
+    rows = []
+    for f in files:
+        d = json.loads(f.read_text())
+        for t in d["tasks"]:
+            rs = t.get("rounds", [])
+            g = lambda k: t.get(k)
+            rows.append(dict(scene=d["scene"][-4:], tgt=f"O{t['target']}", name=t["gt_name"], layer=layer_of(d["scene"], t["target"]),
+                             uns=t["unsolvable"], opt=t.get("optimal_len"), first=t.get("first_feasible"), final=t.get("feasible"),
+                             n_gen=len(rs), o_ref=len(t["oracle_ref"]), c_ref=t["n_checks_ref"],
+                             o_llm=len(t.get("oracle_llm", [])), c_llm=t.get("n_checks_llm", 0),
+                             t_uns=g("t_unsolvable"), t_bfs=g("t_bfs"),
+                             t_gen=sum(r["t_gen"] for r in rs) if rs and "t_gen" in rs[0] else (0.0 if g("t_total") is not None else None),
+                             t_chk=sum(r["t_check"] for r in rs) if rs and "t_check" in rs[0] else (0.0 if g("t_total") is not None else None),
+                             t_tot=g("t_total")))
+    fm = lambda v: "—" if v is None else (f"{v:.1f}" if isinstance(v, float) else str(v))
+    yn = lambda v: "—" if v is None else ("是" if v else "否")
+    print("\n| 場景 | 目標 | GT 名 | 層 | 無解 | 最短 | 第一輪可行 | 6 次內可行 | 生成次數 | oracle 參考側 | MoveIt 參考側 | oracle LLM 側 | MoveIt LLM 側 | t_unsolvable s | t_bfs s | Σt_gen s | Σt_check s | t_total s |")
+    print("|" + "---|" * 18)
+    for r in rows:
+        print(f"| {r['scene']} | {r['tgt']} | {r['name']} | {r['layer']} | {yn(r['uns'])} | {fm(r['opt'])} | {yn(r['first'])} | {yn(r['final'])} | "
+              f"{r['n_gen']} | {r['o_ref']} | {r['c_ref']} | {r['o_llm']} | {r['c_llm']} | {fm(r['t_uns'])} | {fm(r['t_bfs'])} | "
+              f"{fm(r['t_gen'])} | {fm(r['t_chk'])} | {fm(r['t_tot'])} |")
+    keys = [("n_gen", "生成次數"), ("o_ref", "oracle 參考側"), ("c_ref", "MoveIt 參考側"), ("o_llm", "oracle LLM 側"),
+            ("c_llm", "MoveIt LLM 側"), ("t_uns", "t_unsolvable s"), ("t_bfs", "t_bfs s"), ("t_gen", "Σt_gen s"),
+            ("t_chk", "Σt_check s"), ("t_tot", "t_total s")]
+    print("\n| 群 | 題數 | " + " | ".join(f"{n} 平均 / 最大" for _, n in keys) + " |")
+    print("|" + "---|" * (2 + len(keys)))
+    groups = [("無解", [r for r in rows if r["uns"]])] + [(ly, [r for r in rows if not r["uns"] and r["layer"] == ly]) for ly in ("under", "free")] + \
+             [("送 LLM 全部", [r for r in rows if not r["uns"]]), ("ALL", rows)]
+    for nm, rr in groups:
+        cells = []
+        for k, _ in keys:
+            v = [r[k] for r in rr if r[k] is not None]
+            cells.append(f"{sum(v) / len(v):.2f} / {max(v):.1f}" if v else "—")
+        print(f"| {nm} | {len(rr)} | " + " | ".join(cells) + " |")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", required=True)
     ap.add_argument("--baseline")
+    ap.add_argument("--per-task", action="store_true")
     a = ap.parse_args()
     files = sorted((REPO / "data" / "eval" / a.root).glob("*/plans.json"))
     if not files:
         raise FileNotFoundError(f"{a.root}/*/plans.json 0 筆")
     show(a.root, files, True)
+    if a.per_task:
+        per_task(files)
     if a.baseline:
         bf = sorted((REPO / "data" / "eval" / a.baseline).glob("*/plans.json"))
         scenes = {f.parent.name for f in files}
