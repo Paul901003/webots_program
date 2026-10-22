@@ -42,3 +42,44 @@ O1 移走後（在場 O0、O2），oracle 判 O0 可夾。
 
 → 範例 1（0021，目標 O0）BFS：pick(O1) → place(O1) → pick(O0) → done。
 範例 2（0022）仍無可用目標：三物體皆不可夾（兩個超寬、杯子下探時內指節碰杯），與本規則無關。
+
+## prompt 定案（使用者 2026-10-22）
+- **只放範例 1**（0021 O0）：0022 做不出範例 2；SayPlan 原文（App. K/L）亦只有 1 個範例任務。與基準 `plan_llava_sayplan.py`（2 個範例）不同 → 另一變因。
+- **Environment State 加回 `inside_hand`**（同基準與 SayPlan App. J）；先前版本漏掉是撰寫時多刪。場景圖重新規劃時不更新（同 SayPlan：附錄 A「during iterative replanning only the Feedback component gets updated」）；初始無物體 inside_hand ＝ 夾爪空（檢查器 hold=None）。
+- 產生範例 1：oracle 呼叫 4、MoveIt 碰撞檢查 279（單一關節狀態的有效性檢查，非路徑規劃）。BFS 同上節。
+- 完整第一輪 prompt：`llm_label/plan_llava_geo.py <scene> --show-prompt` 印出（不載模型、不寫檔）。
+
+### 與 SayPlan 原文的差異（逐段核對 arXiv 2307.06135v2 App. A/J/L、Table 17 註；使用者決定：**全部保留**）
+分類：必要＝本任務無此元素；可選＝設計選擇；未知＝原文未寫。
+
+| # | 項目 | SayPlan 原文 | 本版 | 分類 |
+|---|---|---|---|---|
+| A1 | Agent Role | environment；explore by expanding nodes；the agent | tabletop scene；無 explore 句；robot arm with a two-finger gripper | 必要 |
+| B1 | 動作集 | goto/access/pickup/release/turn_on/off/open/close/done | pick/place/done | 必要 |
+| B2 | 前置條件 | 只以「accessible」帶過 | pick 明寫「gripper holds nothing and no object is ontop_of」 | 可選（沿用基準） |
+| B3 | 運動規劃句 | 無 | pick 附「motion planner must also find a collision-free grasp…」 | 可選（本版新增） |
+| B4 | 放下 | release at an asset node | place(<object>, "table") free spot | 必要 |
+| C1 | Environment State | ontop_of/inside_of/inside_hand/closed/open/on/off/accessible | ontop_of/inside_hand | 必要 |
+| C2 | Environment API | expand_node/contract_node/verify_plan | 無（verify 由程式自動呼叫） | 必要 |
+| D1 | 輸入欄位 | Instruction/3D Scene Graph/Memory/Feedback | 無 Memory、無 Feedback 欄位 | Memory 必要 |
+| D2 | 重新規劃時輸入 | 只更新 Feedback 欄位 | assistant 原文 + user 回饋逐輪累加 | 可選（沿用基準） |
+| D3 | json.loads 句位置 | 最後（Feedback 之後） | Output Response Format 之後、範例之前 | 可選 |
+| D4 | 「Now solve the new task.」 | 無 | 有 | 可選（基準） |
+| D5 | chat 角色包裝 | 未寫 | 單一 Llama-3 user 訊息 | 未知 |
+| E1 | 範例 | 1 任務：K 搜尋 + L 重新規劃 | 1 範例：只有重新規劃 | 必要 |
+| E2 | 回饋內容 | 只說失敗（"coffee mug is not accessible"） | clear 違規附解法（"pick O1 and place it on the table first"）；幾何阻擋只說 "O_z is in the way" | 可選（沿用基準檢查器） |
+| E3 | 範例中的錯誤 | 漏開衣櫃 | 程式構造的 naive [pick(目標), done] | 可選 |
+| E4 | 範例發言格式 | `SayPlan [Mode->Planning]:` 非 JSON 文字 | `Planner:` + JSON | 可選（原文附錄 A 要 JSON、範例非 JSON） |
+| E5 | 計畫格式 | `[goto(x) > access(y) > … > done]` | JSON 物件列表 | 可選（基準） |
+| E6 | Path Planner 行 | 有 | 無 | 必要 |
+| E7 | chain_of_thought | 自然語句 | 固定模板句 | 可選 |
+| E8 | 範例 Memory 行 | 有 | 無 | 必要 |
+| F1 | 場景圖 | room/pose/agent/asset/object + links；物體 id＝名字；affordances/attributes | nodes(id O<i>, name, state)；無 links/agent | 部分必要；id 寫法可選 |
+| F2 | 任務句 | 自然語言（make a coffee for Tom…） | 「Pick up O<i> (<noun>). The task is done when O<i> is held in the gripper.」 | 可選 |
+| G1 | LLM | GPT-4（另 GPT-3.5） | LLaVA-NeXT 8B 4bit 純文字 | 必要 |
+| G2 | 解碼 | 未寫 | greedy | 未知 |
+| G3 | 重新規劃上限 | 5 次（Table 17 註） | 生成 6 次＝初次 + 5 | 一致 |
+| G4 | 靜態 prompt 長度 | ≈3900 tokens | 未量 | — |
+
+- E2、D2 對結果的影響【待驗證假設】，無數據。
+- 範例 1 與測試題 scene0001 O0 同型（目標被一物壓），對「推理 vs 模仿範例」分辨力有限。
