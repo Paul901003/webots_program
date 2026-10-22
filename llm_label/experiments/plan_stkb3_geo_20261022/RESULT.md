@@ -437,3 +437,252 @@ O1 移走後（在場 O0、O2），oracle 判 O0 可夾。
 | 0020 | O0 | 002_master_chef_can | under | 成功 | 否 | 2 | 2 | 88 | 4.4 | 9.0 | 13.4 | 成功 |  |
 | 0020 | O1 | 007_tuna_fish_can | free | 成功 | 否 | 3 | 2 | 88 | 7.1 | 8.4 | 15.5 | 成功 |  |
 | 0020 | O2 | 054_softball | free | 成功 | 是 | 1 | 1 | 26 | 1.7 | 2.5 | 4.2 | 成功 |  |
+
+## 擴充：更多物體的場景 stkb4 / stkb5 / stkb6（g3 流程，2026-10-22/23；commit f768ed2 + global 修正）
+場景選法（使用者確認）：每組每種堆疊結構取編號最前 5 場——stkb4 0001–0005（1 對疊放）、0200–0204（2 對）；stkb5 0001–0005、0189–0193；
+stkb6 0001–0005、0175–0179、0363–0367（3 對）。全部只疊一層、各對疊在不同底座（已查 relations.json）。
+場景圖：`llm_label/build_perview_sg.py`（不改）新產生 35 場至 `data/eval/llm_label_sg_perview/`，節點數與 on 數與規格一致。
+規劃：`plan_llava_geo.py --out-root llm_label_plan_stkb{4,5,6}_geo_g3`；流程、prompt、範例（stkb3 0021，3 物體）、夾取規則皆同 stkb3 g3。先跑 stkb4_scene0001 檢查（場景圖、網格、oracle 正常）。
+分母 180 題（stkb4 40、stkb5 50、stkb6 90），**排除項：無**。
+
+| 組 | 層 | 題數 | 第一輪可行 | 第一輪可行 % | 規劃成功（6 次內） | 成功 % | 規劃失敗 | 平均生成次數 |
+|---|---|---|---|---|---|---|---|---|
+| stkb3（對照，上節） | ALL | 60 | 34 | 56.7 | 48 | 80.0 | 12 | 2.27 |
+| stkb4 | under | 15 | 0 | 0.0 | 12 | 80.0 | 3 | 2.80 |
+| stkb4 | free | 25 | 15 | 60.0 | 16 | 64.0 | 9 | 2.88 |
+| stkb4 | ALL | 40 | 15 | 37.5 | 28 | 70.0 | 12 | 2.85 |
+| stkb5 | under | 15 | 0 | 0.0 | 10 | 66.7 | 5 | 3.40 |
+| stkb5 | free | 35 | 20 | 57.1 | 25 | 71.4 | 10 | 2.57 |
+| stkb5 | ALL | 50 | 20 | 40.0 | 35 | 70.0 | 15 | 2.82 |
+| stkb6 | under | 30 | 0 | 0.0 | 21 | 70.0 | 9 | 3.47 |
+| stkb6 | free | 60 | 13 | 21.7 | 46 | 76.7 | 14 | 2.72 |
+| stkb6 | ALL | 90 | 13 | 14.4 | 67 | 74.4 | 23 | 2.97 |
+
+不可行輪次原因：
+- stkb4（114 輪）：no_grasp 30、clear 26、done_position 12、format 6、in_the_way 6、gripper_empty 4、not_hold_target 2
+- stkb5（141 輪）：JSON 40、no_grasp 34、clear 25、not_hold_target 4、in_the_way 3
+- stkb6（267 輪）：JSON 71、no_grasp 58、clear 40、done_position 20、not_hold_target 8、format 3
+- raw 含 `\_`：0（三組）。
+
+規劃次數與耗時（平均 / 最大；秒）：
+| 組 | 層 | 題數 | 生成次數 | oracle 呼叫 | MoveIt 檢查 | Σt_gen | Σt_check | t_total |
+|---|---|---|---|---|---|---|---|---|
+| stkb4 | under | 15 | 2.80 / 6 | 2.00 / 3 | 186.67 / 600 | 5.92 / 14.9 | 9.96 / 22.3 | 15.88 / 34.2 |
+| stkb4 | free | 25 | 2.88 / 6 | 1.40 / 5 | 126.20 / 500 | 6.10 / 17.6 | 5.52 / 18.1 | 11.62 / 34.0 |
+| stkb4 | ALL | 40 | 2.85 / 6 | 1.62 / 5 | 148.88 / 600 | 6.03 / 17.6 | 7.18 / 22.3 | 13.22 / 34.2 |
+| stkb5 | under | 15 | 3.40 / 6 | 2.13 / 4 | 232.40 / 689 | 8.48 / 14.5 | 27.22 / 100.6 | 35.71 / 107.8 |
+| stkb5 | free | 35 | 2.57 / 6 | 1.60 / 8 | 239.80 / 1446 | 5.46 / 14.8 | 23.65 / 127.1 | 29.11 / 134.8 |
+| stkb5 | ALL | 50 | 2.82 / 6 | 1.76 / 8 | 237.58 / 1446 | 6.36 / 14.8 | 24.72 / 127.1 | 31.09 / 134.8 |
+| stkb6 | under | 30 | 3.47 / 6 | 2.07 / 3 | 157.77 / 312 | 9.80 / 19.3 | 11.20 / 36.3 | 21.01 / 40.6 |
+| stkb6 | free | 60 | 2.72 / 6 | 1.33 / 9 | 164.33 / 1178 | 7.93 / 22.3 | 11.67 / 62.2 | 19.61 / 77.1 |
+| stkb6 | ALL | 90 | 2.97 / 6 | 1.58 / 9 | 162.14 / 1178 | 8.55 / 22.3 | 11.51 / 62.2 | 20.07 / 77.1 |
+
+### 失敗 50 題的分類（依該題各輪中「目標的 pick 有沒有送到 oracle、結果為何」；資料：plans.json 的 oracle_llm）
+| 組 | 失敗 | 目標 pick 送過 oracle 且皆不可夾 | 目標 pick 從未送到 oracle（LLM 計畫沒走到） | 目標曾可夾但最後仍失敗 |
+|---|---|---|---|---|
+| stkb4 | 12 | 8 | 3 | 1 |
+| stkb5 | 15 | 10 | 5 | 0 |
+| stkb6 | 23 | 15 | 6 | 2 |
+| 合計 | 50 | 33 | 14 | 3 |
+
+- 「從未送到 oracle」與「曾可夾仍失敗」共 17 題屬 LLM 端：
+  - **重述題目（JSON）**：第 1 輪輸出先重抄「Instruction: … 3D Scene Graph: {…}」，解析取到場景圖物件（無 plan）→「no non-empty JSON list」；之後輪寫「the feedback says the plan is empty」，有的整題 6 輪皆如此（stkb5 0189/0190/0191/0192/0193 O3、stkb6 0366 O3/O5）。
+  - **done 位置錯（done_position）**：例 stkb4 0200 O3（O3 在 O2 上）：chain_of_thought「O3 is ontop_of O2 -> pick O2 … -> pick O3 … -> done」，計畫 [pick O2, done, pick O3, done]，6 輪相同。
+  - **方向讀反**：第二對疊放（O3 on O2）時，目標 O3 在上層卻寫成先拿 O2（同 stkb3 0013/0020 現象）；回饋 clear 後改成 pick O3 → place O3 → pick O2，done 時拿的不是目標（not_hold_target），如 stkb6 0179 O3、0363 O3。
+- 「送過 oracle 且皆不可夾」33 題：多為限制表物體（插板、水壺、足球、大夾子、叉子），另有本次新出現的盤子、碗、刀、大麥克筆、湯匙；個別原因（寬度／扁平／IK）**未逐一診斷**。
+- **幾何阻擋回饋第一次出現**（in_the_way 9 輪）：stkb4 0201 pick(O1) 回饋「O0, O3 is in the way of O1」（O3 為旁邊物體），O0、O1 兩題 LLM 6 輪都只在 clear 與此回饋間交替、未嘗試搬 O3，失敗；stkb5 0003 pick(O3) 回饋「O1 is in the way of O3」，失敗。這些情況是否有解（搬開擋路物後可夾）**未驗證**。
+- 範例只有 3 物體、1 對疊放；測試題 4–6 物體、最多 3 對疊放。
+
+### 逐題規劃次數與耗時（全部 180 題）
+
+#### stkb4 逐題（10 場）
+| 場景 | 目標 | GT 名 | 層 | 結果 | 第一輪可行 | 生成次數 | 各輪結果 | 目標的 pick 是否送過 oracle / 結果 | oracle 呼叫 | MoveIt 檢查 | Σt_gen s | Σt_check s | t_total s |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0001 | O0 | 003_cracker_box | under | 成功 | 否 | 2 | clear、OK | 可夾 | 2 | 173 | 4.1 | 7.4 | 11.6 |
+| 0001 | O1 | 065-b_cups | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 144 | 1.7 | 4.3 | 6.0 |
+| 0001 | O2 | 051_large_clamp | free | 失敗 | 否 | 6 | no_grasp、format、no_grasp、format、no_grasp、format | 不可夾 | 1 | 0 | 11.5 | 0.6 | 12.1 |
+| 0001 | O3 | 021_bleach_cleanser | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 30 | 1.6 | 2.1 | 3.7 |
+| 0002 | O0 | 009_gelatin_box | under | 成功 | 否 | 2 | clear、OK | 可夾 | 2 | 244 | 4.4 | 14.3 | 18.7 |
+| 0002 | O1 | 065-b_cups | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 144 | 1.6 | 7.8 | 9.4 |
+| 0002 | O2 | 016_pear | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 137 | 1.6 | 7.9 | 9.4 |
+| 0002 | O3 | 019_pitcher_base | free | 失敗 | 否 | 6 | no_grasp、no_grasp、no_grasp、no_grasp、no_grasp、no_grasp | 不可夾 | 5 | 281 | 13.5 | 17.9 | 31.4 |
+| 0003 | O0 | 008_pudding_box | under | 成功 | 否 | 2 | clear、OK | 可夾 | 2 | 200 | 3.8 | 7.5 | 11.3 |
+| 0003 | O1 | 065-b_cups | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 144 | 1.6 | 4.0 | 5.6 |
+| 0003 | O2 | 029_plate | free | 失敗 | 否 | 6 | no_grasp、no_grasp、no_grasp、no_grasp、no_grasp、no_grasp | 不可夾 | 3 | 144 | 13.5 | 4.7 | 18.2 |
+| 0003 | O3 | 024_bowl | free | 失敗 | 否 | 6 | no_grasp、no_grasp、no_grasp、no_grasp、no_grasp、no_grasp | 不可夾 | 5 | 144 | 17.6 | 5.7 | 23.3 |
+| 0004 | O0 | 009_gelatin_box | under | 成功 | 否 | 2 | clear、OK | 可夾 | 2 | 244 | 3.8 | 7.7 | 11.5 |
+| 0004 | O1 | 077_rubiks_cube | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 144 | 1.7 | 3.9 | 5.6 |
+| 0004 | O2 | 043_phillips_screwdriver | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 162 | 1.6 | 4.7 | 6.3 |
+| 0004 | O3 | 033_spatula | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 97 | 1.6 | 2.8 | 4.3 |
+| 0005 | O0 | 008_pudding_box | under | 成功 | 否 | 2 | clear、OK | 可夾 | 2 | 202 | 3.8 | 6.7 | 10.6 |
+| 0005 | O1 | 061_foam_brick | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 146 | 1.7 | 3.7 | 5.3 |
+| 0005 | O2 | 065-i_cups | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 91 | 1.6 | 2.8 | 4.4 |
+| 0005 | O3 | 040_large_marker | free | 失敗 | 否 | 6 | no_grasp、format、no_grasp、format、no_grasp、format | 不可夾 | 1 | 164 | 11.4 | 3.3 | 14.7 |
+| 0200 | O0 | 008_pudding_box | under | 成功 | 否 | 2 | clear、OK | 可夾 | 2 | 84 | 3.8 | 5.8 | 9.6 |
+| 0200 | O1 | 036_wood_block | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 28 | 1.6 | 2.6 | 4.1 |
+| 0200 | O2 | 071_nine_hole_peg_test | under | 失敗 | 否 | 6 | clear、no_grasp、clear、no_grasp、clear、no_grasp | 不可夾 | 3 | 174 | 13.5 | 6.4 | 19.9 |
+| 0200 | O3 | 010_potted_meat_can | free | 失敗 | 否 | 6 | done_position、done_position、done_position、done_position、done_position、done_position | 未送 | 0 | 0 | 13.1 | 0.0 | 13.1 |
+| 0201 | O0 | 008_pudding_box | under | 失敗 | 否 | 6 | clear、in_the_way、clear、in_the_way、clear、in_the_way | 未送 | 1 | 113 | 14.9 | 19.3 | 34.2 |
+| 0201 | O1 | 010_potted_meat_can | free | 失敗 | 否 | 6 | clear、in_the_way、clear、in_the_way、clear、in_the_way | 不可夾 | 1 | 113 | 15.8 | 18.1 | 34.0 |
+| 0201 | O2 | 036_wood_block | under | 成功 | 否 | 2 | clear、OK | 可夾 | 2 | 117 | 3.8 | 5.5 | 9.4 |
+| 0201 | O3 | 007_tuna_fish_can | free | 失敗 | 否 | 6 | clear、not_hold_target、gripper_empty、gripper_empty、gripper_empty、gripper_empty | 可夾 | 2 | 117 | 12.7 | 5.6 | 18.3 |
+| 0202 | O0 | 008_pudding_box | under | 成功 | 否 | 2 | clear、OK | 可夾 | 2 | 81 | 3.8 | 5.2 | 9.0 |
+| 0202 | O1 | 002_master_chef_can | free | 成功 | 否 | 3 | clear、not_hold_target、OK | 可夾 | 2 | 81 | 6.3 | 4.2 | 10.5 |
+| 0202 | O2 | 036_wood_block | under | 成功 | 否 | 2 | clear、OK | 可夾 | 2 | 134 | 3.8 | 16.1 | 19.9 |
+| 0202 | O3 | 065-c_cups | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 106 | 1.6 | 13.5 | 15.1 |
+| 0203 | O0 | 008_pudding_box | under | 成功 | 否 | 2 | clear、OK | 可夾 | 2 | 194 | 3.8 | 7.2 | 11.1 |
+| 0203 | O1 | 065-f_cups | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 138 | 1.6 | 4.0 | 5.6 |
+| 0203 | O2 | 071_nine_hole_peg_test | under | 失敗 | 否 | 6 | clear、no_grasp、clear、no_grasp、clear、no_grasp | 不可夾 | 2 | 100 | 13.6 | 4.3 | 17.8 |
+| 0203 | O3 | 065-g_cups | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 100 | 1.5 | 3.9 | 5.4 |
+| 0204 | O0 | 009_gelatin_box | under | 成功 | 否 | 2 | clear、OK | 可夾 | 2 | 600 | 3.9 | 13.7 | 17.6 |
+| 0204 | O1 | 038_padlock | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 500 | 1.6 | 10.1 | 11.7 |
+| 0204 | O2 | 005_tomato_soup_can | under | 成功 | 否 | 2 | clear、OK | 可夾 | 2 | 140 | 3.8 | 22.3 | 26.1 |
+| 0204 | O3 | 065-a_cups | free | 失敗 | 否 | 6 | done_position、done_position、done_position、done_position、done_position、done_position | 未送 | 0 | 0 | 13.0 | 0.0 | 13.0 |
+
+#### stkb5 逐題（10 場）
+| 場景 | 目標 | GT 名 | 層 | 結果 | 第一輪可行 | 生成次數 | 各輪結果 | 目標的 pick 是否送過 oracle / 結果 | oracle 呼叫 | MoveIt 檢查 | Σt_gen s | Σt_check s | t_total s |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0001 | O0 | 026_sponge | under | 成功 | 否 | 2 | clear、OK | 可夾 | 2 | 551 | 4.0 | 21.3 | 25.3 |
+| 0001 | O1 | 038_padlock | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 403 | 1.6 | 13.9 | 15.6 |
+| 0001 | O2 | 065-c_cups | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 112 | 1.6 | 16.1 | 17.7 |
+| 0001 | O3 | 032_knife | free | 失敗 | 否 | 6 | no_grasp、no_grasp、no_grasp、no_grasp、no_grasp、no_grasp | 不可夾 | 8 | 1298 | 14.8 | 50.3 | 65.2 |
+| 0001 | O4 | 053_mini_soccer_ball | free | 失敗 | 否 | 6 | no_grasp、no_grasp、no_grasp、no_grasp、clear、not_hold_target | 不可夾 | 7 | 1446 | 13.4 | 55.9 | 69.3 |
+| 0002 | O0 | 071_nine_hole_peg_test | under | 失敗 | 否 | 6 | clear、no_grasp、clear、no_grasp、clear、no_grasp | 不可夾 | 2 | 689 | 12.9 | 17.3 | 30.2 |
+| 0002 | O1 | 050_medium_clamp | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 689 | 1.6 | 15.4 | 17.0 |
+| 0002 | O2 | 006_mustard_bottle | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 30 | 1.6 | 2.0 | 3.6 |
+| 0002 | O3 | 029_plate | free | 失敗 | 否 | 6 | no_grasp、no_grasp、no_grasp、no_grasp、clear、no_grasp | 不可夾 | 8 | 777 | 13.5 | 23.7 | 37.2 |
+| 0002 | O4 | 025_mug | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 58 | 1.6 | 4.3 | 5.8 |
+| 0003 | O0 | 002_master_chef_can | under | 成功 | 否 | 2 | clear、OK | 可夾 | 2 | 221 | 3.9 | 42.6 | 46.4 |
+| 0003 | O1 | 077_rubiks_cube | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 192 | 1.7 | 33.0 | 34.7 |
+| 0003 | O2 | 055_baseball | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 98 | 1.6 | 20.9 | 22.5 |
+| 0003 | O3 | 040_large_marker | free | 失敗 | 否 | 6 | in_the_way、no_grasp、in_the_way、no_grasp、in_the_way、no_grasp | 不可夾 | 3 | 552 | 13.4 | 89.9 | 103.3 |
+| 0003 | O4 | 014_lemon | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 144 | 1.5 | 31.6 | 33.2 |
+| 0004 | O0 | 071_nine_hole_peg_test | under | 失敗 | 否 | 6 | clear、no_grasp、clear、no_grasp、clear、no_grasp | 不可夾 | 2 | 181 | 12.9 | 8.9 | 21.8 |
+| 0004 | O1 | 026_sponge | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 181 | 1.6 | 7.3 | 8.9 |
+| 0004 | O2 | 061_foam_brick | free | 成功 | 否 | 2 | JSON、OK | 可夾 | 1 | 102 | 5.4 | 8.9 | 14.4 |
+| 0004 | O3 | 007_tuna_fish_can | free | 成功 | 否 | 2 | JSON、OK | 可夾 | 1 | 91 | 5.5 | 3.4 | 8.9 |
+| 0004 | O4 | 065-j_cups | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 86 | 1.6 | 3.2 | 4.7 |
+| 0005 | O0 | 002_master_chef_can | under | 成功 | 否 | 2 | clear、OK | 可夾 | 2 | 135 | 3.8 | 46.6 | 50.5 |
+| 0005 | O1 | 065-c_cups | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 110 | 1.6 | 34.8 | 36.5 |
+| 0005 | O2 | 013_apple | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 130 | 1.6 | 38.7 | 40.3 |
+| 0005 | O3 | 017_orange | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 136 | 1.6 | 47.1 | 48.7 |
+| 0005 | O4 | 038_padlock | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 179 | 1.8 | 70.1 | 71.9 |
+| 0189 | O0 | 036_wood_block | under | 成功 | 否 | 2 | clear、OK | 可夾 | 2 | 59 | 3.9 | 29.5 | 33.3 |
+| 0189 | O1 | 005_tomato_soup_can | free | 成功 | 否 | 2 | JSON、OK | 可夾 | 1 | 31 | 6.3 | 15.3 | 21.6 |
+| 0189 | O2 | 009_gelatin_box | under | 成功 | 否 | 2 | JSON、OK | 可夾 | 2 | 257 | 7.2 | 100.6 | 107.8 |
+| 0189 | O3 | 065-a_cups | free | 失敗 | 否 | 6 | JSON、JSON、JSON、JSON、JSON、JSON | 未送 | 0 | 0 | 11.4 | 0.0 | 11.4 |
+| 0189 | O4 | 057_racquetball | free | 成功 | 否 | 2 | JSON、OK | 可夾 | 3 | 334 | 7.7 | 127.1 | 134.8 |
+| 0190 | O0 | 008_pudding_box | under | 成功 | 否 | 2 | clear、OK | 可夾 | 2 | 81 | 4.4 | 6.5 | 10.9 |
+| 0190 | O1 | 002_master_chef_can | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 25 | 1.9 | 2.5 | 4.3 |
+| 0190 | O2 | 007_tuna_fish_can | under | 成功 | 否 | 3 | JSON、clear、OK | 可夾 | 2 | 241 | 9.0 | 8.3 | 17.4 |
+| 0190 | O3 | 065-c_cups | free | 失敗 | 否 | 6 | JSON、JSON、JSON、JSON、JSON、JSON | 未送 | 0 | 0 | 11.4 | 0.0 | 11.4 |
+| 0190 | O4 | 031_spoon | free | 失敗 | 否 | 6 | no_grasp、clear、not_hold_target、no_grasp、clear、not_hold_target | 不可夾 | 3 | 405 | 14.4 | 14.2 | 28.6 |
+| 0191 | O0 | 071_nine_hole_peg_test | under | 失敗 | 否 | 6 | clear、no_grasp、clear、not_hold_target、clear、no_grasp | 不可夾 | 4 | 311 | 14.5 | 15.6 | 30.1 |
+| 0191 | O1 | 065-c_cups | free | 成功 | 否 | 2 | JSON、OK | 可夾 | 1 | 146 | 6.3 | 5.0 | 11.3 |
+| 0191 | O2 | 036_wood_block | under | 成功 | 否 | 2 | JSON、OK | 可夾 | 2 | 165 | 7.2 | 8.7 | 15.9 |
+| 0191 | O3 | 065-d_cups | free | 失敗 | 否 | 6 | JSON、JSON、JSON、JSON、JSON、JSON | 未送 | 0 | 0 | 11.4 | 0.0 | 11.4 |
+| 0191 | O4 | 003_cracker_box | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 29 | 1.8 | 2.1 | 3.8 |
+| 0192 | O0 | 071_nine_hole_peg_test | under | 失敗 | 否 | 6 | clear、no_grasp、clear、no_grasp、clear、no_grasp | 不可夾 | 2 | 275 | 14.5 | 59.2 | 73.7 |
+| 0192 | O1 | 050_medium_clamp | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 275 | 1.9 | 56.7 | 58.6 |
+| 0192 | O2 | 002_master_chef_can | under | 成功 | 否 | 2 | JSON、OK | 可夾 | 2 | 157 | 7.2 | 29.5 | 36.7 |
+| 0192 | O3 | 065-f_cups | free | 失敗 | 否 | 6 | JSON、JSON、JSON、JSON、JSON、JSON | 未送 | 0 | 0 | 11.4 | 0.0 | 11.4 |
+| 0192 | O4 | 016_pear | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 141 | 1.8 | 25.7 | 27.4 |
+| 0193 | O0 | 071_nine_hole_peg_test | under | 失敗 | 否 | 6 | clear、no_grasp、clear、no_grasp、clear、no_grasp | 不可夾 | 2 | 107 | 14.5 | 6.7 | 21.2 |
+| 0193 | O1 | 065-d_cups | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 107 | 1.9 | 5.2 | 7.1 |
+| 0193 | O2 | 002_master_chef_can | under | 成功 | 否 | 2 | JSON、OK | 可夾 | 2 | 56 | 7.3 | 7.1 | 14.4 |
+| 0193 | O3 | 005_tomato_soup_can | free | 失敗 | 否 | 6 | JSON、JSON、JSON、JSON、JSON、JSON | 未送 | 0 | 0 | 11.4 | 0.0 | 11.4 |
+| 0193 | O4 | 065-j_cups | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 86 | 1.8 | 3.3 | 5.1 |
+
+#### stkb6 逐題（15 場）
+| 場景 | 目標 | GT 名 | 層 | 結果 | 第一輪可行 | 生成次數 | 各輪結果 | 目標的 pick 是否送過 oracle / 結果 | oracle 呼叫 | MoveIt 檢查 | Σt_gen s | Σt_check s | t_total s |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0001 | O0 | 077_rubiks_cube | under | 成功 | 否 | 2 | clear、OK | 可夾 | 2 | 261 | 4.5 | 11.0 | 15.5 |
+| 0001 | O1 | 065-a_cups | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 155 | 1.9 | 4.8 | 6.7 |
+| 0001 | O2 | 030_fork | free | 失敗 | 否 | 6 | JSON、no_grasp、no_grasp、no_grasp、no_grasp、no_grasp | 不可夾 | 2 | 155 | 19.4 | 5.4 | 24.8 |
+| 0001 | O3 | 024_bowl | free | 失敗 | 否 | 6 | JSON、no_grasp、no_grasp、no_grasp、no_grasp、no_grasp | 不可夾 | 3 | 155 | 21.9 | 5.9 | 27.8 |
+| 0001 | O4 | 065-b_cups | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 148 | 1.8 | 4.5 | 6.3 |
+| 0001 | O5 | 006_mustard_bottle | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 30 | 1.8 | 2.6 | 4.4 |
+| 0002 | O0 | 003_cracker_box | under | 成功 | 否 | 2 | clear、OK | 可夾 | 2 | 143 | 4.3 | 36.3 | 40.6 |
+| 0002 | O1 | 065-b_cups | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 112 | 1.9 | 25.9 | 27.8 |
+| 0002 | O2 | 065-f_cups | free | 成功 | 否 | 2 | JSON、OK | 可夾 | 1 | 136 | 6.5 | 27.3 | 33.8 |
+| 0002 | O3 | 077_rubiks_cube | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 108 | 1.8 | 32.8 | 34.5 |
+| 0002 | O4 | 016_pear | free | 成功 | 否 | 2 | JSON、OK | 可夾 | 1 | 137 | 6.6 | 26.9 | 33.5 |
+| 0002 | O5 | 025_mug | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 56 | 1.8 | 14.2 | 16.0 |
+| 0003 | O0 | 071_nine_hole_peg_test | under | 失敗 | 否 | 6 | clear、no_grasp、clear、no_grasp、clear、no_grasp | 不可夾 | 3 | 85 | 15.4 | 12.3 | 27.7 |
+| 0003 | O1 | 007_tuna_fish_can | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 59 | 1.8 | 6.1 | 7.8 |
+| 0003 | O2 | 036_wood_block | free | 成功 | 否 | 2 | JSON、OK | 可夾 | 1 | 26 | 5.8 | 3.0 | 8.8 |
+| 0003 | O3 | 026_sponge | free | 成功 | 否 | 2 | JSON、OK | 可夾 | 1 | 162 | 6.2 | 10.5 | 16.7 |
+| 0003 | O4 | 014_lemon | free | 成功 | 否 | 2 | JSON、OK | 可夾 | 1 | 144 | 6.6 | 8.3 | 14.9 |
+| 0003 | O5 | 005_tomato_soup_can | free | 成功 | 否 | 2 | JSON、OK | 可夾 | 2 | 88 | 7.4 | 8.6 | 15.9 |
+| 0004 | O0 | 008_pudding_box | under | 成功 | 否 | 3 | JSON、clear、OK | 可夾 | 2 | 152 | 9.0 | 12.3 | 21.3 |
+| 0004 | O1 | 009_gelatin_box | free | 成功 | 否 | 2 | JSON、OK | 可夾 | 1 | 96 | 6.3 | 6.7 | 13.0 |
+| 0004 | O2 | 004_sugar_box | free | 成功 | 否 | 2 | JSON、OK | 可夾 | 2 | 124 | 7.2 | 15.7 | 22.9 |
+| 0004 | O3 | 056_tennis_ball | free | 成功 | 否 | 2 | JSON、OK | 可夾 | 1 | 101 | 6.4 | 6.2 | 12.6 |
+| 0004 | O4 | 050_medium_clamp | free | 成功 | 否 | 2 | JSON、OK | 可夾 | 1 | 689 | 6.4 | 35.0 | 41.4 |
+| 0004 | O5 | 019_pitcher_base | free | 失敗 | 否 | 6 | no_grasp、no_grasp、no_grasp、no_grasp、no_grasp、clear | 不可夾 | 9 | 914 | 14.9 | 62.2 | 77.1 |
+| 0005 | O0 | 008_pudding_box | under | 成功 | 否 | 3 | JSON、clear、OK | 可夾 | 2 | 186 | 9.0 | 30.4 | 39.4 |
+| 0005 | O1 | 065-g_cups | free | 成功 | 否 | 2 | JSON、OK | 可夾 | 1 | 98 | 6.3 | 19.1 | 25.5 |
+| 0005 | O2 | 054_softball | free | 成功 | 否 | 2 | JSON、OK | 可夾 | 2 | 124 | 7.2 | 32.2 | 39.4 |
+| 0005 | O3 | 044_flat_screwdriver | free | 成功 | 否 | 2 | JSON、OK | 可夾 | 2 | 434 | 7.2 | 41.9 | 49.1 |
+| 0005 | O4 | 018_plum | free | 成功 | 否 | 2 | JSON、OK | 可夾 | 2 | 242 | 7.1 | 33.8 | 40.9 |
+| 0005 | O5 | 052_extra_large_clamp | free | 失敗 | 否 | 6 | no_grasp、format、no_grasp、format、no_grasp、format | 不可夾 | 1 | 0 | 12.4 | 1.3 | 13.7 |
+| 0175 | O0 | 008_pudding_box | under | 成功 | 否 | 3 | JSON、clear、OK | 可夾 | 2 | 206 | 9.1 | 10.1 | 19.2 |
+| 0175 | O1 | 065-c_cups | free | 成功 | 否 | 2 | JSON、OK | 可夾 | 1 | 150 | 6.4 | 5.7 | 12.1 |
+| 0175 | O2 | 071_nine_hole_peg_test | under | 失敗 | 否 | 6 | JSON、no_grasp、no_grasp、no_grasp、no_grasp、no_grasp | 不可夾 | 2 | 151 | 19.3 | 7.0 | 26.4 |
+| 0175 | O3 | 065-a_cups | free | 成功 | 否 | 2 | JSON、OK | 可夾 | 1 | 151 | 6.2 | 6.4 | 12.7 |
+| 0175 | O4 | 012_strawberry | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 199 | 1.8 | 5.5 | 7.3 |
+| 0175 | O5 | 031_spoon | free | 失敗 | 否 | 6 | no_grasp、no_grasp、no_grasp、no_grasp、no_grasp、no_grasp | 不可夾 | 3 | 478 | 14.8 | 20.1 | 34.9 |
+| 0176 | O0 | 071_nine_hole_peg_test | under | 失敗 | 否 | 6 | clear、no_grasp、clear、no_grasp、clear、no_grasp | 不可夾 | 2 | 93 | 14.2 | 9.1 | 23.3 |
+| 0176 | O1 | 065-i_cups | free | 成功 | 否 | 2 | JSON、OK | 可夾 | 1 | 93 | 6.4 | 6.5 | 12.9 |
+| 0176 | O2 | 009_gelatin_box | under | 成功 | 否 | 2 | JSON、OK | 可夾 | 2 | 250 | 7.3 | 9.8 | 17.1 |
+| 0176 | O3 | 061_foam_brick | free | 失敗 | 否 | 6 | JSON、clear、done_position、done_position、done_position、done_position | 未送 | 0 | 0 | 20.1 | 0.0 | 20.1 |
+| 0176 | O4 | 053_mini_soccer_ball | free | 失敗 | 否 | 6 | JSON、no_grasp、no_grasp、no_grasp、no_grasp、no_grasp | 不可夾 | 3 | 243 | 22.3 | 12.1 | 34.4 |
+| 0176 | O5 | 025_mug | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 56 | 1.7 | 4.2 | 5.9 |
+| 0177 | O0 | 071_nine_hole_peg_test | under | 失敗 | 否 | 6 | clear、no_grasp、clear、no_grasp、clear、no_grasp | 不可夾 | 2 | 56 | 14.1 | 7.6 | 21.7 |
+| 0177 | O1 | 008_pudding_box | free | 成功 | 否 | 2 | JSON、OK | 可夾 | 1 | 56 | 6.6 | 5.1 | 11.6 |
+| 0177 | O2 | 002_master_chef_can | under | 成功 | 否 | 2 | JSON、OK | 可夾 | 2 | 84 | 7.4 | 19.7 | 27.1 |
+| 0177 | O3 | 007_tuna_fish_can | free | 失敗 | 否 | 6 | JSON、clear、done_position、done_position、done_position、done_position | 未送 | 0 | 0 | 20.0 | 0.0 | 20.1 |
+| 0177 | O4 | 056_tennis_ball | free | 成功 | 否 | 2 | JSON、OK | 可夾 | 3 | 216 | 7.9 | 20.0 | 27.9 |
+| 0177 | O5 | 065-b_cups | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 148 | 1.8 | 7.7 | 9.5 |
+| 0178 | O0 | 071_nine_hole_peg_test | under | 失敗 | 否 | 6 | clear、no_grasp、clear、no_grasp、clear、no_grasp | 不可夾 | 2 | 107 | 14.2 | 10.4 | 24.7 |
+| 0178 | O1 | 065-d_cups | free | 成功 | 否 | 2 | JSON、OK | 可夾 | 1 | 107 | 6.4 | 7.4 | 13.8 |
+| 0178 | O2 | 008_pudding_box | under | 成功 | 否 | 3 | JSON、clear、OK | 可夾 | 2 | 200 | 9.0 | 13.4 | 22.4 |
+| 0178 | O3 | 065-b_cups | free | 成功 | 否 | 2 | JSON、OK | 可夾 | 1 | 144 | 6.4 | 9.2 | 15.6 |
+| 0178 | O4 | 014_lemon | free | 成功 | 否 | 2 | JSON、OK | 可夾 | 3 | 401 | 7.8 | 24.0 | 31.8 |
+| 0178 | O5 | 065-a_cups | free | 成功 | 否 | 2 | JSON、OK | 可夾 | 1 | 155 | 6.4 | 9.5 | 15.9 |
+| 0179 | O0 | 071_nine_hole_peg_test | under | 失敗 | 否 | 6 | clear、no_grasp、clear、no_grasp、clear、no_grasp | 不可夾 | 2 | 28 | 14.2 | 8.9 | 23.1 |
+| 0179 | O1 | 002_master_chef_can | free | 成功 | 否 | 2 | JSON、OK | 可夾 | 1 | 28 | 6.4 | 7.1 | 13.5 |
+| 0179 | O2 | 026_sponge | under | 成功 | 否 | 2 | JSON、OK | 可夾 | 2 | 312 | 7.3 | 7.4 | 14.7 |
+| 0179 | O3 | 061_foam_brick | free | 失敗 | 否 | 6 | JSON、clear、not_hold_target、not_hold_target、not_hold_target、not_hold_target | 可夾 | 2 | 312 | 18.1 | 8.1 | 26.2 |
+| 0179 | O4 | 038_padlock | free | 成功 | 否 | 2 | JSON、OK | 可夾 | 1 | 1178 | 6.6 | 26.7 | 33.2 |
+| 0179 | O5 | 065-i_cups | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 95 | 1.7 | 16.5 | 18.3 |
+| 0363 | O0 | 008_pudding_box | under | 成功 | 否 | 2 | clear、OK | 可夾 | 2 | 82 | 4.3 | 6.7 | 10.9 |
+| 0363 | O1 | 036_wood_block | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 26 | 1.7 | 2.3 | 4.0 |
+| 0363 | O2 | 026_sponge | under | 成功 | 否 | 2 | JSON、OK | 可夾 | 2 | 182 | 7.5 | 8.2 | 15.7 |
+| 0363 | O3 | 004_sugar_box | free | 失敗 | 否 | 6 | JSON、clear、not_hold_target、not_hold_target、not_hold_target、not_hold_target | 可夾 | 2 | 182 | 18.2 | 8.3 | 26.5 |
+| 0363 | O4 | 071_nine_hole_peg_test | under | 失敗 | 否 | 6 | clear、no_grasp、clear、no_grasp、clear、no_grasp | 不可夾 | 3 | 84 | 14.7 | 6.4 | 21.2 |
+| 0363 | O5 | 025_mug | free | 成功 | 否 | 2 | JSON、OK | 可夾 | 1 | 58 | 6.5 | 3.4 | 9.9 |
+| 0364 | O0 | 008_pudding_box | under | 成功 | 否 | 3 | JSON、clear、OK | 可夾 | 2 | 199 | 9.3 | 8.6 | 17.9 |
+| 0364 | O1 | 065-e_cups | free | 成功 | 否 | 2 | JSON、OK | 可夾 | 1 | 143 | 6.6 | 4.5 | 11.1 |
+| 0364 | O2 | 009_gelatin_box | under | 成功 | 否 | 2 | JSON、OK | 可夾 | 2 | 246 | 7.4 | 12.3 | 19.8 |
+| 0364 | O3 | 061_foam_brick | free | 成功 | 否 | 2 | JSON、OK | 可夾 | 1 | 146 | 6.4 | 8.2 | 14.6 |
+| 0364 | O4 | 007_tuna_fish_can | under | 成功 | 否 | 3 | JSON、clear、OK | 可夾 | 2 | 241 | 9.2 | 6.9 | 16.1 |
+| 0364 | O5 | 065-c_cups | free | 成功 | 否 | 2 | JSON、OK | 可夾 | 1 | 150 | 6.6 | 3.8 | 10.4 |
+| 0365 | O0 | 008_pudding_box | under | 成功 | 否 | 3 | JSON、clear、OK | 可夾 | 2 | 196 | 9.1 | 19.5 | 28.7 |
+| 0365 | O1 | 065-c_cups | free | 成功 | 否 | 2 | JSON、OK | 可夾 | 1 | 110 | 6.5 | 6.6 | 13.2 |
+| 0365 | O2 | 003_cracker_box | under | 成功 | 否 | 2 | JSON、OK | 可夾 | 2 | 173 | 7.5 | 6.9 | 14.3 |
+| 0365 | O3 | 065-b_cups | free | 成功 | 否 | 2 | JSON、OK | 可夾 | 1 | 144 | 6.4 | 4.9 | 11.4 |
+| 0365 | O4 | 009_gelatin_box | under | 成功 | 否 | 2 | JSON、OK | 可夾 | 2 | 244 | 7.4 | 8.9 | 16.4 |
+| 0365 | O5 | 077_rubiks_cube | free | 失敗 | 否 | 6 | done_position、done_position、done_position、done_position、done_position、done_position | 未送 | 0 | 0 | 14.4 | 0.0 | 14.4 |
+| 0366 | O0 | 071_nine_hole_peg_test | under | 失敗 | 否 | 6 | clear、no_grasp、clear、no_grasp、clear、no_grasp | 不可夾 | 2 | 26 | 14.0 | 4.4 | 18.4 |
+| 0366 | O1 | 036_wood_block | free | 成功 | 是 | 1 | OK | 可夾 | 1 | 26 | 1.7 | 2.3 | 4.0 |
+| 0366 | O2 | 009_gelatin_box | under | 成功 | 否 | 2 | JSON、OK | 可夾 | 2 | 243 | 7.4 | 9.3 | 16.8 |
+| 0366 | O3 | 065-e_cups | free | 失敗 | 否 | 6 | JSON、JSON、JSON、JSON、JSON、JSON | 未送 | 0 | 0 | 11.5 | 0.0 | 11.5 |
+| 0366 | O4 | 002_master_chef_can | under | 成功 | 否 | 2 | JSON、OK | 可夾 | 2 | 139 | 7.5 | 7.3 | 14.8 |
+| 0366 | O5 | 065-b_cups | free | 失敗 | 否 | 6 | JSON、JSON、JSON、JSON、JSON、JSON | 未送 | 0 | 0 | 11.5 | 0.0 | 11.5 |
+| 0367 | O0 | 071_nine_hole_peg_test | under | 失敗 | 否 | 6 | clear、no_grasp、clear、no_grasp、clear、no_grasp | 不可夾 | 2 | 28 | 14.0 | 9.9 | 23.9 |
+| 0367 | O1 | 004_sugar_box | free | 成功 | 否 | 2 | JSON、OK | 可夾 | 1 | 28 | 6.7 | 7.8 | 14.5 |
+| 0367 | O2 | 036_wood_block | under | 成功 | 否 | 3 | JSON、clear、OK | 可夾 | 2 | 170 | 9.2 | 7.7 | 16.9 |
+| 0367 | O3 | 065-c_cups | free | 成功 | 否 | 2 | JSON、OK | 可夾 | 1 | 144 | 6.6 | 5.5 | 12.1 |
+| 0367 | O4 | 008_pudding_box | under | 成功 | 否 | 2 | JSON、OK | 可夾 | 2 | 166 | 7.2 | 7.2 | 14.5 |
+| 0367 | O5 | 010_potted_meat_can | free | 失敗 | 否 | 6 | done_position、done_position、done_position、done_position、done_position、done_position | 未送 | 0 | 0 | 14.1 | 0.0 | 14.1 |
