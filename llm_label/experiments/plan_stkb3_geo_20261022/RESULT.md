@@ -350,3 +350,90 @@ O1 移走後（在場 O0、O2），oracle 判 O0 可夾。
 | free | 34 | 1.12 / 3.0 | 3.00 / 3.0 | 315.00 / 2387.0 | 1.06 / 2.0 | 132.71 / 1116.0 | 3.84 / 31.6 | 12.01 / 68.4 | 2.10 / 7.1 | 6.80 / 34.3 | 24.77 / 136.0 |
 | 送 LLM 全部 | 48 | 1.33 / 3.0 | 3.79 / 6.0 | 394.15 / 2724.0 | 1.33 / 2.0 | 146.27 / 1116.0 | 3.67 / 31.6 | 15.84 / 112.7 | 2.66 / 7.1 | 7.72 / 39.4 | 29.90 / 157.3 |
 | ALL | 60 | 1.07 / 3.0 | 3.23 / 6.0 | 315.32 / 2724.0 | 1.07 / 2.0 | 117.02 / 1116.0 | 3.15 / 31.6 | 12.67 / 112.7 | 2.13 / 7.1 | 6.18 / 39.4 | 24.14 / 157.3 |
+
+## g3：刪除規劃前無解判定與 BFS，失敗照實回報（2026-10-22，commit 6098361；使用者「單純任務規劃失敗照實回報」「BFS 整個拿掉」）
+流程：每題直接迭代規劃（LLM 生成 → 檢查計畫（符號 + pick 時 MoveIt oracle）→ 回饋），最多 6 次生成；6 次皆不可行 → 「規劃失敗」並記最後計畫與回饋。
+夾取規則同 g2（oracle：--closing-allow-target --closing-raise-support --entry-hull --clear-support）；prompt 同 a905e5d；範例文字讀自 g2 輸出（20 場一致），執行時不跑 BFS / oracle。
+指令：scene0003 先單獨跑（確認失敗題照實記錄）→ 其餘 19 場。輸出：`data/eval/llm_label_plan_stkb3_geo_g3/<scene>/plans.json`。
+分母 60 題，**排除項：無**。耗時 time.perf_counter 秒；t_total ＝ 該題迭代規劃全部時間（Σt_gen + Σt_check + tokenize 等）；模型載入不計入。
+
+| 層 | 題數 | 第一輪可行 | 第一輪可行 % | 6 次內可行（規劃成功） | 成功 % | 規劃失敗 | 平均生成次數 |
+|---|---|---|---|---|---|---|---|
+| under | 20 | 2 | 10.0 | 14 | 70.0 | 6 | 3.10 |
+| free | 40 | 32 | 80.0 | 34 | 85.0 | 6 | 1.85 |
+| ALL | 60 | 34 | 56.7 | 48 | 80.0 | 12 | 2.27 |
+
+- 不可行輪次原因：no_grasp 56、clear 30、not_hold_target 2（共 136 輪）；第 1 輪不可行：(under, clear) 18、(free, no_grasp) 6、(free, clear) 2。raw 含 `\_` 0。
+- 每題成功與否和 g2 完全一致（60/60：g2 成功 48 ↔ g3 成功，g2 無解 12 ↔ g3 規劃失敗）。失敗 12 題皆為「照實記錄的限制」表中的物體；最後回饋都是「the motion planner found no collision-free grasp for O_x from the robot's position」。
+- 成功 48 題：生成次數平均 1.33／最大 3，t_total 平均 10.9 s／最大 44.5 s；失敗 12 題：生成次數皆 6，t_total 平均 21.3 s／最大 32.8 s；60 題 Σt_total 778 s
+- 0014 O0（九孔插板）最後一輪計畫為 pick O1 → place O1 → **pick O2** → done（拿錯目標），回饋仍是 pick(O2) 夾不起來。
+
+| 群 | 題數 | 生成次數 平均 / 最大 | oracle 呼叫 平均 / 最大 | MoveIt 檢查 平均 / 最大 | Σt_gen s 平均 / 最大 | Σt_check s 平均 / 最大 | t_total s 平均 / 最大 |
+|---|---|---|---|---|---|---|---|
+| under | 20 | 3.10 / 6 | 2.10 / 4 | 150.40 / 472 | 7.28 / 15.2 | 9.43 / 41.8 | 16.72 / 44.5 |
+| free | 40 | 1.85 / 6 | 1.30 / 3 | 131.90 / 1116 | 3.99 / 15.5 | 7.09 / 34.3 | 11.09 / 36.0 |
+| ALL | 60 | 2.27 / 6 | 1.57 / 4 | 138.07 / 1116 | 5.09 / 15.5 | 7.87 / 41.8 | 12.96 / 44.5 |
+
+### 逐題規劃次數與耗時（全部 60 題）
+| 場景 | 目標 | GT 名 | 層 | 結果 | 第一輪可行 | 生成次數 | oracle 呼叫 | MoveIt 檢查 | Σt_gen s | Σt_check s | t_total s | g2 結果 | 最後回饋（失敗題） |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0001 | O0 | 008_pudding_box | under | 成功 | 否 | 2 | 2 | 84 | 4.7 | 11.8 | 16.4 | 成功 |  |
+| 0001 | O1 | 004_sugar_box | free | 成功 | 是 | 1 | 1 | 28 | 1.9 | 8.2 | 10.2 | 成功 |  |
+| 0001 | O2 | 065-a_cups | free | 成功 | 是 | 1 | 1 | 151 | 1.8 | 4.1 | 5.9 | 成功 |  |
+| 0002 | O0 | 008_pudding_box | under | 成功 | 否 | 2 | 2 | 199 | 4.4 | 7.1 | 11.5 | 成功 |  |
+| 0002 | O1 | 065-e_cups | free | 成功 | 是 | 1 | 1 | 143 | 1.9 | 4.1 | 5.9 | 成功 |  |
+| 0002 | O2 | 077_rubiks_cube | free | 成功 | 是 | 1 | 1 | 110 | 1.8 | 2.8 | 4.6 | 成功 |  |
+| 0003 | O0 | 002_master_chef_can | under | 成功 | 否 | 2 | 2 | 472 | 4.1 | 17.0 | 21.2 | 成功 |  |
+| 0003 | O1 | 038_padlock | free | 成功 | 是 | 1 | 1 | 447 | 1.7 | 14.9 | 16.6 | 成功 |  |
+| 0003 | O2 | 019_pitcher_base | free | 失敗 | 否 | 6 | 3 | 447 | 15.5 | 17.3 | 32.8 | 無解 | step 3: pick(O2) fails: the motion planner found no collision-free grasp for O2 from the robot's position |
+| 0004 | O0 | 002_master_chef_can | under | 成功 | 否 | 2 | 2 | 134 | 4.3 | 11.0 | 15.4 | 成功 |  |
+| 0004 | O1 | 065-c_cups | free | 成功 | 是 | 1 | 1 | 107 | 1.8 | 7.3 | 9.1 | 成功 |  |
+| 0004 | O2 | 042_adjustable_wrench | free | 失敗 | 否 | 6 | 1 | 0 | 11.9 | 0.4 | 12.4 | 無解 | step 1: pick(O2) fails: the motion planner found no collision-free grasp for O2 from the robot's position |
+| 0005 | O0 | 007_tuna_fish_can | under | 成功 | 是 | 1 | 2 | 246 | 2.7 | 7.3 | 10.0 | 成功 |  |
+| 0005 | O1 | 065-a_cups | free | 成功 | 是 | 1 | 1 | 155 | 1.8 | 3.9 | 5.7 | 成功 |  |
+| 0005 | O2 | 038_padlock | free | 成功 | 是 | 1 | 1 | 1116 | 1.8 | 24.3 | 26.0 | 成功 |  |
+| 0006 | O0 | 071_nine_hole_peg_test | under | 失敗 | 否 | 6 | 2 | 96 | 14.6 | 5.2 | 19.8 | 無解 | step 3: pick(O0) fails: the motion planner found no collision-free grasp for O0 from the robot's position |
+| 0006 | O1 | 009_gelatin_box | free | 成功 | 是 | 1 | 1 | 96 | 1.7 | 4.0 | 5.8 | 成功 |  |
+| 0006 | O2 | 030_fork | free | 失敗 | 否 | 6 | 3 | 96 | 15.1 | 4.8 | 19.9 | 無解 | step 3: pick(O2) fails: the motion planner found no collision-free grasp for O2 from the robot's position |
+| 0007 | O0 | 071_nine_hole_peg_test | under | 失敗 | 否 | 6 | 2 | 102 | 14.5 | 6.9 | 21.4 | 無解 | step 3: pick(O0) fails: the motion planner found no collision-free grasp for O0 from the robot's position |
+| 0007 | O1 | 065-g_cups | free | 成功 | 是 | 1 | 1 | 102 | 1.8 | 5.7 | 7.6 | 成功 |  |
+| 0007 | O2 | 006_mustard_bottle | free | 成功 | 是 | 1 | 1 | 30 | 1.7 | 2.8 | 4.6 | 成功 |  |
+| 0008 | O0 | 036_wood_block | under | 成功 | 是 | 1 | 2 | 177 | 2.6 | 41.8 | 44.5 | 成功 |  |
+| 0008 | O1 | 065-a_cups | free | 成功 | 是 | 1 | 1 | 151 | 1.9 | 34.0 | 35.9 | 成功 |  |
+| 0008 | O2 | 015_peach | free | 成功 | 是 | 1 | 1 | 141 | 1.7 | 34.3 | 36.0 | 成功 |  |
+| 0009 | O0 | 008_pudding_box | under | 成功 | 否 | 2 | 2 | 164 | 4.4 | 9.1 | 13.5 | 成功 |  |
+| 0009 | O1 | 061_foam_brick | free | 成功 | 是 | 1 | 1 | 108 | 1.9 | 5.2 | 7.1 | 成功 |  |
+| 0009 | O2 | 053_mini_soccer_ball | free | 失敗 | 否 | 6 | 3 | 108 | 15.1 | 6.3 | 21.5 | 無解 | step 3: pick(O2) fails: the motion planner found no collision-free grasp for O2 from the robot's position |
+| 0010 | O0 | 071_nine_hole_peg_test | under | 失敗 | 否 | 6 | 2 | 58 | 14.6 | 4.8 | 19.4 | 無解 | step 3: pick(O0) fails: the motion planner found no collision-free grasp for O0 from the robot's position |
+| 0010 | O1 | 025_mug | free | 成功 | 是 | 1 | 1 | 58 | 1.9 | 3.5 | 5.4 | 成功 |  |
+| 0010 | O2 | 011_banana | free | 成功 | 是 | 1 | 1 | 145 | 1.8 | 8.6 | 10.4 | 成功 |  |
+| 0011 | O0 | 026_sponge | under | 成功 | 否 | 2 | 2 | 175 | 4.4 | 6.9 | 11.3 | 成功 |  |
+| 0011 | O1 | 004_sugar_box | free | 成功 | 是 | 1 | 1 | 31 | 1.9 | 1.9 | 3.8 | 成功 |  |
+| 0011 | O2 | 065-c_cups | free | 成功 | 是 | 1 | 1 | 108 | 1.8 | 5.5 | 7.3 | 成功 |  |
+| 0012 | O0 | 008_pudding_box | under | 成功 | 否 | 2 | 2 | 117 | 4.4 | 5.8 | 10.2 | 成功 |  |
+| 0012 | O1 | 065-h_cups | free | 成功 | 是 | 1 | 1 | 61 | 1.8 | 2.7 | 4.6 | 成功 |  |
+| 0012 | O2 | 065-f_cups | free | 成功 | 是 | 1 | 1 | 136 | 1.8 | 3.8 | 5.6 | 成功 |  |
+| 0013 | O0 | 008_pudding_box | under | 成功 | 否 | 2 | 2 | 155 | 4.4 | 8.9 | 13.3 | 成功 |  |
+| 0013 | O1 | 007_tuna_fish_can | free | 成功 | 否 | 3 | 2 | 155 | 7.1 | 7.8 | 14.9 | 成功 |  |
+| 0013 | O2 | 021_bleach_cleanser | free | 成功 | 是 | 1 | 1 | 30 | 1.8 | 2.2 | 4.0 | 成功 |  |
+| 0014 | O0 | 071_nine_hole_peg_test | under | 失敗 | 否 | 6 | 4 | 88 | 15.2 | 5.9 | 21.2 | 無解 | step 3: pick(O2) fails: the motion planner found no collision-free grasp for O2 from the robot's position |
+| 0014 | O1 | 065-j_cups | free | 成功 | 是 | 1 | 1 | 88 | 1.8 | 4.0 | 5.9 | 成功 |  |
+| 0014 | O2 | 052_extra_large_clamp | free | 失敗 | 否 | 6 | 3 | 88 | 15.2 | 4.7 | 19.8 | 無解 | step 3: pick(O2) fails: the motion planner found no collision-free grasp for O2 from the robot's position |
+| 0015 | O0 | 008_pudding_box | under | 成功 | 否 | 2 | 2 | 81 | 4.3 | 5.1 | 9.4 | 成功 |  |
+| 0015 | O1 | 002_master_chef_can | free | 成功 | 是 | 1 | 1 | 25 | 1.8 | 2.2 | 3.9 | 成功 |  |
+| 0015 | O2 | 003_cracker_box | free | 失敗 | 否 | 6 | 3 | 25 | 15.1 | 14.7 | 29.8 | 無解 | step 3: pick(O2) fails: the motion planner found no collision-free grasp for O2 from the robot's position |
+| 0016 | O0 | 009_gelatin_box | under | 成功 | 否 | 2 | 2 | 237 | 4.3 | 8.5 | 12.8 | 成功 |  |
+| 0016 | O1 | 065-e_cups | free | 成功 | 是 | 1 | 1 | 137 | 1.9 | 4.5 | 6.3 | 成功 |  |
+| 0016 | O2 | 065-h_cups | free | 成功 | 是 | 1 | 1 | 95 | 1.7 | 3.1 | 4.9 | 成功 |  |
+| 0017 | O0 | 071_nine_hole_peg_test | under | 失敗 | 否 | 6 | 2 | 97 | 14.4 | 5.0 | 19.5 | 無解 | step 3: pick(O0) fails: the motion planner found no collision-free grasp for O0 from the robot's position |
+| 0017 | O1 | 065-h_cups | free | 成功 | 是 | 1 | 1 | 97 | 1.9 | 3.8 | 5.7 | 成功 |  |
+| 0017 | O2 | 025_mug | free | 成功 | 是 | 1 | 1 | 56 | 1.8 | 3.0 | 4.8 | 成功 |  |
+| 0018 | O0 | 005_tomato_soup_can | under | 成功 | 否 | 2 | 2 | 180 | 4.4 | 7.3 | 11.6 | 成功 |  |
+| 0018 | O1 | 065-a_cups | free | 成功 | 是 | 1 | 1 | 151 | 1.8 | 4.4 | 6.2 | 成功 |  |
+| 0018 | O2 | 036_wood_block | free | 成功 | 是 | 1 | 1 | 26 | 1.8 | 2.1 | 3.9 | 成功 |  |
+| 0019 | O0 | 071_nine_hole_peg_test | under | 失敗 | 否 | 6 | 2 | 58 | 14.6 | 4.0 | 18.6 | 無解 | step 3: pick(O0) fails: the motion planner found no collision-free grasp for O0 from the robot's position |
+| 0019 | O1 | 025_mug | free | 成功 | 是 | 1 | 1 | 58 | 1.8 | 2.9 | 4.7 | 成功 |  |
+| 0019 | O2 | 008_pudding_box | free | 成功 | 是 | 1 | 1 | 56 | 1.8 | 2.6 | 4.4 | 成功 |  |
+| 0020 | O0 | 002_master_chef_can | under | 成功 | 否 | 2 | 2 | 88 | 4.4 | 9.0 | 13.4 | 成功 |  |
+| 0020 | O1 | 007_tuna_fish_can | free | 成功 | 否 | 3 | 2 | 88 | 7.1 | 8.4 | 15.5 | 成功 |  |
+| 0020 | O2 | 054_softball | free | 成功 | 是 | 1 | 1 | 26 | 1.7 | 2.5 | 4.2 | 成功 |  |
