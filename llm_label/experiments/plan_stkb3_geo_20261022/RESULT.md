@@ -192,3 +192,9 @@ O1 移走後（在場 O0、O2），oracle 判 O0 可夾。
 - under 第一輪即可行 2 題（0005 O0、0008 O0）：直接給出 [pick O1, place O1, pick O0, done]。
 - free 第一輪 clear 違規 2 題（0013 O1、0020 O1，皆為在 O0 上的鮪魚罐）：第 1 輪拿 O0（非目標）→ 第 2 輪改成 pick O1 → place O1 → pick O0（done 時拿 O0，not_hold_target）→ 第 3 輪 [pick O1, done]。
 - 已核對：20 場的 on 關係全部恰為 on(O1,O0)（與範例 0021 同結構）→ under 題全是 O0、O1 皆是「在 O0 上」，題型與兩範例一一對應，對「推理 vs 模仿範例」分辨力有限。
+
+### 結論與第一輪行為（2026-10-22 與使用者討論後整理）
+- **主要結果：迭代規劃可改正計畫。** BFS 有解 43 題，6 次內 43/43 可行、長度皆最短；生成次數 1 次 30 題、2 次 11 題（皆 under，clear 回饋後改正）、3 次 2 題（0013 O1、0020 O1）。
+- 第一輪觀察（分母 45 題送 LLM）：41/45 第一輪 chain_of_thought 寫「nothing is ontop_of <目標>」並排 [pick(目標), done]；其中 under 14 題有 12 題如此（與場景圖 on(O1,O0) 矛盾），需靠 clear 回饋改正。
+  例外 4 題：0005 O0、0008 O0 第一輪寫「O1 is ontop_of O0 -> pick O1 and place it on the table first」（正確）；0013 O1、0020 O1 寫「O1 is ontop_of O0 -> pick O0 … first」（方向相反）。
+- 幾何阻擋回饋（「O_z is in the way」）6 輪全部出現在 BFS 無解的 2 題（0006 O1、0012 O0）；**本 60 題中沒有「有解且需要靠幾何回饋改正」的題目，MoveIt 回饋的改正能力未被測到。**
