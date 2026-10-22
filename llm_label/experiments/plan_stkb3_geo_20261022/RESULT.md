@@ -83,3 +83,21 @@ O1 移走後（在場 O0、O2），oracle 判 O0 可夾。
 
 - E2、D2 對結果的影響【待驗證假設】，無數據。
 - 範例 1 與測試題 scene0001 O0 同型（目標被一物壓），對「推理 vs 模仿範例」分辨力有限。
+
+## 結果：stkb3_scene0001（2026-10-22 12:06，commit 23468f3 的程式；只放範例 1）
+指令：`ROS_DOMAIN_ID=58 llm_label/plan_llava_geo.py stkb3_scene0001`（domain 58 Bullet + camfix）。
+輸出：`data/eval/llm_label_plan_stkb3_geo/stkb3_scene0001/plans.json`。分母 3 題，排除項：無；無解判定 0 題。
+範例產生：oracle 4 次、MoveIt 碰撞檢查 279。第一輪 prompt 716–718 tokens。
+
+| 目標 | GT 名 | 無解 | 最短（高階步數，不含 done） | 第一輪可行 | 6 次內可行 | 生成次數 | 最終計畫 | 長度差 | oracle（LLM 檢查）/ MoveIt 檢查 | oracle（無解判定+BFS）/ MoveIt 檢查 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| O0 | 008_pudding_box（被 O1 壓） | 否 | 3 | 否（clear 違規） | 是 | 2 | pick(O1) → place(O1) → pick(O0) → done | 0 | 2 / 84 | 6 / 470 |
+| O1 | 004_sugar_box | 否 | 1 | 是 | 是 | 1 | pick(O1) → done | 0 | 1 / 28 | 3 / 207 |
+| O2 | 065-a_cups | 否 | 1 | 是 | 是 | 1 | pick(O1) → place(O1) → pick(O2) → done | **+2** | 2 / 179 | 3 / 330 |
+
+- 第一輪可行 2/3、6 次內可行 3/3；長度等於最短 2/3。
+- O0 第 1 輪 = 範例 1 的 naive 計畫（含 chain_of_thought 逐字相同）；回饋後第 2 輪 = 範例 1 修正後計畫的句型。
+- O2：O2 無任何物體壓著，模型仍先搬 O1（chain_of_thought「pick O1 and place it on the table first」，reasoning 寫「using … the feedback from the simulator」但當時無回饋）。檢查器判可行（計畫合法），但多 2 步。
+- **模型輸出越過自己的 JSON 繼續編寫對話**：O0 第 1 輪、O1 第 1 輪的原文在計畫 JSON 之後自行寫出「Scene Graph Simulator (Feedback): "…"」與第二段 Planner（2 個 `Planner:`）；其餘輪次以自寫的「Scene Graph Simulator: Plan Verified」結尾。解析只取第一個 JSON 物件（`plan_llava.parse`），故不影響判定。基準 scene0001 四輪亦各含 1 個 `Planner:` 與 1 個「Scene Graph Simulator」字樣，但無自編 Feedback 段。
+- 與基準 `llm_label_plan_stkb3_sayplan/stkb3_scene0001`（O0 2 次、O1/O2 1 次、長度皆最短）比：本版 O2 多 2 步。差異變因多（範例數、動作集、場景圖內容、任務句、可夾性來源），不可歸因【待驗證假設：缺少「未被壓直接 pick」範例使模型套用範例 1 的流程】。
+- 只有 1 場 3 題，數字不具統計意義。
