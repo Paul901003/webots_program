@@ -139,12 +139,12 @@ def prompt_body(ex, task, sg):
 
 
 def main():
+    global OUT_ROOT
     ap = argparse.ArgumentParser()
     ap.add_argument("scenes", nargs="+")
     ap.add_argument("--show-prompt", action="store_true")
-    ap.add_argument("--out-root", default=OUT_ROOT.name, help="data/eval 下的輸出 root 名（預設 llm_label_plan_stkb3_geo_g3）")
+    ap.add_argument("--out-root", default="llm_label_plan_stkb3_geo_g3", help="data/eval 下的輸出 root 名（預設 llm_label_plan_stkb3_geo_g3）")
     a = ap.parse_args()
-    global OUT_ROOT
     OUT_ROOT = REPO / "data" / "eval" / a.out_root
     for sc in a.scenes:
         if sc == EX_UNDER:
