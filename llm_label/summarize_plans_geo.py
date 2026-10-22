@@ -145,7 +145,8 @@ def main():
         bf = [f for f in bf if f.parent.name in scenes]
         if {f.parent.name for f in bf} != scenes:
             raise ValueError(f"基準缺場景：{sorted(scenes - {f.parent.name for f in bf})}")
-        show(f"{a.baseline}（同場景；partial 併入 free）", bf, False)
+        geo_b = "unsolvable" in json.loads(bf[0].read_text())["tasks"][0]          # 對照也是 geo 版 → 同樣扣無解
+        show(f"{a.baseline}（同場景" + ("" if geo_b else "；partial 併入 free") + "）", bf, geo_b)
 
 
 if __name__ == "__main__":
