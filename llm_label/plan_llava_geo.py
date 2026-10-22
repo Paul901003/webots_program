@@ -19,7 +19,11 @@
   任務句改為「The task is done when O<i> is held in the gripper.」（基準句的「lifted to 0.35 m」是舊展開的預備點高度，不再成立）。
 限制：place 後物體自 MoveIt 場景移除（假設放到不擋路處）；不在 Webots 執行。
 輸入：data/eval/llm_label_sg_perview/<scene>/scene_graph.json（只用 nodes、on、centroid）；GT 網格/擺位（oracle 內）
-輸出（新 root，<scene> 已存在則 raise）：data/eval/llm_label_plan_stkb3_geo_ex2_plain/<scene>/plans.json
+輸出（新 root，<scene> 已存在則 raise）：data/eval/llm_label_plan_stkb3_geo_ex2_plain_g2/<scene>/plans.json
+g2（使用者 2026-10-22 確認）：只換夾取規則（oracle 開 --entry-hull、--clear-support）；prompt/範例/LLM 同 commit a905e5d。
+  範例文字須與 PREV_ROOT 任一 plans.json 的 build_meta.examples 相同，否則 raise。
+  新增計時（time.perf_counter，秒）：每題 t_unsolvable、t_bfs、每輪 t_gen / t_check、t_total；整次 t_examples、t_model_load。
+（前一版說明）
 HEADER 末加「Write plain text, not Markdown: never put a backslash before an underscore.」（使用者 2026-10-22 確認；
   兩範例版 commit 1ae2736 的輸出 llm_label_plan_stkb3_geo_ex2 18/18 輪寫成 `\_` 致 JSON 失敗；SayPlan 與基準皆無此句）。
 需求：shell 已 source ROS2、ROS_DOMAIN_ID=58（Bullet + camfix move_group 已啟動）。
@@ -30,6 +34,7 @@ import argparse
 import datetime
 import json
 import sys
+import time
 from pathlib import Path
 
 import torch
@@ -40,7 +45,8 @@ sys.path.insert(0, str(REPO / "llm_label"))
 import plan_check_geo as PC                   # noqa: E402
 import plan_llava as PL                       # noqa: E402  (chat / parse / gt_noun / 模型設定)
 
-OUT_ROOT = REPO / "data" / "eval" / "llm_label_plan_stkb3_geo_ex2_plain"
+OUT_ROOT = REPO / "data" / "eval" / "llm_label_plan_stkb3_geo_ex2_plain_g2"
+PREV_ROOT = REPO / "data" / "eval" / "llm_label_plan_stkb3_geo_ex2_plain"   # 範例一致性檢查用（commit a905e5d 的輸出）
 MAX_NEW = 800
 EX_UNDER = "stkb3_scene0021"
 EX_FREE = "stkb3_scene0021"                    # 範例 2 與範例 1 同場景（不同目標）
@@ -141,7 +147,15 @@ def main():
             raise FileExistsError(f"{OUT_ROOT / sc} 已存在，不覆蓋")
     proc = PC.OracleProc()
     try:
+        t0 = time.perf_counter()
         ex, ex_logs = examples(proc)
+        t_examples = time.perf_counter() - t0
+        prev = sorted(PREV_ROOT.glob("*/plans.json"))
+        if not prev:
+            raise FileNotFoundError(f"{PREV_ROOT}/*/plans.json 0 筆（範例一致性檢查需要）")
+        if ex != json.loads(prev[0].read_text())["build_meta"]["examples"]:
+            raise ValueError(f"範例文字與 {prev[0]} 不同（夾取規則改變了範例）")
+        print(f"範例與 {prev[0].relative_to(REPO)} 一致；產生耗時 {t_examples:.1f} s", flush=True)
         print(f"範例產生完成：oracle 呼叫 {sum(len(v) for v in ex_logs.values())}、"
               f"MoveIt 檢查 {sum(r['n_checks'] for v in ex_logs.values() for r in v)}", flush=True)
         if a.show_prompt:
@@ -152,23 +166,28 @@ def main():
                     print(f"===== {sc} O{n['id']} 第一輪 prompt（chat 包裝後）=====\n{PL.chat([('user', prompt_body(ex, task, sg))])}"
                           f"\n===== end =====", flush=True)
             return
+        t0 = time.perf_counter()
         hp = AutoProcessor.from_pretrained(PL.MODEL, local_files_only=True)
         q = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.float16)
         model = LlavaNextForConditionalGeneration.from_pretrained(
             PL.MODEL, local_files_only=True, quantization_config=q, device_map="cuda:0").eval()
         tok = hp.tokenizer
+        t_model_load = time.perf_counter() - t0
         for sc in a.scenes:
             sg, s0 = PC.load_sg(PL.SG_ROOT / sc / "scene_graph.json")
             recs = []
             for n in sg["nodes"]:
-                t = n["id"]
+                t = n["id"]; T0 = time.perf_counter()
                 task = TASK_TMPL.format(i=t, noun=PL.gt_noun(n["name"]))
                 ref = PC.Oracle(proc, sc)                         # 無解判定 + BFS（參考用）
-                if PC.unsolvable(t, ref):
+                uns = PC.unsolvable(t, ref); t_uns = time.perf_counter() - T0
+                if uns:
                     recs.append(dict(target=t, gt_name=n["name"], task=task, unsolvable=True, result="無法完成規劃",
-                                     oracle_ref=ref.log, n_checks_ref=ref.n_checks()))
-                    print(f"{sc} O{t}：只剩目標仍不可夾 → 無法完成規劃", flush=True); continue
-                opt = PC.optimal_plan(sg, s0, t, ref)
+                                     oracle_ref=ref.log, n_checks_ref=ref.n_checks(),
+                                     t_unsolvable=t_uns, t_bfs=0.0, t_total=time.perf_counter() - T0))
+                    print(f"{sc} O{t}：只剩目標仍不可夾 → 無法完成規劃（{t_uns:.1f} s）", flush=True); continue
+                T1 = time.perf_counter()
+                opt = PC.optimal_plan(sg, s0, t, ref); t_bfs = time.perf_counter() - T1
                 turns, rounds = [("user", prompt_body(ex, task, sg))], []
                 orc = PC.Oracle(proc, sc)                         # LLM 計畫檢查觸發的呼叫（另計）
                 for r in range(PL.MAX_ROUNDS):
@@ -176,13 +195,17 @@ def main():
                     Lt = int(inp["input_ids"].shape[1])
                     if Lt + MAX_NEW > PL.CTX_LIMIT:
                         raise ValueError(f"{sc} O{t} round {r + 1}: prompt {Lt} + {MAX_NEW} > {PL.CTX_LIMIT}")
+                    Tg = time.perf_counter()
                     with torch.inference_mode():
                         g = model.generate(**inp, max_new_tokens=MAX_NEW, do_sample=False)
+                    t_gen = time.perf_counter() - Tg
                     n_out = int(g.shape[1] - Lt)
                     raw = tok.decode(g[0, Lt:], skip_special_tokens=True).strip()
                     plan = PL.parse(raw)
+                    Tc = time.perf_counter()
                     ck = PC.check(plan, sg, s0, t, orc)
-                    rounds.append(dict(prompt_tokens=Lt, out_tokens=n_out, raw=raw, plan=plan, check=ck))
+                    t_check = time.perf_counter() - Tc
+                    rounds.append(dict(prompt_tokens=Lt, out_tokens=n_out, raw=raw, plan=plan, check=ck, t_gen=t_gen, t_check=t_check))
                     print(f"{sc} O{t} r{r + 1} tok={Lt} out={n_out} feasible={ck['feasible']} plan={json.dumps(plan)} "
                           f"fb={ck['feedback']}", flush=True)
                     if ck["feasible"]:
@@ -192,7 +215,9 @@ def main():
                                  optimal_len=None if opt is None else len(opt) - 1, optimal_plan=opt,
                                  first_feasible=rounds[0]["check"]["feasible"], feasible=rounds[-1]["check"]["feasible"],
                                  n_rounds=len(rounds), rounds=rounds, oracle_llm=orc.log, n_checks_llm=orc.n_checks(),
-                                 oracle_ref=ref.log, n_checks_ref=ref.n_checks()))
+                                 oracle_ref=ref.log, n_checks_ref=ref.n_checks(),
+                                 t_unsolvable=t_uns, t_bfs=t_bfs, t_total=time.perf_counter() - T0))
+                print(f"{sc} O{t}：t_unsolvable {t_uns:.1f} s、t_bfs {t_bfs:.1f} s、t_total {recs[-1]['t_total']:.1f} s", flush=True)
             (OUT_ROOT / sc).mkdir(parents=True)
             (OUT_ROOT / sc / "plans.json").write_text(json.dumps(dict(scene=sc, tasks=recs, build_meta=dict(
                 script="llm_label/plan_llava_geo.py", built=datetime.datetime.now().isoformat(timespec="seconds"),
@@ -200,7 +225,8 @@ def main():
                 text_only=True, max_rounds=PL.MAX_ROUNDS, ctx_limit=PL.CTX_LIMIT,
                 prompt_basis="plan_llava_sayplan.py（HEAD）結構；SayPlan arXiv 2307.06135v2 App. J/L（adapted）",
                 header=HEADER, task_template=TASK_TMPL, example_scenes=[EX_UNDER, EX_FREE], examples=ex, example_oracle=ex_logs,
-                checker="llm_label/plan_check_geo.py", oracle="llm_label/exec/grasp_oracle.py（grasp_gen_v3 --closing-allow-target --closing-raise-support 規則）",
+                checker="llm_label/plan_check_geo.py", oracle="llm_label/exec/grasp_oracle.py（grasp_gen_v3 --closing-allow-target --closing-raise-support --entry-hull --clear-support 規則）",
+                t_examples=t_examples, t_model_load=t_model_load, timing="time.perf_counter 秒；t_check 含 oracle/MoveIt",
                 scene_graph=str((PL.SG_ROOT / sc / "scene_graph.json").relative_to(REPO)), scene_graph_meta=sg.get("build_meta"),
                 limits="place 後物體自 MoveIt 場景移除；不在 Webots 執行",
                 transformers=__import__("transformers").__version__)), indent=1, ensure_ascii=False))
