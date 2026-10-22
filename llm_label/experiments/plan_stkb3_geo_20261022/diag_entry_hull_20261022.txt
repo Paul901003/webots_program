@@ -1,0 +1,146 @@
+== stkb3_scene0003 O2 019_pitcher_base present=[2] supports=[] entry_hull=True z[-0.000,0.242]
+  short 略過：width > MAX_W（寬 0.144）
+  long  略過：width > MAX_W（寬 0.150）
+  被拒階段 {}；接觸對 {}；MoveIt 檢查 0
+== stkb3_scene0004 O2 042_adjustable_wrench present=[2] supports=[] entry_hull=True z[-0.000,0.015]
+  short θ  90 h+1 入射 z=0.012 → table_clearance_unreachable
+  short θ  75 h+1 入射 z=0.012 → table_clearance_unreachable
+  short θ  75 h-1 入射 z=0.012 → table_clearance_unreachable
+  short θ  60 h+1 入射 z=0.012 → table_clearance_unreachable
+  short θ  60 h-1 入射 z=0.012 → table_clearance_unreachable
+  short θ  45 h+1 入射 z=0.012 → table_clearance_unreachable
+  short θ  45 h-1 入射 z=0.013 → table_clearance_unreachable
+  long  略過：width > MAX_W（寬 0.203）
+  被拒階段 {}；接觸對 {}；MoveIt 檢查 0
+== stkb3_scene0006 O0 071_nine_hole_peg_test present=[0] supports=[] entry_hull=True z[-0.000,0.041]
+  short 略過：width > MAX_W（寬 0.131）
+  long  略過：width > MAX_W（寬 0.152）
+  被拒階段 {}；接觸對 {}；MoveIt 檢查 0
+== stkb3_scene0006 O2 030_fork present=[2] supports=[] entry_hull=True z[-0.000,0.016]
+  short θ  90 h+1 入射 z=0.014 → table_clearance_unreachable
+  short θ  75 h+1 入射 z=0.014 → table_clearance_unreachable
+  short θ  75 h-1 入射 z=0.014 → table_clearance_unreachable
+  short θ  60 h+1 入射 z=0.013 → table_clearance_unreachable
+  short θ  60 h-1 入射 z=0.014 → table_clearance_unreachable
+  short θ  45 h+1 入射 z=0.013 → table_clearance_unreachable
+  short θ  45 h-1 入射 z=0.014 → table_clearance_unreachable
+  long  略過：width > MAX_W（寬 0.197）
+  被拒階段 {}；接觸對 {}；MoveIt 檢查 0
+== stkb3_scene0007 O0 071_nine_hole_peg_test present=[0] supports=[] entry_hull=True z[-0.000,0.041]
+  short 略過：width > MAX_W（寬 0.131）
+  long  略過：width > MAX_W（寬 0.152）
+  被拒階段 {}；接觸對 {}；MoveIt 檢查 0
+== stkb3_scene0009 O2 053_mini_soccer_ball present=[2] supports=[] entry_hull=True z[0.001,0.126]
+  short 略過：width > MAX_W（寬 0.125）
+  long  略過：width > MAX_W（寬 0.126）
+  被拒階段 {}；接觸對 {}；MoveIt 檢查 0
+== stkb3_scene0010 O0 071_nine_hole_peg_test present=[0] supports=[] entry_hull=True z[-0.000,0.041]
+  short 略過：width > MAX_W（寬 0.131）
+  long  略過：width > MAX_W（寬 0.152）
+  被拒階段 {}；接觸對 {}；MoveIt 檢查 0
+== stkb3_scene0014 O0 071_nine_hole_peg_test present=[0] supports=[] entry_hull=True z[-0.000,0.041]
+  short 略過：width > MAX_W（寬 0.131）
+  long  略過：width > MAX_W（寬 0.152）
+  被拒階段 {}；接觸對 {}；MoveIt 檢查 0
+== stkb3_scene0014 O2 052_extra_large_clamp present=[2] supports=[] entry_hull=True z[-0.000,0.036]
+  short 略過：width > MAX_W（寬 0.165）
+  long  略過：width > MAX_W（寬 0.202）
+  被拒階段 {}；接觸對 {}；MoveIt 檢查 0
+== stkb3_scene0015 O2 003_cracker_box present=[2] supports=[] entry_hull=True z[-0.000,0.213]
+  short θ  90 h+1 入射 z=0.213 → no_valid_ik 夾取點 z=0.178 δ=0.000
+  short θ  75 h+1 入射 z=0.213 → no_valid_ik 夾取點 z=0.179 δ=0.000
+  short θ  75 h-1 入射 z=0.213 → no_valid_ik 夾取點 z=0.179 δ=0.000
+  short θ  60 h+1 入射 z=0.213 → no_valid_ik 夾取點 z=0.182 δ=0.000
+  short θ  60 h-1 入射 z=0.213 → no_valid_ik 夾取點 z=0.183 δ=0.000
+  short θ  45 h+1 入射 z=0.189 → no_valid_ik 夾取點 z=0.164 δ=0.000
+  short θ  45 h-1 入射 z=0.186 → no_valid_ik 夾取點 z=0.161 δ=0.000
+  long  略過：width > MAX_W（寬 0.164）
+  被拒階段 {}；接觸對 {}；MoveIt 檢查 0
+== stkb3_scene0017 O0 071_nine_hole_peg_test present=[0] supports=[] entry_hull=True z[-0.000,0.041]
+  short 略過：width > MAX_W（寬 0.131）
+  long  略過：width > MAX_W（寬 0.152）
+  被拒階段 {}；接觸對 {}；MoveIt 檢查 0
+== stkb3_scene0019 O0 071_nine_hole_peg_test present=[0] supports=[] entry_hull=True z[-0.000,0.041]
+  short 略過：width > MAX_W（寬 0.131）
+  long  略過：width > MAX_W（寬 0.152）
+  被拒階段 {}；接觸對 {}；MoveIt 檢查 0
+== stkb3_scene0006 O1 009_gelatin_box present=[0, 1, 2] supports=[0] entry_hull=True z[0.041,0.071]
+  short θ  90 h+1 入射 z=0.070 → all_rejected 夾取點 z=0.055 δ=0.000
+  short θ  75 h+1 入射 z=0.070 → all_rejected 夾取點 z=0.055 δ=0.000
+  short θ  75 h-1 入射 z=0.070 → all_rejected 夾取點 z=0.055 δ=0.000
+  short θ  60 h+1 入射 z=0.070 → all_rejected 夾取點 z=0.055 δ=0.000
+  short θ  60 h-1 入射 z=0.070 → all_rejected 夾取點 z=0.055 δ=0.000
+  short θ  45 h+1 入射 z=0.070 → all_rejected 夾取點 z=0.055 δ=0.000
+  short θ  45 h-1 入射 z=0.070 → all_rejected 夾取點 z=0.055 δ=0.000
+  long  θ  90 h+1 入射 z=0.070 → all_rejected 夾取點 z=0.055 δ=0.000
+  long  θ  75 h+1 入射 z=0.070 → all_rejected 夾取點 z=0.055 δ=0.000
+  long  θ  75 h-1 入射 z=0.070 → all_rejected 夾取點 z=0.055 δ=0.000
+  long  θ  60 h+1 入射 z=0.070 → no_valid_ik 夾取點 z=0.055 δ=0.000
+  long  θ  60 h-1 入射 z=0.070 → all_rejected 夾取點 z=0.055 δ=0.000
+  long  θ  45 h+1 入射 z=0.070 → no_valid_ik 夾取點 z=0.055 δ=0.000
+  long  θ  45 h-1 入射 z=0.070 → no_valid_ik 夾取點 z=0.055 δ=0.000
+  被拒階段 {'line_moveit': 22}；接觸對 {('left_inner_finger_pad', 'O0'): 12, ('right_inner_finger_pad', 'O0'): 12}；MoveIt 檢查 246
+== stkb3_scene0012 O1 065-h_cups present=[0, 1, 2] supports=[0] entry_hull=True z[0.039,0.114]
+  short θ  90 h+1 入射 z=0.114 → ok 夾取點 z=0.089 δ=0.010
+  short θ  75 h+1 入射 z=0.114 → ok 夾取點 z=0.095 δ=0.015
+  short θ  75 h-1 入射 z=0.114 → ok 夾取點 z=0.095 δ=0.015
+  short θ  60 h+1 入射 z=0.114 → ok 夾取點 z=0.094 δ=0.010
+  short θ  60 h-1 入射 z=0.114 → ok 夾取點 z=0.093 δ=0.010
+  short θ  45 h+1 入射 z=0.114 → all_rejected 夾取點 z=0.089 δ=0.000
+  short θ  45 h-1 入射 z=0.114 → no_valid_ik 夾取點 z=0.089 δ=0.000
+  long  θ  90 h+1 入射 z=0.114 → ok 夾取點 z=0.094 δ=0.015
+  long  θ  75 h+1 入射 z=0.114 → ok 夾取點 z=0.090 δ=0.010
+  long  θ  75 h-1 入射 z=0.114 → ok 夾取點 z=0.095 δ=0.015
+  long  θ  60 h+1 入射 z=0.114 → ok 夾取點 z=0.093 δ=0.010
+  long  θ  60 h-1 入射 z=0.114 → ok 夾取點 z=0.094 δ=0.010
+  long  θ  45 h+1 入射 z=0.114 → ok 夾取點 z=0.089 δ=0.000
+  long  θ  45 h-1 入射 z=0.114 → ok 夾取點 z=0.089 δ=0.000
+  被拒階段 {'closing_moveit': 31, 'closed_moveit': 15, 'line_ik': 2, 'prep_moveit': 2}；接觸對 {('left_inner_finger_pad', 'O0'): 26, ('right_inner_finger_pad', 'O0'): 24, ('camera_link', 'forearm_link'): 2, ('camera_link', 'wrist_1_link'): 2}；MoveIt 檢查 1113
+== stkb3_scene0001 O0 008_pudding_box present=[0, 2] supports=[] entry_hull=True z[-0.000,0.039]
+  short θ  90 h+1 入射 z=0.038 → ok 夾取點 z=0.050 δ=0.030
+  short θ  75 h+1 入射 z=0.038 → ok 夾取點 z=0.055 δ=0.035
+  short θ  75 h-1 入射 z=0.038 → no_valid_ik 夾取點 z=0.045 δ=0.025
+  short θ  60 h+1 入射 z=0.037 → ok 夾取點 z=0.050 δ=0.030
+  short θ  60 h-1 入射 z=0.038 → no_valid_ik 夾取點 z=0.045 δ=0.025
+  short θ  45 h+1 入射 z=0.037 → ok 夾取點 z=0.050 δ=0.030
+  short θ  45 h-1 入射 z=0.038 → no_valid_ik 夾取點 z=0.045 δ=0.025
+  long  θ  90 h+1 入射 z=0.038 → ok 夾取點 z=0.045 δ=0.025
+  long  θ  75 h+1 入射 z=0.038 → no_valid_ik 夾取點 z=0.045 δ=0.025
+  long  θ  75 h-1 入射 z=0.038 → ok 夾取點 z=0.045 δ=0.025
+  long  θ  60 h+1 入射 z=0.038 → no_valid_ik 夾取點 z=0.045 δ=0.025
+  long  θ  60 h-1 入射 z=0.037 → ok 夾取點 z=0.045 δ=0.025
+  long  θ  45 h+1 入射 z=0.038 → no_valid_ik 夾取點 z=0.045 δ=0.025
+  long  θ  45 h-1 入射 z=0.037 → ok 夾取點 z=0.045 δ=0.025
+  被拒階段 {'closing_moveit': 6, 'closed_moveit': 4}；接觸對 {('left_inner_finger_pad', 'table_link'): 10, ('right_inner_finger_pad', 'table_link'): 10}；MoveIt 檢查 366
+== stkb3_scene0001 O1 004_sugar_box present=[0, 1, 2] supports=[0] entry_hull=True z[0.039,0.215]
+  short θ  90 h+1 入射 z=0.215 → no_valid_ik 夾取點 z=0.180 δ=0.000
+  short θ  75 h+1 入射 z=0.214 → no_valid_ik 夾取點 z=0.180 δ=0.000
+  short θ  75 h-1 入射 z=0.215 → no_valid_ik 夾取點 z=0.181 δ=0.000
+  short θ  60 h+1 入射 z=0.205 → no_valid_ik 夾取點 z=0.175 δ=0.000
+  short θ  60 h-1 入射 z=0.201 → no_valid_ik 夾取點 z=0.170 δ=0.000
+  short θ  45 h+1 入射 z=0.171 → no_valid_ik 夾取點 z=0.146 δ=0.000
+  short θ  45 h-1 入射 z=0.169 → no_valid_ik 夾取點 z=0.144 δ=0.000
+  long  θ  90 h+1 入射 z=0.215 → no_valid_ik 夾取點 z=0.180 δ=0.000
+  long  θ  75 h+1 入射 z=0.211 → ok 夾取點 z=0.177 δ=0.000
+  long  θ  75 h-1 入射 z=0.191 → no_valid_ik 夾取點 z=0.157 δ=0.000
+  long  θ  60 h+1 入射 z=0.163 → ok 夾取點 z=0.133 δ=0.000
+  long  θ  60 h-1 入射 z=0.159 → no_valid_ik 夾取點 z=0.129 δ=0.000
+  long  θ  45 h+1 入射 z=0.146 → ok 夾取點 z=0.124 δ=0.000
+  long  θ  45 h-1 入射 z=0.145 → no_valid_ik 夾取點 z=0.124 δ=0.000
+  被拒階段 {}；接觸對 {}；MoveIt 檢查 80
+== stkb3_scene0001 O2 065-a_cups present=[0, 1, 2] supports=[] entry_hull=True z[-0.000,0.062]
+  short θ  90 h+1 入射 z=0.061 → ok 夾取點 z=0.058 δ=0.025
+  short θ  75 h+1 入射 z=0.061 → ok 夾取點 z=0.058 δ=0.025
+  short θ  75 h-1 入射 z=0.061 → ok 夾取點 z=0.058 δ=0.025
+  short θ  60 h+1 入射 z=0.061 → all_rejected 夾取點 z=0.043 δ=0.010
+  short θ  60 h-1 入射 z=0.061 → ok 夾取點 z=0.058 δ=0.025
+  short θ  45 h+1 入射 z=0.060 → no_valid_ik 夾取點 z=0.041 δ=0.005
+  short θ  45 h-1 入射 z=0.061 → ok 夾取點 z=0.051 δ=0.015
+  long  θ  90 h+1 入射 z=0.061 → ok 夾取點 z=0.058 δ=0.025
+  long  θ  75 h+1 入射 z=0.061 → ok 夾取點 z=0.058 δ=0.025
+  long  θ  75 h-1 入射 z=0.061 → no_valid_ik 夾取點 z=0.043 δ=0.010
+  long  θ  60 h+1 入射 z=0.061 → ok 夾取點 z=0.058 δ=0.025
+  long  θ  60 h-1 入射 z=0.061 → no_valid_ik 夾取點 z=0.043 δ=0.010
+  long  θ  45 h+1 入射 z=0.061 → no_valid_ik 夾取點 z=0.041 δ=0.005
+  long  θ  45 h-1 入射 z=0.061 → no_valid_ik 夾取點 z=0.041 δ=0.005
+  被拒階段 {'closing_moveit': 44, 'line_moveit': 3, 'prep_moveit': 1}；接觸對 {('left_inner_finger_pad', 'table_link'): 44, ('right_inner_finger_pad', 'table_link'): 44, ('camera_link', 'O1'): 3, ('camera_link', 'forearm_link'): 1}；MoveIt 檢查 1173
