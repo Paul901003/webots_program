@@ -1,0 +1,80 @@
+== stkb3_scene0006 O1 009_gelatin_box present=[0, 1, 2] supports=[0] entry_hull=True z[0.041,0.071] 指墊最低高度下限=0.046
+  short θ  90 h+1 入射 z=0.070 → ok 夾取點 z=0.095 δ=0.040
+  short θ  75 h+1 入射 z=0.070 → ok 夾取點 z=0.095 δ=0.040
+  short θ  75 h-1 入射 z=0.070 → ok 夾取點 z=0.095 δ=0.040
+  short θ  60 h+1 入射 z=0.070 → ok 夾取點 z=0.095 δ=0.040
+  short θ  60 h-1 入射 z=0.070 → ok 夾取點 z=0.095 δ=0.040
+  short θ  45 h+1 入射 z=0.070 → ok 夾取點 z=0.090 δ=0.035
+  short θ  45 h-1 入射 z=0.070 → ok 夾取點 z=0.090 δ=0.035
+  long  θ  90 h+1 入射 z=0.070 → ok 夾取點 z=0.090 δ=0.035
+  long  θ  75 h+1 入射 z=0.070 → ok 夾取點 z=0.095 δ=0.040
+  long  θ  75 h-1 入射 z=0.070 → ok 夾取點 z=0.095 δ=0.040
+  long  θ  60 h+1 入射 z=0.070 → no_valid_ik 夾取點 z=0.085 δ=0.030
+  long  θ  60 h-1 入射 z=0.070 → ok 夾取點 z=0.090 δ=0.035
+  long  θ  45 h+1 入射 z=0.070 → no_valid_ik 夾取點 z=0.085 δ=0.030
+  long  θ  45 h-1 入射 z=0.070 → all_rejected 夾取點 z=0.085 δ=0.030
+  被拒階段 {'closing_moveit': 32, 'closed_moveit': 4, 'line_ik': 2}；接觸對 {('left_inner_finger_pad', 'O0'): 35, ('right_inner_finger_pad', 'O0'): 35}；MoveIt 檢查 926
+== stkb3_scene0001 O1 004_sugar_box present=[0, 1, 2] supports=[0] entry_hull=True z[0.039,0.215] 指墊最低高度下限=0.044
+  short θ  90 h+1 入射 z=0.215 → no_valid_ik 夾取點 z=0.180 δ=0.000
+  short θ  75 h+1 入射 z=0.214 → no_valid_ik 夾取點 z=0.180 δ=0.000
+  short θ  75 h-1 入射 z=0.215 → no_valid_ik 夾取點 z=0.181 δ=0.000
+  short θ  60 h+1 入射 z=0.205 → no_valid_ik 夾取點 z=0.175 δ=0.000
+  short θ  60 h-1 入射 z=0.201 → no_valid_ik 夾取點 z=0.170 δ=0.000
+  short θ  45 h+1 入射 z=0.171 → no_valid_ik 夾取點 z=0.146 δ=0.000
+  short θ  45 h-1 入射 z=0.169 → no_valid_ik 夾取點 z=0.144 δ=0.000
+  long  θ  90 h+1 入射 z=0.215 → no_valid_ik 夾取點 z=0.180 δ=0.000
+  long  θ  75 h+1 入射 z=0.211 → ok 夾取點 z=0.177 δ=0.000
+  long  θ  75 h-1 入射 z=0.191 → no_valid_ik 夾取點 z=0.157 δ=0.000
+  long  θ  60 h+1 入射 z=0.163 → ok 夾取點 z=0.133 δ=0.000
+  long  θ  60 h-1 入射 z=0.159 → no_valid_ik 夾取點 z=0.129 δ=0.000
+  long  θ  45 h+1 入射 z=0.146 → ok 夾取點 z=0.124 δ=0.000
+  long  θ  45 h-1 入射 z=0.145 → no_valid_ik 夾取點 z=0.124 δ=0.000
+  被拒階段 {}；接觸對 {}；MoveIt 檢查 80
+== stkb3_scene0002 O1 065-e_cups present=[0, 1, 2] supports=[0] entry_hull=True z[0.039,0.110] 指墊最低高度下限=0.044
+  short θ  90 h+1 入射 z=0.110 → ok 夾取點 z=0.095 δ=0.020
+  short θ  75 h+1 入射 z=0.110 → ok 夾取點 z=0.096 δ=0.020
+  short θ  75 h-1 入射 z=0.110 → no_valid_ik 夾取點 z=0.086 δ=0.010
+  short θ  60 h+1 入射 z=0.110 → ok 夾取點 z=0.094 δ=0.015
+  short θ  60 h-1 入射 z=0.110 → no_valid_ik 夾取點 z=0.084 δ=0.005
+  short θ  45 h+1 入射 z=0.108 → ok 夾取點 z=0.089 δ=0.005
+  short θ  45 h-1 入射 z=0.107 → no_valid_ik 夾取點 z=0.083 δ=0.000
+  long  θ  90 h+1 入射 z=0.110 → ok 夾取點 z=0.095 δ=0.020
+  long  θ  75 h+1 入射 z=0.110 → all_rejected 夾取點 z=0.086 δ=0.010
+  long  θ  75 h-1 入射 z=0.110 → ok 夾取點 z=0.096 δ=0.020
+  long  θ  60 h+1 入射 z=0.110 → no_valid_ik 夾取點 z=0.084 δ=0.005
+  long  θ  60 h-1 入射 z=0.110 → ok 夾取點 z=0.094 δ=0.015
+  long  θ  45 h+1 入射 z=0.109 → no_valid_ik 夾取點 z=0.084 δ=0.000
+  long  θ  45 h-1 入射 z=0.105 → ok 夾取點 z=0.091 δ=0.010
+  被拒階段 {'closing_moveit': 34, 'line_ik': 2}；接觸對 {('left_inner_finger_pad', 'O0'): 20, ('right_inner_finger_pad', 'O0'): 20}；MoveIt 檢查 876
+== stkb3_scene0012 O1 065-h_cups present=[0, 1, 2] supports=[0] entry_hull=True z[0.039,0.114] 指墊最低高度下限=0.044
+  short θ  90 h+1 入射 z=0.114 → ok 夾取點 z=0.089 δ=0.010
+  short θ  75 h+1 入射 z=0.114 → ok 夾取點 z=0.095 δ=0.015
+  short θ  75 h-1 入射 z=0.114 → ok 夾取點 z=0.095 δ=0.015
+  short θ  60 h+1 入射 z=0.114 → ok 夾取點 z=0.094 δ=0.010
+  short θ  60 h-1 入射 z=0.114 → ok 夾取點 z=0.093 δ=0.010
+  short θ  45 h+1 入射 z=0.114 → all_rejected 夾取點 z=0.089 δ=0.000
+  short θ  45 h-1 入射 z=0.114 → no_valid_ik 夾取點 z=0.089 δ=0.000
+  long  θ  90 h+1 入射 z=0.114 → ok 夾取點 z=0.094 δ=0.015
+  long  θ  75 h+1 入射 z=0.114 → ok 夾取點 z=0.090 δ=0.010
+  long  θ  75 h-1 入射 z=0.114 → ok 夾取點 z=0.095 δ=0.015
+  long  θ  60 h+1 入射 z=0.114 → ok 夾取點 z=0.093 δ=0.010
+  long  θ  60 h-1 入射 z=0.114 → ok 夾取點 z=0.094 δ=0.010
+  long  θ  45 h+1 入射 z=0.114 → ok 夾取點 z=0.089 δ=0.000
+  long  θ  45 h-1 入射 z=0.114 → ok 夾取點 z=0.089 δ=0.000
+  被拒階段 {'closing_moveit': 19, 'closed_moveit': 15, 'line_ik': 2, 'prep_moveit': 2}；接觸對 {('left_inner_finger_pad', 'O0'): 19, ('right_inner_finger_pad', 'O0'): 17, ('camera_link', 'forearm_link'): 2, ('camera_link', 'wrist_1_link'): 2}；MoveIt 檢查 913
+== stkb3_scene0021 O1 007_tuna_fish_can present=[0, 1, 2] supports=[0] entry_hull=True z[0.206,0.240] 指墊最低高度下限=0.211
+  short θ  90 h+1 入射 z=0.239 → no_valid_ik 夾取點 z=0.248 δ=0.025
+  short θ  75 h+1 入射 z=0.239 → no_valid_ik 夾取點 z=0.253 δ=0.030
+  short θ  75 h-1 入射 z=0.239 → no_valid_ik 夾取點 z=0.253 δ=0.030
+  short θ  60 h+1 入射 z=0.239 → ok 夾取點 z=0.258 δ=0.035
+  short θ  60 h-1 入射 z=0.239 → no_valid_ik 夾取點 z=0.253 δ=0.030
+  short θ  45 h+1 入射 z=0.239 → ok 夾取點 z=0.253 δ=0.030
+  short θ  45 h-1 入射 z=0.239 → no_valid_ik 夾取點 z=0.248 δ=0.025
+  long  θ  90 h+1 入射 z=0.239 → no_valid_ik 夾取點 z=0.248 δ=0.025
+  long  θ  75 h+1 入射 z=0.239 → no_valid_ik 夾取點 z=0.253 δ=0.030
+  long  θ  75 h-1 入射 z=0.239 → all_rejected 夾取點 z=0.258 δ=0.035
+  long  θ  60 h+1 入射 z=0.239 → no_valid_ik 夾取點 z=0.253 δ=0.030
+  long  θ  60 h-1 入射 z=0.239 → ok 夾取點 z=0.258 δ=0.035
+  long  θ  45 h+1 入射 z=0.239 → no_valid_ik 夾取點 z=0.248 δ=0.025
+  long  θ  45 h-1 入射 z=0.239 → ok 夾取點 z=0.253 δ=0.030
+  被拒階段 {'closing_moveit': 10}；接觸對 {('right_inner_finger_pad', 'O0'): 5, ('left_inner_finger_pad', 'O0'): 5}；MoveIt 檢查 278
