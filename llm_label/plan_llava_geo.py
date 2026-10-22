@@ -11,16 +11,18 @@
 沿用 plan_llava_sayplan.py（HEAD 版本，不 import；工作區該檔有本對話前就存在的未提交修改，不動）：
   模型 / 4bit / greedy / MAX_NEW 800 / 最多 6 輪 / 回饋格式（assistant 原文 + user「Scene Graph Simulator (Feedback): "..."」）/
   範例 1 做法（stkb3_scene0021 被壓目標：naive [pick, done] → 真實回饋 → BFS 最短計畫；chain_of_thought 為固定模板句）。
-範例只放 1 個（使用者 2026-10-22 決定）：0022 三物體在 grasp_gen_v3 規則下皆不可夾，做不出基準的範例 2；
-  SayPlan 原文（App. K/L）亦只有 1 個範例任務。與基準（2 個範例）不同，屬另一變因。
-與基準不同（多變因）：範例數（1 vs 2）、動作集（無視角）、場景圖內容（只有 ontop_of）、可夾性來源（MoveIt oracle）、
+範例 2（使用者 2026-10-22 決定加回，場景同範例 1）：stkb3_scene0021 中依編號第一個「未被壓且 BFS 最短計畫為 [pick, done]」的目標
+  → 最短計畫 → Plan Verified（無回饋輪）。基準範例 2 用 0022；0022 三物體在 grasp_gen_v3 規則下皆不可夾，故改用 0021
+  （SayPlan App. K/L 亦為同一場景）。兩範例共用同一個 Oracle 快取。
+  前一版（只放範例 1）為 commit 23468f3，輸出 llm_label_plan_stkb3_geo（不覆蓋）。
+與基準不同（多變因）：範例 2 場景（0021 vs 0022）、動作集（無視角）、場景圖內容（只有 ontop_of）、可夾性來源（MoveIt oracle）、
   任務句改為「The task is done when O<i> is held in the gripper.」（基準句的「lifted to 0.35 m」是舊展開的預備點高度，不再成立）。
 限制：place 後物體自 MoveIt 場景移除（假設放到不擋路處）；不在 Webots 執行。
 輸入：data/eval/llm_label_sg_perview/<scene>/scene_graph.json（只用 nodes、on、centroid）；GT 網格/擺位（oracle 內）
-輸出（新 root，<scene> 已存在則 raise）：data/eval/llm_label_plan_stkb3_geo/<scene>/plans.json
+輸出（新 root，<scene> 已存在則 raise）：data/eval/llm_label_plan_stkb3_geo_ex2/<scene>/plans.json
 需求：shell 已 source ROS2、ROS_DOMAIN_ID=58（Bullet + camfix move_group 已啟動）。
 用法：ROS_DOMAIN_ID=58 llm_label/plan_llava_geo.py stkb3_scene0001
-      --show-prompt：只印各題第一輪完整 prompt（含 chat 包裝）後結束；不載模型、不寫檔（仍需 MoveIt 產生範例 1）
+      --show-prompt：只印各題第一輪完整 prompt（含 chat 包裝）後結束；不載模型、不寫檔（仍需 MoveIt 產生範例）
 """
 import argparse
 import datetime
@@ -36,9 +38,10 @@ sys.path.insert(0, str(REPO / "llm_label"))
 import plan_check_geo as PC                   # noqa: E402
 import plan_llava as PL                       # noqa: E402  (chat / parse / gt_noun / 模型設定)
 
-OUT_ROOT = REPO / "data" / "eval" / "llm_label_plan_stkb3_geo"
+OUT_ROOT = REPO / "data" / "eval" / "llm_label_plan_stkb3_geo_ex2"
 MAX_NEW = 800
 EX_UNDER = "stkb3_scene0021"
+EX_FREE = "stkb3_scene0021"                    # 範例 2 與範例 1 同場景（不同目標）
 TASK_TMPL = "Pick up O{i} ({noun}). The task is done when O{i} is held in the gripper."
 
 HEADER = """Agent Role: You are an excellent graph planning agent. Given a graph representation of a tabletop scene, you can use this graph to generate a step-by-step task plan that a robot arm with a two-finger gripper can follow to solve a given instruction.
@@ -84,7 +87,6 @@ def examples(proc):
     opt = PC.optimal_plan(sg, s0, t, orc)
     if opt is None:
         raise ValueError(f"範例 1（{EX_UNDER} O{t}）BFS 無解")
-    logs[EX_UNDER] = orc.log
     tz = ", ".join(f"O{z}" for z in tops)
     out.append("\n".join([
         f"Instruction: {TASK_TMPL.format(i=t, noun=PL.gt_noun(sg['nodes'][t]['name']))}",
@@ -96,6 +98,24 @@ def examples(proc):
                               f"then pick O{t} -> O{t} is held -> done",
                               "I will generate a task plan using the scene graph and the feedback from the simulator", opt),
         "Scene Graph Simulator: Plan Verified"]))
+    if EX_FREE != EX_UNDER:
+        raise ValueError("範例 2 預期與範例 1 同場景（共用 sg / Oracle）")
+    t2, opt2 = None, None
+    for x in range(N):
+        if any(sg["on"][z][x] for z in range(N)):
+            continue
+        p = PC.optimal_plan(sg, s0, x, orc)
+        if p is not None and len(p) == 2:
+            t2, opt2 = x, p; break
+    if t2 is None:
+        raise ValueError(f"{EX_FREE}: 無未被壓且最短計畫為 [pick, done] 的節點")
+    out.append("\n".join([
+        f"Instruction: {TASK_TMPL.format(i=t2, noun=PL.gt_noun(sg['nodes'][t2]['name']))}",
+        f"3D Scene Graph: {sg_json(sg)}",
+        "Planner: " + planner(f"the task is to pick up O{t2} -> nothing is ontop_of O{t2} -> pick O{t2} -> O{t2} is held -> done",
+                              "I will generate a task plan using the scene graph", opt2),
+        "Scene Graph Simulator: Plan Verified"]))
+    logs[EX_UNDER] = orc.log
     return out, logs
 
 
@@ -176,7 +196,7 @@ def main():
                 model=PL.MODEL, quant="bnb 4bit nf4, compute fp16", decode=f"greedy, max_new_tokens={MAX_NEW}",
                 text_only=True, max_rounds=PL.MAX_ROUNDS, ctx_limit=PL.CTX_LIMIT,
                 prompt_basis="plan_llava_sayplan.py（HEAD）結構；SayPlan arXiv 2307.06135v2 App. J/L（adapted）",
-                header=HEADER, task_template=TASK_TMPL, example_scenes=[EX_UNDER], examples=ex, example_oracle=ex_logs,
+                header=HEADER, task_template=TASK_TMPL, example_scenes=[EX_UNDER, EX_FREE], examples=ex, example_oracle=ex_logs,
                 checker="llm_label/plan_check_geo.py", oracle="llm_label/exec/grasp_oracle.py（grasp_gen_v3 --closing-allow-target --closing-raise-support 規則）",
                 scene_graph=str((PL.SG_ROOT / sc / "scene_graph.json").relative_to(REPO)), scene_graph_meta=sg.get("build_meta"),
                 limits="place 後物體自 MoveIt 場景移除；不在 Webots 執行",
