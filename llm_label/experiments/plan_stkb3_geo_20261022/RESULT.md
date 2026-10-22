@@ -80,6 +80,7 @@ O1 移走後（在場 O0、O2），oracle 判 O0 可夾。
 | G2 | 解碼 | 未寫 | greedy | 未知 |
 | G3 | 重新規劃上限 | 5 次（Table 17 註） | 生成 6 次＝初次 + 5 | 一致 |
 | G4 | 靜態 prompt 長度 | ≈3900 tokens | 未量 | — |
+| D6 | 格式句（2026-10-22 加，commit a905e5d） | 無 | HEADER 末「Write plain text, not Markdown: never put a backslash before an underscore.」 | 可選（本版新增） |
 
 - E2、D2 對結果的影響【待驗證假設】，無數據。
 - 範例 1 與測試題 scene0001 O0 同型（目標被一物壓），對「推理 vs 模仿範例」分辨力有限。
@@ -118,3 +119,20 @@ O1 移走後（在場 O0、O2），oracle 判 O0 可夾。
 - 回饋未說明 JSON 錯在哪；模型第 2–6 輪 chain_of_thought 寫「the feedback says the plan is empty」，輸出與第 1 輪幾乎相同（greedy）。
 - 未解析的計畫內容（僅描述 raw 文字，未經檢查器）：O0 第 1 輪 = [pick(O0), done]，chain_of_thought 寫「nothing is ontop_of O0」（與場景圖 O1 ontop_of O0 不符，句型同範例 2）；O1、O2 = [pick(目標), done]。
 - 先前基準變體 ex2view（plan_stkb3_sayplan_variants_20261012）也記錄過同一 `\_` 現象，當時為【待驗證假設】：範例 CoT 的寫法使模型以 markdown 寫底線。本次範例 2 的 CoT 與範例 1 同樣含「ontop_of」，為何此版觸發仍【待驗證】。
+
+## 結果：兩範例版 + 格式句（D6），stkb3_scene0001（2026-10-22 13:05，commit a905e5d）
+指令：`ROS_DOMAIN_ID=58 llm_label/plan_llava_geo.py stkb3_scene0001`。輸出：`data/eval/llm_label_plan_stkb3_geo_ex2_plain/stkb3_scene0001/plans.json`。
+與上節兩範例版只差 HEADER 末一句（D6）；解析仍用 `plan_llava.parse`（不容忍 `\_`）。分母 3 題，排除項：無；無解判定 0 題。
+範例產生：oracle 4、MoveIt 碰撞檢查 279。第一輪 prompt 920–922 tokens。
+
+| 目標 | GT 名 | 最短 | 第一輪可行 | 6 次內可行 | 生成次數 | 最終計畫 | 長度差 | raw 含 `\_` 輪數 | 解析失敗輪數 | oracle（LLM）/ MoveIt | oracle（無解+BFS）/ MoveIt |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| O0 | 008_pudding_box（被 O1 壓） | 3 | 否（clear 違規） | 是 | 2 | pick(O1) → place(O1) → pick(O0) → done | 0 | 0/2 | 0/2 | 2 / 84 | 6 / 470 |
+| O1 | 004_sugar_box | 1 | 是 | 是 | 1 | pick(O1) → done | 0 | 0/1 | 0/1 | 1 / 28 | 3 / 207 |
+| O2 | 065-a_cups | 1 | 是 | 是 | 1 | pick(O2) → done | 0 | 0/1 | 0/1 | 1 / 151 | 3 / 330 |
+
+- 加 D6 後 `\_` 0/4 輪（上節 18/18）、解析失敗 0/4。第一輪可行 2/3、6 次內可行 3/3、長度等於最短 3/3。
+- O0 第 1 輪 chain_of_thought 寫「nothing is ontop_of O0」（與場景圖不符，句型同範例 2），計畫 [pick(O0), done]；回饋後第 2 輪 = 範例 1 修正後句型。
+- 與單範例版（llm_label_plan_stkb3_geo）比：O2 由多 2 步變為最短。但兩版差兩處（範例 2、D6），不可單獨歸因範例 2。
+- O2 的 LLM 檢查 MoveIt 次數 151 與 BFS 側不同，因兩者是不同 Oracle 物件（每個各自快取；同查詢重算）。
+- scene0001 前兩題與兩範例同型，只有 3 題，數字不具統計意義。
