@@ -21,6 +21,10 @@
   ROS_DOMAIN_ID=58 llm_label/exec/grasp_gen_v3.py stkb3_scene0001 --tag v3_faithful_c1 --closing-allow-target
 變體（2026-10-22 使用者定案）：--closing-raise-support → 合爪過程夾爪碰「支撐物」（on[目標][Z]=1）也比照碰桌面上抬 5 mm 重試
   （上限同：開爪指墊最低點 ≤ 物體頂面 − MIN_OVERLAP）。例：0021 鮪魚罐疊在木塊上，指墊合爪時碰木塊。
+變體（2026-10-22 使用者定案）：--entry-hull → 夾取點的入射點改對「目標網格的凸包」打射線（stage1d_shortside.entry_point 不改）。
+  原因（已量測）：杯口朝上的空心杯，射線從杯口穿入、第一個交點是杯子內底（0022 065-j：入射 z 0.048、杯口 0.116），
+  夾取點落到杯底附近，杯身高出指墊頂約 4 cm，全開時該高度兩內指節間隙只剩 0.075 m < 杯徑 → 下探撞內指節。
+  凸包＝物體整體外形，且與 Bullet 碰撞檢查對 world 物體用的形狀一致。
 """
 import argparse
 import datetime
@@ -38,6 +42,7 @@ S1, B, C, D, G = GG.S1, GG.B, GG.C, GG.D, GG.G
 CLOSE_STEP = 0.05
 CLOSING_ALLOW_TARGET = False      # --closing-allow-target 設為 True
 CLOSING_RAISE_SUPPORT = False     # --closing-raise-support 設為 True
+ENTRY_HULL = False                # --entry-hull 設為 True
 
 
 def load_scene(scene):
@@ -110,7 +115,7 @@ def try_ik(S, x, oid, mesh_x, meshes, supports, g, u, k, q, objs_all):
 
 def eval_cand(S, x, oid, cand, c, mesh_x, meshes, supports, objs_all):
     u, a = cand["u"], cand["a"]
-    e = D.entry_point(mesh_x, c, u)
+    e = D.entry_point(mesh_x.convex_hull if ENTRY_HULL else mesh_x, c, u)
     depth = float(min(GG.PAD_HALF, np.linalg.norm(c - e)))
     g0 = e + depth * u
     top = float(mesh_x.vertices[:, 2].max())
@@ -152,12 +157,15 @@ def main():
     ap.add_argument("--tag", required=True)
     ap.add_argument("--closing-allow-target", action="store_true",
                     help="合爪中途也允許夾爪↔目標接觸（使用者 2026-10-22 定案；預設 False = 第一次執行的規則）")
-    a = ap.parse_args()
     ap.add_argument("--closing-raise-support", action="store_true",
                     help="合爪過程夾爪碰支撐物也比照碰桌面上抬夾取點（使用者 2026-10-22 定案；預設 False）")
-    global CLOSING_ALLOW_TARGET, CLOSING_RAISE_SUPPORT
+    ap.add_argument("--entry-hull", action="store_true",
+                    help="入射點改對目標網格凸包打射線（使用者 2026-10-22 定案；預設 False）")
+    a = ap.parse_args()                        # 2026-10-22 修正：原本在 --closing-raise-support 定義前就 parse（CLI 傳該旗標會報錯）
+    global CLOSING_ALLOW_TARGET, CLOSING_RAISE_SUPPORT, ENTRY_HULL
     CLOSING_ALLOW_TARGET = a.closing_allow_target
     CLOSING_RAISE_SUPPORT = a.closing_raise_support
+    ENTRY_HULL = a.entry_hull
     out = GG.OUT_ROOT / a.scene / f"grasp_cands_{a.tag}.json"
     if out.exists():
         raise FileExistsError(f"{out} 已存在，不覆蓋")
@@ -212,7 +220,7 @@ def main():
         candidate_rules="同 grasp_gen.py", max_w=GG.MAX_W, thetas=GG.THETAS, pad_half=GG.PAD_HALF, pad_box=GG.PAD_BOX,
         open_half=GG.OPEN_HALF, table_clear=GG.TABLE_CLEAR, min_overlap=GG.MIN_OVERLAP, d_step=GG.D_STEP,
         approach_d=B.APPROACH_D, close_step=CLOSE_STEP, closing_allow_target=CLOSING_ALLOW_TARGET,
-        closing_raise_support=CLOSING_RAISE_SUPPORT, slice_n=F.SLICE_N, bisect_tol=F.BISECT_TOL,
+        closing_raise_support=CLOSING_RAISE_SUPPORT, entry_hull=ENTRY_HULL, slice_n=F.SLICE_N, bisect_tol=F.BISECT_TOL,
         objects="GT 網格（annotations actual 擺位）；Bullet 對 world 網格轉凸包、附著網格原樣",
         acm="基準(move_group 啟動時,去 O*) + table_link↔各物體；合爪角另允許夾爪連桿↔目標；抬起另允許目標↔table、目標↔支撐物",
         lift="目標附著 tool0、finger=合爪角、touch_links=夾爪全部連桿",

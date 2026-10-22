@@ -3,7 +3,8 @@
 
 使用者 2026-10-22 確認（規格二修訂版：按需驗證）：規劃檢查器遇到 pick(X) 才呼叫本程式。
   候選規則 = grasp_gen_v3（--closing-allow-target：合爪全程允許夾爪↔目標；桌面、其他物體不允許；
-    --closing-raise-support：合爪碰支撐物也上抬夾取點，2026-10-22 加）。
+    --closing-raise-support：合爪碰支撐物也上抬夾取點，2026-10-22 加；
+    --entry-hull：入射點對目標凸包打射線，2026-10-22 加）。
   MoveIt 場景 = 只放「在場物體」的 GT 網格（已被 place 的物體不在場，規格限制：假設放到不擋路的位置）。
   抬起 ACM 的支撐物 = 在場物體中 scene_graph on[X][Z]=1 者。
   依候選排序取第一個全通過者（同 grasp_gen_v3）；沒有則 blockers = 被拒紀錄接觸中出現的「X 以外的場景物體」。
@@ -31,6 +32,7 @@ MAX_IDS = 50                                   # 每次先移除 O0..O49（不�
 def main():
     GG3.CLOSING_ALLOW_TARGET = True
     GG3.CLOSING_RAISE_SUPPORT = True               # 2026-10-22 使用者定案：碰支撐物也上抬
+    GG3.ENTRY_HULL = True                          # 2026-10-22 使用者定案：入射點用目標凸包（修空心杯算到杯底）
     S = F.Server()
     cache = {}
     print("READY", flush=True)
