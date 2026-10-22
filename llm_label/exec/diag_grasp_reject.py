@@ -1,7 +1,7 @@
 #!/home/cho/.pyenv/versions/webots_visual_hull/bin/python3
 """diag_grasp_reject.py — 唯讀診斷：用 grasp_oracle 同一套規則（grasp_gen_v3 + 三個旗標）逐候選評估，印出結果與被拒原因
 
-使用者 2026-10-22 確認（--entry-hull 驗證步驟）。不寫任何檔案。
+使用者 2026-10-22 確認（--entry-hull、--clear-support 驗證步驟；兩者預設皆開，同 oracle）。不寫任何檔案。
 每個 <scene>:<target>[:<present，逗號分隔；省略＝只剩目標>]：
   每個候選：axis / theta / h_sign、入射點 z、結果（ok 或 reason）、ok 時的夾取點 z 與 δ；
   彙總：被拒紀錄的 stage 次數、接觸對（每筆紀錄取前 3 對）次數。
@@ -30,7 +30,7 @@ def main():
     ap.add_argument("items", nargs="+")
     ap.add_argument("--no-entry-hull", action="store_true")
     a = ap.parse_args()
-    GG3.CLOSING_ALLOW_TARGET = True; GG3.CLOSING_RAISE_SUPPORT = True; GG3.ENTRY_HULL = not a.no_entry_hull
+    GG3.CLOSING_ALLOW_TARGET = True; GG3.CLOSING_RAISE_SUPPORT = True; GG3.ENTRY_HULL = not a.no_entry_hull; GG3.CLEAR_SUPPORT = True
     S = F.Server()
     try:
         for it in a.items:
@@ -43,7 +43,8 @@ def main():
             c = np.array(sg["nodes"][x]["centroid_m"])
             supports = [z for z in present if sg["on"][x][z]]
             print(f"== {sc} {oid} {names[x]} present={present} supports={supports} entry_hull={GG3.ENTRY_HULL} "
-                  f"z[{m.vertices[:, 2].min():.3f},{m.vertices[:, 2].max():.3f}]", flush=True)
+                  f"z[{m.vertices[:, 2].min():.3f},{m.vertices[:, 2].max():.3f}] "
+                  f"指墊最低高度下限={max([0.0] + [float(meshes[z].vertices[:, 2].max()) for z in supports]) + GG.TABLE_CLEAR:.3f}", flush=True)
             cands, _ = GG.candidates(m, c)
             stage, pairs, n0 = collections.Counter(), collections.Counter(), S.n_checks
             for cd in cands:
