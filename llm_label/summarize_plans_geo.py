@@ -11,6 +11,7 @@
   另計：raw 含 `\\_` 的輪數；oracle 呼叫 / MoveIt 檢查（LLM 側 oracle_llm、參考側 oracle_ref 分開合計）。
   --per-task（2026-10-22 使用者要求「統計每個任務規劃次數和耗時」）：逐題列 生成次數、oracle 呼叫 / MoveIt 檢查（參考側、LLM 側）、
     耗時（t_unsolvable、t_bfs、Σt_gen、Σt_check、t_total；舊版無計時欄位印 —），並依層列平均 / 最大。
+  g3（無規劃前無解判定、無 BFS）：無 unsolvable / optimal_len / oracle_ref / t_unsolvable / t_bfs 欄位 → 對應欄位為 0 或 —，長度差不計。
 用法：llm_label/summarize_plans_geo.py --root llm_label_plan_stkb3_geo_ex2_plain [--baseline llm_label_plan_stkb3_sayplan] [--per-task]
 """
 import argparse
@@ -54,12 +55,12 @@ def table(files, geo):
             ly = layer_of(d["scene"], t["target"])
             for k in (ly, "ALL"):
                 s = S[k]; s["n"] += 1
-                if geo and t["unsolvable"]:
+                if geo and t.get("unsolvable"):
                     s["uns"] += 1; continue
                 s["first"] += t["first_feasible"]; s["final"] += t["feasible"]; s["rounds"].append(t["n_rounds"])
-                if t["feasible"]:
+                if t["feasible"] and t.get("optimal_len") is not None:
                     s["gap"].append(t["rounds"][-1]["check"]["n_high"] - t["optimal_len"])
-            if geo and t["unsolvable"]:
+            if geo and t.get("unsolvable"):
                 extra["oracle_ref"] += len(t["oracle_ref"]); extra["checks_ref"] += t["n_checks_ref"]; continue
             for i, r in enumerate(t["rounds"]):
                 extra["rounds"] += 1; extra["bs_underscore"] += "\\_" in r["raw"]
@@ -69,7 +70,7 @@ def table(files, geo):
                         first_cat[(ly, c)] += 1
             if geo:
                 extra["oracle_llm"] += len(t["oracle_llm"]); extra["checks_llm"] += t["n_checks_llm"]
-                extra["oracle_ref"] += len(t["oracle_ref"]); extra["checks_ref"] += t["n_checks_ref"]
+                extra["oracle_ref"] += len(t.get("oracle_ref", [])); extra["checks_ref"] += t.get("n_checks_ref", 0)
     return S, fail, first_cat, extra
 
 
@@ -97,8 +98,8 @@ def per_task(files):
             rs = t.get("rounds", [])
             g = lambda k: t.get(k)
             rows.append(dict(scene=d["scene"][-4:], tgt=f"O{t['target']}", name=t["gt_name"], layer=layer_of(d["scene"], t["target"]),
-                             uns=t["unsolvable"], opt=t.get("optimal_len"), first=t.get("first_feasible"), final=t.get("feasible"),
-                             n_gen=len(rs), o_ref=len(t["oracle_ref"]), c_ref=t["n_checks_ref"],
+                             uns=t.get("unsolvable", False), opt=t.get("optimal_len"), first=t.get("first_feasible"), final=t.get("feasible"),
+                             n_gen=len(rs), o_ref=len(t.get("oracle_ref", [])), c_ref=t.get("n_checks_ref", 0),
                              o_llm=len(t.get("oracle_llm", [])), c_llm=t.get("n_checks_llm", 0),
                              t_uns=g("t_unsolvable"), t_bfs=g("t_bfs"),
                              t_gen=sum(r["t_gen"] for r in rs) if rs and "t_gen" in rs[0] else (0.0 if g("t_total") is not None else None),
@@ -145,7 +146,7 @@ def main():
         bf = [f for f in bf if f.parent.name in scenes]
         if {f.parent.name for f in bf} != scenes:
             raise ValueError(f"基準缺場景：{sorted(scenes - {f.parent.name for f in bf})}")
-        geo_b = "unsolvable" in json.loads(bf[0].read_text())["tasks"][0]          # 對照也是 geo 版 → 同樣扣無解
+        geo_b = "oracle_llm" in json.loads(bf[0].read_text())["tasks"][0]          # 對照也是 geo 版 → 同樣扣無解
         show(f"{a.baseline}（同場景" + ("" if geo_b else "；partial 併入 free") + "）", bf, geo_b)
 
 
