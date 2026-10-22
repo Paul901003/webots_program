@@ -101,3 +101,20 @@ O1 移走後（在場 O0、O2），oracle 判 O0 可夾。
 - **模型輸出越過自己的 JSON 繼續編寫對話**：O0 第 1 輪、O1 第 1 輪的原文在計畫 JSON 之後自行寫出「Scene Graph Simulator (Feedback): "…"」與第二段 Planner（2 個 `Planner:`）；其餘輪次以自寫的「Scene Graph Simulator: Plan Verified」結尾。解析只取第一個 JSON 物件（`plan_llava.parse`），故不影響判定。基準 scene0001 四輪亦各含 1 個 `Planner:` 與 1 個「Scene Graph Simulator」字樣，但無自編 Feedback 段。
 - 與基準 `llm_label_plan_stkb3_sayplan/stkb3_scene0001`（O0 2 次、O1/O2 1 次、長度皆最短）比：本版 O2 多 2 步。差異變因多（範例數、動作集、場景圖內容、任務句、可夾性來源），不可歸因【待驗證假設：缺少「未被壓直接 pick」範例使模型套用範例 1 的流程】。
 - 只有 1 場 3 題，數字不具統計意義。
+
+## 結果：兩範例版（範例 2 = 0021 O1 直接 pick），stkb3_scene0001（2026-10-22 12:16，commit 1ae2736）
+指令：`ROS_DOMAIN_ID=58 llm_label/plan_llava_geo.py stkb3_scene0001`。輸出：`data/eval/llm_label_plan_stkb3_geo_ex2/stkb3_scene0001/plans.json`。
+與上節單範例版只差範例 2（同程式其餘部分、同 transformers 5.17.0、greedy）。分母 3 題，排除項：無；無解判定 0 題。
+範例產生：oracle 4、MoveIt 碰撞檢查 279（範例 2 的 oracle 查詢命中範例 1 BFS 的快取）。第一輪 prompt 904–906 tokens。
+
+| 目標 | GT 名 | 最短 | 第一輪可行 | 6 次內可行 | 生成次數 | 每輪結果 | oracle（LLM）/ MoveIt | oracle（無解+BFS）/ MoveIt |
+|---|---|---|---|---|---|---|---|---|
+| O0 | 008_pudding_box（被 O1 壓） | 3 | 否 | 否 | 6 | 6/6 解析失敗 | 0 / 0 | 6 / 470 |
+| O1 | 004_sugar_box | 1 | 否 | 否 | 6 | 6/6 解析失敗 | 0 / 0 | 3 / 207 |
+| O2 | 065-a_cups | 1 | 否 | 否 | 6 | 6/6 解析失敗 | 0 / 0 | 3 / 330 |
+
+- **18/18 輪解析失敗，原因（已核對 raw）**：模型把 key 寫成 `"chain\_of\_thought"`（底線前加反斜線，markdown 跳脫）；`\_` 不是合法 JSON 跳脫 → `json.JSONDecoder.raw_decode` 失敗 → `plan_llava.parse` 回 None → 回饋「output has no non-empty JSON list under key "plan"」。
+  單範例版 4 輪、基準 scene0001 4 輪的 raw 都沒有 `\_`（0/4、0/4）；三次執行 transformers 版本相同（5.17.0）。
+- 回饋未說明 JSON 錯在哪；模型第 2–6 輪 chain_of_thought 寫「the feedback says the plan is empty」，輸出與第 1 輪幾乎相同（greedy）。
+- 未解析的計畫內容（僅描述 raw 文字，未經檢查器）：O0 第 1 輪 = [pick(O0), done]，chain_of_thought 寫「nothing is ontop_of O0」（與場景圖 O1 ontop_of O0 不符，句型同範例 2）；O1、O2 = [pick(目標), done]。
+- 先前基準變體 ex2view（plan_stkb3_sayplan_variants_20261012）也記錄過同一 `\_` 現象，當時為【待驗證假設】：範例 CoT 的寫法使模型以 markdown 寫底線。本次範例 2 的 CoT 與範例 1 同樣含「ontop_of」，為何此版觸發仍【待驗證】。
