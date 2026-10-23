@@ -81,6 +81,7 @@ O1 移走後（在場 O0、O2），oracle 判 O0 可夾。
 | G3 | 重新規劃上限 | 5 次（Table 17 註） | 生成 6 次＝初次 + 5 | 一致 |
 | G4 | 靜態 prompt 長度 | ≈3900 tokens | 未量 | — |
 | D6 | 格式句（2026-10-22 加，commit a905e5d） | 無 | HEADER 末「Write plain text, not Markdown: never put a backslash before an underscore.」 | 可選（本版新增） |
+| D7 | 「只能」規定（2026-10-23 加，commit e12d7b6；g4） | 無（Wake et al. 2023 arXiv 2304.03893 Fig. 5 有同型句） | HEADER 末「Only the actions pick, place and done will be used. / Only object IDs listed in the 3D Scene Graph will be used as targets. / Output only the JSON object, with nothing before or after it.」 | 可選（依 Wake et al.） |
 
 - E2、D2 對結果的影響【待驗證假設】，無數據。
 - 範例 1 與測試題 scene0001 O0 同型（目標被一物壓），對「推理 vs 模仿範例」分辨力有限。
@@ -686,3 +687,298 @@ stkb6 0001–0005、0175–0179、0363–0367（3 對）。全部只疊一層、
 | 0367 | O3 | 065-c_cups | free | 成功 | 否 | 2 | JSON、OK | 可夾 | 1 | 144 | 6.6 | 5.5 | 12.1 |
 | 0367 | O4 | 008_pudding_box | under | 成功 | 否 | 2 | JSON、OK | 可夾 | 2 | 166 | 7.2 | 7.2 | 14.5 |
 | 0367 | O5 | 010_potted_meat_can | free | 失敗 | 否 | 6 | done_position、done_position、done_position、done_position、done_position、done_position | 未送 | 0 | 0 | 14.1 | 0.0 | 14.1 |
+
+## g4：prompt 加三句「只能」規定（2026-10-23，commit e12d7b6；差異表 D7）
+依據：SayPlan 只在 prompt 規定輸出欄位與「json.loads 可解析」；其引用的 Wake et al. 2023（arXiv 2304.03893）Fig. 5 另明寫
+「Only the behaviors defined in the "ROBOT ACTION LIST" will be used.」「Only objects defined in the input dictionary will be used for the object name.」。
+其他論文做法（已讀原文）：Huang et al. 2022（arXiv 2201.07207）事後以 RoBERTa 句向量把輸出對應到最相近的合法動作；SayCan（arXiv 2204.01691）不自由生成、對預列技能打分。皆未用受限解碼。
+改動：HEADER 末加 D7 三句；其餘同 g3（流程、範例、檢查器、解析、夾取規則）→ g3 vs g4 為單一變因。
+執行：stkb6_scene0366 先跑（g3 該場 O3/O5 重抄題目失敗）→ 其餘 54 場。輸出 `data/eval/llm_label_plan_stkb{3,4,5,6}_geo_g4/`。
+分母 240 題（stkb3 60、stkb4 40、stkb5 50、stkb6 90），**排除項：無**。
+
+| 組 | 版本 | 題數 | 第一輪可行 | 第一輪可行 % | 規劃成功 | 成功 % | 平均生成次數 | 不可行輪次原因 |
+|---|---|---|---|---|---|---|---|---|
+| stkb3 | g3 | 60 | 34 | 56.7 | 48 | 80.0 | 2.27 | no_grasp 56、clear 30、not_hold_target 2 |
+| stkb3 | g4 | 60 | 36 | 60.0 | 48 | 80.0 | 2.22 | no_grasp 54、clear 30、not_hold_target 1 |
+| stkb4 | g3 | 40 | 15 | 37.5 | 28 | 70.0 | 2.85 | no_grasp 30、clear 26、done_position 12、format 6、in_the_way 6、gripper_empty 4、not_hold_target 2 |
+| stkb4 | g4 | 40 | 18 | 45.0 | 28 | 70.0 | 2.88 | no_grasp 39、clear 25、done_position 8、in_the_way 6、not_hold_target 5、gripper_empty 4 |
+| stkb5 | g3 | 50 | 20 | 40.0 | 35 | 70.0 | 2.82 | JSON 40、no_grasp 34、clear 25、not_hold_target 4、in_the_way 3 |
+| stkb5 | g4 | 50 | 30 | 60.0 | 40 | 80.0 | 2.22 | no_grasp 36、clear 28、not_hold_target 4、in_the_way 3 |
+| stkb6 | g3 | 90 | 13 | 14.4 | 67 | 74.4 | 2.97 | JSON 71、no_grasp 58、clear 40、done_position 20、not_hold_target 8、format 3 |
+| stkb6 | g4 | 90 | 50 | 55.6 | 70 | 77.8 | 2.40 | no_grasp 65、clear 55、done_position 22、not_hold_target 4 |
+
+分層（g4）：
+| 組 | 層 | 題數 | 第一輪可行 | 規劃成功 | 平均生成次數 |
+|---|---|---|---|---|---|
+| stkb3 | under | 20 | 3 | 14 | 3.05 |
+| stkb3 | free | 40 | 33 | 34 | 1.80 |
+| stkb4 | under | 15 | 5 | 12 | 2.47 |
+| stkb4 | free | 25 | 13 | 16 | 3.12 |
+| stkb5 | under | 15 | 1 | 10 | 3.27 |
+| stkb5 | free | 35 | 29 | 30 | 1.77 |
+| stkb6 | under | 30 | 3 | 21 | 3.10 |
+| stkb6 | free | 60 | 47 | 49 | 2.05 |
+
+- **輸出只有 JSON**：g4 全部 575 輪，計畫 JSON 前後皆無其他文字（g3 常見的「Planner:」前綴、自寫「Plan Verified」、重抄題目全部消失）；JSON 失敗與 format（如 move）0 輪。done_position 仍有（stkb4 8、stkb6 22）。
+- 逐題 g3 → g4：成功↔成功 175、失敗↔失敗 51、**失敗→成功 11**、**成功→失敗 3**：
+  - 失敗→成功：stkb4 0204 O3；stkb5 0189/0190/0191/0192/0193 O3；stkb6 0176 O3、0179 O3、0363 O3、0366 O3、0366 O5（g3 多為重抄題目或方向讀反）。
+  - 成功→失敗：stkb4 0202 O3（6 輪 done_position）；stkb6 0363 O5、0366 O1（6 輪在 clear 與 no_grasp 間交替，計畫拿錯目標）。原因【待驗證】。
+- 耗時（t_total，秒）：stkb3 平均 12.4／最大 44.6（合計 744）；stkb4 15.4／39.3（616）；stkb5 30.9／113.2（1546）；stkb6 16.3／81.8（1470）。
+
+### g4 逐題（全部 240 題，含 g3 對照）
+
+#### stkb3（60 題）
+| 場景 | 目標 | GT 名 | 層 | g3 結果 | g4 結果 | g3 生成次數 | g4 生成次數 | g4 各輪結果 | g4 oracle 呼叫 | g4 MoveIt 檢查 | g4 Σt_gen s | g4 Σt_check s | g4 t_total s |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0001 | O0 | 008_pudding_box | under | 成功 | 成功 | 2 | 2 | clear、OK | 2 | 84 | 4.0 | 11.4 | 15.5 |
+| 0001 | O1 | 004_sugar_box | free | 成功 | 成功 | 1 | 1 | OK | 1 | 28 | 1.6 | 7.8 | 9.4 |
+| 0001 | O2 | 065-a_cups | free | 成功 | 成功 | 1 | 1 | OK | 1 | 151 | 1.6 | 4.3 | 6.0 |
+| 0002 | O0 | 008_pudding_box | under | 成功 | 成功 | 2 | 2 | clear、OK | 2 | 199 | 4.1 | 7.2 | 11.3 |
+| 0002 | O1 | 065-e_cups | free | 成功 | 成功 | 1 | 1 | OK | 1 | 143 | 1.7 | 4.0 | 5.7 |
+| 0002 | O2 | 077_rubiks_cube | free | 成功 | 成功 | 1 | 1 | OK | 1 | 110 | 1.6 | 2.8 | 4.5 |
+| 0003 | O0 | 002_master_chef_can | under | 成功 | 成功 | 2 | 2 | clear、OK | 2 | 472 | 4.1 | 19.3 | 23.3 |
+| 0003 | O1 | 038_padlock | free | 成功 | 成功 | 1 | 1 | OK | 1 | 447 | 1.7 | 16.2 | 17.9 |
+| 0003 | O2 | 019_pitcher_base | free | 失敗 | 失敗 | 6 | 6 | no_grasp、no_grasp、no_grasp、no_grasp、no_grasp、no_grasp | 3 | 447 | 14.3 | 17.0 | 31.3 |
+| 0004 | O0 | 002_master_chef_can | under | 成功 | 成功 | 2 | 2 | clear、OK | 2 | 134 | 4.0 | 11.3 | 15.2 |
+| 0004 | O1 | 065-c_cups | free | 成功 | 成功 | 1 | 1 | OK | 1 | 107 | 1.8 | 7.6 | 9.4 |
+| 0004 | O2 | 042_adjustable_wrench | free | 失敗 | 失敗 | 6 | 6 | no_grasp、no_grasp、no_grasp、no_grasp、no_grasp、no_grasp | 1 | 0 | 11.1 | 0.5 | 11.6 |
+| 0005 | O0 | 007_tuna_fish_can | under | 成功 | 成功 | 1 | 1 | OK | 2 | 246 | 2.5 | 7.6 | 10.1 |
+| 0005 | O1 | 065-a_cups | free | 成功 | 成功 | 1 | 1 | OK | 1 | 155 | 1.7 | 3.9 | 5.6 |
+| 0005 | O2 | 038_padlock | free | 成功 | 成功 | 1 | 1 | OK | 1 | 1116 | 1.8 | 25.4 | 27.2 |
+| 0006 | O0 | 071_nine_hole_peg_test | under | 失敗 | 失敗 | 6 | 6 | no_grasp、clear、no_grasp、clear、no_grasp、clear | 2 | 96 | 15.8 | 5.1 | 20.9 |
+| 0006 | O1 | 009_gelatin_box | free | 成功 | 成功 | 1 | 1 | OK | 1 | 96 | 1.7 | 4.3 | 6.0 |
+| 0006 | O2 | 030_fork | free | 失敗 | 失敗 | 6 | 6 | no_grasp、no_grasp、no_grasp、no_grasp、no_grasp、no_grasp | 3 | 96 | 14.6 | 4.8 | 19.4 |
+| 0007 | O0 | 071_nine_hole_peg_test | under | 失敗 | 失敗 | 6 | 6 | clear、no_grasp、clear、no_grasp、clear、no_grasp | 2 | 102 | 13.6 | 7.0 | 20.5 |
+| 0007 | O1 | 065-g_cups | free | 成功 | 成功 | 1 | 1 | OK | 1 | 102 | 1.7 | 6.1 | 7.8 |
+| 0007 | O2 | 006_mustard_bottle | free | 成功 | 成功 | 1 | 1 | OK | 1 | 30 | 1.6 | 2.9 | 4.5 |
+| 0008 | O0 | 036_wood_block | under | 成功 | 成功 | 1 | 1 | OK | 2 | 177 | 2.5 | 42.1 | 44.6 |
+| 0008 | O1 | 065-a_cups | free | 成功 | 成功 | 1 | 1 | OK | 1 | 151 | 1.7 | 33.9 | 35.6 |
+| 0008 | O2 | 015_peach | free | 成功 | 成功 | 1 | 1 | OK | 1 | 141 | 1.6 | 34.1 | 35.7 |
+| 0009 | O0 | 008_pudding_box | under | 成功 | 成功 | 2 | 2 | clear、OK | 2 | 164 | 4.0 | 8.8 | 12.8 |
+| 0009 | O1 | 061_foam_brick | free | 成功 | 成功 | 1 | 1 | OK | 1 | 108 | 1.6 | 5.2 | 6.8 |
+| 0009 | O2 | 053_mini_soccer_ball | free | 失敗 | 失敗 | 6 | 6 | no_grasp、no_grasp、no_grasp、no_grasp、no_grasp、no_grasp | 3 | 108 | 13.7 | 6.3 | 20.0 |
+| 0010 | O0 | 071_nine_hole_peg_test | under | 失敗 | 失敗 | 6 | 6 | no_grasp、clear、no_grasp、clear、no_grasp、clear | 2 | 58 | 15.0 | 4.6 | 19.6 |
+| 0010 | O1 | 025_mug | free | 成功 | 成功 | 1 | 1 | OK | 1 | 58 | 1.7 | 3.5 | 5.2 |
+| 0010 | O2 | 011_banana | free | 成功 | 成功 | 1 | 1 | OK | 1 | 145 | 1.6 | 8.5 | 10.1 |
+| 0011 | O0 | 026_sponge | under | 成功 | 成功 | 2 | 2 | clear、OK | 2 | 175 | 4.1 | 6.9 | 11.0 |
+| 0011 | O1 | 004_sugar_box | free | 成功 | 成功 | 1 | 1 | OK | 1 | 31 | 1.6 | 1.9 | 3.5 |
+| 0011 | O2 | 065-c_cups | free | 成功 | 成功 | 1 | 1 | OK | 1 | 108 | 1.6 | 5.5 | 7.1 |
+| 0012 | O0 | 008_pudding_box | under | 成功 | 成功 | 2 | 2 | clear、OK | 2 | 117 | 4.0 | 5.9 | 9.9 |
+| 0012 | O1 | 065-h_cups | free | 成功 | 成功 | 1 | 1 | OK | 1 | 61 | 1.7 | 2.7 | 4.4 |
+| 0012 | O2 | 065-f_cups | free | 成功 | 成功 | 1 | 1 | OK | 1 | 136 | 1.6 | 3.7 | 5.3 |
+| 0013 | O0 | 008_pudding_box | under | 成功 | 成功 | 2 | 2 | clear、OK | 2 | 155 | 4.0 | 8.8 | 12.8 |
+| 0013 | O1 | 007_tuna_fish_can | free | 成功 | 成功 | 3 | 1 | OK | 1 | 63 | 1.6 | 4.0 | 5.6 |
+| 0013 | O2 | 021_bleach_cleanser | free | 成功 | 成功 | 1 | 1 | OK | 1 | 30 | 1.6 | 2.0 | 3.6 |
+| 0014 | O0 | 071_nine_hole_peg_test | under | 失敗 | 失敗 | 6 | 6 | clear、no_grasp、clear、no_grasp、clear、no_grasp | 2 | 88 | 13.4 | 5.3 | 18.7 |
+| 0014 | O1 | 065-j_cups | free | 成功 | 成功 | 1 | 1 | OK | 1 | 88 | 1.7 | 4.1 | 5.7 |
+| 0014 | O2 | 052_extra_large_clamp | free | 失敗 | 失敗 | 6 | 6 | no_grasp、no_grasp、no_grasp、no_grasp、no_grasp、no_grasp | 1 | 0 | 11.1 | 0.5 | 11.5 |
+| 0015 | O0 | 008_pudding_box | under | 成功 | 成功 | 2 | 2 | clear、OK | 2 | 81 | 4.0 | 5.1 | 9.1 |
+| 0015 | O1 | 002_master_chef_can | free | 成功 | 成功 | 1 | 1 | OK | 1 | 25 | 1.6 | 2.2 | 3.8 |
+| 0015 | O2 | 003_cracker_box | free | 失敗 | 失敗 | 6 | 6 | no_grasp、no_grasp、no_grasp、no_grasp、no_grasp、no_grasp | 3 | 25 | 14.1 | 14.5 | 28.6 |
+| 0016 | O0 | 009_gelatin_box | under | 成功 | 成功 | 2 | 2 | clear、OK | 2 | 237 | 4.0 | 8.5 | 12.4 |
+| 0016 | O1 | 065-e_cups | free | 成功 | 成功 | 1 | 1 | OK | 1 | 137 | 1.7 | 4.4 | 6.0 |
+| 0016 | O2 | 065-h_cups | free | 成功 | 成功 | 1 | 1 | OK | 1 | 95 | 1.6 | 3.0 | 4.6 |
+| 0017 | O0 | 071_nine_hole_peg_test | under | 失敗 | 失敗 | 6 | 6 | clear、no_grasp、clear、no_grasp、clear、no_grasp | 2 | 97 | 13.3 | 4.9 | 18.1 |
+| 0017 | O1 | 065-h_cups | free | 成功 | 成功 | 1 | 1 | OK | 1 | 97 | 1.7 | 3.8 | 5.5 |
+| 0017 | O2 | 025_mug | free | 成功 | 成功 | 1 | 1 | OK | 1 | 56 | 1.6 | 3.0 | 4.6 |
+| 0018 | O0 | 005_tomato_soup_can | under | 成功 | 成功 | 2 | 2 | clear、OK | 2 | 180 | 4.0 | 7.3 | 11.4 |
+| 0018 | O1 | 065-a_cups | free | 成功 | 成功 | 1 | 1 | OK | 1 | 151 | 1.7 | 4.4 | 6.0 |
+| 0018 | O2 | 036_wood_block | free | 成功 | 成功 | 1 | 1 | OK | 1 | 26 | 1.6 | 1.9 | 3.5 |
+| 0019 | O0 | 071_nine_hole_peg_test | under | 失敗 | 失敗 | 6 | 6 | clear、no_grasp、clear、no_grasp、clear、no_grasp | 2 | 58 | 13.3 | 4.1 | 17.4 |
+| 0019 | O1 | 025_mug | free | 成功 | 成功 | 1 | 1 | OK | 1 | 58 | 1.7 | 2.8 | 4.5 |
+| 0019 | O2 | 008_pudding_box | free | 成功 | 成功 | 1 | 1 | OK | 1 | 56 | 1.6 | 2.6 | 4.2 |
+| 0020 | O0 | 002_master_chef_can | under | 成功 | 成功 | 2 | 1 | OK | 2 | 88 | 2.5 | 9.3 | 11.8 |
+| 0020 | O1 | 007_tuna_fish_can | free | 成功 | 成功 | 3 | 3 | clear、not_hold_target、OK | 2 | 88 | 6.6 | 8.6 | 15.2 |
+| 0020 | O2 | 054_softball | free | 成功 | 成功 | 1 | 1 | OK | 1 | 26 | 1.6 | 2.5 | 4.1 |
+
+#### stkb4（40 題）
+| 場景 | 目標 | GT 名 | 層 | g3 結果 | g4 結果 | g3 生成次數 | g4 生成次數 | g4 各輪結果 | g4 oracle 呼叫 | g4 MoveIt 檢查 | g4 Σt_gen s | g4 Σt_check s | g4 t_total s |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0001 | O0 | 003_cracker_box | under | 成功 | 成功 | 2 | 2 | clear、OK | 2 | 173 | 4.2 | 8.3 | 12.5 |
+| 0001 | O1 | 065-b_cups | free | 成功 | 成功 | 1 | 1 | OK | 1 | 144 | 1.7 | 4.9 | 6.5 |
+| 0001 | O2 | 051_large_clamp | free | 失敗 | 失敗 | 6 | 6 | no_grasp、no_grasp、no_grasp、no_grasp、no_grasp、no_grasp | 1 | 0 | 10.9 | 0.6 | 11.6 |
+| 0001 | O3 | 021_bleach_cleanser | free | 成功 | 成功 | 1 | 1 | OK | 1 | 30 | 1.6 | 2.4 | 4.0 |
+| 0002 | O0 | 009_gelatin_box | under | 成功 | 成功 | 2 | 2 | clear、OK | 2 | 244 | 4.0 | 34.0 | 38.0 |
+| 0002 | O1 | 065-b_cups | free | 成功 | 成功 | 1 | 1 | OK | 1 | 144 | 1.7 | 23.0 | 24.7 |
+| 0002 | O2 | 016_pear | free | 成功 | 成功 | 1 | 1 | OK | 1 | 137 | 1.6 | 22.9 | 24.6 |
+| 0002 | O3 | 019_pitcher_base | free | 失敗 | 失敗 | 6 | 6 | no_grasp、no_grasp、no_grasp、no_grasp、no_grasp、no_grasp | 1 | 0 | 10.9 | 1.2 | 12.1 |
+| 0003 | O0 | 008_pudding_box | under | 成功 | 成功 | 2 | 2 | clear、OK | 2 | 200 | 4.0 | 8.2 | 12.2 |
+| 0003 | O1 | 065-b_cups | free | 成功 | 成功 | 1 | 1 | OK | 1 | 144 | 1.7 | 4.6 | 6.3 |
+| 0003 | O2 | 029_plate | free | 失敗 | 失敗 | 6 | 6 | no_grasp、no_grasp、no_grasp、no_grasp、no_grasp、no_grasp | 3 | 144 | 14.1 | 5.5 | 19.6 |
+| 0003 | O3 | 024_bowl | free | 失敗 | 失敗 | 6 | 6 | no_grasp、no_grasp、no_grasp、no_grasp、clear、not_hold_target | 6 | 200 | 14.1 | 9.0 | 23.1 |
+| 0004 | O0 | 009_gelatin_box | under | 成功 | 成功 | 2 | 1 | OK | 2 | 244 | 2.5 | 8.2 | 10.7 |
+| 0004 | O1 | 077_rubiks_cube | free | 成功 | 成功 | 1 | 1 | OK | 1 | 144 | 1.7 | 4.2 | 5.9 |
+| 0004 | O2 | 043_phillips_screwdriver | free | 成功 | 成功 | 1 | 1 | OK | 1 | 162 | 1.6 | 5.2 | 6.8 |
+| 0004 | O3 | 033_spatula | free | 成功 | 成功 | 1 | 1 | OK | 1 | 97 | 1.6 | 3.0 | 4.6 |
+| 0005 | O0 | 008_pudding_box | under | 成功 | 成功 | 2 | 1 | OK | 2 | 202 | 2.5 | 7.5 | 10.0 |
+| 0005 | O1 | 061_foam_brick | free | 成功 | 成功 | 1 | 1 | OK | 1 | 146 | 1.7 | 4.1 | 5.7 |
+| 0005 | O2 | 065-i_cups | free | 成功 | 成功 | 1 | 1 | OK | 1 | 91 | 1.6 | 3.2 | 4.7 |
+| 0005 | O3 | 040_large_marker | free | 失敗 | 失敗 | 6 | 6 | no_grasp、no_grasp、no_grasp、no_grasp、no_grasp、no_grasp | 1 | 164 | 10.9 | 3.7 | 14.6 |
+| 0200 | O0 | 008_pudding_box | under | 成功 | 成功 | 2 | 1 | OK | 2 | 84 | 2.5 | 6.4 | 8.9 |
+| 0200 | O1 | 036_wood_block | free | 成功 | 成功 | 1 | 3 | clear、not_hold_target、OK | 2 | 84 | 6.6 | 5.1 | 11.7 |
+| 0200 | O2 | 071_nine_hole_peg_test | under | 失敗 | 失敗 | 6 | 6 | clear、no_grasp、clear、no_grasp、clear、no_grasp | 2 | 146 | 13.8 | 4.4 | 18.1 |
+| 0200 | O3 | 010_potted_meat_can | free | 失敗 | 失敗 | 6 | 6 | clear、no_grasp、no_grasp、no_grasp、no_grasp、no_grasp | 2 | 146 | 18.2 | 4.2 | 22.4 |
+| 0201 | O0 | 008_pudding_box | under | 失敗 | 失敗 | 6 | 6 | in_the_way、clear、in_the_way、clear、in_the_way、clear | 1 | 113 | 18.0 | 21.3 | 39.3 |
+| 0201 | O1 | 010_potted_meat_can | free | 失敗 | 失敗 | 6 | 6 | clear、in_the_way、clear、in_the_way、clear、in_the_way | 1 | 113 | 16.7 | 19.9 | 36.7 |
+| 0201 | O2 | 036_wood_block | under | 成功 | 成功 | 2 | 2 | clear、OK | 2 | 117 | 4.0 | 6.1 | 10.1 |
+| 0201 | O3 | 007_tuna_fish_can | free | 失敗 | 失敗 | 6 | 6 | clear、not_hold_target、gripper_empty、gripper_empty、gripper_empty、gripper_empty | 2 | 117 | 13.1 | 6.2 | 19.3 |
+| 0202 | O0 | 008_pudding_box | under | 成功 | 成功 | 2 | 1 | OK | 2 | 81 | 2.5 | 5.6 | 8.1 |
+| 0202 | O1 | 002_master_chef_can | free | 成功 | 成功 | 3 | 3 | clear、not_hold_target、OK | 2 | 81 | 6.5 | 4.6 | 11.1 |
+| 0202 | O2 | 036_wood_block | under | 成功 | 成功 | 2 | 2 | clear、OK | 2 | 134 | 4.0 | 17.7 | 21.7 |
+| 0202 | O3 | 065-c_cups | free | 成功 | 失敗 | 1 | 6 | done_position、done_position、done_position、done_position、done_position、done_position | 0 | 0 | 12.6 | 0.0 | 12.6 |
+| 0203 | O0 | 008_pudding_box | under | 成功 | 成功 | 2 | 2 | clear、OK | 2 | 194 | 4.0 | 8.1 | 12.1 |
+| 0203 | O1 | 065-f_cups | free | 成功 | 成功 | 1 | 1 | OK | 1 | 138 | 1.7 | 4.6 | 6.3 |
+| 0203 | O2 | 071_nine_hole_peg_test | under | 失敗 | 失敗 | 6 | 6 | clear、no_grasp、clear、no_grasp、clear、no_grasp | 2 | 100 | 13.9 | 4.8 | 18.7 |
+| 0203 | O3 | 065-g_cups | free | 成功 | 成功 | 1 | 1 | OK | 1 | 100 | 1.6 | 4.6 | 6.2 |
+| 0204 | O0 | 009_gelatin_box | under | 成功 | 成功 | 2 | 1 | OK | 2 | 600 | 2.5 | 15.4 | 18.0 |
+| 0204 | O1 | 038_padlock | free | 成功 | 成功 | 1 | 1 | OK | 1 | 500 | 1.7 | 11.4 | 13.1 |
+| 0204 | O2 | 005_tomato_soup_can | under | 成功 | 成功 | 2 | 2 | clear、OK | 2 | 140 | 4.0 | 24.3 | 28.2 |
+| 0204 | O3 | 065-a_cups | free | 失敗 | 成功 | 6 | 5 | done_position、done_position、clear、not_hold_target、OK | 2 | 140 | 10.9 | 24.4 | 35.3 |
+
+#### stkb5（50 題）
+| 場景 | 目標 | GT 名 | 層 | g3 結果 | g4 結果 | g3 生成次數 | g4 生成次數 | g4 各輪結果 | g4 oracle 呼叫 | g4 MoveIt 檢查 | g4 Σt_gen s | g4 Σt_check s | g4 t_total s |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0001 | O0 | 026_sponge | under | 成功 | 成功 | 2 | 2 | clear、OK | 2 | 551 | 4.2 | 25.4 | 29.6 |
+| 0001 | O1 | 038_padlock | free | 成功 | 成功 | 1 | 1 | OK | 1 | 403 | 1.7 | 16.7 | 18.3 |
+| 0001 | O2 | 065-c_cups | free | 成功 | 成功 | 1 | 1 | OK | 1 | 112 | 1.6 | 18.1 | 19.7 |
+| 0001 | O3 | 032_knife | free | 失敗 | 失敗 | 6 | 6 | no_grasp、no_grasp、no_grasp、no_grasp、no_grasp、no_grasp | 8 | 1298 | 14.2 | 58.8 | 73.1 |
+| 0001 | O4 | 053_mini_soccer_ball | free | 失敗 | 失敗 | 6 | 6 | no_grasp、no_grasp、no_grasp、no_grasp、clear、not_hold_target | 7 | 1446 | 13.9 | 64.8 | 78.8 |
+| 0002 | O0 | 071_nine_hole_peg_test | under | 失敗 | 失敗 | 6 | 6 | clear、no_grasp、clear、no_grasp、clear、no_grasp | 2 | 689 | 13.5 | 19.7 | 33.2 |
+| 0002 | O1 | 050_medium_clamp | free | 成功 | 成功 | 1 | 1 | OK | 1 | 689 | 1.7 | 17.7 | 19.4 |
+| 0002 | O2 | 006_mustard_bottle | free | 成功 | 成功 | 1 | 1 | OK | 1 | 30 | 1.6 | 2.2 | 3.9 |
+| 0002 | O3 | 029_plate | free | 失敗 | 失敗 | 6 | 6 | no_grasp、no_grasp、no_grasp、no_grasp、clear、no_grasp | 8 | 777 | 14.3 | 27.2 | 41.5 |
+| 0002 | O4 | 025_mug | free | 成功 | 成功 | 1 | 1 | OK | 1 | 58 | 1.6 | 4.7 | 6.3 |
+| 0003 | O0 | 002_master_chef_can | under | 成功 | 成功 | 2 | 2 | clear、OK | 2 | 221 | 4.0 | 46.7 | 50.8 |
+| 0003 | O1 | 077_rubiks_cube | free | 成功 | 成功 | 1 | 1 | OK | 1 | 192 | 1.7 | 36.3 | 38.0 |
+| 0003 | O2 | 055_baseball | free | 成功 | 成功 | 1 | 1 | OK | 1 | 98 | 1.6 | 22.9 | 24.5 |
+| 0003 | O3 | 040_large_marker | free | 失敗 | 失敗 | 6 | 6 | in_the_way、no_grasp、in_the_way、no_grasp、in_the_way、no_grasp | 3 | 552 | 14.6 | 98.5 | 113.2 |
+| 0003 | O4 | 014_lemon | free | 成功 | 成功 | 1 | 1 | OK | 1 | 144 | 1.6 | 34.7 | 36.3 |
+| 0004 | O0 | 071_nine_hole_peg_test | under | 失敗 | 失敗 | 6 | 6 | clear、no_grasp、clear、no_grasp、clear、no_grasp | 2 | 181 | 13.5 | 10.1 | 23.6 |
+| 0004 | O1 | 026_sponge | free | 成功 | 成功 | 1 | 1 | OK | 1 | 181 | 1.7 | 8.5 | 10.2 |
+| 0004 | O2 | 061_foam_brick | free | 成功 | 成功 | 2 | 1 | OK | 1 | 102 | 1.6 | 9.6 | 11.3 |
+| 0004 | O3 | 007_tuna_fish_can | free | 成功 | 成功 | 2 | 1 | OK | 1 | 91 | 1.6 | 3.7 | 5.3 |
+| 0004 | O4 | 065-j_cups | free | 成功 | 成功 | 1 | 1 | OK | 1 | 86 | 1.5 | 3.5 | 5.0 |
+| 0005 | O0 | 002_master_chef_can | under | 成功 | 成功 | 2 | 2 | clear、OK | 2 | 135 | 3.9 | 51.1 | 55.0 |
+| 0005 | O1 | 065-c_cups | free | 成功 | 成功 | 1 | 1 | OK | 1 | 110 | 1.7 | 38.1 | 39.8 |
+| 0005 | O2 | 013_apple | free | 成功 | 成功 | 1 | 1 | OK | 1 | 130 | 1.7 | 42.5 | 44.2 |
+| 0005 | O3 | 017_orange | free | 成功 | 成功 | 1 | 1 | OK | 1 | 136 | 1.6 | 48.6 | 50.2 |
+| 0005 | O4 | 038_padlock | free | 成功 | 成功 | 1 | 1 | OK | 1 | 179 | 1.7 | 75.5 | 77.2 |
+| 0189 | O0 | 036_wood_block | under | 成功 | 成功 | 2 | 1 | OK | 2 | 59 | 2.5 | 29.0 | 31.6 |
+| 0189 | O1 | 005_tomato_soup_can | free | 成功 | 成功 | 2 | 1 | OK | 1 | 31 | 1.8 | 15.3 | 17.1 |
+| 0189 | O2 | 009_gelatin_box | under | 成功 | 成功 | 2 | 2 | clear、OK | 2 | 257 | 4.1 | 100.7 | 104.8 |
+| 0189 | O3 | 065-a_cups | free | 失敗 | 成功 | 6 | 1 | OK | 1 | 157 | 1.6 | 58.3 | 60.0 |
+| 0189 | O4 | 057_racquetball | free | 成功 | 成功 | 2 | 1 | OK | 1 | 146 | 1.6 | 59.2 | 60.8 |
+| 0190 | O0 | 008_pudding_box | under | 成功 | 成功 | 2 | 2 | clear、OK | 2 | 81 | 4.1 | 6.5 | 10.5 |
+| 0190 | O1 | 002_master_chef_can | free | 成功 | 成功 | 1 | 3 | clear、not_hold_target、OK | 2 | 81 | 6.6 | 5.2 | 11.9 |
+| 0190 | O2 | 007_tuna_fish_can | under | 成功 | 成功 | 3 | 2 | clear、OK | 2 | 241 | 4.2 | 8.4 | 12.5 |
+| 0190 | O3 | 065-c_cups | free | 失敗 | 成功 | 6 | 1 | OK | 1 | 150 | 1.6 | 4.9 | 6.6 |
+| 0190 | O4 | 031_spoon | free | 失敗 | 失敗 | 6 | 6 | no_grasp、no_grasp、clear、not_hold_target、no_grasp、no_grasp | 4 | 569 | 13.8 | 19.6 | 33.4 |
+| 0191 | O0 | 071_nine_hole_peg_test | under | 失敗 | 失敗 | 6 | 6 | no_grasp、clear、not_hold_target、clear、no_grasp、clear | 4 | 311 | 14.7 | 15.8 | 30.5 |
+| 0191 | O1 | 065-c_cups | free | 成功 | 成功 | 2 | 1 | OK | 1 | 146 | 1.7 | 5.1 | 6.8 |
+| 0191 | O2 | 036_wood_block | under | 成功 | 成功 | 2 | 2 | clear、OK | 2 | 165 | 4.1 | 8.8 | 12.8 |
+| 0191 | O3 | 065-d_cups | free | 失敗 | 成功 | 6 | 1 | OK | 1 | 139 | 1.6 | 7.0 | 8.6 |
+| 0191 | O4 | 003_cracker_box | free | 成功 | 成功 | 1 | 1 | OK | 1 | 29 | 1.6 | 2.1 | 3.7 |
+| 0192 | O0 | 071_nine_hole_peg_test | under | 失敗 | 失敗 | 6 | 6 | clear、no_grasp、clear、no_grasp、clear、no_grasp | 2 | 275 | 13.5 | 59.4 | 72.9 |
+| 0192 | O1 | 050_medium_clamp | free | 成功 | 成功 | 1 | 1 | OK | 1 | 275 | 1.5 | 23.7 | 25.2 |
+| 0192 | O2 | 002_master_chef_can | under | 成功 | 成功 | 2 | 2 | clear、OK | 2 | 157 | 3.6 | 20.1 | 23.7 |
+| 0192 | O3 | 065-f_cups | free | 失敗 | 成功 | 6 | 1 | OK | 1 | 132 | 1.6 | 25.3 | 27.0 |
+| 0192 | O4 | 016_pear | free | 成功 | 成功 | 1 | 1 | OK | 1 | 141 | 1.6 | 25.7 | 27.3 |
+| 0193 | O0 | 071_nine_hole_peg_test | under | 失敗 | 失敗 | 6 | 6 | clear、no_grasp、clear、no_grasp、clear、no_grasp | 2 | 107 | 13.4 | 6.9 | 20.3 |
+| 0193 | O1 | 065-d_cups | free | 成功 | 成功 | 1 | 1 | OK | 1 | 107 | 1.7 | 5.2 | 6.9 |
+| 0193 | O2 | 002_master_chef_can | under | 成功 | 成功 | 2 | 2 | clear、OK | 2 | 56 | 4.1 | 7.0 | 11.0 |
+| 0193 | O3 | 005_tomato_soup_can | free | 失敗 | 成功 | 6 | 1 | OK | 1 | 31 | 1.6 | 4.9 | 6.5 |
+| 0193 | O4 | 065-j_cups | free | 成功 | 成功 | 1 | 1 | OK | 1 | 86 | 1.6 | 3.3 | 4.9 |
+
+#### stkb6（90 題）
+| 場景 | 目標 | GT 名 | 層 | g3 結果 | g4 結果 | g3 生成次數 | g4 生成次數 | g4 各輪結果 | g4 oracle 呼叫 | g4 MoveIt 檢查 | g4 Σt_gen s | g4 Σt_check s | g4 t_total s |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0001 | O0 | 077_rubiks_cube | under | 成功 | 成功 | 2 | 2 | clear、OK | 2 | 261 | 4.3 | 11.0 | 15.3 |
+| 0001 | O1 | 065-a_cups | free | 成功 | 成功 | 1 | 1 | OK | 1 | 155 | 1.7 | 4.6 | 6.4 |
+| 0001 | O2 | 030_fork | free | 失敗 | 失敗 | 6 | 6 | no_grasp、no_grasp、no_grasp、no_grasp、no_grasp、no_grasp | 3 | 155 | 14.3 | 6.3 | 20.6 |
+| 0001 | O3 | 024_bowl | free | 失敗 | 失敗 | 6 | 6 | no_grasp、no_grasp、no_grasp、no_grasp、no_grasp、no_grasp | 3 | 155 | 14.4 | 6.3 | 20.7 |
+| 0001 | O4 | 065-b_cups | free | 成功 | 成功 | 1 | 1 | OK | 1 | 148 | 1.7 | 4.8 | 6.4 |
+| 0001 | O5 | 006_mustard_bottle | free | 成功 | 成功 | 1 | 1 | OK | 1 | 30 | 1.6 | 2.4 | 4.0 |
+| 0002 | O0 | 003_cracker_box | under | 成功 | 成功 | 2 | 2 | clear、OK | 2 | 143 | 4.1 | 36.6 | 40.7 |
+| 0002 | O1 | 065-b_cups | free | 成功 | 成功 | 1 | 1 | OK | 1 | 112 | 1.7 | 26.1 | 27.9 |
+| 0002 | O2 | 065-f_cups | free | 成功 | 成功 | 2 | 1 | OK | 1 | 136 | 1.6 | 27.5 | 29.2 |
+| 0002 | O3 | 077_rubiks_cube | free | 成功 | 成功 | 1 | 1 | OK | 1 | 108 | 1.6 | 32.9 | 34.5 |
+| 0002 | O4 | 016_pear | free | 成功 | 成功 | 2 | 1 | OK | 1 | 137 | 1.6 | 26.9 | 28.5 |
+| 0002 | O5 | 025_mug | free | 成功 | 成功 | 1 | 1 | OK | 1 | 56 | 1.5 | 12.5 | 14.1 |
+| 0003 | O0 | 071_nine_hole_peg_test | under | 失敗 | 失敗 | 6 | 6 | clear、no_grasp、clear、no_grasp、clear、no_grasp | 2 | 59 | 13.7 | 9.6 | 23.3 |
+| 0003 | O1 | 007_tuna_fish_can | free | 成功 | 成功 | 1 | 1 | OK | 1 | 59 | 1.6 | 6.1 | 7.8 |
+| 0003 | O2 | 036_wood_block | free | 成功 | 成功 | 2 | 1 | OK | 1 | 26 | 1.6 | 3.4 | 5.0 |
+| 0003 | O3 | 026_sponge | free | 成功 | 成功 | 2 | 1 | OK | 1 | 162 | 1.6 | 10.4 | 12.0 |
+| 0003 | O4 | 014_lemon | free | 成功 | 成功 | 2 | 1 | OK | 1 | 144 | 1.6 | 8.7 | 10.4 |
+| 0003 | O5 | 005_tomato_soup_can | free | 成功 | 成功 | 2 | 1 | OK | 1 | 29 | 1.6 | 3.4 | 5.0 |
+| 0004 | O0 | 008_pudding_box | under | 成功 | 成功 | 3 | 2 | clear、OK | 2 | 152 | 4.1 | 13.2 | 17.3 |
+| 0004 | O1 | 009_gelatin_box | free | 成功 | 成功 | 2 | 1 | OK | 1 | 96 | 1.7 | 7.2 | 8.9 |
+| 0004 | O2 | 004_sugar_box | free | 成功 | 成功 | 2 | 1 | OK | 1 | 28 | 1.7 | 10.0 | 11.7 |
+| 0004 | O3 | 056_tennis_ball | free | 成功 | 成功 | 2 | 1 | OK | 1 | 101 | 1.7 | 7.1 | 8.8 |
+| 0004 | O4 | 050_medium_clamp | free | 成功 | 成功 | 2 | 1 | OK | 1 | 689 | 1.7 | 37.1 | 38.7 |
+| 0004 | O5 | 019_pitcher_base | free | 失敗 | 失敗 | 6 | 6 | no_grasp、no_grasp、no_grasp、no_grasp、no_grasp、clear | 9 | 914 | 14.6 | 67.2 | 81.8 |
+| 0005 | O0 | 008_pudding_box | under | 成功 | 成功 | 3 | 2 | clear、OK | 2 | 186 | 4.1 | 39.5 | 43.6 |
+| 0005 | O1 | 065-g_cups | free | 成功 | 成功 | 2 | 1 | OK | 1 | 98 | 1.7 | 26.1 | 27.8 |
+| 0005 | O2 | 054_softball | free | 成功 | 成功 | 2 | 1 | OK | 1 | 26 | 1.6 | 12.5 | 14.1 |
+| 0005 | O3 | 044_flat_screwdriver | free | 成功 | 成功 | 2 | 1 | OK | 1 | 336 | 1.6 | 56.0 | 57.6 |
+| 0005 | O4 | 018_plum | free | 成功 | 成功 | 2 | 1 | OK | 1 | 144 | 1.6 | 26.7 | 28.4 |
+| 0005 | O5 | 052_extra_large_clamp | free | 失敗 | 失敗 | 6 | 6 | no_grasp、no_grasp、no_grasp、no_grasp、no_grasp、no_grasp | 1 | 0 | 11.2 | 1.3 | 12.6 |
+| 0175 | O0 | 008_pudding_box | under | 成功 | 成功 | 3 | 2 | clear、OK | 2 | 206 | 4.2 | 10.4 | 14.6 |
+| 0175 | O1 | 065-c_cups | free | 成功 | 成功 | 2 | 1 | OK | 1 | 150 | 1.8 | 6.0 | 7.7 |
+| 0175 | O2 | 071_nine_hole_peg_test | under | 失敗 | 失敗 | 6 | 6 | clear、no_grasp、clear、no_grasp、clear、no_grasp | 2 | 151 | 14.2 | 7.6 | 21.8 |
+| 0175 | O3 | 065-a_cups | free | 成功 | 成功 | 2 | 1 | OK | 1 | 151 | 1.7 | 6.8 | 8.4 |
+| 0175 | O4 | 012_strawberry | free | 成功 | 成功 | 1 | 1 | OK | 1 | 199 | 1.7 | 5.6 | 7.3 |
+| 0175 | O5 | 031_spoon | free | 失敗 | 失敗 | 6 | 6 | no_grasp、no_grasp、no_grasp、no_grasp、no_grasp、no_grasp | 3 | 478 | 14.5 | 21.3 | 35.8 |
+| 0176 | O0 | 071_nine_hole_peg_test | under | 失敗 | 失敗 | 6 | 6 | no_grasp、clear、no_grasp、clear、no_grasp、clear | 2 | 93 | 15.6 | 9.5 | 25.1 |
+| 0176 | O1 | 065-i_cups | free | 成功 | 成功 | 2 | 1 | OK | 1 | 93 | 1.7 | 6.7 | 8.4 |
+| 0176 | O2 | 009_gelatin_box | under | 成功 | 成功 | 2 | 2 | clear、OK | 2 | 250 | 4.2 | 10.2 | 14.4 |
+| 0176 | O3 | 061_foam_brick | free | 失敗 | 成功 | 6 | 5 | done_position、done_position、clear、not_hold_target、OK | 2 | 250 | 11.3 | 10.1 | 21.4 |
+| 0176 | O4 | 053_mini_soccer_ball | free | 失敗 | 失敗 | 6 | 6 | no_grasp、no_grasp、clear、not_hold_target、no_grasp、no_grasp | 4 | 250 | 13.7 | 11.9 | 25.6 |
+| 0176 | O5 | 025_mug | free | 成功 | 成功 | 1 | 1 | OK | 1 | 56 | 1.7 | 4.3 | 6.0 |
+| 0177 | O0 | 071_nine_hole_peg_test | under | 失敗 | 失敗 | 6 | 6 | clear、no_grasp、clear、no_grasp、clear、no_grasp | 2 | 56 | 13.7 | 7.9 | 21.6 |
+| 0177 | O1 | 008_pudding_box | free | 成功 | 成功 | 2 | 1 | OK | 1 | 56 | 1.7 | 5.2 | 6.8 |
+| 0177 | O2 | 002_master_chef_can | under | 成功 | 成功 | 2 | 2 | clear、OK | 2 | 84 | 3.8 | 17.9 | 21.7 |
+| 0177 | O3 | 007_tuna_fish_can | free | 失敗 | 失敗 | 6 | 6 | done_position、done_position、done_position、done_position、done_position、done_position | 0 | 0 | 12.1 | 0.0 | 12.1 |
+| 0177 | O4 | 056_tennis_ball | free | 成功 | 成功 | 2 | 1 | OK | 1 | 101 | 1.4 | 4.8 | 6.2 |
+| 0177 | O5 | 065-b_cups | free | 成功 | 成功 | 1 | 1 | OK | 1 | 148 | 1.5 | 6.6 | 8.1 |
+| 0178 | O0 | 071_nine_hole_peg_test | under | 失敗 | 失敗 | 6 | 6 | clear、no_grasp、clear、no_grasp、clear、no_grasp | 2 | 107 | 12.1 | 9.5 | 21.6 |
+| 0178 | O1 | 065-d_cups | free | 成功 | 成功 | 2 | 1 | OK | 1 | 107 | 1.5 | 6.9 | 8.4 |
+| 0178 | O2 | 008_pudding_box | under | 成功 | 成功 | 3 | 2 | clear、OK | 2 | 200 | 3.6 | 11.9 | 15.5 |
+| 0178 | O3 | 065-b_cups | free | 成功 | 成功 | 2 | 1 | OK | 1 | 144 | 1.5 | 7.9 | 9.3 |
+| 0178 | O4 | 014_lemon | free | 成功 | 成功 | 2 | 1 | OK | 1 | 150 | 1.5 | 10.2 | 11.6 |
+| 0178 | O5 | 065-a_cups | free | 成功 | 成功 | 2 | 1 | OK | 1 | 155 | 1.5 | 7.4 | 8.9 |
+| 0179 | O0 | 071_nine_hole_peg_test | under | 失敗 | 失敗 | 6 | 6 | clear、no_grasp、clear、no_grasp、clear、no_grasp | 2 | 28 | 12.0 | 8.4 | 20.4 |
+| 0179 | O1 | 002_master_chef_can | free | 成功 | 成功 | 2 | 1 | OK | 1 | 28 | 1.4 | 6.7 | 8.1 |
+| 0179 | O2 | 026_sponge | under | 成功 | 成功 | 2 | 2 | clear、OK | 2 | 312 | 3.6 | 7.3 | 10.9 |
+| 0179 | O3 | 061_foam_brick | free | 失敗 | 成功 | 6 | 1 | OK | 1 | 148 | 1.5 | 3.7 | 5.1 |
+| 0179 | O4 | 038_padlock | free | 成功 | 成功 | 2 | 1 | OK | 1 | 1178 | 1.5 | 24.6 | 26.1 |
+| 0179 | O5 | 065-i_cups | free | 成功 | 成功 | 1 | 1 | OK | 1 | 95 | 1.5 | 15.5 | 17.0 |
+| 0363 | O0 | 008_pudding_box | under | 成功 | 成功 | 2 | 2 | clear、OK | 2 | 82 | 3.6 | 6.4 | 10.0 |
+| 0363 | O1 | 036_wood_block | free | 成功 | 成功 | 1 | 1 | OK | 1 | 26 | 1.5 | 2.2 | 3.6 |
+| 0363 | O2 | 026_sponge | under | 成功 | 成功 | 2 | 2 | clear、OK | 2 | 182 | 3.6 | 7.6 | 11.2 |
+| 0363 | O3 | 004_sugar_box | free | 失敗 | 成功 | 6 | 1 | OK | 1 | 31 | 1.5 | 2.7 | 4.1 |
+| 0363 | O4 | 071_nine_hole_peg_test | under | 失敗 | 失敗 | 6 | 6 | clear、no_grasp、clear、no_grasp、clear、no_grasp | 2 | 58 | 12.4 | 3.4 | 15.9 |
+| 0363 | O5 | 025_mug | free | 成功 | 失敗 | 2 | 6 | clear、no_grasp、clear、no_grasp、clear、no_grasp | 3 | 84 | 14.1 | 5.5 | 19.6 |
+| 0364 | O0 | 008_pudding_box | under | 成功 | 成功 | 3 | 1 | OK | 2 | 199 | 2.2 | 8.2 | 10.4 |
+| 0364 | O1 | 065-e_cups | free | 成功 | 成功 | 2 | 1 | OK | 1 | 143 | 1.5 | 4.2 | 5.8 |
+| 0364 | O2 | 009_gelatin_box | under | 成功 | 成功 | 2 | 2 | clear、OK | 2 | 246 | 3.6 | 11.4 | 15.0 |
+| 0364 | O3 | 061_foam_brick | free | 成功 | 成功 | 2 | 5 | done_position、done_position、clear、not_hold_target、OK | 2 | 246 | 9.9 | 11.6 | 21.4 |
+| 0364 | O4 | 007_tuna_fish_can | under | 成功 | 成功 | 3 | 2 | clear、OK | 2 | 241 | 3.6 | 6.5 | 10.1 |
+| 0364 | O5 | 065-c_cups | free | 成功 | 成功 | 2 | 1 | OK | 1 | 150 | 1.5 | 3.7 | 5.1 |
+| 0365 | O0 | 008_pudding_box | under | 成功 | 成功 | 3 | 1 | OK | 2 | 196 | 2.3 | 20.5 | 22.8 |
+| 0365 | O1 | 065-c_cups | free | 成功 | 成功 | 2 | 1 | OK | 1 | 110 | 1.7 | 7.0 | 8.7 |
+| 0365 | O2 | 003_cracker_box | under | 成功 | 成功 | 2 | 2 | clear、OK | 2 | 173 | 4.2 | 7.3 | 11.5 |
+| 0365 | O3 | 065-b_cups | free | 成功 | 成功 | 2 | 1 | OK | 1 | 144 | 1.7 | 5.3 | 7.0 |
+| 0365 | O4 | 009_gelatin_box | under | 成功 | 成功 | 2 | 1 | OK | 2 | 244 | 2.6 | 9.8 | 12.4 |
+| 0365 | O5 | 077_rubiks_cube | free | 失敗 | 失敗 | 6 | 6 | done_position、done_position、done_position、done_position、done_position、done_position | 0 | 0 | 13.9 | 0.0 | 13.9 |
+| 0366 | O0 | 071_nine_hole_peg_test | under | 失敗 | 失敗 | 6 | 6 | no_grasp、clear、no_grasp、clear、no_grasp、clear | 2 | 26 | 14.5 | 4.4 | 18.9 |
+| 0366 | O1 | 036_wood_block | free | 成功 | 失敗 | 1 | 6 | clear、no_grasp、clear、no_grasp、clear、no_grasp | 2 | 26 | 14.1 | 2.7 | 16.8 |
+| 0366 | O2 | 009_gelatin_box | under | 成功 | 成功 | 2 | 2 | clear、OK | 2 | 243 | 3.8 | 9.1 | 12.9 |
+| 0366 | O3 | 065-e_cups | free | 失敗 | 成功 | 6 | 1 | OK | 1 | 143 | 1.5 | 6.2 | 7.7 |
+| 0366 | O4 | 002_master_chef_can | under | 成功 | 成功 | 2 | 2 | clear、OK | 2 | 139 | 3.9 | 7.0 | 10.9 |
+| 0366 | O5 | 065-b_cups | free | 失敗 | 成功 | 6 | 1 | OK | 1 | 114 | 1.5 | 4.8 | 6.4 |
+| 0367 | O0 | 071_nine_hole_peg_test | under | 失敗 | 失敗 | 6 | 6 | no_grasp、clear、not_hold_target、clear、no_grasp、clear | 4 | 198 | 14.8 | 19.0 | 33.8 |
+| 0367 | O1 | 004_sugar_box | free | 成功 | 成功 | 2 | 1 | OK | 1 | 28 | 1.6 | 8.1 | 9.8 |
+| 0367 | O2 | 036_wood_block | under | 成功 | 成功 | 3 | 2 | clear、OK | 2 | 170 | 4.3 | 7.8 | 12.1 |
+| 0367 | O3 | 065-c_cups | free | 成功 | 成功 | 2 | 1 | OK | 1 | 144 | 1.7 | 5.8 | 7.5 |
+| 0367 | O4 | 008_pudding_box | under | 成功 | 成功 | 2 | 2 | clear、OK | 2 | 166 | 4.2 | 7.9 | 12.1 |
+| 0367 | O5 | 010_potted_meat_can | free | 失敗 | 失敗 | 6 | 6 | done_position、done_position、done_position、done_position、done_position、done_position | 0 | 0 | 13.3 | 0.0 | 13.4 |
