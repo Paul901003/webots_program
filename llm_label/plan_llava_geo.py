@@ -22,6 +22,10 @@
 輸出（新 root，<scene> 已存在則 raise）：data/eval/llm_label_plan_stkb3_geo_g3/<scene>/plans.json
 g3（使用者 2026-10-22「單純任務規劃失敗照實回報」「BFS 整個拿掉」）：刪除規劃前無解判定與 BFS；每題直接迭代規劃，
   6 輪皆不可行 → result「規劃失敗」並記最後計畫與回饋。範例改讀 g2 輸出的固定文字（不再於執行時以 BFS 產生）。
+g4（使用者 2026-10-23 確認）：HEADER 末加三句「只能」規定（照 Wake et al. 2023 arXiv 2304.03893 Fig. 5 句型
+  "Only the behaviors defined in ... will be used" / "Only objects defined in the input ... will be used"）：
+  Only the actions pick, place and done will be used. / Only object IDs listed in the 3D Scene Graph will be used as targets. /
+  Output only the JSON object, with nothing before or after it.  其餘同 g3。預設輸出 llm_label_plan_stkb3_geo_g4。
   --out-root（2026-10-22，stkb4–6 擴充用）：輸出 root 名，預設不變。
   g2 的 t_unsolvable / t_bfs 欄位不再存在；t_total ＝ 迭代規劃（Σ t_gen + t_check + tokenize 等）。
 g2（使用者 2026-10-22 確認）：只換夾取規則（oracle 開 --entry-hull、--clear-support）；prompt/範例/LLM 同 commit a905e5d。
@@ -49,7 +53,7 @@ sys.path.insert(0, str(REPO / "llm_label"))
 import plan_check_geo as PC                   # noqa: E402
 import plan_llava as PL                       # noqa: E402  (chat / parse / gt_noun / 模型設定)
 
-OUT_ROOT = REPO / "data" / "eval" / "llm_label_plan_stkb3_geo_g3"
+OUT_ROOT = REPO / "data" / "eval" / "llm_label_plan_stkb3_geo_g4"
 PREV_ROOT = REPO / "data" / "eval" / "llm_label_plan_stkb3_geo_ex2_plain_g2"   # 範例文字來源（g2 輸出，已驗證與 a905e5d 相同）
 MAX_NEW = 800
 EX_UNDER = "stkb3_scene0021"
@@ -69,7 +73,10 @@ Output Response Format:
  "reasoning": justify the plan,
  "plan": [{"action": "pick", "target": "O<id>"} | {"action": "place", "target": "O<id>", "destination": "table"} | {"action": "done"}, ...]}
 Ensure the response can be parsed by Python json.loads.
-Write plain text, not Markdown: never put a backslash before an underscore."""
+Write plain text, not Markdown: never put a backslash before an underscore.
+Only the actions pick, place and done will be used.
+Only object IDs listed in the 3D Scene Graph will be used as targets.
+Output only the JSON object, with nothing before or after it."""
 
 
 def sg_json(sg):
@@ -143,7 +150,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("scenes", nargs="+")
     ap.add_argument("--show-prompt", action="store_true")
-    ap.add_argument("--out-root", default="llm_label_plan_stkb3_geo_g3", help="data/eval 下的輸出 root 名（預設 llm_label_plan_stkb3_geo_g3）")
+    ap.add_argument("--out-root", default="llm_label_plan_stkb3_geo_g4", help="data/eval 下的輸出 root 名（預設 llm_label_plan_stkb3_geo_g4）")
     a = ap.parse_args()
     OUT_ROOT = REPO / "data" / "eval" / a.out_root
     for sc in a.scenes:
