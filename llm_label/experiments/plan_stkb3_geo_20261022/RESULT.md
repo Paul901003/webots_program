@@ -1502,3 +1502,31 @@ LLM 寫的 environment_after vs literal_sim（忽略前置條件照字面推演�
   即它設想上面的物體會自己離開 X；g9a 有 5 輪明寫 X inside_hand 同時 O_z 仍 ontop_of(X)。
 - 範例 2 照抄：environment_after 與範例 2 的 O0–O2 狀態逐字相同但計畫不同，g9a、g9b 各 1 輪（例 stkb3_0013 O0 r1：計畫拿 O0，env 寫 O1 inside_hand）。
 - **待驗證假設**：失敗主要不是「不知道手上拿什麼」，而是不套用 pick 的前置條件（夾爪須空、上面須無物體）。目前只有本診斷的描述統計，無對照。
+
+## g10：符號違規回饋改用 HEADER 用語，8 場 32 題 × 兩基底（2026-10-28；commit 49cd45c）
+規格（使用者 2026-10-28 確認）：回饋中 prompt 未定義的謂詞名稱（gripper_empty、clear、in_gripper；HEADER 與範例皆未定義 gripper_empty，clear 只出現在範例 1 回饋句）
+改為 HEADER pick 定義的用語：「the gripper holds O_h」「O_z is ontop_of X」「the gripper holds nothing」。範例 1 回饋句跟著重產。
+g10a＝g9a 基底、g10b＝g9b 基底；第一輪 prompt 與 g9 只差範例 1 回饋句一行（stkb4_0201 四題核對）。檢查器自我測試 8/8。
+輸出 `data/eval/llm_label_plan_stkb{3,4,5}_g10a/`、`_g10b/`；16 檔、0 錯誤。分母各 32；排除項：無。
+
+| 版本 | 32 題成功 | 8 題（★） | 被壓 14 | 疊在別的物體上 14 | 單獨 4 | 與基底逐題 |
+|---|---|---|---|---|---|---|
+| g9a | 22 | 7 | 12 | 7 | 3 | — |
+| g10a | 21 | 5 | 13 | 5 | 3 | 成→成 20、敗→成 1（stkb4_0202 O0）、成→敗 2（stkb4_0202 O1、0204 O1）、敗→敗 9 |
+| g9b | 25 | 8 | 12 | 10 | 3 | — |
+| g10b | 26 | 8 | 12 | 11 | 3 | 成→成 25、敗→成 1（stkb4_0204 O3）、成→敗 0、敗→敗 6 |
+
+收到 pick 失敗回饋後下一輪的反應（分母＝回饋次數，只計還有下一輪者）：
+
+| 版本 | 夾爪有東西：次數 / 下一輪計畫逐字不變 / 下一輪可行 | 上面壓著：次數 / 逐字不變 / 可行 |
+|---|---|---|
+| g9a | 14 / 13 / 0 | 14 / 0 / 6 |
+| g10a | 21 / 20 / 0 | 12 / 0 / 6 |
+| g9b | 4 / 4 / 0 | 28 / 11 / 12 |
+| g10b | 4 / 3 / 0 | 26 / 12 / 12 |
+
+- 「回饋用了未定義的謂詞名稱所以夾爪回饋無效」此假設**不成立**：改成 HEADER 用語後，夾爪回饋 25 次（g10a+g10b）下一輪可行仍為 0。
+- 例 g10a stkb4_0201 O3 第 4 輪 chain_of_thought：「the feedback says O3 is successfully picked and placed on the table, and O2 is successfully picked,
+  but the gripper holds O2 -> pick O3 again -> O3 is held -> done」，計畫不變（[pick O3, place O3, pick O2, pick O3, done]）。
+  即 LLM 正確複述「夾爪拿著 O2」，但沒有推出要先 place O2。
+- 回饋只說原因、不給解法（g6 起 clear 也不給解法；夾爪違規自 g1 起就從未給解法）。**待驗證假設**：此模型能讀懂違規原因，但不會自行推出補救動作（place）。
