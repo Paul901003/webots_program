@@ -1457,3 +1457,48 @@ g7→g8 逐題：成→成 12、敗→成 6、成→敗 10、敗→敗 4。
 | stkb5_0190 | O2 | 007_tuna_fish_can | 被壓 |  | 成功（2） | 成功（2） | 成功（2） | 成功（2） | symbolic、OK | 否 | 27.4 |
 | stkb5_0190 | O3 | 065-c_cups | 疊在別的物體上 |  | 成功（1） | 成功（1） | 失敗（6） | 成功（3） | symbolic、symbolic、OK | 否 | 18.9 |
 | stkb5_0190 | O4 | 031_spoon | 單獨 |  | 無法完成（4） | 無法完成（4） | 失敗（6） | 失敗（6） | geo、geo、geo、geo、geo、geo | 是 | 25.9 |
+
+## g9 診斷：輸出加 environment_before / environment_after（Wake et al. 2023），8 場 32 題 × 兩基底（2026-10-28；commit 2fedd60）
+規格（使用者 2026-10-28 確認）：依 Wake et al. 2023（arXiv 2304.03893）§III-D / Fig. 5，輸出在 plan 後加 "environment_before"、"environment_after"
+（整份計畫執行前/後的場景圖，格式同輸入；state 用 ontop_of / under / inside_hand；放到桌上 → []）。用途只作診斷（Wake：「help the user debug whether
+ChatGPT correctly processes the input information」）；我們的重新規劃中上一輪計畫未執行，environment_after 不是下一輪的世界狀態。
+範例 Planner 行補兩欄位（literal_sim 推演）；檢查器與回饋不讀。g9a＝基底 g7（對話累加），g9b＝基底 g8（LLM³ trace）。
+輸出 `data/eval/llm_label_plan_stkb{3,4,5}_g9a/`、`_g9b/`；16 檔寫入、0 錯誤。分母各 32 題；排除項：無。
+一致性：stkb4_0201 四題第一輪與基底 diff 只差 HEADER 兩行 + 範例 Planner 行的兩欄位。
+
+| 版本 | 32 題成功 | 8 題（★） | 被壓 14 | 疊在別的物體上 14 | 單獨 4 | 與基底逐題 |
+|---|---|---|---|---|---|---|
+| g7 | 22 | 7 | 12 | 7 | 3 | — |
+| g9a（g7 + env） | 22 | 7 | 12 | 7 | 3 | 成→成 21、敗→成 1、成→敗 1、敗→敗 9 |
+| g8 | 18 | 8 | 2 | 13 | 3 | — |
+| g9b（g8 + env） | 25 | 8 | 12 | 10 | 3 | 成→成 15、敗→成 10、成→敗 3、敗→敗 4 |
+
+（g9b 被壓 2→12：prompt 改變後第一輪輸出改變；與 env 欄位內容的因果未驗證。）
+
+輸出格式：
+- 環境欄位括號錯誤：LLM 在 environment_before 後多一個 "}"，JSON 物件提前結束、environment_after 落在物件外（g9a 45/88 輪、g9b 47/79 輪）；
+  plan 在前，計畫解析不受影響。診斷改以原文 '"environment_after":' 後的物件擷取（g9a 87/88、g9b 79/79 輪取得）。
+- g9b 34/79 輪輸出達 MAX_NEW 800：JSON 後接著寫 "Scene Graph Simulator: Plan Verified"（照範例結尾）一直寫到上限；計畫解析不受影響。
+- environment_before 與輸入場景圖相同：g9a 76/88、g9b 79/79（以 raw_decode 取得者計）。
+
+LLM 寫的 environment_after vs literal_sim（忽略前置條件照字面推演；分母＝有計畫且取得 environment_after 的輪）：
+
+| | g9a（87 輪） | g9b（79 輪） |
+|---|---|---|
+| 手上物體一致 | 52 | 70 |
+| ontop_of 一致 | 30 | 21 |
+| under 一致 | 49 | 39 |
+| 三者全一致 | 20 | 17 |
+| 計畫有連續兩個 pick 的輪 | 23 | 18 |
+| ↳ LLM 寫手上 2 個 inside_hand | **15** | **14** |
+| ↳ LLM 寫手上 1 個 | 8 | 4 |
+| clear 違規輪（pick 了上面還壓著東西的 X） | 14 | 31 |
+| ↳ LLM 寫 X inside_hand | 11 | 28 |
+| ↳ LLM 仍寫上面物體 ontop_of(X) | 5 | 1 |
+
+- 連續兩個 pick：多數輪 LLM 在 environment_after 明寫兩個物體同時 inside_hand（例 g9b stkb4_0201 O1：[pick O3, pick O1, done] → O1、O3 皆 inside_hand）。
+  即它知道手上會有兩個物體，但沒有把「pick 只在夾爪空時可行」套用上去。
+- clear 違規：多數輪 LLM 寫被拿的 X inside_hand、上面的物體變 []（例 stkb3_0020 O0：[pick O0, done] → O0 inside_hand、O1 []），
+  即它設想上面的物體會自己離開 X；g9a 有 5 輪明寫 X inside_hand 同時 O_z 仍 ontop_of(X)。
+- 範例 2 照抄：environment_after 與範例 2 的 O0–O2 狀態逐字相同但計畫不同，g9a、g9b 各 1 輪（例 stkb3_0013 O0 r1：計畫拿 O0，env 寫 O1 inside_hand）。
+- **待驗證假設**：失敗主要不是「不知道手上拿什麼」，而是不套用 pick 的前置條件（夾爪須空、上面須無物體）。目前只有本診斷的描述統計，無對照。
