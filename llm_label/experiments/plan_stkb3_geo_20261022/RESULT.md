@@ -982,3 +982,27 @@ stkb6 0001–0005、0175–0179、0363–0367（3 對）。全部只疊一層、
 | 0367 | O3 | 065-c_cups | free | 成功 | 成功 | 2 | 1 | OK | 1 | 144 | 1.7 | 5.8 | 7.5 |
 | 0367 | O4 | 008_pudding_box | under | 成功 | 成功 | 2 | 2 | clear、OK | 2 | 166 | 4.2 | 7.9 | 12.1 |
 | 0367 | O5 | 010_potted_meat_can | free | 失敗 | 失敗 | 6 | 6 | done_position、done_position、done_position、done_position、done_position、done_position | 0 | 0 | 13.3 | 0.0 | 13.4 |
+
+## g5：SayPlan 式迴圈 + LLM³ 式幾何檢查與逐動作回饋（2026-10-27，commit bab743d）— 驗證 2 場 7 題
+規格（使用者 2026-10-27 確認）：pick 關卡 ⓪ 太寬（MAX_W 0.12）/ 找不到可夾高度（table / support）→ ① 夾取姿態 IK → ② 終點姿態（夾爪全開）碰撞
+→ ③ RRTConnect（HOME→預備點，10 s × 10）＋笛卡兒下探＋合爪（每 0.05 rad）＋附著後笛卡兒抬起；第一個全通過的候選＝可夾，全部候選/IK 解的關卡結果皆記錄。
+回饋（LLM³ 格式，AssassinWS/LLM-TAMP llm_tamp_planner）：每個動作 <動作>(Success | Failed because … | Failed | Not executed)；幾何失敗只回饋
+「the end configuration is in collision with object O_z」（目標以外、非支撐物）與「no collision-free trajectory is found」，其餘類別只記錄。新動作 infeasible()。
+與 g4 的差異三項：檢查方式、回饋格式、範例 1 的回饋句（同 naive 計畫以新檢查器重產）。檢查器自我測試 8/8。
+輸出：`data/eval/llm_label_plan_stkb3_llm3/stkb3_scene0001/`、`data/eval/llm_label_plan_stkb4_llm3/stkb4_scene0201/`。分母 7 題，排除項：無。
+
+| 場景 | 目標 | GT 名 | g5 結果 | g5 生成次數 | g5 t_total s | g4 結果 | g4 生成次數 | g4 t_total s |
+|---|---|---|---|---|---|---|---|---|
+| stkb3_0001 | O0 | 008_pudding_box | 成功 | 2 | 18.0 | 成功 | 2 | 15.5 |
+| stkb3_0001 | O1 | 004_sugar_box | 成功 | 1 | 8.8 | 成功 | 1 | 9.4 |
+| stkb3_0001 | O2 | 065-a_cups | 成功 | 1 | 15.6 | 成功 | 1 | 6.0 |
+| stkb4_0201 | O0 | 008_pudding_box（被 O1 壓） | **成功** | 3 | 58.4 | 失敗 | 6 | 39.3 |
+| stkb4_0201 | O1 | 010_potted_meat_can（在 O0 上） | **成功** | 4 | 48.6 | 失敗 | 6 | 36.7 |
+| stkb4_0201 | O2 | 036_wood_block（被 O3 壓） | 成功 | 2 | 16.8 | 成功 | 2 | 10.1 |
+| stkb4_0201 | O3 | 007_tuna_fish_can（在 O2 上） | 失敗（6 輪） | 6 | 24.2 | 失敗 | 6 | 19.3 |
+
+- stkb4_0201：O1 on O0、O3 on O2。全在場時 pick(O1) 不可夾，歸因：候選 14 = no_ik 11 + failed 3；failed 的 IK 解：終點碰撞 4（碰 O3 ×4、O2 ×2）、笛卡兒下探失敗 2；
+  回饋「pick(O1)(Failed because the end configuration is in collision with object O2, O3; no collision-free trajectory is found)」。
+  LLM 改計畫搬走 O3（先嘗試搬 O2 → clear 違規 → 改搬 O3）後，**pick(O1) 在 present=[0,1,2] 下可夾**（short θ60、δ 0.005）→ O0、O1 兩題由 g4 失敗轉為成功（O3 確為擋路物，有反事實數據）。
+- stkb4_0201 O3 失敗：第 2–6 輪皆 [pick O3, place O3, pick O2, done]，回饋 (Task: O3 is not held in the gripper)，LLM 未修正（LLM 端）。
+- RRTConnect 每次 0.86–1.72 s（23 筆以上皆 < 2 s，未跑滿 10 s 上限）。一次 pick 判定常含多次 RRT：合爪碰桌/支撐物上抬重做時每次重跑 RRT（例 0001 O2 杯子 7 次 RRT、13.8 s）。
