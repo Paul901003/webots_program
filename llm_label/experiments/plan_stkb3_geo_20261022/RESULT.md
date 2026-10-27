@@ -1329,3 +1329,67 @@ g4→g5 逐題：成功→成功 176、失敗→失敗 50、**成功→失敗 10
 | stkb6 | 0367 | O3 | 065-c_cups | 疊在別的物體上 | 規劃成功 | 是 | 1 | OK | 1 | 70 | 7 | 7.9 | 1.4 | 14.7 | 16.1 | — | 規劃成功 | 1 | 7.5 |
 | stkb6 | 0367 | O4 | 008_pudding_box | 被壓 | 規劃成功 | 否 | 2 | symbolic、OK | 2 | 68 | 8 | 8.9 | 3.6 | 17.4 | 21.1 | — | 規劃成功 | 2 | 12.1 |
 | stkb6 | 0367 | O5 | 010_potted_meat_can | 疊在別的物體上 | 規劃失敗（6 輪皆不可行） | 否 | 6 | done_position、done_position、done_position、done_position、done_position、done_position | 0 | 0 | 0 | 0.0 | 11.4 | 0.0 | 11.4 | 目標 pick 未送 oracle | 規劃失敗 | 6 | 13.4 |
+
+## g6 / g7 小子集：8 場 32 題（2026-10-27/28）
+子集＝g5「目標曾可夾卻失敗」8 題模式所在的 8 場（stkb3 0013、0020；stkb4 0200、0201、0202、0204；stkb5 0189、0190），全部節點共 32 題；排除項：無。
+- **g6**（commit 250f87a，使用者 2026-10-27 選 A）：唯一變因＝clear 違規回饋拿掉解法提示（「; pick O_z and place it on the table first」）；範例 1 回饋句跟著重產。
+  提示句來源：plan/plan_check_schema.md §4 範例「請先 remove(B)」（只設想抓的就是目標；LLM 抓錯支撐物時提示叫 LLM 把目標放到桌上）；SayPlan、LLM³ 回饋皆不附解法。
+  輸出 `data/eval/llm_label_plan_stkb{3,4,5}_g6/`；8 檔 build_meta 與 g5 只差 examples（範例 1 回饋句 1 處）、example1_feedback、checker；第一輪 prompt 與 g5 diff 只差該行。
+- **g7**（commit 99a9c5a，使用者 2026-10-28：名稱 under、定義 "Object is located under <object>"、基底 g6）：唯一變因＝場景圖在下面的物體加 under(O<z>)
+  （under(O<z>) ⟺ GT on[z][x]=1；HEADER Environment State 加 "under(<object>): Object is located under <object>"；SayPlan 與 plan/ 規格皆無此狀態，屬自訂）。
+  輸出 `data/eval/llm_label_plan_stkb{3,4,5}_g7/`；第一輪 prompt 與 g6 diff 只差 HEADER 一行、兩範例場景圖、測試場景圖（抽 3 場 12 題核對）。
+
+| 版本 | 32 題規劃成功 | 8 題（★）規劃成功 |
+|---|---|---|
+| g5 | 20 | 0 |
+| g6 | 21 | 2 |
+| g7 | 22 | 7 |
+
+逐題轉移：g5→g6 成→成 19、敗→成 2、成→敗 1、敗→敗 10；g6→g7 成→成 17、敗→成 5、成→敗 4、敗→敗 6。
+
+- g6：8 題中 6 題仍失敗；其中 5 題第 2 輪 chain_of_thought 與範例 1 第二次 Planner 逐字相同（「the feedback says O1 is ontop_of O0 -> pick O1 and place it on the table first -> then pick O0 -> O0 is held -> done」，這 5 題剛好也是 O1 on O0），
+  第 3 輪起計畫不變；stkb4_0201 O3 第 3 輪起 chain_of_thought 為「the feedback says the task is completed」（把 done()(Success) 讀成完成）。
+  g6 轉失敗的 stkb4_0201 O1：g5 第 3 輪提示點名擋路的 O3 → 第 4 輪成功；g6 無提示，第 4 輪搬 O3 後拿 O2（非目標）。
+- g7：8 題中 7 題成功，皆第 1 輪即可行（chain_of_thought 為範例 2 句型「the task is to pick up O1 -> nothing is ontop_of O1 -> pick O1 -> …」）；stkb4_0201 O3 → LLM 回答無法完成。
+  g7 轉失敗 4 題：
+  - 杯子疊在別的物體上 3 題（stkb4_0202 O3、stkb5_0189 O3、stkb5_0190 O3）：第 1 輪 chain_of_thought 皆「the task is to pick up O3 -> O2 is under O3 -> pick O2 -> O2 is held -> pick O3 …」，
+    計畫 [pick O2, pick O3, done]（先拿下面的 O2）；第 2 輪 [pick O3, place O3, pick O2, pick O3, done] → gripper_empty；之後 1 題 infeasible、2 題連 4 輪 JSON 不合法
+    （輸出 `{"action": "pick", "target": "O3", "infeasible"}`）。
+  - stkb4_0201 O0（被壓）：第 1 輪 [pick O1, pick O0]（漏 place）→ 幾何回饋 O2、O3 → 之後搬 O3、O2、拿 O1，6 輪內未完成。
+  **待驗證假設**：under 讓 LLM 在目標疊在上面時把「X is under O_t」讀成要先拿 X（3 題杯子題第 1 輪皆如此）；目前只有這 3 題，未做對照。
+
+### 逐題（32 題）
+| 場景 | 目標 | GT 名 | 類型 | 8 題 | g5（生成次數） | g6（生成次數） | g7（生成次數） | g6 各輪 | g7 各輪 | g6 t_total s | g7 t_total s |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| stkb3_0013 | O0 | 008_pudding_box | 被壓 |  | 成功（2） | 成功（2） | 成功（2） | symbolic、OK | symbolic、OK | 26.4 | 25.6 |
+| stkb3_0013 | O1 | 007_tuna_fish_can | 疊在別的物體上 | ★ | 失敗（6） | 失敗（6） | 成功（1） | symbolic、not_hold_target、not_hold_target、not_hold_target、not_hold_target、not_hold_target | OK | 34.8 | 10.0 |
+| stkb3_0013 | O2 | 021_bleach_cleanser | 單獨 |  | 成功（1） | 成功（1） | 成功（1） | OK | OK | 4.4 | 4.4 |
+| stkb3_0020 | O0 | 002_master_chef_can | 被壓 |  | 成功（2） | 成功（2） | 成功（2） | symbolic、OK | symbolic、OK | 17.1 | 16.5 |
+| stkb3_0020 | O1 | 007_tuna_fish_can | 疊在別的物體上 | ★ | 失敗（6） | 失敗（6） | 成功（1） | symbolic、not_hold_target、not_hold_target、not_hold_target、not_hold_target、not_hold_target | OK | 27.3 | 10.9 |
+| stkb3_0020 | O2 | 054_softball | 單獨 |  | 成功（1） | 成功（1） | 成功（1） | OK | OK | 4.9 | 5.0 |
+| stkb4_0200 | O0 | 008_pudding_box | 被壓 |  | 成功（1） | 成功（1） | 成功（1） | OK | OK | 14.1 | 13.4 |
+| stkb4_0200 | O1 | 036_wood_block | 疊在別的物體上 | ★ | 失敗（6） | 失敗（6） | 成功（1） | symbolic、not_hold_target、not_hold_target、not_hold_target、not_hold_target、not_hold_target | OK | 24.6 | 5.1 |
+| stkb4_0200 | O2 | 071_nine_hole_peg_test | 被壓 |  | 無法完成（4） | 無法完成（4） | 失敗（6） | symbolic、geo、format、infeasible | geo、geo、geo、geo、geo、geo | 21.8 | 28.2 |
+| stkb4_0200 | O3 | 010_potted_meat_can | 疊在別的物體上 |  | 失敗（6） | 無法完成（3） | 失敗（6） | symbolic、geo、infeasible | symbolic、geo、symbolic、not_hold_target、not_hold_target、not_hold_target | 20.9 | 25.5 |
+| stkb4_0201 | O0 | 008_pudding_box | 被壓 |  | 成功（3） | 成功（3） | 失敗（6） | geo、symbolic、OK | geo、symbolic、symbolic、not_hold_target、not_hold_target、not_hold_target | 62.8 | 60.2 |
+| stkb4_0201 | O1 | 010_potted_meat_can | 疊在別的物體上 |  | 成功（4） | 失敗（6） | 失敗（6） | symbolic、geo、symbolic、not_hold_target、not_hold_target、not_hold_target | geo、symbolic、not_hold_target、not_hold_target、not_hold_target、not_hold_target | 45.2 | 41.7 |
+| stkb4_0201 | O2 | 036_wood_block | 被壓 |  | 成功（2） | 成功（2） | 成功（1） | symbolic、OK | OK | 18.3 | 15.4 |
+| stkb4_0201 | O3 | 007_tuna_fish_can | 疊在別的物體上 | ★ | 失敗（6） | 失敗（6） | 無法完成（4） | symbolic、not_hold_target、not_hold_target、not_hold_target、not_hold_target、not_hold_target | symbolic、symbolic、format、infeasible | 26.0 | 21.1 |
+| stkb4_0202 | O0 | 008_pudding_box | 被壓 |  | 成功（2） | 成功（2） | 成功（2） | symbolic、OK | symbolic、OK | 14.0 | 13.2 |
+| stkb4_0202 | O1 | 002_master_chef_can | 疊在別的物體上 | ★ | 失敗（6） | 失敗（6） | 成功（1） | symbolic、not_hold_target、not_hold_target、not_hold_target、not_hold_target、not_hold_target | OK | 23.9 | 4.2 |
+| stkb4_0202 | O2 | 036_wood_block | 被壓 |  | 成功（2） | 成功（2） | 成功（2） | symbolic、OK | symbolic、OK | 26.8 | 26.1 |
+| stkb4_0202 | O3 | 065-c_cups | 疊在別的物體上 |  | 成功（1） | 成功（1） | 無法完成（4） | OK | symbolic、symbolic、format、infeasible | 20.8 | 29.6 |
+| stkb4_0204 | O0 | 009_gelatin_box | 被壓 |  | 成功（2） | 成功（2） | 成功（1） | symbolic、OK | OK | 62.3 | 58.0 |
+| stkb4_0204 | O1 | 038_padlock | 疊在別的物體上 | ★ | 失敗（6） | 成功（5） | 成功（1） | symbolic、not_hold_target、symbolic、symbolic、OK | OK | 66.4 | 46.7 |
+| stkb4_0204 | O2 | 005_tomato_soup_can | 被壓 |  | 成功（2） | 成功（2） | 成功（1） | symbolic、OK | OK | 32.3 | 29.3 |
+| stkb4_0204 | O3 | 065-a_cups | 疊在別的物體上 |  | 無法完成（4） | 失敗（6） | 無法完成（4） | symbolic、not_hold_target、not_hold_target、not_hold_target、not_hold_target、not_hold_target | symbolic、symbolic、format、infeasible | 40.7 | 35.3 |
+| stkb5_0189 | O0 | 036_wood_block | 被壓 |  | 成功（2） | 成功（2） | 成功（1） | symbolic、OK | OK | 36.9 | 34.0 |
+| stkb5_0189 | O1 | 005_tomato_soup_can | 疊在別的物體上 | ★ | 失敗（6） | 成功（1） | 成功（1） | OK | OK | 18.5 | 17.8 |
+| stkb5_0189 | O2 | 009_gelatin_box | 被壓 |  | 成功（2） | 成功（2） | 成功（1） | symbolic、OK | OK | 134.3 | 128.4 |
+| stkb5_0189 | O3 | 065-a_cups | 疊在別的物體上 |  | 成功（1） | 成功（1） | 失敗（6） | OK | symbolic、symbolic、JSON、JSON、JSON、JSON | 77.3 | 138.6 |
+| stkb5_0189 | O4 | 057_racquetball | 單獨 |  | 成功（1） | 成功（1） | 成功（1） | OK | OK | 82.4 | 79.4 |
+| stkb5_0190 | O0 | 008_pudding_box | 被壓 |  | 成功（2） | 成功（2） | 成功（2） | symbolic、OK | symbolic、OK | 15.4 | 14.1 |
+| stkb5_0190 | O1 | 002_master_chef_can | 疊在別的物體上 | ★ | 失敗（6） | 失敗（6） | 成功（1） | symbolic、not_hold_target、not_hold_target、not_hold_target、not_hold_target、not_hold_target | OK | 23.7 | 4.3 |
+| stkb5_0190 | O2 | 007_tuna_fish_can | 被壓 |  | 成功（2） | 成功（2） | 成功（2） | symbolic、OK | symbolic、OK | 29.2 | 27.6 |
+| stkb5_0190 | O3 | 065-c_cups | 疊在別的物體上 |  | 成功（1） | 成功（1） | 失敗（6） | OK | symbolic、symbolic、JSON、JSON、JSON、JSON | 15.4 | 36.9 |
+| stkb5_0190 | O4 | 031_spoon | 單獨 |  | 無法完成（4） | 無法完成（4） | 失敗（6） | geo、geo、format、infeasible | geo、geo、geo、geo、geo、geo | 58.4 | 60.3 |
