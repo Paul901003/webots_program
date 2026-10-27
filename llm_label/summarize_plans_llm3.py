@@ -7,7 +7,8 @@
 結果三類：規劃成功 / LLM 回答無法完成 / 規劃失敗（6 輪皆不可行）。
 每題：生成次數、各輪 fail_kind、oracle 呼叫數、MoveIt 碰撞檢查數、RRT 次數與總秒數、笛卡兒次數、Σt_gen、Σt_check、t_total；
   失敗題另列：目標的 pick 是否送到 oracle、oracle 的候選結果（cand_outcomes）——作失敗歸因。
-用法：llm_label/summarize_plans_llm3.py --groups 3 4 5 6 [--per-task]
+用法：llm_label/summarize_plans_llm3.py --groups 3 4 5 6 [--per-task] [--root-fmt llm_label_plan_stkb{k}_g6 --ref-fmt llm_label_plan_stkb{k}_llm3] [--scenes ...]
+  （欄名 g4 指 --ref-fmt 的對照組）
 """
 import argparse
 import collections
@@ -60,13 +61,19 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--groups", nargs="+", type=int, default=[3, 4, 5, 6])
     ap.add_argument("--per-task", action="store_true")
+    ap.add_argument("--root-fmt", default="llm_label_plan_stkb{k}_llm3", help="受測 root（{k}=組）；預設 g5")
+    ap.add_argument("--ref-fmt", default="llm_label_plan_stkb{k}_geo_g4", help="對照 root；預設 g4")
+    ap.add_argument("--scenes", nargs="*", help="只取這些場景（子集）；預設全部")
     a = ap.parse_args()
     allrows = []
     for k in a.groups:
-        g5, n5 = load(f"llm_label_plan_stkb{k}_llm3")
-        g4, _ = load(f"llm_label_plan_stkb{k}_geo_g4")
+        g5, n5 = load(a.root_fmt.format(k=k))
+        g4, _ = load(a.ref_fmt.format(k=k))
+        if a.scenes:
+            g5 = {key: v for key, v in g5.items() if key[0] in a.scenes}
+            n5 = len({key[0] for key in g5})
         if not g5:
-            raise FileNotFoundError(f"stkb{k} g5 0 筆")
+            raise FileNotFoundError(f"stkb{k} {a.root_fmt} 0 筆")
         miss = set(g5) - set(g4)
         if miss:
             raise ValueError(f"stkb{k}: g4 缺 {sorted(miss)}")
