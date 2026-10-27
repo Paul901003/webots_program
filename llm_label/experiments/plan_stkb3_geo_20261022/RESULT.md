@@ -1393,3 +1393,67 @@ g4→g5 逐題：成功→成功 176、失敗→失敗 50、**成功→失敗 10
 | stkb5_0190 | O2 | 007_tuna_fish_can | 被壓 |  | 成功（2） | 成功（2） | 成功（2） | symbolic、OK | symbolic、OK | 29.2 | 27.6 |
 | stkb5_0190 | O3 | 065-c_cups | 疊在別的物體上 |  | 成功（1） | 成功（1） | 失敗（6） | OK | symbolic、symbolic、JSON、JSON、JSON、JSON | 15.4 | 36.9 |
 | stkb5_0190 | O4 | 031_spoon | 單獨 |  | 無法完成（4） | 無法完成（4） | 失敗（6） | geo、geo、format、infeasible | geo、geo、geo、geo、geo、geo | 58.4 | 60.3 |
+
+## g8 小子集：重新規劃輸入改 LLM³ 式 trace（8 場 32 題，2026-10-28；commit dad59f4）
+規格（使用者 2026-10-28「先用 LLM³」「都照建議」）：基底 g7。唯一變因＝重新規劃輸入：g5–g7 為多輪對話累加 LLM 原文（含 chain_of_thought）+ 回饋
+（plan_llava.py 2026-10-11 我設計的流程，差異表 D2；SayPlan 原文為「only the Feedback component gets updated」、LLM³ 為每輪重組單一 prompt）；
+g8 每輪重組單一 user 訊息，場景圖後加 "The trace is: " + 之前各輪回饋句（每行 "Plan: …"，最多 5 筆，LLM³ trace_size 5；不放 LLM 推理，LLM³ 的 Reason 行為註解掉）；
+無歷史寫 "No previous plan"。與 LLM³ 差異：格式/JSON/done 位置錯誤也照樣以回饋句放入 trace。
+跟著變：HEADER 首句後加 "You will be given the trace of generated plans that lead to failure."（LLM³ 範本首句）；範例 1 改為第 2 輪的樣子
+（拿掉 naive Planner 與 Feedback 行，改 trace 一行 + Planner 正解 + Plan Verified）；範例 2 加 "The trace is: No previous plan"。
+一致性：stkb3_0013 三題第一輪與 g7 diff 只差上述四處；帶 2 筆 trace 的輸入為單一 user 訊息、不含推理。輸出 `data/eval/llm_label_plan_stkb{3,4,5}_g8/`。分母 32，排除項：無。
+
+| 版本 | 32 題成功 | 8 題（★）成功 | 被壓 14 題成功 | 疊在別的物體上 14 題成功 | 單獨 4 題成功 |
+|---|---|---|---|---|---|
+| g5 | 20 | 0 | 13 | 4 | 3 |
+| g6 | 21 | 2 | 13 | 5 | 3 |
+| g7 | 22 | 7 | 12 | 7 | 3 |
+| g8 | 18 | 8 | **2** | 13 | 3 |
+
+g7→g8 逐題：成→成 12、敗→成 6、成→敗 10、敗→敗 4。
+
+- 被壓 14 題中 12 題失敗（g7 為 2 題失敗），各輪皆 symbolic。g8 有重新規劃的 20 題中，10 題 6 輪原文逐字相同（9 題為被壓，例 stkb3_0013 O0：
+  6 輪皆「the task is to pick up O0 -> nothing is ontop_of O0 -> pick O0 -> O0 is held -> done」、reasoning「I will generate a task plan using the scene graph」，
+  trace 0→5 筆、輸入 971→1093 token，輸出不變；場景圖有 under(O1) 仍寫 nothing is ontop_of O0）。
+  其餘被壓失敗題有改計畫但漏 place：例 stkb4_0201 O2、0202 O2 第 2–6 輪 [pick O3, pick O2, done] → gripper_empty 違規。
+- 疊在別的物體上 14 題成功 13（g7 7）：8 題模式全成功；g7 的杯子 3 題轉成功（第 1 輪或第 3 輪）。
+- **待驗證假設**：(1) trace 放在整段 prompt 最後、無獨立訊息，此 8B 4-bit 模型多數情況未依其改計畫；(2) 範例 1 改寫後不再示範「naive 計畫 → 回饋 → 改正」，
+  被壓題第 1 輪照範例 2 句型（nothing is ontop_of）輸出 [pick 目標, done]。皆無對照。
+- 文獻 LLM 對照（原文）：SayPlan GPT-4（另 GPT-3.5），固定 prompt ≈3900 token；LLM³ GPT-4 Turbo（程式 gpt-4-0125-preview），未報 token；
+  Text2Motion text-davinci-003 / code-davinci-002，未報 token；三者參數量皆未公開。我們：LLaVA-NeXT llama3 8B、bnb 4-bit，輸入 971–1847 token。
+
+### 逐題（32 題）
+| 場景 | 目標 | GT 名 | 類型 | 8 題 | g5（生成次數） | g6 | g7 | g8 | g8 各輪 | g8 各輪原文全相同 | g8 t_total s |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| stkb3_0013 | O0 | 008_pudding_box | 被壓 |  | 成功（2） | 成功（2） | 成功（2） | 失敗（6） | symbolic、symbolic、symbolic、symbolic、symbolic、symbolic | 是 | 9.2 |
+| stkb3_0013 | O1 | 007_tuna_fish_can | 疊在別的物體上 | ★ | 失敗（6） | 失敗（6） | 成功（1） | 成功（1） | OK | — | 10.4 |
+| stkb3_0013 | O2 | 021_bleach_cleanser | 單獨 |  | 成功（1） | 成功（1） | 成功（1） | 成功（1） | OK | — | 4.5 |
+| stkb3_0020 | O0 | 002_master_chef_can | 被壓 |  | 成功（2） | 成功（2） | 成功（2） | 失敗（6） | symbolic、symbolic、symbolic、symbolic、symbolic、symbolic | 是 | 8.7 |
+| stkb3_0020 | O1 | 007_tuna_fish_can | 疊在別的物體上 | ★ | 失敗（6） | 失敗（6） | 成功（1） | 成功（1） | OK | — | 11.3 |
+| stkb3_0020 | O2 | 054_softball | 單獨 |  | 成功（1） | 成功（1） | 成功（1） | 成功（1） | OK | — | 4.5 |
+| stkb4_0200 | O0 | 008_pudding_box | 被壓 |  | 成功（1） | 成功（1） | 成功（1） | 失敗（6） | symbolic、symbolic、symbolic、symbolic、symbolic、symbolic | 是 | 8.8 |
+| stkb4_0200 | O1 | 036_wood_block | 疊在別的物體上 | ★ | 失敗（6） | 失敗（6） | 成功（1） | 成功（1） | OK | — | 6.5 |
+| stkb4_0200 | O2 | 071_nine_hole_peg_test | 被壓 |  | 無法完成（4） | 無法完成（4） | 失敗（6） | 失敗（6） | symbolic、symbolic、symbolic、symbolic、symbolic、symbolic | 否 | 24.1 |
+| stkb4_0200 | O3 | 010_potted_meat_can | 疊在別的物體上 |  | 失敗（6） | 無法完成（3） | 失敗（6） | 成功（3） | symbolic、symbolic、OK | 否 | 18.3 |
+| stkb4_0201 | O0 | 008_pudding_box | 被壓 |  | 成功（3） | 成功（3） | 失敗（6） | 失敗（6） | symbolic、symbolic、symbolic、symbolic、symbolic、symbolic | 是 | 8.6 |
+| stkb4_0201 | O1 | 010_potted_meat_can | 疊在別的物體上 |  | 成功（4） | 失敗（6） | 失敗（6） | 失敗（6） | geo、symbolic、symbolic、symbolic、symbolic、symbolic | 否 | 39.8 |
+| stkb4_0201 | O2 | 036_wood_block | 被壓 |  | 成功（2） | 成功（2） | 成功（1） | 失敗（6） | symbolic、symbolic、symbolic、symbolic、symbolic、symbolic | 否 | 20.7 |
+| stkb4_0201 | O3 | 007_tuna_fish_can | 疊在別的物體上 | ★ | 失敗（6） | 失敗（6） | 無法完成（4） | 成功（3） | symbolic、symbolic、OK | 否 | 15.3 |
+| stkb4_0202 | O0 | 008_pudding_box | 被壓 |  | 成功（2） | 成功（2） | 成功（2） | 失敗（6） | symbolic、symbolic、symbolic、symbolic、symbolic、symbolic | 是 | 8.6 |
+| stkb4_0202 | O1 | 002_master_chef_can | 疊在別的物體上 | ★ | 失敗（6） | 失敗（6） | 成功（1） | 成功（1） | OK | — | 5.3 |
+| stkb4_0202 | O2 | 036_wood_block | 被壓 |  | 成功（2） | 成功（2） | 成功（2） | 失敗（6） | symbolic、symbolic、symbolic、symbolic、symbolic、symbolic | 否 | 28.9 |
+| stkb4_0202 | O3 | 065-c_cups | 疊在別的物體上 |  | 成功（1） | 成功（1） | 無法完成（4） | 成功（3） | symbolic、symbolic、OK | 否 | 24.2 |
+| stkb4_0204 | O0 | 009_gelatin_box | 被壓 |  | 成功（2） | 成功（2） | 成功（1） | 失敗（6） | symbolic、symbolic、symbolic、symbolic、symbolic、symbolic | 是 | 8.6 |
+| stkb4_0204 | O1 | 038_padlock | 疊在別的物體上 | ★ | 失敗（6） | 成功（5） | 成功（1） | 成功（1） | OK | — | 48.3 |
+| stkb4_0204 | O2 | 005_tomato_soup_can | 被壓 |  | 成功（2） | 成功（2） | 成功（1） | 成功（1） | OK | — | 29.1 |
+| stkb4_0204 | O3 | 065-a_cups | 疊在別的物體上 |  | 無法完成（4） | 失敗（6） | 無法完成（4） | 成功（5） | symbolic、symbolic、symbolic、symbolic、OK | 否 | 28.4 |
+| stkb5_0189 | O0 | 036_wood_block | 被壓 |  | 成功（2） | 成功（2） | 成功（1） | 失敗（6） | symbolic、symbolic、symbolic、symbolic、symbolic、symbolic | 是 | 8.9 |
+| stkb5_0189 | O1 | 005_tomato_soup_can | 疊在別的物體上 | ★ | 失敗（6） | 成功（1） | 成功（1） | 成功（1） | OK | — | 19.5 |
+| stkb5_0189 | O2 | 009_gelatin_box | 被壓 |  | 成功（2） | 成功（2） | 成功（1） | 失敗（6） | symbolic、symbolic、symbolic、symbolic、symbolic、symbolic | 是 | 8.7 |
+| stkb5_0189 | O3 | 065-a_cups | 疊在別的物體上 |  | 成功（1） | 成功（1） | 失敗（6） | 成功（1） | OK | — | 75.2 |
+| stkb5_0189 | O4 | 057_racquetball | 單獨 |  | 成功（1） | 成功（1） | 成功（1） | 成功（1） | OK | — | 79.9 |
+| stkb5_0190 | O0 | 008_pudding_box | 被壓 |  | 成功（2） | 成功（2） | 成功（2） | 失敗（6） | symbolic、symbolic、symbolic、symbolic、symbolic、symbolic | 是 | 8.7 |
+| stkb5_0190 | O1 | 002_master_chef_can | 疊在別的物體上 | ★ | 失敗（6） | 失敗（6） | 成功（1） | 成功（1） | OK | — | 5.4 |
+| stkb5_0190 | O2 | 007_tuna_fish_can | 被壓 |  | 成功（2） | 成功（2） | 成功（2） | 成功（2） | symbolic、OK | 否 | 27.4 |
+| stkb5_0190 | O3 | 065-c_cups | 疊在別的物體上 |  | 成功（1） | 成功（1） | 失敗（6） | 成功（3） | symbolic、symbolic、OK | 否 | 18.9 |
+| stkb5_0190 | O4 | 031_spoon | 單獨 |  | 無法完成（4） | 無法完成（4） | 失敗（6） | 失敗（6） | geo、geo、geo、geo、geo、geo | 是 | 25.9 |
