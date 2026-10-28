@@ -1539,3 +1539,11 @@ g10a＝g9a 基底、g10b＝g9b 基底；第一輪 prompt 與 g9 只差範例 1 �
   - B（stkb4_0201 O1、0202 O1）：例 g10a stkb4_0201 O1 六輪皆 [pick O3, pick O1, done]、回饋皆「pick(O1)(Failed because the gripper holds O3)」；
     中間補 place O3 即可行，LLM 一次都沒補。第 1 輪為何先拿 O3：無資料。
 - 回饋只說原因、不給解法（g6 起 clear 也不給解法；夾爪違規自 g1 起就從未給解法）。**待驗證假設**（僅 B 類支持）：此模型能讀到違規原因，但不會自行推出補救動作（place）。
+
+## 決定：重新規劃採「每輪新開」（2026-10-28，使用者）
+重新規劃的輸入方式定為每輪重新組成單一 user 訊息（LLM³ `prompt_llm`：每次 `messages = [{"role": "user", "content": prompt}]`；SayPlan：每輪只更新 Feedback 欄位）。
+g5–g7、g9a、g10a 的「對話累加 LLM 原文」為 2026-10-11 自行設計、無文獻依據，不再作主線。主線＝g10b 系列（g8 trace + under + environment 欄位 + HEADER 用語回饋）。
+g10b 8 場 32 題失敗 6 題：
+- 目標本身不可夾（oracle 目標全候選失敗）：stkb4_0200 O2（too_wide ×2）、stkb5_0190 O4（no_grasp_height_table 4、no_ik 2、failed 1、too_wide 1）——回饋只寫 (Failed) 或 no collision-free trajectory，LLM 6 輪未回答 infeasible。
+- 需先搬開幾何擋路物：stkb4_0201 O0（第 2 輪 pick O1 被回饋碰 O2、O3）、stkb4_0201 O1（[pick O3, pick O1] 夾爪違規，B 類）。
+- 杯子疊在上面、先拿支撐物：stkb4_0202 O3、stkb5_0190 O3（[pick O2, pick O3, done] 重複）。
