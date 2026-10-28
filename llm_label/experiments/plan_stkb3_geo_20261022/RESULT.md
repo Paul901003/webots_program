@@ -1526,7 +1526,16 @@ g10a＝g9a 基底、g10b＝g9b 基底；第一輪 prompt 與 g9 只差範例 1 �
 | g10b | 4 / 3 / 0 | 26 / 12 / 12 |
 
 - 「回饋用了未定義的謂詞名稱所以夾爪回饋無效」此假設**不成立**：改成 HEADER 用語後，夾爪回饋 25 次（g10a+g10b）下一輪可行仍為 0。
-- 例 g10a stkb4_0201 O3 第 4 輪 chain_of_thought：「the feedback says O3 is successfully picked and placed on the table, and O2 is successfully picked,
-  but the gripper holds O2 -> pick O3 again -> O3 is held -> done」，計畫不變（[pick O3, place O3, pick O2, pick O3, done]）。
-  即 LLM 正確複述「夾爪拿著 O2」，但沒有推出要先 place O2。
-- 回饋只說原因、不給解法（g6 起 clear 也不給解法；夾爪違規自 g1 起就從未給解法）。**待驗證假設**：此模型能讀懂違規原因，但不會自行推出補救動作（place）。
+- 夾爪違規輪的分類（g9a/g9b/g10a/g10b；以檢查器 fail_step 定位失敗的 pick；全部發生在「目標疊在別的物體上」的題）：
+
+  | 情況 | g9a | g10a | g9b | g10b |
+  |---|---|---|---|---|
+  | A. 先把目標 pick+place、拿起目標的支撐物、再回頭 pick 目標（範例 1 模式） | 12 輪 | 15 輪 | 0 | 0 |
+  | B. 第 1 輪就先 pick 一個非支撐、與目標無關的物體，再 pick 目標 | 6 輪 | 12 輪 | 5 輪 | 4 輪 |
+
+  - A（stkb4_0201 O3、0202 O3、0204 O1、0204 O3）：正解是直接 pick 目標；且即使先 place 支撐物，回頭 pick 已 place 的目標也會被檢查器
+    「已放到桌上的物體不能再拿起」規則擋下（plan_check_geo 2026-10-22 起的實作限制：place 後物體自 MoveIt 場景移除）。
+    **更正**：先前以 stkb4_0201 O3（chain_of_thought「... but the gripper holds O2 -> pick O3 again」）作為「讀懂原因但推不出 place」的例子不恰當，此題屬 A。
+  - B（stkb4_0201 O1、0202 O1）：例 g10a stkb4_0201 O1 六輪皆 [pick O3, pick O1, done]、回饋皆「pick(O1)(Failed because the gripper holds O3)」；
+    中間補 place O3 即可行，LLM 一次都沒補。第 1 輪為何先拿 O3：無資料。
+- 回饋只說原因、不給解法（g6 起 clear 也不給解法；夾爪違規自 g1 起就從未給解法）。**待驗證假設**（僅 B 類支持）：此模型能讀到違規原因，但不會自行推出補救動作（place）。
