@@ -1673,3 +1673,26 @@ and over until the verifier certifies it」；Blocksworld 標準 40% → 取樣 
   不寫 top_k（=50）重跑同題同種子：取樣輪 r3、r5、r6 原文與 top_k=0 不同，r2、r4 相同；5 個取樣輪全為 JSON 錯誤。
   → top_k=0 對輸出有影響，但不寫 top_k 時輸出同樣壞掉；壞掉非 top_k=0 造成。
 - **待驗證假設**：8B 4-bit 模型在 t=1 下分布太平、常取樣到離題或結束符號（僅 1 題 5 輪）。Stechly 用 GPT-4。
+
+## 更正（2026-10-28）：重新規劃輸入方式的文獻依據
+先前「決定：重新規劃採每輪新開」一節寫「g5–g7、g9a、g10a 的『對話累加 LLM 原文』……無文獻依據」，**此說法錯誤**（當時未讀全文）。讀全文後：
+- **累加對話**：Wake et al. 2023（arXiv 2304.03893）§II：六個 prompt 以六輪對話輸入，「we practically included as much of the historical record as the token limit of
+  ChatGPT would allow」，使用者回饋以對話接續（§III-B）；Stechly et al. 2025（arXiv 2402.08115）§4：「we design prompts that include the entire history of previously
+  proposed solutions and the feedback they received」，附錄 A.5.4 為多輪對話。
+- **每輪重組**：LLM³（arXiv 2403.11552；程式 prompt_llm 每次 messages=[user]、trace 只放回饋句）。
+- **不明確**：SayPlan（arXiv 2307.06135）附錄 A「during iterative replanning only the Feedback component gets updated」，但 §5.2「allowing the LLM to reflect on its
+  previous output」、附錄 L 範例中第二次輸出前有前一份計畫。
+已讀全文清單與溫度設定見下一節。
+
+## 文獻對照（全文讀過，2026-10-28）
+| 論文 | LLM | 溫度 | 重新規劃輸入 | 回饋/重試上限 | 讀到的範圍 |
+|---|---|---|---|---|---|
+| SayPlan（CoRL 2023） | GPT-4（語意搜尋另比 GPT-3.5） | 未寫 | 見上節（不明確） | 重新規劃最多 5 次；固定 prompt ≈3900 token；GPT-4 8192 token 上限 | 正文＋附錄 A、B、C 說明、G 說明、H、J–L；附錄 C 任務列表、D/E 場景圖、F/G 結果大表只瀏覽 |
+| LLM³（IROS 2024） | GPT-4 Turbo（程式 gpt-4-0125-preview） | 論文未寫（程式 get_response 預設 0.0） | 每輪重組，trace 最多 k 筆 | #LM 上限 20；zero-shot；每設定 10 次 | 全文 |
+| Text2Motion（2023） | text-davinci-003（shooting）、code-davinci-002（其餘） | 0（附錄 A.3「temperature setting of 0 for all LLM queries」） | 不做任務層重新規劃（§5.5） | — | 正文＋附錄 A–D |
+| Wake et al. 2023 | gpt-3.5-turbo（Azure） | 多次試驗設最大（Table II）；回饋實驗設最小（Table III） | 累加對話 | 14 情境，回饋 0–3 輪內全部成功 | 全文含附錄 A–C |
+| Stechly et al.（ICLR 2025） | GPT-4 | 回饋條件未寫；取樣條件 t=1 | 累加完整歷史 | 最多 15 輪；Blocksworld 100 題 | 正文＋附錄 A.1、A.2、A.5.1–A.5.4 |
+| Valmeekam et al. 2023（自我批評） | GPT-4 | 0（「thereby making it deterministic」） | 未寫（引 [12] backprompting） | 最多 15 輪；VAL 回饋 88/100 | 全文 |
+| PlanBench（NeurIPS 2023 D&B） | GPT-4（8k）、text-davinci-002 | 0（附錄 A.2） | 不適用（單次） | Blocksworld 生成 GPT-4 206/600 | 正文＋附錄 A.1–A.4 |
+| Reflexion（NeurIPS 2023） | ALFWorld：GPT-3；程式：GPT-4 | HotPotQA 對照組 0.7；其餘未寫 | 反思文字存記憶（最多 3 筆），每次試驗重置環境 | ALFWorld 134 題 130 完成 | 正文＋附錄 A–B |
+我們：llama3-llava-next-8b、bnb 4-bit、只輸入文字、greedy（g13 試 t=1）。以上 8 篇沒有一篇用 8B 等級開源模型。
