@@ -14,7 +14,7 @@ import time
 from pathlib import Path
 
 import torch
-from transformers import AutoProcessor, BitsAndBytesConfig, LlavaNextForConditionalGeneration
+from transformers import AutoModelForCausalLM, AutoProcessor, AutoTokenizer, BitsAndBytesConfig, LlavaNextForConditionalGeneration
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "llm_label"))
@@ -113,7 +113,10 @@ def main():
     ap.add_argument("scenes", nargs="+")
     ap.add_argument("--show-prompt", action="store_true")
     ap.add_argument("--out-root", default="llm_label_plan_stkb3_g12")
+    ap.add_argument("--model", default=PL.MODEL, help="預設 LLaVA-NeXT 8B（plan_llava.chat，行為同原 g12）；其他純文字模型用 AutoModelForCausalLM＋其 chat template（使用者 2026-10-29：兩種模型先跑少量題比較）")
+    ap.add_argument("--repetition-penalty", type=float, help="明確指定（覆蓋模型 generation_config 預設，例 Qwen 1.05）")
     a = ap.parse_args()
+    llava = a.model == PL.MODEL
     out_root = REPO / "data" / "eval" / a.out_root
     for sc in a.scenes:
         if sc == PG.EX_UNDER:
@@ -122,6 +125,15 @@ def main():
             raise FileNotFoundError(PL.SG_ROOT / sc / "scene_graph.json")
         if not a.show_prompt and (out_root / sc).exists():
             raise FileExistsError(f"{out_root / sc} 已存在，不覆蓋")
+    if llava:
+        tok = AutoProcessor.from_pretrained(PL.MODEL, local_files_only=True).tokenizer
+        wrap = lambda txt: PL.chat([("user", txt)])
+    else:
+        tok = AutoTokenizer.from_pretrained(a.model, local_files_only=True)
+        wrap = lambda txt: tok.apply_chat_template([{"role": "user", "content": txt}], tokenize=False, add_generation_prompt=True)
+    gen_kw = dict(max_new_tokens=MAX_NEW, do_sample=False)
+    if a.repetition_penalty is not None:
+        gen_kw.update(repetition_penalty=a.repetition_penalty)
     ex, ex_src, ex11 = build_examples()
     print(f"範例讀自 {ex_src.relative_to(REPO)}（g11 範例加回 under、重算 environment）", flush=True)
     if a.show_prompt:
@@ -129,17 +141,18 @@ def main():
             sg, _ = PC.load_sg(PL.SG_ROOT / sc / "scene_graph.json")
             for n in sg["nodes"]:
                 task = TASK_TMPL.format(i=n["id"], noun=PL.gt_noun(n["name"]))
-                print(f"===== {sc} O{n['id']} 第一輪 prompt（chat 包裝後）=====\n{PL.chat([('user', prompt_body(ex, task, sg, []))])}"
+                print(f"===== {sc} O{n['id']} 第一輪 prompt（chat 包裝後）=====\n{wrap(prompt_body(ex, task, sg, []))}"
                       f"\n===== end =====", flush=True)
         return
     proc = PC.OracleProc(ORACLE)
     try:
         t0 = time.perf_counter()
-        hp = AutoProcessor.from_pretrained(PL.MODEL, local_files_only=True)
         q = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.float16)
-        model = LlavaNextForConditionalGeneration.from_pretrained(
-            PL.MODEL, local_files_only=True, quantization_config=q, device_map="cuda:0").eval()
-        tok = hp.tokenizer
+        if llava:
+            model = LlavaNextForConditionalGeneration.from_pretrained(
+                PL.MODEL, local_files_only=True, quantization_config=q, device_map="cuda:0").eval()
+        else:
+            model = AutoModelForCausalLM.from_pretrained(a.model, local_files_only=True, quantization_config=q, device_map="cuda:0").eval()
         t_model_load = time.perf_counter() - t0
         for sc in a.scenes:
             sg, s0 = PC.load_sg(PL.SG_ROOT / sc / "scene_graph.json")
@@ -150,13 +163,13 @@ def main():
                 fbs, rounds = [], []
                 orc = PC.Oracle(proc, sc, len(sg["nodes"]))
                 for r in range(PL.MAX_ROUNDS):
-                    inp = tok(PL.chat([("user", prompt_body(ex, task, sg, fbs))]), return_tensors="pt").to("cuda:0")
+                    inp = tok(wrap(prompt_body(ex, task, sg, fbs)), return_tensors="pt", add_special_tokens=llava).to("cuda:0")
                     Lt = int(inp["input_ids"].shape[1])
                     if Lt + MAX_NEW > PL.CTX_LIMIT:
                         raise ValueError(f"{sc} O{t} round {r + 1}: prompt {Lt} + {MAX_NEW} > {PL.CTX_LIMIT}")
                     Tg = time.perf_counter()
                     with torch.inference_mode():
-                        g = model.generate(**inp, max_new_tokens=MAX_NEW, do_sample=False)
+                        g = model.generate(**inp, **gen_kw)
                     t_gen = time.perf_counter() - Tg
                     n_out = int(g.shape[1] - Lt)
                     raw = tok.decode(g[0, Lt:], skip_special_tokens=True).strip()
@@ -183,7 +196,9 @@ def main():
             (out_root / sc).mkdir(parents=True)
             (out_root / sc / "plans.json").write_text(json.dumps(dict(scene=sc, tasks=recs, build_meta=dict(
                 script="llm_label/plan_llava_g12.py", built=datetime.datetime.now().isoformat(timespec="seconds"),
-                model=PL.MODEL, quant="bnb 4bit nf4, compute fp16", decode=f"greedy, max_new_tokens={MAX_NEW}",
+                model=a.model, chat=("plan_llava.chat（Llama-3）" if llava else "tokenizer.apply_chat_template（模型內建）"),
+                quant="bnb 4bit nf4, compute fp16", decode=json.dumps(gen_kw),
+                generation_config_effective={k: getattr(model.generation_config, k, None) for k in ("repetition_penalty", "do_sample", "temperature", "top_p", "top_k")},
                 text_only=True, max_rounds=PL.MAX_ROUNDS, ctx_limit=PL.CTX_LIMIT,
                 prompt_basis="g11（plan_llava_g11, commit 1bd2e8b）；變因 2 項：空位改工作空間球內離其他物體最遠、恢復 under（使用者 2026-10-28），無法逐項歸因",
                 replan_input=f"每輪單一 user 訊息 + LLM³ trace（最多 {G8.TRACE_SIZE} 筆回饋）",
