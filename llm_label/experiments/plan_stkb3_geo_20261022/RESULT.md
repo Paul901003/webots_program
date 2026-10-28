@@ -1661,3 +1661,15 @@ g10b→g12 逐題：成→成 23、敗→成 2、成→敗 3、敗→敗 4。g12
 | stkb5_0190 | O2 | 007_tuna_fish_can | 被壓 |  | 成功（2） | 成功（2） | 成功（2） | symbolic、OK | 36.4 |
 | stkb5_0190 | O3 | 065-c_cups | 疊在別的物體上 |  | 失敗（6） | 失敗（6） | 成功（1） | OK | 19.2 |
 | stkb5_0190 | O4 | 031_spoon | 單獨 |  | 失敗（6） | 失敗（6） | 失敗（6） | geo、not_hold_target、not_hold_target、not_hold_target、geo、not_hold_target | 66.1 |
+
+## g13 開跑前檢查：第 2–6 輪溫度 1 取樣（2026-10-28；plan_llava_g13.py，尚未跑 32 題）
+規格（使用者 2026-10-28）：基底 g12，唯一變因＝第 2–6 輪改取樣（Stechly et al. ICLR 2025 arXiv 2402.08115：「The LLM (at t = 1) is asked the same question over
+and over until the verifier certifies it」；Blocksworld 標準 40% → 取樣 k=15 68%、k=25 72%；同表首錯回饋 87%）。參數 do_sample=True、temperature=1.0、top_p=1.0、top_k=0；
+種子 (crc32("<scene>_O<t>_s<seed_base>") + 輪次) mod 2^32，每輪 generate 前 torch.manual_seed。第一輪 prompt 與 g12 diff 0 行。
+檢查題 stkb4_0200 O3、seed_base 0（診斷 root：`llm_label_plan_g13_repro1`、`_repro2`、`_repro_notopk`，只含該題）：
+- 可重現：同種子跑兩次，6 輪原文逐字相同。
+- 輸出品質：5 個取樣輪中 4 輪 JSON 錯誤、1 輪格式錯誤（含不存在的動作 "srcies"、"arser error"）；r2 輸出 86 token 即結束（中途取樣到結束符號）、r3 推理離題。
+- top_k：transformers 5.17 未指定時以 `_get_default_generation_params()` 補 top_k=50（configuration_utils.py:617；utils.py:1935–1937）。
+  不寫 top_k（=50）重跑同題同種子：取樣輪 r3、r5、r6 原文與 top_k=0 不同，r2、r4 相同；5 個取樣輪全為 JSON 錯誤。
+  → top_k=0 對輸出有影響，但不寫 top_k 時輸出同樣壞掉；壞掉非 top_k=0 造成。
+- **待驗證假設**：8B 4-bit 模型在 t=1 下分布太平、常取樣到離題或結束符號（僅 1 題 5 輪）。Stechly 用 GPT-4。
