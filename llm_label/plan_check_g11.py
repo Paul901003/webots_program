@@ -33,8 +33,9 @@ NO_SPOT = "no free spot on the table"
 
 
 class OracleProc:
-    def __init__(self):
-        self.p = subprocess.Popen([str(ORACLE)], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1)
+    def __init__(self, oracle_path=ORACLE):
+        """oracle_path：預設 exec/grasp_oracle_g11.py（g12 傳 grasp_oracle_g12.py）。"""
+        self.p = subprocess.Popen([str(oracle_path)], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1)
         line = self.p.stdout.readline().strip()
         if line != "READY":
             raise RuntimeError(f"grasp oracle (g11) 未就緒：{line!r}")
