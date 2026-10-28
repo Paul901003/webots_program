@@ -1547,3 +1547,61 @@ g10b 8 場 32 題失敗 6 題：
 - 目標本身不可夾（oracle 目標全候選失敗）：stkb4_0200 O2（too_wide ×2）、stkb5_0190 O4（no_grasp_height_table 4、no_ik 2、failed 1、too_wide 1）——回饋只寫 (Failed) 或 no collision-free trajectory，LLM 6 輪未回答 infeasible。
 - 需先搬開幾何擋路物：stkb4_0201 O0（第 2 輪 pick O1 被回饋碰 O2、O3）、stkb4_0201 O1（[pick O3, pick O1] 夾爪違規，B 類）。
 - 杯子疊在上面、先拿支撐物：stkb4_0202 O3、stkb5_0190 O3（[pick O2, pick O3, done] 重複）。
+
+## g11：依論文 6 項（8 場 32 題，2026-10-28；commit 1bd2e8b）
+規格（使用者 2026-10-28 依論文決定）：基底 g10b。1 幾何回饋加 no_ik（LLM³ 原句）；2 too_wide / 找不到可夾高度給原因（自訂句）；3 pick 時手上有東西自動放下
+（LLM³ pb_env.pick release_gripper）、HEADER pick 定義改寫；4 拿掉 under（SayPlan、LLM³ 皆無）；5 放下的物體留在場景可再拿起、空位自動算
+（自訂：原姿態降到桌面 z=0、2 cm 網格、xy 凸包距其他物體 ≥ 2 cm、離目前 xy 最近、搜尋半徑 0.30 m；place 手臂運動不檢查）；6 拿掉 infeasible（SayPlan、LLM³ 皆無）。
+程式 plan_check_g11 / plan_llava_g11 / exec/grasp_oracle_g11（grasp_llm3 不改）。自我測試 11/11。第一輪 prompt 與 g10b diff 只差 HEADER（pick 定義、under、infeasible）、場景圖、範例 environment。
+輸出 `data/eval/llm_label_plan_stkb{3,4,5}_g11/`；8 檔、0 錯誤。分母 32；排除項：無。**6 項同時改，結果無法逐項歸因。**
+
+| 版本 | 32 題成功 | 8 題（★） | 被壓 14 | 疊在別的物體上 14 | 單獨 4 |
+|---|---|---|---|---|---|
+| g10b | 26 | 8 | 12 | 11 | 3 |
+| g11 | 22 | 7 | 11 | 8 | 3 |
+
+g10b→g11 逐題：成→成 22、成→敗 4、敗→敗 6、敗→成 0。g11 可行計畫中用到「自動放下（連續 pick）」0 次、「放下後再拿」0 次。
+- 轉失敗 4 題：
+  - stkb4_0200 O3、stkb4_0201 O3、stkb5_0189 O3（目標疊在 O2 上）：6 輪皆先 pick O2（支撐物）→「O3 is ontop_of O2」；第 1 輪 chain_of_thought 寫「O2 is ontop_of O3」（方向讀反），
+    第 2 輪寫「O3 is ontop_of O2」（方向對）但計畫仍先 pick O2。g10b（有 under）此 3 題皆第 1 輪成功。
+  - stkb4_0204 O2（被壓）：第 2–6 輪 [pick O3, place O3, pick O2, done]，pick(O2) 回饋「no IK solution exists for the grasping pose; no collision-free trajectory is found」。
+    oracle 紀錄：O3 放下的空位為 xy 平移 (−0.08, −0.02) m、與其他物體凸包距離 0.020 m（即緊鄰 O2）；此時 O2 候選 no_ik 12、failed 2（no_path:cartesian_lift 4）。
+    g10b 同計畫（O3 自場景移除）O2 可夾（short、θ60、h−）。兩次 grasp 請求唯一差別為 O3 是否在 O2 旁 2 cm 處。
+    → 自訂空位規則「離原位最近」把放下物體放在緊鄰其他物體處，造成計畫正確但幾何不可行；LLM 無法指定落點。
+- 仍失敗 6 題同 g10b：stkb4_0200 O2（太寬）、stkb5_0190 O4（湯匙）、stkb4_0201 O0、O1（O3 擋路）、stkb4_0202 O3、stkb5_0190 O3（杯子）。
+
+### 逐題（32 題）
+| 場景 | 目標 | GT 名 | 類型 | 8 題 | g10b（生成次數） | g11（生成次數） | g11 各輪 | g11 t_total s |
+|---|---|---|---|---|---|---|---|---|
+| stkb3_0013 | O0 | 008_pudding_box | 被壓 |  | 成功（2） | 成功（2） | symbolic、OK | 25.6 |
+| stkb3_0013 | O1 | 007_tuna_fish_can | 疊在別的物體上 | ★ | 成功（1） | 成功（3） | symbolic、symbolic、OK | 21.0 |
+| stkb3_0013 | O2 | 021_bleach_cleanser | 單獨 |  | 成功（1） | 成功（1） | OK | 7.0 |
+| stkb3_0020 | O0 | 002_master_chef_can | 被壓 |  | 成功（2） | 成功（2） | symbolic、OK | 22.0 |
+| stkb3_0020 | O1 | 007_tuna_fish_can | 疊在別的物體上 | ★ | 成功（1） | 成功（4） | symbolic、symbolic、symbolic、OK | 26.5 |
+| stkb3_0020 | O2 | 054_softball | 單獨 |  | 成功（1） | 成功（1） | OK | 7.2 |
+| stkb4_0200 | O0 | 008_pudding_box | 被壓 |  | 成功（2） | 成功（1） | OK | 24.1 |
+| stkb4_0200 | O1 | 036_wood_block | 疊在別的物體上 | ★ | 成功（1） | 成功（3） | symbolic、symbolic、OK | 26.5 |
+| stkb4_0200 | O2 | 071_nine_hole_peg_test | 被壓 |  | 失敗（6） | 失敗（6） | symbolic、geo、geo、symbolic、geo、symbolic | 52.3 |
+| stkb4_0200 | O3 | 010_potted_meat_can | 疊在別的物體上 |  | 成功（1） | 失敗（6） | symbolic、symbolic、symbolic、symbolic、symbolic、symbolic | 38.0 |
+| stkb4_0201 | O0 | 008_pudding_box | 被壓 |  | 失敗（6） | 失敗（6） | symbolic、geo、geo、symbolic、geo、symbolic | 64.0 |
+| stkb4_0201 | O1 | 010_potted_meat_can | 疊在別的物體上 |  | 失敗（6） | 失敗（6） | symbolic、symbolic、geo、symbolic、geo、geo | 62.0 |
+| stkb4_0201 | O2 | 036_wood_block | 被壓 |  | 成功（2） | 成功（2） | symbolic、OK | 31.5 |
+| stkb4_0201 | O3 | 007_tuna_fish_can | 疊在別的物體上 | ★ | 成功（1） | 失敗（6） | symbolic、symbolic、symbolic、symbolic、symbolic、symbolic | 32.3 |
+| stkb4_0202 | O0 | 008_pudding_box | 被壓 |  | 成功（2） | 成功（2） | symbolic、OK | 19.4 |
+| stkb4_0202 | O1 | 002_master_chef_can | 疊在別的物體上 | ★ | 成功（1） | 成功（3） | symbolic、symbolic、OK | 17.6 |
+| stkb4_0202 | O2 | 036_wood_block | 被壓 |  | 成功（2） | 成功（2） | symbolic、OK | 32.3 |
+| stkb4_0202 | O3 | 065-c_cups | 疊在別的物體上 |  | 失敗（6） | 失敗（6） | symbolic、symbolic、symbolic、symbolic、symbolic、symbolic | 30.9 |
+| stkb4_0204 | O0 | 009_gelatin_box | 被壓 |  | 成功（2） | 成功（2） | symbolic、OK | 64.5 |
+| stkb4_0204 | O1 | 038_padlock | 疊在別的物體上 | ★ | 成功（1） | 成功（4） | symbolic、symbolic、symbolic、OK | 68.0 |
+| stkb4_0204 | O2 | 005_tomato_soup_can | 被壓 |  | 成功（2） | 失敗（6） | symbolic、geo、geo、geo、geo、geo | 72.1 |
+| stkb4_0204 | O3 | 065-a_cups | 疊在別的物體上 |  | 成功（1） | 成功（1） | OK | 77.3 |
+| stkb5_0189 | O0 | 036_wood_block | 被壓 |  | 成功（2） | 成功（2） | symbolic、OK | 118.9 |
+| stkb5_0189 | O1 | 005_tomato_soup_can | 疊在別的物體上 | ★ | 成功（1） | 成功（1） | OK | 21.9 |
+| stkb5_0189 | O2 | 009_gelatin_box | 被壓 |  | 成功（2） | 成功（2） | symbolic、OK | 123.9 |
+| stkb5_0189 | O3 | 065-a_cups | 疊在別的物體上 |  | 成功（1） | 失敗（6） | symbolic、symbolic、symbolic、symbolic、symbolic、symbolic | 33.5 |
+| stkb5_0189 | O4 | 057_racquetball | 單獨 |  | 成功（1） | 成功（1） | OK | 83.8 |
+| stkb5_0190 | O0 | 008_pudding_box | 被壓 |  | 成功（2） | 成功（2） | symbolic、OK | 22.1 |
+| stkb5_0190 | O1 | 002_master_chef_can | 疊在別的物體上 | ★ | 成功（1） | 成功（1） | OK | 8.0 |
+| stkb5_0190 | O2 | 007_tuna_fish_can | 被壓 |  | 成功（2） | 成功（2） | symbolic、OK | 36.2 |
+| stkb5_0190 | O3 | 065-c_cups | 疊在別的物體上 |  | 失敗（6） | 失敗（6） | symbolic、symbolic、symbolic、symbolic、symbolic、symbolic | 34.2 |
+| stkb5_0190 | O4 | 031_spoon | 單獨 |  | 失敗（6） | 失敗（6） | geo、not_hold_target、not_hold_target、geo、geo、geo | 56.8 |
