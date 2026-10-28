@@ -9,6 +9,7 @@
 import argparse
 import datetime
 import json
+import re
 import sys
 import time
 from pathlib import Path
@@ -66,6 +67,25 @@ def _rels(e):
     return hand, ont, und
 
 
+TRAIL_COMMA = re.compile(r",\s*([}\]])")
+
+
+def parse_lenient(raw):
+    """先同 PL.parse；失敗時才把第一個 "{" 到最後一個 "}" 之間、"}" 或 "]" 前多出的逗號去掉再解析
+    （使用者 2026-10-29：Qwen 常在 environment_after 後多一個逗號）。回傳 (plan, 是否用到寬鬆解析)。"""
+    plan = PL.parse(raw)
+    if plan is not None:
+        return plan, False
+    i, j = raw.find("{"), raw.rfind("}")
+    if i < 0 or j < i:
+        return None, False
+    try:
+        d = json.loads(TRAIL_COMMA.sub(r"\1", raw[i:j + 1]))
+    except json.JSONDecodeError:
+        return None, False
+    return (d.get("plan") if isinstance(d, dict) else None), True
+
+
 def env_diag(raw, plan, sg):
     if G9.raw_obj(raw) is None or not isinstance(plan, list):
         return dict(parsed=False)
@@ -114,6 +134,7 @@ def main():
     ap.add_argument("--show-prompt", action="store_true")
     ap.add_argument("--out-root", default="llm_label_plan_stkb3_g12")
     ap.add_argument("--model", default=PL.MODEL, help="預設 LLaVA-NeXT 8B（plan_llava.chat，行為同原 g12）；其他純文字模型用 AutoModelForCausalLM＋其 chat template（使用者 2026-10-29：兩種模型先跑少量題比較）")
+    ap.add_argument("--lenient-json", action="store_true", help="JSON 解析失敗時去掉 } 或 ] 前多出的逗號再解析（parse_lenient）")
     ap.add_argument("--repetition-penalty", type=float, help="明確指定（覆蓋模型 generation_config 預設，例 Qwen 1.05）")
     a = ap.parse_args()
     llava = a.model == PL.MODEL
@@ -173,12 +194,12 @@ def main():
                     t_gen = time.perf_counter() - Tg
                     n_out = int(g.shape[1] - Lt)
                     raw = tok.decode(g[0, Lt:], skip_special_tokens=True).strip()
-                    plan = PL.parse(raw)
+                    plan, lenient_used = parse_lenient(raw) if a.lenient_json else (PL.parse(raw), False)
                     Tc = time.perf_counter()
                     ck = PC.check(plan, sg, s0, t, orc)
                     t_check = time.perf_counter() - Tc
                     dg = env_diag(raw, plan, sg)
-                    rounds.append(dict(prompt_tokens=Lt, out_tokens=n_out, hit_max_new=n_out >= MAX_NEW, trace_in=list(fbs[-G8.TRACE_SIZE:]),
+                    rounds.append(dict(lenient_json_used=lenient_used, prompt_tokens=Lt, out_tokens=n_out, hit_max_new=n_out >= MAX_NEW, trace_in=list(fbs[-G8.TRACE_SIZE:]),
                                        raw=raw, plan=plan, check=ck, env_diag=dg, t_gen=t_gen, t_check=t_check))
                     print(f"{sc} O{t} r{r + 1} tok={Lt} out={n_out} feasible={ck['feasible']} kind={ck['fail_kind']} "
                           f"plan={json.dumps(plan)} fb={ck['feedback']}", flush=True)
@@ -196,7 +217,7 @@ def main():
             (out_root / sc).mkdir(parents=True)
             (out_root / sc / "plans.json").write_text(json.dumps(dict(scene=sc, tasks=recs, build_meta=dict(
                 script="llm_label/plan_llava_g12.py", built=datetime.datetime.now().isoformat(timespec="seconds"),
-                model=a.model, chat=("plan_llava.chat（Llama-3）" if llava else "tokenizer.apply_chat_template（模型內建）"),
+                lenient_json=a.lenient_json, model=a.model, chat=("plan_llava.chat（Llama-3）" if llava else "tokenizer.apply_chat_template（模型內建）"),
                 quant="bnb 4bit nf4, compute fp16", decode=json.dumps(gen_kw),
                 generation_config_effective={k: getattr(model.generation_config, k, None) for k in ("repetition_penalty", "do_sample", "temperature", "top_p", "top_k")},
                 text_only=True, max_rounds=PL.MAX_ROUNDS, ctx_limit=PL.CTX_LIMIT,
