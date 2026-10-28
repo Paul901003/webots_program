@@ -1734,3 +1734,57 @@ and over until the verifier certifies it」；Blocksworld 標準 40% → 取樣 
 - 擷取為空 0；43 題達 max_new 400。我們正確的 8 題中 4 題 GPT-4 也正確。
 - 可重現：500 題版本前 50 題原文與 50 題版本逐字相同（50/50）。
 - 積木數：4 塊 445 題、5 塊 55 題。GPT-4 正確率不隨步數明顯下降（2 步 11/30），「步數多所以難」不能解釋 GPT-4 的 31.4%。
+
+## g12 換模型：Qwen2.5-14B-Instruct vs LLaVA-NeXT 8B（8 場 32 題，GT 場景圖；2026-10-29；commit 34914bd）
+規格（使用者 2026-10-29「兩種都先跑少一點題目看結果」）：g12 原樣，只換模型。Qwen/Qwen2.5-14B-Instruct（Apache-2.0，rev cf98f3b3），bnb 4-bit，
+chat template 用模型內建（無 system 時 template 自動補「You are Qwen, created by Alibaba Cloud. You are a helpful assistant.」，照用）；
+呼叫參數 do_sample=False、repetition_penalty=1.0、max_new_tokens 800（覆蓋模型 generation_config 預設 1.05／sampling；
+build_meta 的 generation_config_effective 欄位記的是模型檔預設值，非實際生效值）。8B 第一輪 prompt 修改前後 diff 0。
+8B 不重跑，用 g12 既有結果。輸出 `data/eval/llm_label_plan_stkb{3,4,5}_g12qwen/`；8 檔、0 錯誤。分母 32；排除項：無。
+
+| 模型 | 32 題成功 | 被壓 14 | 疊在別的物體上 14 | 單獨 4 | 第一輪可行 | 總生成次數 | 總耗時 s |
+|---|---|---|---|---|---|---|---|
+| LLaVA-NeXT 8B（g12） | 25 | 12 | 10 | 3 | 18 | 74 | 1338 |
+| Qwen2.5-14B（g12qwen） | 25 | 12 | 11 | 2 | 20 | 79 | 1707 |
+
+8B→Qwen 逐題：成→成 21、成→敗 4、敗→成 4、敗→敗 3。
+- Qwen 79 輪中 33 輪 JSON 不可解析；其中 29 輪錯在 environment 欄位附近：environment_after 物件後多一個逗號（例「...["under(O1)"]}]},\\n}」）。
+  Qwen 轉失敗 4 題中 3 題（stkb3_0020 O2、stkb4_0200 O1、stkb4_0204 O0）6 輪大多為 JSON 錯誤。
+- Qwen 轉成功 4 題：stkb4_0200 O3、stkb4_0202 O3、stkb4_0204 O3（目標疊在 O2 上，8B 6 輪皆先拿 O2）、stkb4_0201 O0，前三題皆第 1 輪可行。
+- PlanBench 對照（同日）：Qwen 前 50 題 1/50（bloom 切割後）、8B 0/50；GPT-4 21/50。
+
+### 逐題（32 題）
+| 場景 | 目標 | GT 名 | 類型 | 8B（生成次數） | Qwen（生成次數） | 8B 各輪 | Qwen 各輪 | 8B t_total s | Qwen t_total s |
+|---|---|---|---|---|---|---|---|---|---|
+| stkb3_0013 | O0 | 008_pudding_box | 被壓 | 成功（2） | 成功（1） | symbolic、OK | OK | 30.0 | 34.8 |
+| stkb3_0013 | O1 | 007_tuna_fish_can | 疊在別的物體上 | 成功（1） | 成功（1） | OK | OK | 12.6 | 16.4 |
+| stkb3_0013 | O2 | 021_bleach_cleanser | 單獨 | 成功（1） | 成功（1） | OK | OK | 6.8 | 11.0 |
+| stkb3_0020 | O0 | 002_master_chef_can | 被壓 | 成功（2） | 成功（4） | symbolic、OK | JSON、JSON、JSON、OK | 21.8 | 54.4 |
+| stkb3_0020 | O1 | 007_tuna_fish_can | 疊在別的物體上 | 成功（1） | 成功（1） | OK | OK | 12.6 | 17.7 |
+| stkb3_0020 | O2 | 054_softball | 單獨 | 成功（1） | 失敗（6） | OK | JSON、JSON、JSON、JSON、JSON、JSON | 16.0 | 48.6 |
+| stkb4_0200 | O0 | 008_pudding_box | 被壓 | 成功（1） | 成功（2） | OK | JSON、OK | 24.3 | 36.6 |
+| stkb4_0200 | O1 | 036_wood_block | 疊在別的物體上 | 成功（1） | 失敗（6） | OK | JSON、JSON、JSON、symbolic、JSON、JSON | 8.7 | 63.7 |
+| stkb4_0200 | O2 | 071_nine_hole_peg_test | 被壓 | 失敗（6） | 失敗（6） | geo、geo、geo、geo、geo、geo | geo、geo、geo、not_hold_target、not_hold_target、geo | 54.1 | 88.4 |
+| stkb4_0200 | O3 | 010_potted_meat_can | 疊在別的物體上 | 失敗（6） | 成功（1） | symbolic、symbolic、symbolic、symbolic、symbolic、symbolic | OK | 69.4 | 23.7 |
+| stkb4_0201 | O0 | 008_pudding_box | 被壓 | 失敗（6） | 成功（6） | geo、geo、geo、geo、geo、geo | JSON、geo、symbolic、symbolic、geo、OK | 60.7 | 159.3 |
+| stkb4_0201 | O1 | 010_potted_meat_can | 疊在別的物體上 | 成功（2） | 成功（3） | geo、OK | JSON、geo、OK | 57.8 | 76.8 |
+| stkb4_0201 | O2 | 036_wood_block | 被壓 | 成功（1） | 成功（1） | OK | OK | 26.0 | 25.7 |
+| stkb4_0201 | O3 | 007_tuna_fish_can | 疊在別的物體上 | 失敗（6） | 失敗（6） | symbolic、symbolic、symbolic、symbolic、symbolic、symbolic | symbolic、JSON、JSON、JSON、JSON、JSON | 69.5 | 66.1 |
+| stkb4_0202 | O0 | 008_pudding_box | 被壓 | 成功（2） | 成功（2） | symbolic、OK | JSON、OK | 20.6 | 32.6 |
+| stkb4_0202 | O1 | 002_master_chef_can | 疊在別的物體上 | 成功（1） | 成功（1） | OK | OK | 7.5 | 12.4 |
+| stkb4_0202 | O2 | 036_wood_block | 被壓 | 成功（1） | 成功（1） | OK | OK | 35.4 | 35.2 |
+| stkb4_0202 | O3 | 065-c_cups | 疊在別的物體上 | 失敗（6） | 成功（1） | symbolic、symbolic、symbolic、symbolic、done_position、symbolic | OK | 69.5 | 30.2 |
+| stkb4_0204 | O0 | 009_gelatin_box | 被壓 | 成功（1） | 失敗（6） | OK | JSON、JSON、JSON、JSON、JSON、JSON | 69.1 | 66.2 |
+| stkb4_0204 | O1 | 038_padlock | 疊在別的物體上 | 成功（1） | 成功（1） | OK | OK | 50.4 | 60.0 |
+| stkb4_0204 | O2 | 005_tomato_soup_can | 被壓 | 成功（1） | 成功（1） | OK | OK | 33.0 | 41.4 |
+| stkb4_0204 | O3 | 065-a_cups | 疊在別的物體上 | 失敗（6） | 成功（1） | symbolic、symbolic、symbolic、symbolic、symbolic、done_position | OK | 69.3 | 30.7 |
+| stkb5_0189 | O0 | 036_wood_block | 被壓 | 成功（1） | 成功（1） | OK | OK | 38.7 | 49.5 |
+| stkb5_0189 | O1 | 005_tomato_soup_can | 疊在別的物體上 | 成功（1） | 成功（1） | OK | OK | 22.0 | 28.3 |
+| stkb5_0189 | O2 | 009_gelatin_box | 被壓 | 成功（2） | 成功（1） | symbolic、OK | OK | 138.7 | 149.9 |
+| stkb5_0189 | O3 | 065-a_cups | 疊在別的物體上 | 成功（1） | 成功（1） | OK | OK | 78.5 | 90.1 |
+| stkb5_0189 | O4 | 057_racquetball | 單獨 | 成功（1） | 成功（1） | OK | OK | 82.3 | 94.5 |
+| stkb5_0190 | O0 | 008_pudding_box | 被壓 | 成功（2） | 成功（1） | symbolic、OK | OK | 22.3 | 24.6 |
+| stkb5_0190 | O1 | 002_master_chef_can | 疊在別的物體上 | 成功（1） | 成功（1） | OK | OK | 8.5 | 13.8 |
+| stkb5_0190 | O2 | 007_tuna_fish_can | 被壓 | 成功（2） | 成功（1） | symbolic、OK | OK | 36.4 | 38.5 |
+| stkb5_0190 | O3 | 065-c_cups | 疊在別的物體上 | 成功（1） | 失敗（6） | OK | symbolic、symbolic、symbolic、symbolic、symbolic、symbolic | 19.2 | 72.3 |
+| stkb5_0190 | O4 | 031_spoon | 單獨 | 失敗（6） | 失敗（6） | geo、not_hold_target、not_hold_target、not_hold_target、geo、not_hold_target | geo、geo、JSON、JSON、JSON、JSON | 66.1 | 113.7 |
