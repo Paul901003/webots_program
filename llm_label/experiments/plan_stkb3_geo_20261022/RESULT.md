@@ -1696,3 +1696,23 @@ and over until the verifier certifies it」；Blocksworld 標準 40% → 取樣 
 | PlanBench（NeurIPS 2023 D&B） | GPT-4（8k）、text-davinci-002 | 0（附錄 A.2） | 不適用（單次） | Blocksworld 生成 GPT-4 206/600 | 正文＋附錄 A.1–A.4 |
 | Reflexion（NeurIPS 2023） | ALFWorld：GPT-3；程式：GPT-4 | HotPotQA 對照組 0.7；其餘未寫 | 反思文字存記憶（最多 3 筆），每次試驗重置環境 | ALFWorld 134 題 130 完成 | 正文＋附錄 A–B |
 我們：llama3-llava-next-8b、bnb 4-bit、只輸入文字、greedy（g13 試 t=1）。以上 8 篇沒有一篇用 8B 等級開源模型。
+
+## PlanBench Blocksworld 原設定只換模型：前 50 題（2026-10-28；commit ee3060e）
+目的（使用者 2026-10-28）：同任務、同 prompt、同評分下，比較我們的模型與 GPT-4。g1–g13 皆未做過此對照。
+- 資料：PlanBench 官方 repo karthikv792/LLMs-Planning（commit fc638a1）plan-bench/prompts/blocksworld/task_1_plan_generation.json（500 題 one-shot，原文不改）。
+  repo 附 GPT-4（gpt-4_chat）對同 500 題的結果 157/500（31.4%）；論文 Table 1 為 206/600（34.3%），題數不同，以 repo 500 題為準。
+- 呼叫：照 repo utils/llm_utils.py '_chat'：system「You are the planner assistant who comes up with correct plans.」＋ user＝query，溫度 0。
+- 模型：llava-hf/llama3-llava-next-8b-hf，bnb 4-bit，只輸入文字，greedy，max_new_tokens 400，stop_strings [PLAN END]。prompt 513–712 token（中位 593）。
+- 評分：repo 的 response_evaluation.py（text_to_plan＋VAL，planner_tools/VAL/validate），獨立 venv（tarski 0.7.0、pddl 0.2.0），使用者同意執行外部程式。
+- 評分流程驗證：同流程評 GPT-4 在同 50 題的原始回應 → 21 正確（49 題有回應），與 repo 記錄 21 一致。
+- 輸出：<repo>/plan-bench/responses|results/blocksworld/llava8b4bit/（另有 gpt4check 驗證用）。
+
+| 模型 | 前 50 題（instance 2–51）正確 |
+|---|---|
+| GPT-4（repo 記錄） | 21 |
+| LLaVA-NeXT 8B 4-bit（我們） | **0** |
+
+- 50 題計畫皆擷取成功（擷取為空 0）；4 題達 max_new 400。
+- 「照抄範例」不成立：第一步與範例第一步逐字相同 5/50、整份計畫與範例相同 0/50、用到本題沒有的積木 0/50。
+- 例 instance 2：初始「red 在 blue 上」，第一步卻「unstack the blue block from on top of the red block」（方向讀反；僅此 1 例觀察，未統計）。
+- 全 500 題執行中（engine llava8b4bit_full）。
