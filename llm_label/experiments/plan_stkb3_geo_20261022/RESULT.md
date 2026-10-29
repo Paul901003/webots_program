@@ -2407,3 +2407,26 @@ OBJ {'071_nine_hole_peg_test': 22, '019_pitcher_base': 3, '053_mini_soccer_ball'
 - 8B 從不寫出 on 關係句；先拿支撐物的題，CoT 皆為「O<支撐> is under O<目標> -> pick O<支撐>」。
 - Qwen 會把方向寫反（例 g15 stkb3_0005 O1：「O0 (tuna fish can) is on_top_of O1」，場景圖是 O1 on_top_of O0）；g15 寫反 10 題 > final 5 題。
 - 結論（僅限此 80 題子集）：改用詞 8B +2、Qwen +1（+5/−4），未改變「疊在上面」類是主要失敗的情況。未跑其餘 37 場。
+
+## 不可行任務診斷：扁平物與 cracker_box 為何判不可夾（2026-10-30）
+
+來源：`llm_label/diag_infeasible_height.py`（離線，同 oracle 公式）＋ 以 `grasp_oracle_g12.py` 重跑 grasp（present＝只有目標，同 eval_intrinsic_infeasible）讀每個候選的 attempts。未跑 Webots。
+指墊最低點允許範圍＝[TABLE_CLEAR 5 mm, 物體頂面 − MIN_OVERLAP 10 mm]（開爪狀態計算）。
+
+| 場景 物體 | 物體高 cm | 允許範圍 mm | 連續上抬有合法高度 | 5 mm 步進後在範圍內的候選 | oracle 最終 |
+|---|---|---|---|---|---|
+| stkb3_0004 O2 adjustable_wrench | 1.46 | 5.0~4.6 | 否（7/7） | 0/7 | 無夾取高度 7 |
+| stkb3_0006 O2 fork | 1.59 | 5.0~5.9 | 是（7/7） | 0/7（步進跳過 0.9 mm 範圍） | 無夾取高度 7 |
+| stkb6_0001 O2 fork | 1.59 | 5.0~5.9 | 是（7/7） | 0/7（同上） | 無夾取高度 7 |
+| stkb4_0005 O3 large_marker | 1.89 | 5.0~8.9 | 是（7/7） | 4/7 | 無夾取高度 7 |
+| stkb5_0003 O3 large_marker | 1.89 | 5.0~8.9 | 是（7/7） | 4/7 | 無夾取高度 7 |
+| stkb5_0001 O3 knife | 2.26 | 5.0~12.6 | 是（7/7） | 7/7 | 無夾取高度 5、failed 1、no_ik 1 |
+| stkb5_0190 O4 spoon | 2.09 | 5.0~10.9 | 是（7/7） | 7/7 | 無夾取高度 4、failed 1、no_ik 2 |
+| stkb6_0175 O5 spoon | 2.09 | 5.0~10.9 | 是（7/7） | 7/7 | no_ik 4、無夾取高度 3 |
+| stkb3_0015 O2 cracker_box | 21.34 | 5.0~203.4 | 是（7/7） | 7/7 | failed 6（皆 prep_no_ik／1 個 robot 自碰撞）、no_ik 1 |
+
+- 高度在範圍內的候選（marker、knife、spoon）：oracle attempts 皆為 closing_contact（合爪到 finger 0.10–0.25 rad 時碰桌），接觸對全為 left/right_inner_finger_pad ↔ table_link（marker 14、knife 22、spoon 16 筆）；上抬 5 mm 重試，直到超過「重疊 1 cm」上限 → 判無夾取高度。
+  即：開爪時指墊離桌 ≥ 5 mm，合爪途中指墊碰到桌面。桌面淨空只在開爪姿態檢查。
+- fork：連續上抬存在合法高度，但 5 mm 步進跳過 0.9 mm 範圍（程式步距造成）。改細步距後會不會也在合爪時碰桌【待驗證】。
+- wrench：物體 1.46 cm < 5 mm + 10 mm，規則下無解。
+- cracker_box：高度沒問題；失敗在預備點（夾取點沿接近方向後退 0.1 m）無 IK 解。
