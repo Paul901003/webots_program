@@ -2375,3 +2375,35 @@ OBJ {'071_nine_hole_peg_test': 22, '019_pitcher_base': 3, '053_mini_soccer_ball'
   - Qwen g14 stkb6_scene0367 O1：「O0 is under O1 and O0 needs to be placed on the table first」
   - 即這 2 題 Qwen 在 g14 把「目標帶 ontop_of」當成不能直接拿（新句寫的是帶 under 不能拿）。其他題未逐題讀。
 - 結論（僅限此 80 題子集）：此改法 8B 無效、Qwen 變差 11 題；未跑第 2 步（其餘 37 場）。
+
+## g15：prompt 用詞 ontop_of → on_top_of（2026-10-30）
+
+**變因（唯一）**：`llm_label/plan_llava_g15.py`（commit 5f25d88）＝ g12，送進模型的 prompt 全文 `ontop_of` → `on_top_of`（HEADER、範例、場景圖、trace 回饋，共 44 處）；pick 規則用 g12 原句（不含 g14 句）。
+以 `--show-prompt` 驗證：stkb4_scene0200 4 題 × 2 模型，g15 prompt 把 on_top_of 換回後與 g12 逐字相同（差異 0 行），g15 中 ontop_of 0 次。檢查器與 oracle 不改。
+題目、不可行排除、分母、基準同 g14 第 1 步（18 場 80 題；不可行 11 題排除；分母 69）。輸出 `data/eval/llm_label_plan_stkb{3,4,5,6}_g15_{8b,qwen}/`；log `data/eval/llm_label_plan_g14_logs/g15.log`；0 Traceback。
+
+| 模型 | 版本 | 成功（/69） | 單獨 | 疊在上面 | 被壓 | 成→成 | 成→敗 | 敗→成 | 敗→敗 |
+|---|---|---|---|---|---|---|---|---|---|
+| 8B | final（g12） | 60 | 14/14 | 23/31 | 23/24 | — | — | — | — |
+| 8B | g15 | 62 | 14/14 | 25/31 | 23/24 | 60 | 0 | 2 | 7 |
+| Qwen | final（g12） | 57 | 14/14 | 19/31 | 24/24 | — | — | — | — |
+| Qwen | g15 | 58 | 14/14 | 20/31 | 24/24 | 53 | 4 | 5 | 7 |
+
+- 8B 敗→成：stkb6_scene0364 O3、stkb6_scene0367 O5。仍敗 7 題：6 題第 1 輪 CoT「O2 is under O3 -> pick O2」、stkb4_scene0201 O0 幾何失敗。
+- Qwen 敗→成：stkb3_0004 O1、stkb4_0004 O1、stkb4_0201 O3、stkb5_0003 O1、stkb5_0005 O1；成→敗：stkb4_0202 O3、stkb4_0204 O3、stkb6_0364 O3、stkb6_0364 O5。
+
+**第 1 輪 chain_of_thought 用詞統計**（「疊在上面」類 31 題、同 18 場；regex 比對，非人工標註）：
+「寫反」＝出現「O<支撐> … is <詞> O<目標>」；「寫對」＝「O<目標> … is <詞> O<支撐>」；nothing＝「nothing is <詞> O<目標>」。
+
+| 模型 | 版本 | 寫反 | 寫對 | nothing | 第 1 輪先拿目標 | 第 1 輪先拿支撐 | 最終成功 |
+|---|---|---|---|---|---|---|---|
+| 8B | final | 0 | 0 | 22 | 22 | 9 | 23 |
+| 8B | g14 | 0 | 0 | 23 | 22 | 9 | 23 |
+| 8B | g15 | 0 | 0 | 25 | 24 | 7 | 25 |
+| Qwen | final | 5 | 14 | 8 | 15 | 12 | 19 |
+| Qwen | g14 | 1 | 10 | 3 | 6 | 23 | 8 |
+| Qwen | g15 | 10 | 7 | 9 | 16 | 11 | 20 |
+
+- 8B 從不寫出 on 關係句；先拿支撐物的題，CoT 皆為「O<支撐> is under O<目標> -> pick O<支撐>」。
+- Qwen 會把方向寫反（例 g15 stkb3_0005 O1：「O0 (tuna fish can) is on_top_of O1」，場景圖是 O1 on_top_of O0）；g15 寫反 10 題 > final 5 題。
+- 結論（僅限此 80 題子集）：改用詞 8B +2、Qwen +1（+5/−4），未改變「疊在上面」類是主要失敗的情況。未跑其餘 37 場。
