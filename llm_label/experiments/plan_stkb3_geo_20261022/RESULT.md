@@ -1788,3 +1788,277 @@ build_meta 的 generation_config_effective 欄位記的是模型檔預設值，�
 | stkb5_0190 | O2 | 007_tuna_fish_can | 被壓 | 成功（2） | 成功（1） | symbolic、OK | OK | 36.4 | 38.5 |
 | stkb5_0190 | O3 | 065-c_cups | 疊在別的物體上 | 成功（1） | 失敗（6） | OK | symbolic、symbolic、symbolic、symbolic、symbolic、symbolic | 19.2 | 72.3 |
 | stkb5_0190 | O4 | 031_spoon | 單獨 | 失敗（6） | 失敗（6） | geo、not_hold_target、not_hold_target、not_hold_target、geo、not_hold_target | geo、geo、JSON、JSON、JSON、JSON | 66.1 | 113.7 |
+
+## 正式結果：Qwen2.5-14B-Instruct，240 題（GT 場景圖；2026-10-29；commit 2569f19）
+定案（使用者 2026-10-29）：規劃層是語意圖的下游示範，用現成 LLM、不微調；本節為凍結版本的正式結果，之後不再為規劃成功率調整。
+設定：plan_llava_g12（每輪新開＋LLM³ trace、HEADER 用語回饋、under、no_ik 等幾何回饋、pick 自動放下、放下可再拿＋工作空間球內離其他物體最遠的空位、
+無 infeasible、environment 欄位）＋ --model Qwen/Qwen2.5-14B-Instruct（rev cf98f3b3，bnb 4-bit，內建 chat template）、--repetition-penalty 1.0、
+greedy、max_new 800、--lenient-json（嚴格解析失敗時才去掉 } ] 前多餘逗號）。場景圖＝GT（llm_label_sg_perview）；grasp oracle 用 GT 網格。
+選 Qwen 的依據：同 8 場 32 題 g12 下 8B 25/32、Qwen 25/32；Qwen 失敗中 3 題為 JSON 多逗號、拿掉後該輪計畫可行 → 寬鬆解析下 28/32。
+輸出 `data/eval/llm_label_plan_stkb{3,4,5,6}_final_qwen/`；55 檔、0 錯誤。分母 240（每物體一題）；排除項：無。
+
+| 組 | 場景 | 題數 | 第一輪可行 | 規劃成功 | 6 輪仍失敗 | 平均生成次數 | 耗時 s |
+|---|---|---|---|---|---|---|---|
+| stkb3 | 20 | 60 | 42 | 43 | 17 | 2.43 | 2240 |
+| stkb4 | 10 | 40 | 24 | 31 | 9 | 2.45 | 1720 |
+| stkb5 | 10 | 50 | 36 | 37 | 13 | 2.32 | 2985 |
+| stkb6 | 15 | 90 | 59 | 73 | 17 | 2.14 | 4266 |
+| **合計** | 55 | 240 | 161 | **184（76.7%）** | 56 | — | 11211（3.1 h） |
+
+依目標類型：被壓 58/80、疊在別的物體上 68/80、單獨 58/80。
+與 g5（8B，2026-10-27，同 240 題）逐題：成→成 170、敗→成 14、成→敗 10、敗→敗 46（g5 180/240）。
+
+失敗 56 題歸因（依該題所有輪次中目標的 grasp 檢查）：
+| 歸因 | 題數 |
+|---|---|
+| 目標不可夾：只有 too_wide | 35 |
+| 目標不可夾：too_wide 以外另有 no_grasp_height_table / no_ik / failed | 9 |
+| 目標的 pick 從未送到幾何檢查（規劃層失敗） | 12 |
+| 目標曾可夾卻失敗 | 0 |
+
+- 44/56 失敗題的目標在任何輪次皆幾何不可夾（夾爪開口 0.12 m 等限制），與規劃無關；規劃層本身造成的失敗為 12 題。
+- 限制：PlanBench Blocksworld 原設定下（2026-10-28/29）GPT-4 157/500、8B 8/500、Qwen 前 50 題 1/50——LLM 自主規劃能力有限；本流程的成功依賴外部檢查與回饋迴圈。
+
+### 逐題（240 題；各輪結果後 * 表示該輪用到寬鬆 JSON 解析）
+| 組 | 場景 | 目標 | GT 名 | 類型 | 結果（生成次數） | 各輪 | t_total s | 失敗歸因 | g5（8B）結果 |
+|---|---|---|---|---|---|---|---|---|---|
+| stkb3 | 0001 | O0 | 008_pudding_box | 被壓 | 成功（1） | OK | 25.3 | — | 成功（2） |
+| stkb3 | 0001 | O1 | 004_sugar_box | 疊在別的物體上 | 成功（1） | OK | 14.5 | — | 成功（1） |
+| stkb3 | 0001 | O2 | 065-a_cups | 單獨 | 成功（1） | OK* | 22.2 | — | 成功（1） |
+| stkb3 | 0002 | O0 | 008_pudding_box | 被壓 | 成功（1） | OK | 29.8 | — | 成功（2） |
+| stkb3 | 0002 | O1 | 065-e_cups | 疊在別的物體上 | 成功（1） | OK | 19.9 | — | 成功（1） |
+| stkb3 | 0002 | O2 | 077_rubiks_cube | 單獨 | 成功（1） | OK* | 16.5 | — | 成功（1） |
+| stkb3 | 0003 | O0 | 002_master_chef_can | 被壓 | 成功（1） | OK | 61.6 | — | 成功（2） |
+| stkb3 | 0003 | O1 | 038_padlock | 疊在別的物體上 | 成功（1） | OK | 56.7 | — | 成功（1） |
+| stkb3 | 0003 | O2 | 019_pitcher_base | 單獨 | 失敗（6） | geo*、geo*、not_hold_target、not_hold_target、not_hold_target、not_hold_target | 50.9 | 目標不可夾：too_wide×2 | 無法完成（4） |
+| stkb3 | 0004 | O0 | 002_master_chef_can | 被壓 | 成功（1） | OK | 34.1 | — | 成功（2） |
+| stkb3 | 0004 | O1 | 065-c_cups | 疊在別的物體上 | 失敗（6） | symbolic、symbolic、symbolic、symbolic、symbolic、symbolic | 51.6 | 目標 pick 未送幾何檢查 | 成功（1） |
+| stkb3 | 0004 | O2 | 042_adjustable_wrench | 單獨 | 失敗（6） | geo*、geo*、JSON、not_hold_target、not_hold_target、not_hold_target | 73.2 | 目標不可夾：no_grasp_height_table×7、too_wide×1 | 無法完成（4） |
+| stkb3 | 0005 | O0 | 007_tuna_fish_can | 被壓 | 成功（1） | OK | 32.6 | — | 成功（1） |
+| stkb3 | 0005 | O1 | 065-a_cups | 疊在別的物體上 | 失敗（6） | symbolic、symbolic、symbolic、symbolic、symbolic、symbolic | 51.7 | 目標 pick 未送幾何檢查 | 成功（1） |
+| stkb3 | 0005 | O2 | 038_padlock | 單獨 | 成功（1） | OK* | 115.1 | — | 成功（1） |
+| stkb3 | 0006 | O0 | 071_nine_hole_peg_test | 被壓 | 失敗（6） | geo、symbolic、geo、geo、geo、geo | 79.0 | 目標不可夾：too_wide×2 | 失敗（6） |
+| stkb3 | 0006 | O1 | 009_gelatin_box | 疊在別的物體上 | 成功（1） | OK | 17.3 | — | 成功（1） |
+| stkb3 | 0006 | O2 | 030_fork | 單獨 | 失敗（6） | geo*、geo*、geo*、geo*、geo*、geo | 73.4 | 目標不可夾：no_grasp_height_table×7、too_wide×1 | 無法完成（4） |
+| stkb3 | 0007 | O0 | 071_nine_hole_peg_test | 被壓 | 失敗（6） | geo、symbolic、geo、geo、geo、not_hold_target | 75.5 | 目標不可夾：too_wide×2 | 失敗（6） |
+| stkb3 | 0007 | O1 | 065-g_cups | 疊在別的物體上 | 成功（1） | OK | 19.0 | — | 成功（1） |
+| stkb3 | 0007 | O2 | 006_mustard_bottle | 單獨 | 成功（1） | OK* | 10.6 | — | 成功（1） |
+| stkb3 | 0008 | O0 | 036_wood_block | 被壓 | 成功（1） | OK | 64.6 | — | 成功（1） |
+| stkb3 | 0008 | O1 | 065-a_cups | 疊在別的物體上 | 成功（1） | OK | 53.6 | — | 成功（1） |
+| stkb3 | 0008 | O2 | 015_peach | 單獨 | 成功（1） | OK* | 55.5 | — | 成功（1） |
+| stkb3 | 0009 | O0 | 008_pudding_box | 被壓 | 成功（1） | OK | 28.1 | — | 成功（2） |
+| stkb3 | 0009 | O1 | 061_foam_brick | 疊在別的物體上 | 成功（1） | OK | 18.8 | — | 成功（1） |
+| stkb3 | 0009 | O2 | 053_mini_soccer_ball | 單獨 | 失敗（6） | geo*、not_hold_target、not_hold_target、geo*、not_hold_target、not_hold_target | 55.5 | 目標不可夾：too_wide×2 | 失敗（6） |
+| stkb3 | 0010 | O0 | 071_nine_hole_peg_test | 被壓 | 失敗（6） | geo、geo、geo、not_hold_target、not_hold_target、not_hold_target | 66.9 | 目標不可夾：too_wide×2 | 失敗（6） |
+| stkb3 | 0010 | O1 | 025_mug | 疊在別的物體上 | 失敗（6） | symbolic、symbolic、symbolic、symbolic、symbolic、symbolic | 50.9 | 目標 pick 未送幾何檢查 | 成功（1） |
+| stkb3 | 0010 | O2 | 011_banana | 單獨 | 成功（1） | OK* | 25.1 | — | 成功（1） |
+| stkb3 | 0011 | O0 | 026_sponge | 被壓 | 成功（1） | OK | 28.1 | — | 成功（2） |
+| stkb3 | 0011 | O1 | 004_sugar_box | 疊在別的物體上 | 成功（1） | OK | 9.7 | — | 成功（1） |
+| stkb3 | 0011 | O2 | 065-c_cups | 單獨 | 成功（1） | OK* | 18.8 | — | 成功（1） |
+| stkb3 | 0012 | O0 | 008_pudding_box | 被壓 | 成功（1） | OK | 22.5 | — | 成功（2） |
+| stkb3 | 0012 | O1 | 065-h_cups | 疊在別的物體上 | 成功（1） | OK | 13.9 | — | 成功（1） |
+| stkb3 | 0012 | O2 | 065-f_cups | 單獨 | 成功（2） | symbolic*、OK* | 38.3 | — | 成功（1） |
+| stkb3 | 0013 | O0 | 008_pudding_box | 被壓 | 成功（1） | OK | 30.8 | — | 成功（2） |
+| stkb3 | 0013 | O1 | 007_tuna_fish_can | 疊在別的物體上 | 成功（1） | OK | 15.6 | — | 失敗（6） |
+| stkb3 | 0013 | O2 | 021_bleach_cleanser | 單獨 | 成功（1） | OK | 10.6 | — | 成功（1） |
+| stkb3 | 0014 | O0 | 071_nine_hole_peg_test | 被壓 | 失敗（6） | geo、JSON、not_hold_target、not_hold_target、not_hold_target、not_hold_target | 81.0 | 目標不可夾：too_wide×2 | 失敗（6） |
+| stkb3 | 0014 | O1 | 065-j_cups | 疊在別的物體上 | 成功（1） | OK | 17.0 | — | 成功（1） |
+| stkb3 | 0014 | O2 | 052_extra_large_clamp | 單獨 | 失敗（6） | geo*、geo*、geo*、not_hold_target、not_hold_target、not_hold_target | 53.1 | 目標不可夾：too_wide×2 | 失敗（6） |
+| stkb3 | 0015 | O0 | 008_pudding_box | 被壓 | 成功（1） | OK | 18.8 | — | 成功（2） |
+| stkb3 | 0015 | O1 | 002_master_chef_can | 疊在別的物體上 | 成功（1） | OK | 10.1 | — | 成功（1） |
+| stkb3 | 0015 | O2 | 003_cracker_box | 單獨 | 失敗（6） | geo*、geo*、geo*、geo*、geo*、geo* | 79.5 | 目標不可夾：failed×6、no_ik×1、too_wide×1 | 無法完成（4） |
+| stkb3 | 0016 | O0 | 009_gelatin_box | 被壓 | 成功（1） | OK | 33.1 | — | 成功（2） |
+| stkb3 | 0016 | O1 | 065-e_cups | 疊在別的物體上 | 成功（1） | OK | 20.4 | — | 成功（1） |
+| stkb3 | 0016 | O2 | 065-h_cups | 單獨 | 成功（1） | OK* | 17.1 | — | 成功（1） |
+| stkb3 | 0017 | O0 | 071_nine_hole_peg_test | 被壓 | 失敗（6） | geo、symbolic、geo、geo、geo、geo | 72.6 | 目標不可夾：too_wide×2 | 失敗（6） |
+| stkb3 | 0017 | O1 | 065-h_cups | 疊在別的物體上 | 成功（1） | OK | 17.0 | — | 成功（1） |
+| stkb3 | 0017 | O2 | 025_mug | 單獨 | 成功（1） | OK* | 13.9 | — | 成功（1） |
+| stkb3 | 0018 | O0 | 005_tomato_soup_can | 被壓 | 成功（1） | OK | 26.3 | — | 成功（2） |
+| stkb3 | 0018 | O1 | 065-a_cups | 疊在別的物體上 | 失敗（6） | symbolic、symbolic、symbolic、symbolic、symbolic、symbolic | 51.1 | 目標 pick 未送幾何檢查 | 成功（1） |
+| stkb3 | 0018 | O2 | 036_wood_block | 單獨 | 成功（1） | OK* | 10.4 | — | 成功（1） |
+| stkb3 | 0019 | O0 | 071_nine_hole_peg_test | 被壓 | 失敗（6） | geo、geo、not_hold_target、not_hold_target、not_hold_target、not_hold_target | 66.1 | 目標不可夾：too_wide×2 | 無法完成（4） |
+| stkb3 | 0019 | O1 | 025_mug | 疊在別的物體上 | 失敗（6） | symbolic、symbolic、symbolic、symbolic、symbolic、symbolic | 51.7 | 目標 pick 未送幾何檢查 | 成功（1） |
+| stkb3 | 0019 | O2 | 008_pudding_box | 單獨 | 成功（1） | OK* | 14.1 | — | 成功（1） |
+| stkb3 | 0020 | O0 | 002_master_chef_can | 被壓 | 成功（1） | OK* | 22.5 | — | 成功（2） |
+| stkb3 | 0020 | O1 | 007_tuna_fish_can | 疊在別的物體上 | 成功（1） | OK | 16.0 | — | 失敗（6） |
+| stkb3 | 0020 | O2 | 054_softball | 單獨 | 成功（1） | OK* | 10.7 | — | 成功（1） |
+| stkb4 | 0001 | O0 | 003_cracker_box | 被壓 | 成功（1） | OK | 29.5 | — | 成功（2） |
+| stkb4 | 0001 | O1 | 065-b_cups | 疊在別的物體上 | 成功（1） | OK | 22.7 | — | 成功（1） |
+| stkb4 | 0001 | O2 | 051_large_clamp | 單獨 | 失敗（6） | geo、geo、not_hold_target、geo、not_hold_target、not_hold_target | 64.5 | 目標不可夾：too_wide×2 | 失敗（6） |
+| stkb4 | 0001 | O3 | 021_bleach_cleanser | 單獨 | 成功（1） | OK* | 11.7 | — | 成功（1） |
+| stkb4 | 0002 | O0 | 009_gelatin_box | 被壓 | 成功（1） | OK | 45.8 | — | 成功（2） |
+| stkb4 | 0002 | O1 | 065-b_cups | 疊在別的物體上 | 成功（1） | OK | 28.4 | — | 成功（1） |
+| stkb4 | 0002 | O2 | 016_pear | 單獨 | 成功（1） | OK | 27.0 | — | 成功（1） |
+| stkb4 | 0002 | O3 | 019_pitcher_base | 單獨 | 失敗（6） | geo*、geo*、not_hold_target、not_hold_target、not_hold_target、not_hold_target | 60.0 | 目標不可夾：too_wide×2 | 失敗（6） |
+| stkb4 | 0003 | O0 | 008_pudding_box | 被壓 | 成功（1） | OK | 30.8 | — | 成功（2） |
+| stkb4 | 0003 | O1 | 065-b_cups | 疊在別的物體上 | 成功（3） | JSON、symbolic、OK | 40.8 | — | 成功（1） |
+| stkb4 | 0003 | O2 | 029_plate | 單獨 | 失敗（6） | geo、geo、not_hold_target、not_hold_target、not_hold_target、not_hold_target | 61.9 | 目標不可夾：too_wide×2 | 無法完成（4） |
+| stkb4 | 0003 | O3 | 024_bowl | 單獨 | 失敗（6） | geo*、geo*、not_hold_target、not_hold_target、not_hold_target、not_hold_target | 64.3 | 目標不可夾：too_wide×2 | 失敗（6） |
+| stkb4 | 0004 | O0 | 009_gelatin_box | 被壓 | 成功（1） | OK | 35.2 | — | 成功（1） |
+| stkb4 | 0004 | O1 | 077_rubiks_cube | 疊在別的物體上 | 失敗（6） | symbolic、symbolic、symbolic、symbolic、symbolic、symbolic | 58.5 | 目標 pick 未送幾何檢查 | 成功（1） |
+| stkb4 | 0004 | O2 | 043_phillips_screwdriver | 單獨 | 成功（1） | OK | 23.0 | — | 成功（1） |
+| stkb4 | 0004 | O3 | 033_spatula | 單獨 | 成功（1） | OK* | 18.1 | — | 成功（1） |
+| stkb4 | 0005 | O0 | 008_pudding_box | 被壓 | 成功（1） | OK | 27.8 | — | 成功（2） |
+| stkb4 | 0005 | O1 | 061_foam_brick | 疊在別的物體上 | 成功（1） | OK | 17.7 | — | 成功（1） |
+| stkb4 | 0005 | O2 | 065-i_cups | 單獨 | 成功（1） | OK | 18.5 | — | 成功（1） |
+| stkb4 | 0005 | O3 | 040_large_marker | 單獨 | 失敗（6） | geo*、geo*、geo*、geo*、geo*、geo* | 112.2 | 目標不可夾：no_grasp_height_table×14、too_wide×2 | 無法完成（4） |
+| stkb4 | 0200 | O0 | 008_pudding_box | 被壓 | 成功（2） | JSON、OK | 32.5 | — | 成功（1） |
+| stkb4 | 0200 | O1 | 036_wood_block | 疊在別的物體上 | 成功（2） | JSON、OK* | 22.1 | — | 失敗（6） |
+| stkb4 | 0200 | O2 | 071_nine_hole_peg_test | 被壓 | 失敗（6） | geo、geo、geo、not_hold_target、not_hold_target、geo | 83.4 | 目標不可夾：too_wide×2 | 無法完成（4） |
+| stkb4 | 0200 | O3 | 010_potted_meat_can | 疊在別的物體上 | 成功（1） | OK | 22.5 | — | 失敗（6） |
+| stkb4 | 0201 | O0 | 008_pudding_box | 被壓 | 成功（6） | JSON、geo、symbolic、symbolic、geo、OK | 147.1 | — | 成功（3） |
+| stkb4 | 0201 | O1 | 010_potted_meat_can | 疊在別的物體上 | 成功（3） | JSON、geo、OK | 71.9 | — | 成功（4） |
+| stkb4 | 0201 | O2 | 036_wood_block | 被壓 | 成功（1） | OK | 24.2 | — | 成功（2） |
+| stkb4 | 0201 | O3 | 007_tuna_fish_can | 疊在別的物體上 | 失敗（6） | symbolic、symbolic*、symbolic*、symbolic*、symbolic*、symbolic* | 62.1 | 目標 pick 未送幾何檢查 | 失敗（6） |
+| stkb4 | 0202 | O0 | 008_pudding_box | 被壓 | 成功（2） | JSON、OK | 30.7 | — | 成功（2） |
+| stkb4 | 0202 | O1 | 002_master_chef_can | 疊在別的物體上 | 成功（1） | OK | 11.8 | — | 失敗（6） |
+| stkb4 | 0202 | O2 | 036_wood_block | 被壓 | 成功（1） | OK | 32.9 | — | 成功（2） |
+| stkb4 | 0202 | O3 | 065-c_cups | 疊在別的物體上 | 成功（1） | OK | 28.3 | — | 成功（1） |
+| stkb4 | 0203 | O0 | 008_pudding_box | 被壓 | 成功（2） | JSON、OK | 38.4 | — | 成功（2） |
+| stkb4 | 0203 | O1 | 065-f_cups | 疊在別的物體上 | 成功（1） | OK | 18.8 | — | 成功（1） |
+| stkb4 | 0203 | O2 | 071_nine_hole_peg_test | 被壓 | 失敗（6） | geo、geo、geo、geo、geo、geo | 84.2 | 目標不可夾：too_wide×2 | 無法完成（4） |
+| stkb4 | 0203 | O3 | 065-g_cups | 疊在別的物體上 | 成功（1） | OK* | 21.5 | — | 成功（1） |
+| stkb4 | 0204 | O0 | 009_gelatin_box | 被壓 | 成功（1） | OK* | 67.5 | — | 成功（2） |
+| stkb4 | 0204 | O1 | 038_padlock | 疊在別的物體上 | 成功（1） | OK | 54.5 | — | 失敗（6） |
+| stkb4 | 0204 | O2 | 005_tomato_soup_can | 被壓 | 成功（1） | OK | 38.8 | — | 成功（2） |
+| stkb4 | 0204 | O3 | 065-a_cups | 疊在別的物體上 | 成功（1） | OK | 28.7 | — | 無法完成（4） |
+| stkb5 | 0001 | O0 | 026_sponge | 被壓 | 成功（1） | OK | 75.9 | — | 成功（2） |
+| stkb5 | 0001 | O1 | 038_padlock | 疊在別的物體上 | 成功（1） | OK | 51.9 | — | 成功（1） |
+| stkb5 | 0001 | O2 | 065-c_cups | 單獨 | 成功（1） | OK | 31.1 | — | 成功（1） |
+| stkb5 | 0001 | O3 | 032_knife | 單獨 | 失敗（6） | geo、geo、geo、geo、geo、geo | 102.2 | 目標不可夾：failed×1、no_grasp_height_table×5、no_ik×1、too_wide×1 | 無法完成（4） |
+| stkb5 | 0001 | O4 | 053_mini_soccer_ball | 單獨 | 失敗（6） | geo、geo*、not_hold_target、not_hold_target、not_hold_target、not_hold_target | 64.3 | 目標不可夾：too_wide×2 | 失敗（6） |
+| stkb5 | 0002 | O0 | 071_nine_hole_peg_test | 被壓 | 失敗（6） | geo、geo、not_hold_target、not_hold_target、not_hold_target、not_hold_target | 153.8 | 目標不可夾：too_wide×2 | 無法完成（4） |
+| stkb5 | 0002 | O1 | 050_medium_clamp | 疊在別的物體上 | 成功（1） | OK | 88.5 | — | 成功（1） |
+| stkb5 | 0002 | O2 | 006_mustard_bottle | 單獨 | 成功（1） | OK | 12.5 | — | 成功（1） |
+| stkb5 | 0002 | O3 | 029_plate | 單獨 | 失敗（6） | geo、geo、not_hold_target、not_hold_target、not_hold_target、not_hold_target | 67.6 | 目標不可夾：too_wide×2 | 無法完成（4） |
+| stkb5 | 0002 | O4 | 025_mug | 單獨 | 成功（1） | OK | 18.0 | — | 成功（1） |
+| stkb5 | 0003 | O0 | 002_master_chef_can | 被壓 | 成功（1） | OK | 82.5 | — | 成功（2） |
+| stkb5 | 0003 | O1 | 077_rubiks_cube | 疊在別的物體上 | 失敗（6） | symbolic、symbolic、symbolic、symbolic、symbolic、symbolic | 63.0 | 目標 pick 未送幾何檢查 | 成功（1） |
+| stkb5 | 0003 | O2 | 055_baseball | 單獨 | 成功（1） | OK | 40.1 | — | 成功（1） |
+| stkb5 | 0003 | O3 | 040_large_marker | 單獨 | 失敗（6） | geo、geo、geo、geo、geo、geo | 219.2 | 目標不可夾：no_grasp_height_table×14、too_wide×2 | 失敗（6） |
+| stkb5 | 0003 | O4 | 014_lemon | 單獨 | 成功（1） | OK | 54.4 | — | 成功（1） |
+| stkb5 | 0004 | O0 | 071_nine_hole_peg_test | 被壓 | 失敗（6） | JSON、geo、geo、geo、geo、not_hold_target | 97.0 | 目標不可夾：too_wide×2 | 失敗（6） |
+| stkb5 | 0004 | O1 | 026_sponge | 疊在別的物體上 | 成功（1） | OK | 31.4 | — | 成功（1） |
+| stkb5 | 0004 | O2 | 061_foam_brick | 單獨 | 成功（1） | OK | 26.1 | — | 成功（1） |
+| stkb5 | 0004 | O3 | 007_tuna_fish_can | 單獨 | 成功（1） | OK | 19.8 | — | 成功（1） |
+| stkb5 | 0004 | O4 | 065-j_cups | 單獨 | 成功（1） | OK | 20.0 | — | 成功（1） |
+| stkb5 | 0005 | O0 | 002_master_chef_can | 被壓 | 成功（1） | OK | 71.0 | — | 成功（2） |
+| stkb5 | 0005 | O1 | 065-c_cups | 疊在別的物體上 | 失敗（6） | symbolic、symbolic、symbolic、symbolic、symbolic、symbolic | 62.4 | 目標 pick 未送幾何檢查 | 成功（1） |
+| stkb5 | 0005 | O2 | 013_apple | 單獨 | 成功（1） | OK | 65.1 | — | 成功（1） |
+| stkb5 | 0005 | O3 | 017_orange | 單獨 | 成功（1） | OK | 68.8 | — | 成功（1） |
+| stkb5 | 0005 | O4 | 038_padlock | 單獨 | 成功（1） | OK | 97.9 | — | 成功（1） |
+| stkb5 | 0189 | O0 | 036_wood_block | 被壓 | 成功（1） | OK | 44.6 | — | 成功（2） |
+| stkb5 | 0189 | O1 | 005_tomato_soup_can | 疊在別的物體上 | 成功（1） | OK | 26.8 | — | 失敗（6） |
+| stkb5 | 0189 | O2 | 009_gelatin_box | 被壓 | 成功（1） | OK | 140.1 | — | 成功（2） |
+| stkb5 | 0189 | O3 | 065-a_cups | 疊在別的物體上 | 成功（1） | OK | 84.3 | — | 成功（1） |
+| stkb5 | 0189 | O4 | 057_racquetball | 單獨 | 成功（1） | OK | 89.0 | — | 成功（1） |
+| stkb5 | 0190 | O0 | 008_pudding_box | 被壓 | 成功（1） | OK | 22.7 | — | 成功（2） |
+| stkb5 | 0190 | O1 | 002_master_chef_can | 疊在別的物體上 | 成功（1） | OK | 13.0 | — | 失敗（6） |
+| stkb5 | 0190 | O2 | 007_tuna_fish_can | 被壓 | 成功（1） | OK | 36.1 | — | 成功（2） |
+| stkb5 | 0190 | O3 | 065-c_cups | 疊在別的物體上 | 失敗（6） | symbolic、symbolic、symbolic、symbolic、symbolic、symbolic | 68.0 | 目標 pick 未送幾何檢查 | 成功（1） |
+| stkb5 | 0190 | O4 | 031_spoon | 單獨 | 失敗（6） | geo、geo、geo*、geo、geo*、geo* | 114.2 | 目標不可夾：failed×1、no_grasp_height_table×4、no_ik×2、too_wide×1 | 無法完成（4） |
+| stkb5 | 0191 | O0 | 071_nine_hole_peg_test | 被壓 | 失敗（6） | geo、geo、geo、not_hold_target、not_hold_target、not_hold_target | 99.4 | 目標不可夾：too_wide×2 | 失敗（6） |
+| stkb5 | 0191 | O1 | 065-c_cups | 疊在別的物體上 | 成功（1） | OK | 24.8 | — | 成功（1） |
+| stkb5 | 0191 | O2 | 036_wood_block | 被壓 | 成功（1） | OK | 29.8 | — | 成功（2） |
+| stkb5 | 0191 | O3 | 065-d_cups | 疊在別的物體上 | 成功（1） | OK | 26.8 | — | 成功（1） |
+| stkb5 | 0191 | O4 | 003_cracker_box | 單獨 | 成功（1） | OK | 13.3 | — | 成功（1） |
+| stkb5 | 0192 | O0 | 071_nine_hole_peg_test | 被壓 | 失敗（6） | geo、geo、not_hold_target、not_hold_target、not_hold_target、not_hold_target | 134.8 | 目標不可夾：too_wide×2 | 失敗（6） |
+| stkb5 | 0192 | O1 | 050_medium_clamp | 疊在別的物體上 | 成功（1） | OK | 56.6 | — | 成功（1） |
+| stkb5 | 0192 | O2 | 002_master_chef_can | 被壓 | 成功（1） | OK | 32.5 | — | 成功（2） |
+| stkb5 | 0192 | O3 | 065-f_cups | 疊在別的物體上 | 成功（2） | symbolic、OK | 37.5 | — | 成功（1） |
+| stkb5 | 0192 | O4 | 016_pear | 單獨 | 成功（1） | OK* | 31.3 | — | 成功（1） |
+| stkb5 | 0193 | O0 | 071_nine_hole_peg_test | 被壓 | 失敗（6） | geo、geo、not_hold_target、not_hold_target、not_hold_target、not_hold_target | 97.0 | 目標不可夾：too_wide×2 | 失敗（6） |
+| stkb5 | 0193 | O1 | 065-d_cups | 疊在別的物體上 | 成功（1） | OK | 21.4 | — | 成功（1） |
+| stkb5 | 0193 | O2 | 002_master_chef_can | 被壓 | 成功（1） | OK | 20.0 | — | 成功（2） |
+| stkb5 | 0193 | O3 | 005_tomato_soup_can | 疊在別的物體上 | 成功（1） | OK | 15.6 | — | 成功（1） |
+| stkb5 | 0193 | O4 | 065-j_cups | 單獨 | 成功（1） | OK | 20.7 | — | 成功（1） |
+| stkb6 | 0001 | O0 | 077_rubiks_cube | 被壓 | 成功（1） | OK | 39.3 | — | 成功（2） |
+| stkb6 | 0001 | O1 | 065-a_cups | 疊在別的物體上 | 成功（1） | OK | 25.5 | — | 成功（1） |
+| stkb6 | 0001 | O2 | 030_fork | 單獨 | 失敗（6） | JSON、geo、geo、geo、not_hold_target、not_hold_target | 77.7 | 目標不可夾：no_grasp_height_table×7、too_wide×1 | 無法完成（4） |
+| stkb6 | 0001 | O3 | 024_bowl | 單獨 | 失敗（6） | geo、geo、not_hold_target、not_hold_target、not_hold_target、not_hold_target | 73.3 | 目標不可夾：too_wide×2 | 無法完成（4） |
+| stkb6 | 0001 | O4 | 065-b_cups | 單獨 | 成功（2） | not_hold_target、OK | 52.1 | — | 成功（1） |
+| stkb6 | 0001 | O5 | 006_mustard_bottle | 單獨 | 成功（1） | OK | 13.6 | — | 成功（1） |
+| stkb6 | 0002 | O0 | 003_cracker_box | 被壓 | 成功（1） | OK | 58.5 | — | 成功（2） |
+| stkb6 | 0002 | O1 | 065-b_cups | 疊在別的物體上 | 成功（3） | JSON、symbolic、OK | 69.9 | — | 成功（1） |
+| stkb6 | 0002 | O2 | 065-f_cups | 單獨 | 成功（2） | JSON、OK | 94.5 | — | 成功（1） |
+| stkb6 | 0002 | O3 | 077_rubiks_cube | 單獨 | 成功（1） | OK | 45.6 | — | 成功（1） |
+| stkb6 | 0002 | O4 | 016_pear | 單獨 | 成功（2） | JSON、OK | 56.8 | — | 成功（1） |
+| stkb6 | 0002 | O5 | 025_mug | 單獨 | 成功（1） | OK | 28.0 | — | 成功（1） |
+| stkb6 | 0003 | O0 | 071_nine_hole_peg_test | 被壓 | 失敗（6） | geo、geo、not_hold_target、not_hold_target、not_hold_target、not_hold_target | 99.2 | 目標不可夾：too_wide×2 | 無法完成（4） |
+| stkb6 | 0003 | O1 | 007_tuna_fish_can | 疊在別的物體上 | 成功（1） | OK | 20.6 | — | 成功（1） |
+| stkb6 | 0003 | O2 | 036_wood_block | 單獨 | 成功（2） | JSON、OK | 26.1 | — | 成功（1） |
+| stkb6 | 0003 | O3 | 026_sponge | 單獨 | 成功（2） | JSON、OK | 46.4 | — | 成功（1） |
+| stkb6 | 0003 | O4 | 014_lemon | 單獨 | 成功（1） | OK | 30.9 | — | 成功（1） |
+| stkb6 | 0003 | O5 | 005_tomato_soup_can | 單獨 | 成功（1） | OK* | 15.4 | — | 成功（1） |
+| stkb6 | 0004 | O0 | 008_pudding_box | 被壓 | 成功（1） | OK | 38.0 | — | 成功（2） |
+| stkb6 | 0004 | O1 | 009_gelatin_box | 疊在別的物體上 | 成功（1） | OK | 25.2 | — | 成功（1） |
+| stkb6 | 0004 | O2 | 004_sugar_box | 單獨 | 成功（2） | JSON、OK | 31.4 | — | 成功（1） |
+| stkb6 | 0004 | O3 | 056_tennis_ball | 單獨 | 成功（1） | OK | 23.1 | — | 成功（1） |
+| stkb6 | 0004 | O4 | 050_medium_clamp | 單獨 | 成功（1） | OK | 101.8 | — | 成功（1） |
+| stkb6 | 0004 | O5 | 019_pitcher_base | 單獨 | 失敗（6） | geo、geo*、not_hold_target、not_hold_target、not_hold_target、not_hold_target | 69.6 | 目標不可夾：too_wide×2 | 失敗（6） |
+| stkb6 | 0005 | O0 | 008_pudding_box | 被壓 | 成功（1） | OK | 47.4 | — | 成功（2） |
+| stkb6 | 0005 | O1 | 065-g_cups | 疊在別的物體上 | 成功（3） | JSON、symbolic、OK | 50.7 | — | 成功（1） |
+| stkb6 | 0005 | O2 | 054_softball | 單獨 | 成功（2） | JSON、OK | 31.4 | — | 成功（1） |
+| stkb6 | 0005 | O3 | 044_flat_screwdriver | 單獨 | 成功（1） | OK | 52.3 | — | 成功（1） |
+| stkb6 | 0005 | O4 | 018_plum | 單獨 | 成功（1） | OK | 31.5 | — | 成功（1） |
+| stkb6 | 0005 | O5 | 052_extra_large_clamp | 單獨 | 失敗（6） | geo、geo*、geo*、not_hold_target、not_hold_target、not_hold_target | 80.0 | 目標不可夾：too_wide×2 | 失敗（6） |
+| stkb6 | 0175 | O0 | 008_pudding_box | 被壓 | 成功（1） | OK | 36.0 | — | 成功（2） |
+| stkb6 | 0175 | O1 | 065-c_cups | 疊在別的物體上 | 成功（1） | OK | 26.0 | — | 成功（1） |
+| stkb6 | 0175 | O2 | 071_nine_hole_peg_test | 被壓 | 失敗（6） | geo、geo、geo、symbolic、geo、geo | 102.8 | 目標不可夾：too_wide×2 | 無法完成（4） |
+| stkb6 | 0175 | O3 | 065-a_cups | 疊在別的物體上 | 成功（1） | OK | 29.3 | — | 成功（1） |
+| stkb6 | 0175 | O4 | 012_strawberry | 單獨 | 成功（1） | OK | 30.6 | — | 成功（1） |
+| stkb6 | 0175 | O5 | 031_spoon | 單獨 | 失敗（6） | geo*、geo*、geo*、JSON、JSON、JSON | 110.0 | 目標不可夾：no_grasp_height_table×3、no_ik×4、too_wide×1 | 無法完成（4） |
+| stkb6 | 0176 | O0 | 071_nine_hole_peg_test | 被壓 | 失敗（6） | geo、geo、geo、not_hold_target、not_hold_target、not_hold_target | 97.4 | 目標不可夾：too_wide×2 | 無法完成（3） |
+| stkb6 | 0176 | O1 | 065-i_cups | 疊在別的物體上 | 失敗（6） | symbolic、symbolic、symbolic、symbolic、symbolic、symbolic | 76.1 | 目標 pick 未送幾何檢查 | 成功（1） |
+| stkb6 | 0176 | O2 | 009_gelatin_box | 被壓 | 成功（1） | OK | 39.7 | — | 成功（2） |
+| stkb6 | 0176 | O3 | 061_foam_brick | 疊在別的物體上 | 成功（1） | OK | 27.0 | — | 失敗（6） |
+| stkb6 | 0176 | O4 | 053_mini_soccer_ball | 單獨 | 失敗（6） | geo、geo、not_hold_target、not_hold_target、not_hold_target、geo | 82.1 | 目標不可夾：too_wide×2 | 失敗（6） |
+| stkb6 | 0176 | O5 | 025_mug | 單獨 | 成功（1） | OK* | 19.1 | — | 成功（1） |
+| stkb6 | 0177 | O0 | 071_nine_hole_peg_test | 被壓 | 失敗（6） | geo、geo、not_hold_target、not_hold_target、geo、not_hold_target | 95.3 | 目標不可夾：too_wide×2 | 失敗（6） |
+| stkb6 | 0177 | O1 | 008_pudding_box | 疊在別的物體上 | 成功（1） | OK | 19.7 | — | 成功（1） |
+| stkb6 | 0177 | O2 | 002_master_chef_can | 被壓 | 成功（1） | OK | 33.6 | — | 成功（2） |
+| stkb6 | 0177 | O3 | 007_tuna_fish_can | 疊在別的物體上 | 成功（1） | OK | 23.6 | — | 失敗（6） |
+| stkb6 | 0177 | O4 | 056_tennis_ball | 單獨 | 成功（1） | OK | 23.6 | — | 成功（1） |
+| stkb6 | 0177 | O5 | 065-b_cups | 單獨 | 成功（1） | OK | 29.2 | — | 成功（1） |
+| stkb6 | 0178 | O0 | 071_nine_hole_peg_test | 被壓 | 失敗（6） | geo、geo、geo、not_hold_target、not_hold_target、not_hold_target | 99.4 | 目標不可夾：too_wide×2 | 失敗（6） |
+| stkb6 | 0178 | O1 | 065-d_cups | 疊在別的物體上 | 成功（1） | OK | 25.7 | — | 成功（1） |
+| stkb6 | 0178 | O2 | 008_pudding_box | 被壓 | 成功（1） | OK | 41.8 | — | 成功（2） |
+| stkb6 | 0178 | O3 | 065-b_cups | 疊在別的物體上 | 成功（1） | OK | 46.2 | — | 成功（1） |
+| stkb6 | 0178 | O4 | 014_lemon | 單獨 | 成功（1） | OK | 30.9 | — | 成功（1） |
+| stkb6 | 0178 | O5 | 065-a_cups | 單獨 | 成功（1） | OK* | 29.5 | — | 成功（1） |
+| stkb6 | 0179 | O0 | 071_nine_hole_peg_test | 被壓 | 失敗（6） | geo、geo、not_hold_target、not_hold_target、geo、not_hold_target | 101.7 | 目標不可夾：too_wide×2 | 失敗（6） |
+| stkb6 | 0179 | O1 | 002_master_chef_can | 疊在別的物體上 | 成功（1） | OK | 20.8 | — | 成功（1） |
+| stkb6 | 0179 | O2 | 026_sponge | 被壓 | 成功（1） | OK | 44.4 | — | 成功（2） |
+| stkb6 | 0179 | O3 | 061_foam_brick | 疊在別的物體上 | 成功（1） | OK | 25.3 | — | 成功（1） |
+| stkb6 | 0179 | O4 | 038_padlock | 單獨 | 成功（1） | OK | 128.2 | — | 成功（1） |
+| stkb6 | 0179 | O5 | 065-i_cups | 單獨 | 成功（1） | OK* | 31.8 | — | 成功（1） |
+| stkb6 | 0363 | O0 | 008_pudding_box | 被壓 | 成功（1） | OK* | 25.5 | — | 成功（2） |
+| stkb6 | 0363 | O1 | 036_wood_block | 疊在別的物體上 | 成功（3） | JSON、symbolic*、OK* | 41.1 | — | 成功（1） |
+| stkb6 | 0363 | O2 | 026_sponge | 被壓 | 成功（1） | OK* | 35.3 | — | 成功（2） |
+| stkb6 | 0363 | O3 | 004_sugar_box | 疊在別的物體上 | 成功（1） | OK* | 17.3 | — | 成功（1） |
+| stkb6 | 0363 | O4 | 071_nine_hole_peg_test | 被壓 | 失敗（6） | geo、geo、not_hold_target、not_hold_target、not_hold_target、not_hold_target | 93.7 | 目標不可夾：too_wide×2 | 無法完成（4） |
+| stkb6 | 0363 | O5 | 025_mug | 疊在別的物體上 | 失敗（6） | symbolic、symbolic*、symbolic*、symbolic*、symbolic*、symbolic* | 79.0 | 目標 pick 未送幾何檢查 | 無法完成（4） |
+| stkb6 | 0364 | O0 | 008_pudding_box | 被壓 | 成功（1） | OK | 35.3 | — | 成功（1） |
+| stkb6 | 0364 | O1 | 065-e_cups | 疊在別的物體上 | 成功（1） | OK* | 25.7 | — | 成功（1） |
+| stkb6 | 0364 | O2 | 009_gelatin_box | 被壓 | 成功（1） | OK | 42.9 | — | 成功（2） |
+| stkb6 | 0364 | O3 | 061_foam_brick | 疊在別的物體上 | 成功（2） | JSON、OK | 57.9 | — | 失敗（6） |
+| stkb6 | 0364 | O4 | 007_tuna_fish_can | 被壓 | 成功（1） | OK | 37.7 | — | 成功（2） |
+| stkb6 | 0364 | O5 | 065-c_cups | 疊在別的物體上 | 成功（1） | OK | 25.6 | — | 成功（1） |
+| stkb6 | 0365 | O0 | 008_pudding_box | 被壓 | 成功（2） | JSON、OK* | 65.9 | — | 成功（1） |
+| stkb6 | 0365 | O1 | 065-c_cups | 疊在別的物體上 | 成功（1） | OK* | 40.0 | — | 成功（1） |
+| stkb6 | 0365 | O2 | 003_cracker_box | 被壓 | 成功（1） | OK | 30.8 | — | 成功（2） |
+| stkb6 | 0365 | O3 | 065-b_cups | 疊在別的物體上 | 成功（2） | symbolic*、OK* | 40.4 | — | 成功（1） |
+| stkb6 | 0365 | O4 | 009_gelatin_box | 被壓 | 成功（1） | OK | 39.6 | — | 成功（2） |
+| stkb6 | 0365 | O5 | 077_rubiks_cube | 疊在別的物體上 | 成功（1） | OK | 26.9 | — | 成功（3） |
+| stkb6 | 0366 | O0 | 071_nine_hole_peg_test | 被壓 | 失敗（6） | geo、symbolic、geo*、geo*、geo*、not_hold_target* | 100.6 | 目標不可夾：too_wide×2 | 失敗（6） |
+| stkb6 | 0366 | O1 | 036_wood_block | 疊在別的物體上 | 成功（3） | JSON、symbolic*、OK* | 40.5 | — | 失敗（6） |
+| stkb6 | 0366 | O2 | 009_gelatin_box | 被壓 | 成功（1） | OK* | 40.2 | — | 成功（2） |
+| stkb6 | 0366 | O3 | 065-e_cups | 疊在別的物體上 | 成功（1） | OK* | 29.6 | — | 成功（1） |
+| stkb6 | 0366 | O4 | 002_master_chef_can | 被壓 | 成功（1） | OK | 41.3 | — | 成功（2） |
+| stkb6 | 0366 | O5 | 065-b_cups | 疊在別的物體上 | 成功（1） | OK | 36.5 | — | 成功（1） |
+| stkb6 | 0367 | O0 | 071_nine_hole_peg_test | 被壓 | 失敗（6） | geo、geo*、not_hold_target*、JSON、JSON、JSON | 101.5 | 目標不可夾：too_wide×2 | 無法完成（3） |
+| stkb6 | 0367 | O1 | 004_sugar_box | 疊在別的物體上 | 成功（1） | OK | 19.6 | — | 成功（1） |
+| stkb6 | 0367 | O2 | 036_wood_block | 被壓 | 成功（1） | OK | 31.0 | — | 成功（2） |
+| stkb6 | 0367 | O3 | 065-c_cups | 疊在別的物體上 | 成功（1） | OK | 27.3 | — | 成功（1） |
+| stkb6 | 0367 | O4 | 008_pudding_box | 被壓 | 成功（1） | OK | 31.2 | — | 成功（2） |
+| stkb6 | 0367 | O5 | 010_potted_meat_can | 疊在別的物體上 | 成功（1） | OK | 22.7 | — | 失敗（6） |
