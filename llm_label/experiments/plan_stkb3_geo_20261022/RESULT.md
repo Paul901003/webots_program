@@ -2348,3 +2348,30 @@ OBJ {'071_nine_hole_peg_test': 22, '019_pitcher_base': 3, '053_mini_soccer_ball'
 |---|---|---|---|---|
 | LLaVA-NeXT 8B | 187 | 9 | 44 | 187/196（95.4%） |
 | Qwen2.5-14B | 184 | 12 | 44 | 184/196（93.9%） |
+
+## g14 第 1 步：pick 規則把 under 連到限制（2026-10-30）
+
+**變因（唯一）**：`llm_label/plan_llava_g14.py`（commit 96511a2）＝ g12 只改 HEADER pick 規則一句：
+`Only possible if no object is ontop_of <object>.` → `Only possible if no object is ontop_of <object>, i.e. <object> has no under(...) state.`
+以 `--show-prompt` 驗證：stkb4_scene0200 4 題 × 2 模型的第一輪 prompt，把新句還原後與 g12 逐字相同（差異 0 行）。
+其餘同正式結果（`--repetition-penalty 1.0 --lenient-json`、oracle grasp_oracle_g12、GT 場景圖 llm_label_sg_perview）。
+
+**題目**：正式結果中含規劃失敗題的 18 場、80 題（以場為單位，同場其他題一併跑）。不可行任務沿用 `llm_label_plan_intrinsic_infeasible/result.json`，本子集含 11 題（排除；兩版皆未成功）。分母＝可行 69 題。
+輸出：`data/eval/llm_label_plan_stkb{3,4,5,6}_g14_{8b,qwen}/`；log `data/eval/llm_label_plan_g14_logs/step1.log`；0 Traceback。
+比較基準：同 18 場的 `_final_{8b,qwen}`（g12）。
+
+| 模型 | 版本 | 成功（/69） | 單獨 | 疊在上面 | 被壓 | 成→成 | 成→敗 | 敗→成 | 敗→敗 |
+|---|---|---|---|---|---|---|---|---|---|
+| 8B | final（g12） | 60 | 14/14 | 23/31 | 23/24 | — | — | — | — |
+| 8B | g14 | 60 | 14/14 | 23/31 | 23/24 | 59 | 1 | 1 | 8 |
+| Qwen | final（g12） | 57 | 14/14 | 19/31 | 24/24 | — | — | — | — |
+| Qwen | g14 | 46 | 14/14 | 8/31 | 24/24 | 46 | 11 | 0 | 12 |
+
+- 8B：淨變化 0。敗→成 stkb6_scene0364 O3；成→敗 stkb5_scene0190 O3。其餘 8 題仍敗：7 題先 pick 支撐物、stkb4_scene0201 O0 幾何失敗 1 題。
+- Qwen：成→敗 11 題，全部是「疊在上面」類（stkb4 0200 O3、0202 O3、0204 O3；stkb6 0176 O3、0177 O3、0363 O3、0364 O3、0364 O5、0367 O1、0367 O3、0367 O5），6 輪皆 symbolic。
+- 第一輪推理原文（chain_of_thought）：
+  - Qwen final stkb4_scene0200 O3：「O2 is under O3 and O3 is ontop_of O2 -> pick O3」
+  - Qwen g14 同題：「O2 is under O3 and O3 is ontop_of O2 -> pick O3 directly is not possible -> first pick O2 and place it on the table」
+  - Qwen g14 stkb6_scene0367 O1：「O0 is under O1 and O0 needs to be placed on the table first」
+  - 即這 2 題 Qwen 在 g14 把「目標帶 ontop_of」當成不能直接拿（新句寫的是帶 under 不能拿）。其他題未逐題讀。
+- 結論（僅限此 80 題子集）：此改法 8B 無效、Qwen 變差 11 題；未跑第 2 步（其餘 37 場）。
