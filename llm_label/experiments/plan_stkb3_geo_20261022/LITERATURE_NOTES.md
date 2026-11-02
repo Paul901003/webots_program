@@ -150,3 +150,7 @@
 - 讀到：正文至 4.2（實驗 4.3 之後與附錄略讀）。和 VeriGraph 同團隊。
 - 用途：**探索資料收集**（非任務規劃）。GPT-4o 把影像轉成場景圖（Stacked on、Near），Explorer 想像新場景圖＋技能序列，Verifier（VLM）依近期轉移判斷可行/穩定，不行就回饋重提；執行用 LangSAM＋AnyGrasp（偏好正上方夾取）、深度估放下高度。UR5e＋平行夾爪實機、VimaBench 模擬。
 - 和我們：同＝場景圖 stacked on、動作序列＋可行性回饋、桌面。異＝目標是探索多樣性；可行性由 VLM 判斷（非 motion planner）；GPT-4o。參考價值低。
+
+## 第二輪：由全文引用追到、依摘要排除（未讀全文）
+- VLM-TAMP（arXiv 2410.02193）、OWL-TAMP（RA-L, arXiv 2411.08253）、VIZ-COAST（arXiv 2510.25548）：VLM 產生子目標或約束去引導傳統 TAMP 搜尋器，LLM 不直接出動作序列。
+- GRID（IROS 2024, arXiv 2309.07726）：場景圖＋LLM 特徵＋**訓練的 Graph Attention Network** 預測子任務（非現成 LLM 直接規劃）。
