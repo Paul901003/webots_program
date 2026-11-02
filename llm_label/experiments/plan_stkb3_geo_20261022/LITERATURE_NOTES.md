@@ -70,3 +70,83 @@
 - 低階：7 個手寫動作原語；**拿取只考慮正上方**，取點雲最高點平均當夾取點；門/抽屜用把手 PCA 與法向量；**沒有用 motion planner 做可行性檢查**。
 - 指標：Success＝輸出圖與 GT 完全一致；Object Recovery、State Recovery、Unexplored Space、Graph Edit Distance。錯誤分 perception / decision / action。
 - 和我們：同＝桌面、多視角＋SAM＋CLIP 建物體級圖、on 關係、「先移走上面/擋住的物體」前置條件。異＝目標是探索建圖而非任務規劃；需深度；動作原語手寫；決策用 GPT-4V。
+
+---
+# 第二輪：系統性搜尋（2026-11-03，使用者：「我叫你找相關論文」）
+- 來源：Semantic Scholar citations API，抓引用 SayPlan(554)/LLM³(136)/VeriGraph(21)/Text2Motion(443)/ConceptGraphs(715) 的論文，去重 1,615 篇；S2 關鍵字搜尋 6 組×2 頁，10 次被 429 限流失敗、只進 16 篇；合計池 1,631 篇（165 篇無摘要，另以標題人工看過）。另加 2 次 WebSearch。
+- 篩選規則（標題＋摘要 regex）：(桌面/操作/手臂/堆疊) ∧ scene graph ∧ (LLM/VLM) ∧ (motion plan/feasib/IK/collision/TAMP/verif/replan) → 11 篇；放寬成 graph/relation/predicate/symbolic → 再 9 篇。
+- 依摘要初篩後讀全文（10 篇）：Prime the search（IJRR 2025, 2506.07062）、IVE（2505.07815）、Bridging Semantics and Kinematics（RO-MAN 2026, 2606.23157）、Lang2manip（2512.17062）、ConceptAgent（ICRA 2025, 2410.06108）、EPoG（ICRA 2026, 2602.04419）、VAP-TAMP（2604.26988）、LENS（2607.19633）、Onto-LLM-TAMP（2412.07493）、HALTER（2609.19413）。
+- 依摘要排除（不讀全文；理由）：EmbodiedRAG（子圖檢索）、SG-CoT（歧義澄清）、GAVEL（BEHAVIOR-1K 符號層）、Context Matters（PDDL 目標放寬、非桌面）、Inter-LLM（大型家庭場景搬運）、BrainBody-LLM（無場景圖）、Meta-Optimization（軌跡最佳化程式搜尋）、ViLaIn-TAMP（雙臂、LLM→PDDL）、Cooking/FOON（食譜）、Lan-grasp（只做夾取部位）、Proactive Replanning 2508.11286（待確認場景）。
+
+## STaLM / Prime the search（Lee, Joo, Lee, Kim, IJRR 2025, arXiv 2506.07062）— KAIST；引用 7（S2）
+- 讀到：全文 16 頁（正文＋附錄 A–E；附錄 D/E 的 LLM 回應與 prompt 是圖，文字抽不出）。
+- 任務：G-TAMP「在可移動障礙物中把物體搬到指定區域」（PyBullet，雙臂機器人只用右臂，廚房/大廳＋門；6 題 P1–P6，每題 50 次；物體 on/left/right/front/behind 目標）。
+- 狀態給 LLM：**PDDL 式述詞**，含用運動規劃算出的幾何述詞 PICKOCCLUDEDBY / PLACEOCCLUDEDBY（先不考慮可移動物規劃路徑，再查掃掠體積與物體碰撞）。prompt：任務指示、domain 述詞與動作、物體、初始狀態、目標；並要求 LLM 先寫「possible challenges」（作者：不問這個，LLM 常違反前置條件，例：去拿被擋住的目標）。
+- LLM 出 task plan（離散動作）→ Concretize：取樣連續參數（PRM 導航、夾爪姿態在預設 pitch/yaw 範圍內隨機取、IK、線性插值）→ 失敗就用已探索節點暖啟動 MCTS（hybrid action）。夾取位置為預先定義（作者假設 3）。
+- 模型：gpt-4-turbo（溫度 1、一次 5 個計畫）；**也測 Llama3.1-8B-Instruct**（Table 3）：STaLM P1–P6 成功率 0.98/0.80/0.46/0.16/0.32/0.34，GPT-4 1.00/1.00/0.84/0.96/0.88/0.96；作者歸因：大模型較會逐步推理與遵循指示。
+- 基線 **Iterative-Replanning（Reflexion 式：附前 2 次失敗計畫與哪步不可行的回饋，最多 5 次）**：P1–P6 0.00/0.08/0.12/0.00/0.36/0.00；作者：常把「連續參數沒取樣到」誤當成任務計畫錯。
+- LLM 計畫失敗分析（Fig. 5）三類：**precondition violation（例：先拿被擋的物體）**、lack of 3D spatial understanding、partially achieved goals。
+- 和我們：同＝桌面類搬運、LLM 讀關係述詞出動作序列、**幾何（運動規劃）檢查**、遮擋/壓住的前置條件、失敗類型「前置條件違反」、也試 8B 開源模型。異＝狀態是 PDDL 述詞非場景圖；LLM 只出離散計畫，可行性靠樹搜尋補，而非回饋重問。**最接近我們的 (a)(b)(c)(d)**。
+
+## Bridging Semantics and Kinematics（Alabbas et al., RO-MAN 2026, arXiv 2606.23157）— Atlantic Technological University（愛爾蘭）；引用 0
+- 讀到：全文 6 頁。
+- 實機 UR5e＋Robotiq Hand-E＋手腕 D435；本地 RTX A4500。FastSAM＋Set-of-Mark 標號 → **Molmo2 8B（開源、本地）**依指令輸出 YAML 任務序列（pick-and-place 等原語、frame 名）→ **MoveIt Task Constructor** 產生無碰撞軌跡並執行。
+- **無場景圖、無關係推理（只給標號影像）**；不可行序列「MTC 會規劃失敗」，但**沒有回饋重規劃**（作者列為未來工作）。
+- 30＋30 次試驗；分 perception / translation / execution 三關：整體端到端 62%（37/60），execution 100%（37/37）。
+- 和我們：同＝UR5e、MoveIt、開源 8B、本地。異＝無場景圖、無堆疊前置條件、無回饋迴路。參考價值：MoveIt 整合與「逐關卡成功率」報法。
+
+## Lang2Manip（Din, Rosell, Akram, Hussain, ICARA 2025?, arXiv 2512.17062）— Khalifa University、UPC；引用 1
+- 讀到：全文 7 頁。
+- 工具論文：GPT-4 讀 Kautham 文字化的環境狀態（物體位姿、尺寸、空間關係），輸出 JSON 動作 pick/place/move/push（含夾取方向、放置位姿、指定 planner）；**輕量夾取規劃器依「上方/側面」方向加偏移量**；KDL IK；OMPL RRT 在 Kautham 規劃。IK 失敗「回報給符號層讓 LLM 重新考慮」（文字敘述，無實驗細節）。
+- 實驗：模擬 Franka Panda 單一任務（筆與橡皮擦放入筆筒）20 次，成功 85%；motion planning 可行 92%；符號錯誤 10%。
+- 和我們：同＝LLM 出 pick/place 序列、IK＋OMPL、IK 失敗回饋。異＝無場景圖、無堆疊、只有 1 個任務 20 次；評估薄弱。
+
+## EPoG（Yang, Jiao et al., ICRA 2026, arXiv 2602.04419v2）— Beihang、BIGAI、UCLA、PKU；引用 5
+- 讀到：全文 8 頁。
+- 任務：家庭（ProcThor 46 場、5 個長時程搬運任務）＋實機行動機械手臂。場景圖為樹（House→Room→Receptacle→Object），邊＝on/contain，節點含幾何 primitive 與 bbox。
+- **全域規劃不用 LLM**：目標圖與信念圖做 graph edit distance → pick/place/open/close 動作 → 拓撲排序＋A* 移動成本 DFS。LLM 只用於 (1) 推測未知物體位置、(2) **局部重規劃**：motion planner（VKC＋cuRobo）在執行前規劃，丟出四類例外 blocking / inaccessibility / collision / instability（例：拿杯子下面的書會不穩）→ LLM（CoT 範本）插入修正動作（暫放 parking area）。
+- 數字（Table II）：純 LLM planner（最多重試 20 次）總成功 17.4%，Exploration+LLM 41.3%，Exploration+PoG（規則）100%，EPoG 91.3%（失敗＝複合例外時 LLM 局部規劃出錯）。模型未在文中寫明。
+- 和我們：同＝場景圖 on 關係、motion planner 例外回饋給 LLM、「上面有東西／擋住」類例外。異＝主規劃是圖編輯＋搜尋，LLM 只負責修正；家庭行動機器人。
+- 引到的 **GRID（Ni et al., IROS 2024）**、Jiao et al.「Sequential manipulation planning on scene graph」（IROS 2022，無 LLM）待查。
+
+## ConceptAgent（Rivera, Byrd, Paul et al., ICRA 2025, arXiv 2410.06108）— JHU APL、JHU、MIT、DEVCOM ARL；引用 11
+- 讀到：全文 15 頁（正文＋附錄 VII–XIII）。
+- 任務：AI2-THOR 廚房物體重排（easy 30、moderate 20、hard 20）＋ Spot 實機 30 次。即時 3D 場景圖（ConceptGraphs 式，SAM＋CLIP）。
+- LLM：ReAct 式工具呼叫；**Llama 3.1 8B 與 70B**（開源）；實機用 GPT-4。
+- Precondition Grounding：LLM 先為每個工具產生 PDDL 前置條件（與人工 GT 比 37/38 正確、召回 88.1%），執行前形式驗證，不滿足 → 回報「哪些前置條件沒滿足」給 LLM。＋LLM-guided MCTS（LLM 展開、LLM 自評打分）。
+- 數字：easy（Table II）ReAct-8B 10.26%、ToT-8B 8.11%、ConceptAgent-8B 13.89%（10 展開）/18.92%（20 展開）、ReAct-70B 22.5%。ablation（70B，moderate/hard）：Base 5%/5% → +PG 15%/10% → 全部 35%/15%。實機 20%（去雜亂後 40%）。
+- 低階：Spot API 視覺伺服＋IK；**無 motion planner 可行性檢查進入規劃**；回饋是符號前置條件。
+- 和我們：同＝場景圖、開源 8B、前置條件違反回饋（「告訴 LLM 哪條沒滿足」能幫助修正，PG 讓 70B 5%→15%）。異＝家庭行動操作、ReAct 逐步、無幾何檢查。
+
+## VAP-TAMP（Oloo, Altaweel, …, Zhang, arXiv 2604.26988, 2026）— SUNY Binghamton、CMU、Ford、Agility；引用 3
+- 讀到：全文 10 頁（含附錄 VLM prompt）。
+- 任務：家庭行動操作（Segway＋UR5e＋2F-85；4 任務×25 次實機；OmniGibson 5 任務）。場景圖由 RGB-D 建圖＋實例分割＋**幾何規則**判 on/inside/near。
+- **規劃由 PDDL planner 做（LLM/VLM 只解析目標、驗證述詞）**；MoveIt 做手臂規劃；執行前後用 VLM 逐條驗證前置條件/效果，不符 → 修正場景圖 → PDDL 重規劃。
+- 數字：實機 VAP-TAMP 88%、OK-Robot 76%、COWP 69%；模擬「VLM-planner（LLM 直接出計畫）」很差。Gemini Vision。
+- 和我們：同＝場景圖＋前置條件驗證＋MoveIt。異＝LLM 不規劃動作序列；行動操作。參考價值低（LLM 規劃 vs PDDL 的對照有用）。
+
+## Onto-LLM-TAMP（Din, Rosell, …, Hussain, Robotics and Autonomous Systems 2026, arXiv 2412.07493v3）— Khalifa University、UPC、DLR；引用 2（S2 arXiv 版）
+- 讀到：全文 14 頁（Table III 的 LLaMA/Cohere 細格文字抽取不完整）。
+- **基底就是 LLM³**（論文明寫 "Building on the baseline LLM3 TAMP framework"）：PyBullet、桌面（UR 系列）、LLM 出 Pick/Place(x,y,z,θ) → RRTConnect；motion planner 失敗把原因回饋給 LLM 重算。
+- 新增：廚房本體論（ontology）＋SPARQL 推出「先放餐具再放食物、大的先疊」等順序規則，寫進 prompt；YOLO（YCB 微調）＋FoundationPose 取位姿。
+- 任務 10 個（含**疊盤子/杯子到 plate3**）；指標 TPSR（任務規劃成功）/ EXESR（執行成功）/ LLM 呼叫數。LLM³ 基線在物體順序改變時掉到 0–30%，Onto 版 ~98%。比較 GPT-4、Gemini、Cohere、LLaMA。
+- 和我們：同＝桌面 YCB、LLM 出 pick/place、運動規劃失敗回饋、堆疊任務。異＝無場景圖（文字化位姿＋本體論規則）、依賴人工寫的領域規則、place 座標由 LLM 給（同 LLM³）。
+
+## LENS（Liao, Holladay, Jayaraman, Posa, arXiv 2607.19633, 2026）— University of Pennsylvania；引用 0
+- 讀到：正文 9 頁＋附錄 A（附錄 B–E 的 prompt/範例只略讀）。
+- VLM（GPT-4o）只做「場景簡化」：剪掉無關物體、把堆疊等耦合物體合併成一個（以最底支撐物為 parent，合併後不可分開），再交給 **PDDLStream**（TAMP）／C3+ 接觸 MPC／π0.5 VLA。失敗（逾時 120 s、錯誤碼）就把上一次選擇與失敗訊息回饋給 VLM 重選。**LLM 不產生動作序列**。
+- 場景表示（TAMP 版）：物體、位姿、質量、關係（stacked、on）、屬性（graspable）的 scene graph。
+- 數字：TAMP 三環境 50 次（Heavy clutter、Clutter&Stack LENS 優於基線，數值在圖上）；C3+ 39/45 vs 17/30；VLA LIBERO 0.5→0.69。
+- 和我們：同＝場景圖含 stacked/on、桌面、失敗回饋給 LLM。異＝LLM 角色是剪枝/合併，不是規劃。參考價值低。
+- 引到待查：OWL-TAMP（arXiv 2411.08253）、VLM-TAMP（2410.02193）、2510.25548（VLM 推理約束 TAMP）。
+
+## HALTER（Jiang, Yang, …, Lioutikov, arXiv 2609.19413, 2026）— KIT、UNC Chapel Hill；引用 0
+- 讀到：正文 IV-C 為止＋Table I/II（IV-D/E 消融與結論略讀）。
+- 用途：真機策略評估的「自動復原場景」。RGB-D 多視角＋GroundedSAM → 每物點雲 → **幾何規則判 on/in/under 的空間場景圖**（0.5 Hz 線上累積）→ LLM（**Qwen3.5-397B**）讀場景圖序列：評分完成度、**規劃復原動作序列（由學習的 X-VLA 技能執行）**、逐步驗證效果。few-shot 4 個範例。
+- 對照「MP skills」：同樣的 LLM 規劃，但每步用 GraspNet 夾取姿態＋cuRobo 規劃 → Reset SR 65%（HALTER 76%、AutoEval 52%）；計畫有效率 84%。Franka＋2F-85，4 任務×25 次。
+- 和我們：同＝幾何規則建的場景圖（on/in/under）→ LLM 出 pick/place 類動作序列、桌面。異＝執行用學習技能；用 397B 大模型；目的是復原而非任務規劃；無規劃階段的幾何可行性回饋。
+
+## IVE（Lee, Ekpo, …, Shrivastava, Huang, CoRL 2025, arXiv 2505.07815v3）— University of Maryland、Capital One；引用 5
+- 讀到：正文至 4.2（實驗 4.3 之後與附錄略讀）。和 VeriGraph 同團隊。
+- 用途：**探索資料收集**（非任務規劃）。GPT-4o 把影像轉成場景圖（Stacked on、Near），Explorer 想像新場景圖＋技能序列，Verifier（VLM）依近期轉移判斷可行/穩定，不行就回饋重提；執行用 LangSAM＋AnyGrasp（偏好正上方夾取）、深度估放下高度。UR5e＋平行夾爪實機、VimaBench 模擬。
+- 和我們：同＝場景圖 stacked on、動作序列＋可行性回饋、桌面。異＝目標是探索多樣性；可行性由 VLM 判斷（非 motion planner）；GPT-4o。參考價值低。
