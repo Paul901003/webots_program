@@ -155,3 +155,10 @@ nodup FCL：**valid、無接觸**（原始網格）。對照（11-07，舊 URDF�
 - 先前所有 MoveIt 結果（Bullet＋camfix URDF）的模型都含重複副本。Bullet 依 link 名稱管理碰撞物件（同名合併），已測姿態下用的是真副本；**其餘連桿/姿態是否都用真副本未逐一驗證（待驗證）**。
 - 主線 ros2_ws 的 xacro 有同樣問題（只讀，未改）。
 - 是否整條流程改用 FCL＋nodup URDF：待使用者決定。
+
+## 6. 切換後首次即時展示（2026-11-08，commit 93209a2，FCL＋nodup，domain 59）
+`ROS_DOMAIN_ID=59 llm_label/exec/live_demo.py stkb3_scene0004 0 --no-webots --no-rviz`
+- 規劃：兩輪 LLM 計畫與 Bullet 時相同（r1 pick(O0) 符號違規；r2 pick(O1)→place(O1,table)→pick(O0)→done 通過）。
+- 執行：pick(O1) 5 段、place(O1) 4 段全部通過；pick(O0) 選到 short θ=75° h_sign=+1、合爪角 0.176 rad（Bullet 下為 θ=60°），
+  RRT（36 點）、下探（10 點）、合爪通過，**直線抬起 fraction 0.909 失敗**，執行停止。
+- oracle（grasp_llm3，同規則）判此夾法抬起通過，即時執行（RRT 從目前姿態出發）卻失敗；**原因未查（待驗證）**。
