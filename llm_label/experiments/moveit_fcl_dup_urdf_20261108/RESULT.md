@@ -162,3 +162,19 @@ nodup FCL：**valid、無接觸**（原始網格）。對照（11-07，舊 URDF�
 - 執行：pick(O1) 5 段、place(O1) 4 段全部通過；pick(O0) 選到 short θ=75° h_sign=+1、合爪角 0.176 rad（Bullet 下為 θ=60°），
   RRT（36 點）、下探（10 點）、合爪通過，**直線抬起 fraction 0.909 失敗**，執行停止。
 - oracle（grasp_llm3，同規則）判此夾法抬起通過，即時執行（RRT 從目前姿態出發）卻失敗；**原因未查（待驗證）**。
+
+## 7. pick(O0) θ75 抬起失敗的原因：預備點在手肘奇異點（2026-11-08，FCL＋nodup，domain 59）
+腳本：`scripts/diag_lift.py`、`scripts/diag_lift75.py`（攔截 grasp_llm3 抬起的 cartesian 請求，就地查停點）、`scripts/ik_probe.py`（/compute_ik）。
+場景狀態同 §6（pick(O1)→place(O1,table) 之後），候選 short θ=75° h_sign=+1。
+- oracle 選哪個候選會變：§6 即時執行時 oracle 選 θ75；本節第一次重跑 oracle 選 θ60（θ90 兩個 IK 解 prep_no_ik、θ75 h+1 兩解 cartesian_lift 0.909、θ75 h−1 prep_no_ik、θ60 ok）。
+- 停點不是碰撞：停點 valid、無接觸；往上 2/5/10 mm（Webots IK）皆 valid、無接觸。
+- 抬起路徑關節（O0 θ75，兩個 IK 解）：elbow 30.5° → 9.4° / 8.6°，Jacobian（MoveIt FK 數值差分）最小奇異值 0.0852 → 0.0267 / 0.0245；
+  對照 O1 θ60 抬起成功：elbow 30.9° → 6.7°，最小奇異值 0.0861 → 0.0189（更接近奇異仍成功）→ 「離奇異多近」單獨不能解釋成敗。
+- θ75 重跑 10 次（eval_cand）：**10/10 失敗**；17 次抬起全部 fraction 0.9091（另 3 次第二解下探 fraction 0）；停點距預備點 5.1–9.1 mm。
+- /compute_ik（種子＝停點）：+2 mm、+5 mm 17/17 有解（avoid_collisions 開/關、timeout 0.05/1 s 皆是）；
+  預備點（+10 mm＝目標）所有解 **elbow ∈ [−0.59°, +0.59°]**；timeout 0.05 s（＝kinematics.yaml）34 次中 7 次 −31（NO_IK_SOLUTION），timeout 1 s 34 次 0 次失敗；
+  同一點出現 elbow ±8.8° 兩支解（手肘上/下翻）。
+- 結論：θ75 的預備點（夾取點沿 −u 退 0.10 m）落在手肘完全伸直（elbow≈0°）＝工作空間邊緣的奇異點；直線抬起最後一段要穿過奇異點，MoveIt 笛卡兒路徑停在 0.909。
+  與碰撞、FCL/nodup 無關。成敗具隨機性（本節 10/10 失敗；前一輪 1 次成功；§6 時 oracle 那次成功）。
+- 未確認：MoveIt cartesian 在停點因哪個檢查停下（+2/+5 mm 皆有 IK 解，非單純 IK 失敗）——待讀 cartesian_interpolator 原始碼。
+- 另：抬起起點 FCL 回報 O0（附著）↔ table_link 深度 0、invalid，而 ACM 已允許該對——未查。
