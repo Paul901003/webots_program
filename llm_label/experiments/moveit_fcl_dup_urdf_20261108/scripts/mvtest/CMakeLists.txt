@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+project(mvtest CXX)
+set(CMAKE_CXX_STANDARD 17)
+find_package(moveit_core REQUIRED)
+find_package(urdf REQUIRED)
+find_package(srdfdom REQUIRED)
+add_executable(mvtest main.cpp)
+target_link_libraries(mvtest moveit_core::moveit_robot_model moveit_core::moveit_robot_state moveit_core::moveit_planning_scene moveit_core::moveit_collision_detection_fcl urdf::urdf srdfdom::srdfdom)

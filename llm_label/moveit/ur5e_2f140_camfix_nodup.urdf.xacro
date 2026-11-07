@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+<!-- ur5e_2f140_camfix_nodup.urdf.xacro — 複製 ur5e_2f140_camfix.urdf.xacro，唯一差別：刪除自寫的 world_joint（2026-11-08）。
+     原因（已驗證，llm_label/experiments/moveit_fcl_dup_urdf_20261108/RESULT.md）：原檔自寫 world_joint(world→base_link)，又以 parent="world" 呼叫 ur_robot，
+     巨集（ur_macro.xacro base_joint）再建一個 world→base_link → MoveIt RobotModel 把 base_link 以下 19 個連桿建兩份，其中一份停在全 0° 姿態，
+     FCL 自碰撞回報幽靈手臂 ↔ 真夾爪的假碰撞。原檔說明：來源:主線 ros2_ws/src/ur5e_2f140_planning/urdf/ur5e_2f140.urdf.xacro 複製,僅改 camera_mount(見下方註解)。 -->
+<robot xmlns:xacro="http://wiki.ros.org/xacro" name="ur5e_2f140">
+
+  <!-- UR5e arm -->
+  <xacro:include filename="$(find ur_description)/urdf/ur_macro.xacro"/>
+
+  <!-- Robotiq 2F-140 gripper -->
+  <xacro:include filename="$(find robotiq_description)/urdf/robotiq_2f_140_macro.urdf.xacro"/>
+
+  <!-- World link（world → base_link 由下方 ur_robot 巨集的 base_joint 建立；不可再自寫 world_joint，見檔頭說明） -->
+  <link name="world"/>
+
+  <!-- UR5e arm: base_link → tool0 -->
+  <xacro:ur_robot
+    name="ur5e"
+    tf_prefix=""
+    parent="world"
+    joint_limits_parameters_file="$(find ur_description)/config/ur5e/joint_limits.yaml"
+    kinematics_parameters_file="$(find ur_description)/config/ur5e/default_kinematics.yaml"
+    physical_parameters_file="$(find ur_description)/config/ur5e/physical_parameters.yaml"
+    visual_parameters_file="$(find ur_description)/config/ur5e/visual_parameters.yaml">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </xacro:ur_robot>
+
+  <!-- Robotiq 2F-140: 接在 tool0，use_fake_hardware=true 用於規劃 -->
+  <xacro:robotiq_gripper
+    name="gripper"
+    prefix=""
+    parent="tool0"
+    use_fake_hardware="true">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </xacro:robotiq_gripper>
+
+  <!-- IntelRealsense D455 相機:與 Webots toolSlot 同一掛載(已驗證 tool0→D455 body)。
+       collision 用簡化 mesh(凸包精簡,公尺單位),讓 MoveIt 規劃含相機、最貼近真實。 -->
+  <link name="camera_link">
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://ur5e_2f140_planning/meshes/IntelRealsenseD455_collision.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="camera_mount" type="fixed">
+    <parent link="tool0"/>
+    <child link="camera_link"/>
+    <!-- arm worktree 修正(2026-10-21):原 rpy="1.570796 -1.570796 0"、xyz z=-0.03 把網格長邊(寬 0.125)擺成垂直。
+         STL = Webots 外觀 IntelRealsenseD455.dae 原始座標(外框差 <0.5mm);Webots proto 以 Solid translation 0.013 0 0、
+         rotation (1,1,1) 120° 擺放於 D455 節點。tool0→D455 節點 = xyz(0,-0.10,-0.03) rpy(-pi/2,-pi/2,pi)(4 姿態 FK 對照一致,≤1mm)。
+         兩者相乘 → 下列值。驗證:STL 換到 Webots D455 節點座標範圍 ±0.013×±0.0625×±0.0145 vs boundingObject ±0.0135×±0.0615×±0.0125。 -->
+    <origin xyz="0 -0.10 -0.017" rpy="0 0 3.141593"/>
+  </joint>
+
+  <!-- 桌面/地面:平面用 box(頂面 world z=0)。base 坐桌上 → SRDF 設 base↔table 免碰撞。 -->
+  <link name="table_link">
+    <collision>
+      <origin xyz="0 0 -0.05" rpy="0 0 0"/>
+      <geometry>
+        <box size="3.0 3.0 0.1"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="table_mount" type="fixed">
+    <parent link="world"/>
+    <child link="table_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+</robot>

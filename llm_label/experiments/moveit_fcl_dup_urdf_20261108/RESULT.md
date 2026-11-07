@@ -1,0 +1,157 @@
+# MoveIt FCL 假自碰撞的根因：URDF 重複 world→base_link（2026-11-07～08）
+
+起因：使用者要求「從頭到尾都不能用近似網格」。現行流程用 Bullet（會把網格轉凸包），FCL 用原始網格但 2026-10-21 起回報「前臂/wrist_1 ↔ 手指」假自碰撞（`moveit_collision_diag_20261021/RESULT.md` §2，當時原因未知）。
+本次全部為只讀診斷；repo 新增檔：`llm_label/moveit/ur5e_2f140_camfix_nodup.urdf.xacro`、`llm_label/moveit/planning_camfix_nodup_launch.py`（舊檔不動）。
+基準 commit 328190b；MoveIt `ros-jazzy-moveit-core 2.12.4`、系統 `libfcl 0.7.0`、python-fcl 0.7.0.11（webots_visual_hull 環境）。診斷腳本複製在 `scripts/`（原在暫存目錄，路徑常數需依環境調整）。
+被測姿態：`data/eval/llm_label_geo_stkb3/stkb3_scene0001/rejected_poses_check.json` 的 7 個（`scripts/poses7.txt`）＋ 5 個對照（同 10-21）。
+
+## 1. 根因（已證實）
+- `ur5e_2f140_camfix.urdf.xacro` 第 12–17 行自寫 `world_joint`（world→base_link），第 19–28 行又以 `parent="world"` 呼叫 `ur_robot`；`ur_macro.xacro` 第 271 行再建 `base_joint`（parent→base_link）。主線 `ros2_ws/src/ur5e_2f140_planning/urdf/ur5e_2f140.urdf.xacro` 第 11–28 行相同寫法。
+- xacro 輸出的 URDF 每個 link 只出現一次（27 個），但 MoveIt `RobotModel`（`scripts/mvtest`，直接連結 moveit_core 2.12.4）載入後：
+
+| 項目 | 原 URDF | 刪 world_joint（nodup） |
+|---|---|---|
+| link 總數 | 52 | 27 |
+| 帶碰撞幾何 link | 39（base_link 以下 19 個各 2 份；table_link 1 份） | 20 |
+| joint 數 / 變數數 | 52 / 24 | 27 / 12 |
+
+- 兩份副本中一份的關節變數永遠是預設 0 → 幽靈手臂停在全 0° 姿態。姿態 O0_short_th90_h+1_k+1_ik0 下：
+  幽靈 forearm (0.425, 0, 0.1625)、幽靈 right_inner_finger (0.912, 0.364, 0.063)；真 forearm (0.383, −0.064, 0.336)、真 right_inner_finger (0.836, 0.071, 0.190)。
+  UR5e 全 0° 時手臂沿 +x 水平伸直、高 z≈0.16，穿過真夾爪位置 → FCL 回報「forearm ↔ 手指」＝幽靈前臂 ↔ 真手指。
+- 排除的其他解釋（逐項實測）：
+
+| 檢查 | 結果 |
+|---|---|
+| python-fcl：MoveIt FK 位姿＋URDF 碰撞 STL（原始/凸包；布林與 contact 模式） | 前臂/wrist_1 ↔ 夾爪 0 對相交，最短距離 63.0–63.9 mm（10 姿態）；對照「夾爪壓桌」測到指墊↔桌面（檢查有效） |
+| 系統 libfcl 0.7.0 C++（OBBRSS BVH、contact 模式，同 MoveIt） | 8 對（forearm/wrist_1 × 4 夾爪連桿）全不碰撞，forearm↔right_inner_finger 距離 0.237 m |
+| move_group 參數 padding / scale | 無（domain 58、59 皆無） |
+| MoveIt 內部載入的網格範圍 | forearm 世界 z 0.278–0.461、right_inner_finger z 0.146–0.196（不重疊） |
+| MoveIt 自建 FCL 幾何直接 `fcl::collide` | 3 對皆不碰撞 |
+| 照 MoveIt 流程 DynamicAABBTree 自碰撞 | 重現碰撞；命中的是第二個 forearm 物件（不同 geometry 指標），名稱（userData）與實際 link 一致 → 不是名稱錯置 |
+- 反事實（`scripts/mvtest`，同一程式、FCL）：
+
+| 姿態 | 原 URDF | nodup |
+|---|---|---|
+| O0_short_th90_h+1_k+1_ik0 | 碰撞 7：forearm↔right_inner_finger/pad/knuckle/outer_finger、wrist_1↔right 手指 | 無 |
+| O0_short_th90_h+1_k-1_ik0 | 碰撞 7：forearm↔left 手指…、wrist_1↔left 手指 | 無 |
+| O0_long_th90_h+1_k+1_ik0 | 碰撞 4：forearm↔right_inner_finger/pad/knuckle/outer_finger | 無 |
+| O0_long_th90_h+1_k-1_ik0 | 碰撞 4：forearm↔left 同上 | 無 |
+| O1_long_th75_h+1_k-1_ik0 | 無 | 無 |
+| O1_long_th45_h+1_k+1_ik0 | 碰撞 4：forearm↔right_inner_finger/pad、wrist_1↔right_inner_finger… | 無 |
+| O1_long_th45_h+1_k-1_ik0 | 碰撞 4：同上 left | 無 |
+| 對照：夾爪壓桌 [-10,-40,60,-110,-90,0] | 碰撞 14（前 3 筆 forearm↔指節，幽靈） | 碰撞 2：left/right_inner_finger_pad↔table_link |
+| 對照：手肘 170 [0,-90,170,-90,-90,0] | 碰撞 7：camera↔table、forearm↔shoulder、robotiq_base↔upper_arm… | 同 |
+| 對照：手肘 -170 [0,-90,-170,-90,-90,0] | 碰撞 4：forearm↔shoulder、shoulder↔wrist_1、upper_arm↔wrist_1… | 同 |
+| 對照：應 valid [0,-60,100,-170,0,0] | 無 | 無 |
+（HOME 列批次檔漏跑；move_group 測試見 §2 有 HOME。）
+
+## 2. nodup URDF 在 move_group（FCL，domain 59，`planning_camfix_nodup_launch.py`，collision_detector 未設＝FCL）重測
+(a) `/check_state_validity`（`llm_label/exec/diag_check_validity.py`）：
+
+| 姿態 | 結果 |
+|---|---|
+| 7 個被拒姿態 | 全部 valid |
+| 夾爪壓桌 | invalid：table_link↔left/right_inner_finger_pad |
+| 手肘 170 | invalid：camera↔table、shoulder↔forearm、robotiq_base↔upper_arm、shoulder↔wrist_1、upper_arm↔wrist_1/2 |
+| 手肘 -170 | invalid：forearm↔shoulder、wrist_1↔shoulder、wrist_1↔upper_arm、wrist_2↔upper_arm |
+| 應 valid | valid |
+| HOME | valid |
+
+(b) 半徑 5 mm 小球（場景物體網格）放在原 FCL 接觸點，姿態 O0_short_th90_h+1_k+1_ik0（`scripts/probe_contact.py`）：
+
+| 小球位置 | 碰到小球的連桿 | 其他接觸 |
+|---|---|---|
+| (0.84, 0.06, 0.192) | right_inner_finger、right_inner_knuckle、right_outer_finger | 無（原 URDF：forearm↔手指 4 筆） |
+| (0.839, 0.043, 0.132) | right_inner_finger_pad | 無 |
+| (0.844, 0.082, 0.193) | right_inner_finger、right_outer_finger | 無 |
+| (0.383, −0.064, 0.336)（前臂 link 原點，網格內部） | 無（valid） | 無 |
+
+(c) 凸包測試（`scripts/bowl_test.py`）：stkb4_scene0003 的 024_bowl 平移 (−0.03, −0.08, 0) m，HOME。python-fcl：原始網格不相交、凸包相交（left_inner_finger、pad）。
+nodup FCL：**valid、無接觸**（原始網格）。對照（11-07，舊 URDF）：Bullet invalid（left_inner_finger/pad↔BOWL）；舊 URDF FCL 無碗接觸但另報 shoulder_link↔shoulder_link、upper_arm_link↔upper_arm_link（幽靈副本）。
+
+(d) FCL 網格為空心表面（`scripts/pad_inside.py`，HOME，網格盒子與左指墊同姿態同中心）：
+
+| 盒子 | valid | 與盒子接觸的連桿 |
+|---|---|---|
+| 略大於指墊 0.034×0.074×0.0115 m（指墊整片在內） | False | left_inner_finger、left_inner_knuckle（**指墊本身未回報**） |
+| 0.06×0.12×0.06 m | False | left_inner_finger、left_inner_knuckle、left_outer_finger |
+| 小於指墊、穿過指墊 0.02×0.05×0.02 m | False | left_inner_finger、left_inner_finger_pad |
+另（b）前臂內部小球未回報。→ 完全包在網格內、不穿過任何三角面的部分不算碰撞；上列情況整體仍因相鄰連桿穿過表面而判碰撞。
+
+## 3. Bullet 會把網格轉凸包（已證實）與影響量
+- 原始碼（moveit2 jazzy `collision_env_bullet.cpp` addToManager 與 link 建構、`bullet_utils.cpp` createShapePrimitive「Create a convex hull shape to approximate Trimesh」）：world 物體與機器人 link 的 MESH 一律 CONVEX_HULL；附著物體 USE_SHAPE_TYPE（原始三角網格）。
+- 實測：§2(c) 的碗位置 Bullet 判碰撞、原始網格不相交。
+- 凸包多出厚度（凸包表面 4000 點到原始網格表面距離；`scripts/hull_gap.py`；55 場 54 種物體各取首見場景；網格非封閉故無體積比）：
+
+| 物體 | 取自場景 | p95 (mm) | 最大 (mm) |
+|---|---|---|---|
+| 052_extra_large_clamp | stkb3_scene0014 | 38.0 | 59.9 |
+| 024_bowl | stkb4_scene0003 | 43.1 | 52.2 |
+| 051_large_clamp | stkb4_scene0001 | 27.0 | 45.1 |
+| 065-j_cups | stkb3_scene0014 | 19.3 | 42.0 |
+| 065-i_cups | stkb4_scene0005 | 18.8 | 39.4 |
+| 025_mug | stkb3_scene0010 | 16.9 | 38.2 |
+| 065-h_cups | stkb3_scene0012 | 16.4 | 36.0 |
+| 065-g_cups | stkb3_scene0007 | 15.3 | 35.4 |
+| 065-f_cups | stkb3_scene0012 | 15.3 | 33.4 |
+| 011_banana | stkb3_scene0010 | 26.2 | 33.1 |
+| 033_spatula | stkb4_scene0004 | 25.2 | 31.0 |
+| 065-e_cups | stkb3_scene0002 | 12.7 | 29.2 |
+| 065-d_cups | stkb5_scene0191 | 12.1 | 27.9 |
+| 050_medium_clamp | stkb5_scene0002 | 17.0 | 26.7 |
+| 065-c_cups | stkb3_scene0004 | 10.5 | 25.9 |
+| 029_plate | stkb4_scene0003 | 23.9 | 25.1 |
+| 065-b_cups | stkb4_scene0001 | 9.1 | 24.3 |
+| 065-a_cups | stkb3_scene0001 | 9.2 | 21.9 |
+| 071_nine_hole_peg_test | stkb3_scene0006 | 11.1 | 21.4 |
+| 019_pitcher_base | stkb3_scene0003 | 14.3 | 20.6 |
+| 042_adjustable_wrench | stkb3_scene0004 | 13.2 | 19.3 |
+| 038_padlock | stkb3_scene0003 | 9.1 | 16.2 |
+| 031_spoon | stkb5_scene0190 | 13.1 | 15.2 |
+| 044_flat_screwdriver | stkb6_scene0005 | 8.6 | 9.9 |
+| 043_phillips_screwdriver | stkb4_scene0004 | 8.5 | 9.7 |
+| 030_fork | stkb3_scene0006 | 6.8 | 9.2 |
+| 006_mustard_bottle | stkb3_scene0007 | 5.8 | 8.8 |
+| 021_bleach_cleanser | stkb3_scene0013 | 4.6 | 8.5 |
+| 003_cracker_box | stkb3_scene0015 | 5.8 | 8.1 |
+| 013_apple | stkb5_scene0005 | 1.5 | 7.8 |
+| 032_knife | stkb5_scene0001 | 5.7 | 7.5 |
+| 005_tomato_soup_can | stkb3_scene0018 | 5.1 | 6.3 |
+| 061_foam_brick | stkb3_scene0009 | 0.8 | 6.0 |
+| 015_peach | stkb3_scene0008 | 0.6 | 5.5 |
+| 010_potted_meat_can | stkb4_scene0200 | 4.4 | 5.3 |
+| 007_tuna_fish_can | stkb3_scene0005 | 4.1 | 4.3 |
+| 040_large_marker | stkb4_scene0005 | 1.6 | 4.3 |
+| 002_master_chef_can | stkb3_scene0003 | 3.7 | 4.2 |
+| 016_pear | stkb4_scene0002 | 2.6 | 4.0 |
+| 026_sponge | stkb3_scene0011 | 1.8 | 3.6 |
+| 018_plum | stkb6_scene0005 | 0.7 | 3.2 |
+| 077_rubiks_cube | stkb3_scene0002 | 0.8 | 2.4 |
+| 008_pudding_box | stkb3_scene0001 | 1.3 | 2.3 |
+| 004_sugar_box | stkb3_scene0001 | 1.6 | 2.2 |
+| 009_gelatin_box | stkb3_scene0006 | 0.9 | 2.1 |
+| 017_orange | stkb5_scene0005 | 0.1 | 2.0 |
+| 012_strawberry | stkb6_scene0175 | 0.7 | 1.9 |
+| 053_mini_soccer_ball | stkb3_scene0009 | 0.6 | 1.6 |
+| 014_lemon | stkb5_scene0003 | 0.4 | 1.4 |
+| 036_wood_block | stkb3_scene0008 | 0.7 | 1.3 |
+| 054_softball | stkb3_scene0020 | 0.5 | 0.9 |
+| 055_baseball | stkb5_scene0003 | 0.3 | 0.8 |
+| 056_tennis_ball | stkb6_scene0004 | 0.3 | 0.6 |
+| 057_racquetball | stkb5_scene0189 | 0.1 | 0.2 |
+機器人 17 個 mesh 連桿：手臂 7 個 0.0 mm、夾爪零件最大 0.2 mm、camera_link 最大 0.7 mm（碰撞網格本身已是凸的）。
+對 g12 正式結果實際改變幾題：**未量（待驗證）**。
+
+## 4. 同期驗證：D_TCP 與開爪指墊位置（`scripts/verify_tcp.py`，4 姿態）
+程式 TCP＝Webots toolSlot + D_TCP(0.176962)·y；實際＝MoveIt FK 兩指墊 link 原點中點（URDF 指墊碰撞方塊 origin 為 0）。
+
+| 夾爪角 | 指墊中點−程式TCP 沿接近軸 | 沿閉合軸 | 其他 | 兩指墊中心距離/2 | 淨寬 |
+|---|---|---|---|---|---|
+| 0（全開） | −0.13～+0.39 mm | +0.20～+0.70 mm | 0.10～0.57 mm | 68.02 mm | 128.53 mm |
+| 0.3 rad | +15.56～+16.08 mm | +0.20～+0.70 mm | 0.10～0.57 mm | 42.58 mm | 77.66 mm |
+→ 全開時 D_TCP 正確（<1 mm）；OPEN_HALF 0.07 近似差約 2 mm（實際 68.02 mm）；合爪時指墊沿接近軸前移（0.3 rad 約 16 mm），其他合爪角未量。
+
+## 5. 影響與未決
+- 先前所有 MoveIt 結果（Bullet＋camfix URDF）的模型都含重複副本。Bullet 依 link 名稱管理碰撞物件（同名合併），已測姿態下用的是真副本；**其餘連桿/姿態是否都用真副本未逐一驗證（待驗證）**。
+- 主線 ros2_ws 的 xacro 有同樣問題（只讀，未改）。
+- 是否整條流程改用 FCL＋nodup URDF：待使用者決定。
