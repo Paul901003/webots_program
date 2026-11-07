@@ -188,3 +188,17 @@ nodup FCL：**valid、無接觸**（原始網格）。對照（11-07，舊 URDF�
   關節繞一圈（例 shoulder_pan 358.14° 對 −1.86°、wrist_2 255.37° 對 −104.63°）、手肘上下翻（elbow ±8.8°）；後兩類使關節中點偏離直線，二分無法修正。
   每次停下由哪一類觸發未逐次記錄。
 - 意義：oracle 檢查與執行各自重新規劃，同一夾法結果可能不同（§6 即 oracle 通過、執行失敗）。
+
+## 9. 附著物 ↔ table_link 的 ACM 遺失（2026-11-08，FCL＋nodup，domain 59）
+腳本：`scripts/read_acm.py`（/get_planning_scene 讀 ACM）、`acm_attached.py`、`acm_repro.py`、`acm_var.py`、`acm_race.py`、`acm_race2.py`。
+- 最小案例正常：HOME、tool0 附著 O0 方塊插入桌面 5 mm；預設 ACM → invalid（O0↔table_link 0.005）；ACM+(O0,table_link) → valid，讀回兩向 True。
+- 重建 §7 抬起起點：S.scene(全部)→acm()→attached→S.scene([],[O0])→acm([(O0,table_link)]) → 讀回 ACM **無 O0**（24 項）；check：附著 O0 時 invalid（O0↔table_link 深度 0；O0 網格最低 z=0＝桌面頂），不附著 valid。
+- 條件測試（acm_var）：world 空 / O1 / O1,O2 / O2 時 extra (O0,table) 都寫入；**O0 曾為場景物體後移除** → 寫不進。
+- 時序（每格 3 次；值＝設 ACM 後立即讀 / 1.5 s 後讀）：
+  - 移除後等 0、0.05、0.2、0.5、1.0、2.0 s 再設 ACM（加入後已等 1.5 s）：18/18 含 O0。
+  - 加入後等 0、0.05、0.1、0.2 s 再移除＋設 ACM：12/12 **無 O0**；等 0.5、1.5 s：6/6 含 O0。
+- 結論（數據）：物體加入後約 ≤0.2 s 內被移除，之後為它設的 ACM 項目遺失；≥0.5 s 正常。
+- 原始碼（2.12.4）：PlanningSceneMonitor 發布時 scene_＝parent_scene_->diff()（psm.cpp 388–389），發布執行緒非同步 pushDiffs→clearDiffs（517–518）；
+  pushDiffs 先複製子場景 ACM，再對 world_diff 中 DESTROY 且非場景附著物者 removeEntry（planning_scene.cpp 361–380）。
+  **未解釋**：為何間隔 ≥0.5 s 不刪、為何「立即讀」已無 O0——待驗證。
+- 影響（待驗證，未量）：grasp_llm3.try_ik 每個 IK 解結束時把目標加回、下一個解再移除，間隔可能 <0.5 s → 目標↔桌面/支撐物的 ACM 遺失 → 抬起被誤判碰撞。g12 正式結果（Bullet）用同一 PlanningSceneMonitor，可能同受影響。
