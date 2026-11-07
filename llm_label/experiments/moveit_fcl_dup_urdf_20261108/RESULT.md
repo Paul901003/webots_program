@@ -178,3 +178,13 @@ nodup FCL：**valid、無接觸**（原始網格）。對照（11-07，舊 URDF�
   與碰撞、FCL/nodup 無關。成敗具隨機性（本節 10/10 失敗；前一輪 1 次成功；§6 時 oracle 那次成功）。
 - 未確認：MoveIt cartesian 在停點因哪個檢查停下（+2/+5 mm 皆有 IK 解，非單純 IK 失敗）——待讀 cartesian_interpolator 原始碼。
 - 另：抬起起點 FCL 回報 O0（附著）↔ table_link 深度 0、invalid，而 ACM 已允許該對——未查。
+
+## 8. MoveIt 笛卡兒路徑在停點停下的條件（讀 moveit2 2.12.4 原始碼）
+- `cartesian_path_service_capability.cpp` 第 186–188 行：`computeCartesianPath(..., MaxEEFStep(max_step), CartesianPrecision{}, constraint_fn)`（jump_threshold 0＝disabled）。
+- `cartesian_interpolator.cpp` 第 206–272 行：steps＝floor(距離/max_step)+1（抬起 ≈0.10 m／0.01 → 11 步）；每步 `setFromIK(..., timeout 0.0 → kinematics.yaml 0.05 s, 種子＝上一步)`，
+  再 `validateAndImproveInterval`（第 62–109 行）：上一步與這一步關節中點的 FK 須與笛卡兒中點差 ≤ 1 mm／0.01 rad（`CartesianPrecision` 預設，hpp 第 48–53 行），
+  否則二分並對中點再求 IK，最細到 max_resolution 1e-5；**任一步 IK 失敗或二分到底仍不合格即停**，回傳最後成功步的比例。
+- 對照 §7：fraction 0.9091＝10/11＝每次都在第 11 步（預備點）失敗。種子＝停點時預備點的 KDL 結果有三類：0.05 s 內無解（7/34）、
+  關節繞一圈（例 shoulder_pan 358.14° 對 −1.86°、wrist_2 255.37° 對 −104.63°）、手肘上下翻（elbow ±8.8°）；後兩類使關節中點偏離直線，二分無法修正。
+  每次停下由哪一類觸發未逐次記錄。
+- 意義：oracle 檢查與執行各自重新規劃，同一夾法結果可能不同（§6 即 oracle 通過、執行失敗）。
