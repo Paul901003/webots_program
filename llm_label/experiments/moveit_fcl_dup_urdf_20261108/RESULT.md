@@ -202,3 +202,51 @@ nodup FCL：**valid、無接觸**（原始網格）。對照（11-07，舊 URDF�
   pushDiffs 先複製子場景 ACM，再對 world_diff 中 DESTROY 且非場景附著物者 removeEntry（planning_scene.cpp 361–380）。
   **未解釋**：為何間隔 ≥0.5 s 不刪、為何「立即讀」已無 O0——待驗證。
 - 影響（待驗證，未量）：grasp_llm3.try_ik 每個 IK 解結束時把目標加回、下一個解再移除，間隔可能 <0.5 s → 目標↔桌面/支撐物的 ACM 遺失 → 抬起被誤判碰撞。g12 正式結果（Bullet）用同一 PlanningSceneMonitor，可能同受影響。
+
+## 10. ACM 遺失的機制與修正：改用正規附著（2026-11-08，FCL＋nodup，domain 59）
+腳本：`scripts/acm_verify_test.py`、`acm_loss_time.py`、`v2_tests.py`；讀 ACM 用 `llm_label/exec/acm_reader.py`（常駐，免每次重開行程）。
+### 10.1 「設完 ACM 立刻讀回」無效（已刪 faithful_acm_verified.py）
+同情境（加入 O0→立即移除→設 ACM(O0,table_link)；附著物插入桌面 5 mm）：
+
+| 版本 | 加入→移除 | n | 立即 check valid | 立即讀有 O0 | 1.5 s 後讀有 O0 | 1.5 s 後 check valid | 重試 |
+|---|---|---|---|---|---|---|---|
+| 原版 | 0 s | 12 | 12/12 | 12/12 | 0/12 | 0/12 | — |
+| 原版 | 0.5 s | 6 | 6/6 | 6/6 | 6/6 | 6/6 | — |
+| 立即讀回版 | 0 s | 12 | 12/12 | 12/12 | 0/12 | 0/12 | 全 0 |
+| 立即讀回版 | 0.5 s | 6 | 6/6 | 6/6 | 6/6 | 6/6 | 全 0 |
+
+規則設完當下在，之後才被刪，立即讀回永遠通過。§9「立即讀已無 O0」可能是當時每次讀都新開 read_acm.py 行程、啟動 >0.26 s（待驗證，未量）。
+### 10.2 消失時間（acm_loss_time，每 ~0.05 s 讀一次、3 s，8 次）
+8/8 在設 ACM 後 0.256–0.258 s（加入後 0.262–0.265 s）消失，之後不再出現。
+### 10.3 機制（讀 MoveIt 2.12.4 原始碼；與 §9、§10.2 數據一致；合併時間點未在 move_group 內直接記錄）
+- 我們的指令先寫進草稿場景 scene_；發布執行緒（psm.cpp 463–541）在有變更時 pushDiffs 合併進 parent 再 clearDiffs，之後 `rate.sleep()`；
+  頻率 `publish_planning_scene_hz` 預設 4.0（psm.cpp 264；/move_group 未覆寫）→ 合併間隔 0.25 s。執行緒閒置時收到變更立即合併。
+- 草稿的 world_diff 每物體只記最後動作（world_diff.cpp notify：DESTROY 覆蓋）。pushDiffs（planning_scene.cpp 361–380）先複製草稿 ACM，
+  再對 DESTROY 且「場景狀態未附著」的物體 removeEntry。
+- 快（加入後立刻移除）：加入→立即合併→休息 0.25 s；移除＋設 ACM 累積在草稿 → 下次合併先複製 ACM、再因 DESTROY 刪 O0 條目。
+  慢（≥0.5 s）：移除時執行緒閒置→立即合併（刪舊條目）→之後才設 ACM，草稿已無 DESTROY → 保留。
+- 根因：faithful server 夾起＝「scene REMOVE＋每次請求 robot_state 臨時附上」，MoveIt 場景狀態不知道物體被夾，只看到刪除。
+### 10.4 官方做法（MoveIt Task Constructor ros2 分支 demo/src/pick_place_task.cpp 240–310、335–412；demo/config/panda_config.yaml）
+pick：允許(手,物)→合爪→attachObject（processAttachedCollisionObjectMsg：取場景同名物體、移出場景、附著）→允許(物,支撐面)→抬起 1–10 cm→禁止(物,支撐面)。
+place：放置位姿高於桌面 place_surface_offset 0.0001 m→下放→開爪→禁止(手,物)→detachObject→退回。
+另讀：setPlanningSceneDiffMsg 先 setCurrentState（先設關節再處理附著）再 ACM 再 world；conversions.cpp 389–390 is_diff=False 會清附著物；
+/joint_state_publisher 持續發全 0（實測），故 attach/detach 必須在同一 diff 帶 q。
+### 10.5 新檔：moveit_faithful_server_v2.py、faithful_v2.py、live_demo_v2.py（舊檔不改）
+v2：attach/detach 指令（同一 diff 帶 q＋finger）；check/fk/plan/cartesian 狀態 is_diff=True、不收 attached；get_world/get_attached 讀回。
+### 10.6 驗證（v2_tests.py）
+
+| # | 測什麼 | n | 結果 |
+|---|---|---|---|
+| T1 | attach 後附著物頂點（link→world）vs 原網格 | 12 | 最大誤差 0（四捨五入 1e-9 m） |
+| T2 | 加入後立刻 attach＋ACM(O0,table)，設後 0/0.5/1.5/3 s：ACM 有 O0↔table_link、抬起起點 valid | 12 | 每個時間點 12/12、12/12 |
+| T3 | 3 s 後仍附著 tool0、場景無 O0 | 12 | 12/12 |
+| T4 | HOME 插桌 5 mm：不加 ACM / 加 ACM / shoulder_lift −100° 不加 ACM | 1 | invalid（O0↔table_link 0.005）/ valid / valid |
+| T5 | detach（pan 10°）後場景 O0 vs 預期 | 1 | 最大誤差 0 |
+| T6 | 附著物底面 z=0.1 mm / 0.0 mm，不加 ACM | 1 | valid / invalid（O3↔table_link 0.0） |
+| T7 | stkb3_scene0004 場景、無附著物，v2 vs 舊版（poses7 7＋隨機 50） | 57 | valid 相同 57/57、接觸清單相同 57/57（舊版 invalid 40） |
+| T8 | `ROS_DOMAIN_ID=59 live_demo_v2.py stkb3_scene0004 0 --no-webots`（log：scripts/t8_live_demo_v2.txt） | 1 | 見下 |
+
+T8 逐段：LLM 計畫通過 → pick(O1)：RRT 41 點、下探 9 點、attach O1＋ACM(O1↔table_link、O1↔O0)、抬起 9 點、取消允許 → place(O1, table)：平移 [-0.18,-0.34,-0.14]（z 已加 0.1 mm）、RRT 34 點、下放 6 點、detach、抬起 6 點 →
+pick(O0)：夾法 short θ75 h+1、RRT 36 點、下探 10 點、attach O0＋ACM(O0↔table_link)、**抬起 fraction 0.9091 失敗**。
+- 抬起起點有通過（fraction>0；若起點 O0↔桌面被判碰撞會是 0），O1 整段 pick→place 也通過。
+- 0.9091 與 §6/§7 同一夾法、同一數字；§7 診斷為手肘奇異點。本次未重跑診斷，「同因」為待驗證假設。

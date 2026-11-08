@@ -1,0 +1,151 @@
+載入模型 llava-hf/llama3-llava-next-8b-hf（4bit nf4）…
+Loading weights:   0%|          | 0/687 [00:00<?, ?it/s]Loading weights:   0%|          | 2/687 [00:00<04:08,  2.75it/s]Loading weights:   0%|          | 3/687 [00:01<05:47,  1.97it/s]Loading weights:   1%|          | 6/687 [00:01<02:25,  4.69it/s]Loading weights:   2%|▏         | 11/687 [00:01<01:05, 10.33it/s]Loading weights:   2%|▏         | 15/687 [00:01<00:47, 14.12it/s]Loading weights:   3%|▎         | 20/687 [00:01<00:33, 20.17it/s]Loading weights:   3%|▎         | 24/687 [00:02<00:30, 21.64it/s]Loading weights:   4%|▍         | 28/687 [00:02<00:26, 25.09it/s]Loading weights:   5%|▍         | 32/687 [00:02<00:23, 27.61it/s]Loading weights:   5%|▌         | 36/687 [00:02<00:23, 27.29it/s]Loading weights:   6%|▌         | 41/687 [00:02<00:20, 31.71it/s]Loading weights:   7%|▋         | 45/687 [00:02<00:20, 31.49it/s]Loading weights:   7%|▋         | 50/687 [00:02<00:18, 34.77it/s]Loading weights:   8%|▊         | 54/687 [00:02<00:19, 32.78it/s]Loading weights:   9%|▊         | 59/687 [00:03<00:17, 35.61it/s]Loading weights:   9%|▉         | 63/687 [00:03<00:19, 31.48it/s]Loading weights:  10%|▉         | 68/687 [00:03<00:18, 33.65it/s]Loading weights:  10%|█         | 72/687 [00:03<00:20, 30.30it/s]Loading weights:  11%|█         | 77/687 [00:03<00:18, 32.74it/s]Loading weights:  12%|█▏        | 81/687 [00:03<00:20, 29.93it/s]Loading weights:  13%|█▎        | 86/687 [00:03<00:18, 32.23it/s]Loading weights:  13%|█▎        | 90/687 [00:04<00:20, 29.74it/s]Loading weights:  14%|█▍        | 95/687 [00:04<00:18, 32.39it/s]Loading weights:  14%|█▍        | 99/687 [00:04<00:19, 29.86it/s]Loading weights:  15%|█▌        | 104/687 [00:04<00:18, 32.37it/s]Loading weights:  16%|█▌        | 108/687 [00:04<00:19, 29.67it/s]Loading weights:  16%|█▋        | 113/687 [00:04<00:17, 32.35it/s]Loading weights:  17%|█▋        | 117/687 [00:04<00:19, 29.84it/s]Loading weights:  18%|█▊        | 122/687 [00:05<00:17, 32.18it/s]Loading weights:  18%|█▊        | 126/687 [00:05<00:18, 30.01it/s]Loading weights:  19%|█▉        | 131/687 [00:05<00:17, 32.40it/s]Loading weights:  20%|█▉        | 135/687 [00:05<00:18, 29.99it/s]Loading weights:  20%|██        | 140/687 [00:05<00:16, 32.63it/s]Loading weights:  21%|██        | 144/687 [00:05<00:17, 30.38it/s]Loading weights:  22%|██▏       | 149/687 [00:05<00:16, 33.03it/s]Loading weights:  22%|██▏       | 153/687 [00:06<00:16, 31.49it/s]Loading weights:  23%|██▎       | 159/687 [00:06<00:15, 33.54it/s]Loading weights:  24%|██▎       | 163/687 [00:06<00:15, 34.62it/s]Loading weights:  24%|██▍       | 168/687 [00:06<00:15, 32.45it/s]Loading weights:  25%|██▌       | 172/687 [00:06<00:15, 33.45it/s]Loading weights:  26%|██▌       | 176/687 [00:06<00:14, 34.14it/s]Loading weights:  26%|██▌       | 180/687 [00:07<00:30, 16.56it/s]Loading weights:  27%|██▋       | 185/687 [00:07<00:23, 21.10it/s]Loading weights:  28%|██▊       | 189/687 [00:07<00:21, 23.14it/s]Loading weights:  28%|██▊       | 194/687 [00:07<00:17, 27.90it/s]Loading weights:  29%|██▉       | 198/687 [00:07<00:16, 28.80it/s]Loading weights:  30%|██▉       | 203/687 [00:07<00:14, 33.33it/s]Loading weights:  30%|███       | 207/687 [00:08<00:14, 32.42it/s]Loading weights:  31%|███       | 212/687 [00:08<00:13, 36.35it/s]Loading weights:  32%|███▏      | 217/687 [00:08<00:13, 35.67it/s]Loading weights:  32%|███▏      | 222/687 [00:08<00:13, 34.92it/s]Loading weights:  33%|███▎      | 227/687 [00:08<00:12, 38.18it/s]Loading weights:  34%|███▍      | 232/687 [00:08<00:14, 30.96it/s]Loading weights:  35%|███▍      | 239/687 [00:08<00:11, 38.69it/s]Loading weights:  36%|███▌      | 244/687 [00:09<00:11, 37.33it/s]Loading weights:  36%|███▌      | 249/687 [00:09<00:12, 35.31it/s]Loading weights:  37%|███▋      | 254/687 [00:09<00:11, 38.49it/s]Loading weights:  38%|███▊      | 259/687 [00:09<00:13, 32.43it/s]Loading weights:  39%|███▊      | 266/687 [00:09<00:11, 37.21it/s]Loading weights:  39%|███▉      | 271/687 [00:09<00:12, 33.34it/s]Loading weights:  40%|████      | 276/687 [00:09<00:12, 33.08it/s]Loading weights:  41%|████      | 281/687 [00:10<00:11, 36.25it/s]Loading weights:  41%|████▏     | 285/687 [00:10<00:12, 33.14it/s]Loading weights:  42%|████▏     | 290/687 [00:10<00:10, 36.62it/s]Loading weights:  54%|█████▎    | 369/687 [00:10<00:01, 218.29it/s]Loading weights:  68%|██████▊   | 465/687 [00:10<00:00, 408.14it/s]Loading weights:  80%|███████▉  | 547/687 [00:10<00:00, 517.90it/s]Loading weights:  93%|█████████▎| 641/687 [00:10<00:00, 627.83it/s]Loading weights: 100%|██████████| 687/687 [00:10<00:00, 63.69it/s] 
+
+====================================================================================================
+第 1 輪 prompt（chat 包裝後，原樣送進模型）
+====================================================================================================
+<|start_header_id|>user<|end_header_id|>
+
+Agent Role: You are an excellent graph planning agent. Given a graph representation of a tabletop scene, you can use this graph to generate a step-by-step task plan that a robot arm with a two-finger gripper can follow to solve a given instruction. You will be given the trace of generated plans that lead to failure.
+Environment Functions:
+pick(<object>): Grasp <object> and lift it. Only possible if no object is ontop_of <object>. If the gripper holds another object, it is first put on a free spot of the table. The motion planner must also find a collision-free grasp; if another object is in the way, the simulator will report it.
+place(<object>, "table"): Put the grasped <object> on a free spot of the table.
+done(): Call when the task is completed.
+Environment State:
+ontop_of(<object>): Object is located on <object>
+under(<object>): Object is located under <object>
+inside_hand: Object is currently being grasped by the robot
+Output Response Format:
+{"chain_of_thought": break your problem down into a series of intermediate reasoning steps,
+ "reasoning": justify the plan,
+ "plan": [{"action": "pick", "target": "O<id>"} | {"action": "place", "target": "O<id>", "destination": "table"} | {"action": "done"}, ...],
+ "environment_before": the state of the scene graph before executing the plan,
+ "environment_after": the state of the scene graph after executing the plan}
+Ensure the response can be parsed by Python json.loads.
+Write plain text, not Markdown: never put a backslash before an underscore.
+Only the actions pick, place and done will be used.
+Only object IDs listed in the 3D Scene Graph will be used as targets.
+Output only the JSON object, with nothing before or after it.
+
+Example 1:
+Instruction: Pick up O0 (wood block). The task is done when O0 is held in the gripper.
+3D Scene Graph: {"nodes": [{"id": "O0", "name": "wood block", "state": ["under(O1)"]}, {"id": "O1", "name": "tuna fish can", "state": ["ontop_of(O0)"]}, {"id": "O2", "name": "hammer", "state": []}]}
+The trace is: 
+Plan: pick(O0)(Failed because O1 is ontop_of O0), done()(Not executed)
+Planner: {"chain_of_thought": "the feedback says O1 is ontop_of O0 -> pick O1 and place it on the table first -> then pick O0 -> O0 is held -> done", "reasoning": "I will generate a task plan using the scene graph and the feedback from the simulator", "plan": [{"action": "pick", "target": "O1"}, {"action": "place", "target": "O1", "destination": "table"}, {"action": "pick", "target": "O0"}, {"action": "done"}], "environment_before": {"nodes": [{"id": "O0", "name": "wood block", "state": ["under(O1)"]}, {"id": "O1", "name": "tuna fish can", "state": ["ontop_of(O0)"]}, {"id": "O2", "name": "hammer", "state": []}]}, "environment_after": {"nodes": [{"id": "O0", "name": "wood block", "state": ["inside_hand"]}, {"id": "O1", "name": "tuna fish can", "state": []}, {"id": "O2", "name": "hammer", "state": []}]}}
+Scene Graph Simulator: Plan Verified
+
+Example 2:
+Instruction: Pick up O1 (tuna fish can). The task is done when O1 is held in the gripper.
+3D Scene Graph: {"nodes": [{"id": "O0", "name": "wood block", "state": ["under(O1)"]}, {"id": "O1", "name": "tuna fish can", "state": ["ontop_of(O0)"]}, {"id": "O2", "name": "hammer", "state": []}]}
+The trace is: 
+No previous plan
+Planner: {"chain_of_thought": "the task is to pick up O1 -> nothing is ontop_of O1 -> pick O1 -> O1 is held -> done", "reasoning": "I will generate a task plan using the scene graph", "plan": [{"action": "pick", "target": "O1"}, {"action": "done"}], "environment_before": {"nodes": [{"id": "O0", "name": "wood block", "state": ["under(O1)"]}, {"id": "O1", "name": "tuna fish can", "state": ["ontop_of(O0)"]}, {"id": "O2", "name": "hammer", "state": []}]}, "environment_after": {"nodes": [{"id": "O0", "name": "wood block", "state": []}, {"id": "O1", "name": "tuna fish can", "state": ["inside_hand"]}, {"id": "O2", "name": "hammer", "state": []}]}}
+Scene Graph Simulator: Plan Verified
+
+Now solve the new task.
+Instruction: Pick up O0 (master chef can). The task is done when O0 is held in the gripper.
+3D Scene Graph: {"nodes": [{"id": "O0", "name": "master chef can", "state": ["under(O1)"]}, {"id": "O1", "name": "cups", "state": ["ontop_of(O0)"]}, {"id": "O2", "name": "adjustable wrench", "state": []}]}
+The trace is: 
+No previous plan<|eot_id|><|start_header_id|>assistant<|end_header_id|>
+
+
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+
+====================================================================================================
+第 1 輪 LLM 回應（228 tokens，4.7 s）
+====================================================================================================
+Planner: {"chain_of_thought": "the task is to pick up O0 -> nothing is ontop_of O0 -> pick O0 -> O0 is held -> done", "reasoning": "I will generate a task plan using the scene graph", "plan": [{"action": "pick", "target": "O0"}, {"action": "done"}], "environment_before": {"nodes": [{"id": "O0", "name": "master chef can", "state": ["under(O1)"]}, {"id": "O1", "name": "cups", "state": ["ontop_of(O0)"]}, {"id": "O2", "name": "adjustable wrench", "state": []}]}, "environment_after": {"nodes": [{"id": "O0", "name": "master chef can", "state": ["inside_hand"]}, {"id": "O1", "name": "cups", "state": []}, {"id": "O2", "name": "adjustable wrench", "state": []}]}}
+
+解析出的計畫：[{"action": "pick", "target": "O0"}, {"action": "done"}]
+檢查器：不通過；類型=symbolic；回饋=pick(O0)(Failed because O1 is ontop_of O0), done()(Not executed)
+
+====================================================================================================
+第 2 輪 prompt（chat 包裝後，原樣送進模型）
+====================================================================================================
+<|start_header_id|>user<|end_header_id|>
+
+Agent Role: You are an excellent graph planning agent. Given a graph representation of a tabletop scene, you can use this graph to generate a step-by-step task plan that a robot arm with a two-finger gripper can follow to solve a given instruction. You will be given the trace of generated plans that lead to failure.
+Environment Functions:
+pick(<object>): Grasp <object> and lift it. Only possible if no object is ontop_of <object>. If the gripper holds another object, it is first put on a free spot of the table. The motion planner must also find a collision-free grasp; if another object is in the way, the simulator will report it.
+place(<object>, "table"): Put the grasped <object> on a free spot of the table.
+done(): Call when the task is completed.
+Environment State:
+ontop_of(<object>): Object is located on <object>
+under(<object>): Object is located under <object>
+inside_hand: Object is currently being grasped by the robot
+Output Response Format:
+{"chain_of_thought": break your problem down into a series of intermediate reasoning steps,
+ "reasoning": justify the plan,
+ "plan": [{"action": "pick", "target": "O<id>"} | {"action": "place", "target": "O<id>", "destination": "table"} | {"action": "done"}, ...],
+ "environment_before": the state of the scene graph before executing the plan,
+ "environment_after": the state of the scene graph after executing the plan}
+Ensure the response can be parsed by Python json.loads.
+Write plain text, not Markdown: never put a backslash before an underscore.
+Only the actions pick, place and done will be used.
+Only object IDs listed in the 3D Scene Graph will be used as targets.
+Output only the JSON object, with nothing before or after it.
+
+Example 1:
+Instruction: Pick up O0 (wood block). The task is done when O0 is held in the gripper.
+3D Scene Graph: {"nodes": [{"id": "O0", "name": "wood block", "state": ["under(O1)"]}, {"id": "O1", "name": "tuna fish can", "state": ["ontop_of(O0)"]}, {"id": "O2", "name": "hammer", "state": []}]}
+The trace is: 
+Plan: pick(O0)(Failed because O1 is ontop_of O0), done()(Not executed)
+Planner: {"chain_of_thought": "the feedback says O1 is ontop_of O0 -> pick O1 and place it on the table first -> then pick O0 -> O0 is held -> done", "reasoning": "I will generate a task plan using the scene graph and the feedback from the simulator", "plan": [{"action": "pick", "target": "O1"}, {"action": "place", "target": "O1", "destination": "table"}, {"action": "pick", "target": "O0"}, {"action": "done"}], "environment_before": {"nodes": [{"id": "O0", "name": "wood block", "state": ["under(O1)"]}, {"id": "O1", "name": "tuna fish can", "state": ["ontop_of(O0)"]}, {"id": "O2", "name": "hammer", "state": []}]}, "environment_after": {"nodes": [{"id": "O0", "name": "wood block", "state": ["inside_hand"]}, {"id": "O1", "name": "tuna fish can", "state": []}, {"id": "O2", "name": "hammer", "state": []}]}}
+Scene Graph Simulator: Plan Verified
+
+Example 2:
+Instruction: Pick up O1 (tuna fish can). The task is done when O1 is held in the gripper.
+3D Scene Graph: {"nodes": [{"id": "O0", "name": "wood block", "state": ["under(O1)"]}, {"id": "O1", "name": "tuna fish can", "state": ["ontop_of(O0)"]}, {"id": "O2", "name": "hammer", "state": []}]}
+The trace is: 
+No previous plan
+Planner: {"chain_of_thought": "the task is to pick up O1 -> nothing is ontop_of O1 -> pick O1 -> O1 is held -> done", "reasoning": "I will generate a task plan using the scene graph", "plan": [{"action": "pick", "target": "O1"}, {"action": "done"}], "environment_before": {"nodes": [{"id": "O0", "name": "wood block", "state": ["under(O1)"]}, {"id": "O1", "name": "tuna fish can", "state": ["ontop_of(O0)"]}, {"id": "O2", "name": "hammer", "state": []}]}, "environment_after": {"nodes": [{"id": "O0", "name": "wood block", "state": []}, {"id": "O1", "name": "tuna fish can", "state": ["inside_hand"]}, {"id": "O2", "name": "hammer", "state": []}]}}
+Scene Graph Simulator: Plan Verified
+
+Now solve the new task.
+Instruction: Pick up O0 (master chef can). The task is done when O0 is held in the gripper.
+3D Scene Graph: {"nodes": [{"id": "O0", "name": "master chef can", "state": ["under(O1)"]}, {"id": "O1", "name": "cups", "state": ["ontop_of(O0)"]}, {"id": "O2", "name": "adjustable wrench", "state": []}]}
+The trace is: 
+Plan: pick(O0)(Failed because O1 is ontop_of O0), done()(Not executed)<|eot_id|><|start_header_id|>assistant<|end_header_id|>
+
+
+
+====================================================================================================
+第 2 輪 LLM 回應（270 tokens，5.1 s）
+====================================================================================================
+{"chain_of_thought": "the feedback says O1 is ontop_of O0 -> pick O1 and place it on the table first -> then pick O0 -> O0 is held -> done", "reasoning": "I will generate a task plan using the scene graph and the feedback from the simulator", "plan": [{"action": "pick", "target": "O1"}, {"action": "place", "target": "O1", "destination": "table"}, {"action": "pick", "target": "O0"}, {"action": "done"}], "environment_before": {"nodes": [{"id": "O0", "name": "master chef can", "state": ["under(O1)"]}, {"id": "O1", "name": "cups", "state": ["ontop_of(O0)"]}, {"id": "O2", "name": "adjustable wrench", "state": []}]}, "environment_after": {"nodes": [{"id": "O0", "name": "master chef can", "state": ["inside_hand"]}, {"id": "O1", "name": "cups", "state": []}, {"id": "O2", "name": "adjustable wrench", "state": []}]}}
+
+解析出的計畫：[{"action": "pick", "target": "O1"}, {"action": "place", "target": "O1", "destination": "table"}, {"action": "pick", "target": "O0"}, {"action": "done"}]
+檢查器：通過；類型=None；回饋=None
+
+====================================================================================================
+規劃結果：通過，開始執行
+====================================================================================================
+
+動作 {"action": "pick", "target": "O1"}
+  夾法：short 軸、θ=60.0°、h_sign=-1、合爪角 0.412 rad
+  ▶ pick(O1) RRT 到預備點：MoveIt RRT 通過，41 點
+  ▶ pick(O1) 打開夾爪
+  ▶ pick(O1) 直線下探：MoveIt 笛卡兒 通過，9 點
+  ▶ pick(O1) 合起夾爪
+  attach O1；ACM 允許 O1↔table_link、O1↔O0
+  ▶ pick(O1) 直線抬起：MoveIt 笛卡兒 通過，9 點
+  ACM 取消 O1 與桌面/支撐物的允許
+
+動作 {"action": "place", "target": "O1", "destination": "table"}
+  空位：平移（z 已加 0.1 mm） [-0.18, -0.34, -0.14] m
+  ▶ place(O1) RRT 到放置預備點：MoveIt RRT 通過，34 點
+  ▶ place(O1) 直線下放：MoveIt 笛卡兒 通過，6 點
+  ▶ place(O1) 打開夾爪
+  detach O1（放回場景）
+  ▶ place(O1) 直線抬起：MoveIt 笛卡兒 通過，6 點
+
+動作 {"action": "pick", "target": "O0"}
+  夾法：short 軸、θ=75.0°、h_sign=1、合爪角 0.176 rad
+  ▶ pick(O0) RRT 到預備點：MoveIt RRT 通過，36 點
+  ▶ pick(O0) 打開夾爪
+  ▶ pick(O0) 直線下探：MoveIt 笛卡兒 通過，10 點
+  ▶ pick(O0) 合起夾爪
+  attach O0；ACM 允許 O0↔table_link
+
+執行停止：pick(O0) 直線抬起：笛卡兒 運動規劃失敗 error_code=1 fraction=0.9090909090909091
