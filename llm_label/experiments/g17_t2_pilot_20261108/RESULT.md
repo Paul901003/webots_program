@@ -83,6 +83,6 @@ oracle 改為：候選格子與排序同 g12 spot_far（grasp_g17.spots_ordered�
 | stkb3_scene0006 | O2 fork → O0 nine_hole_peg_test | B_covered | 不可行 | place(O1,table) 現在通過；pick(O2 fork) 太寬／無夾取高度 | 失敗 | 6 | 不可行（place 無 IK）/失敗 |
 | stkb3_scene0006 | O0 nine_hole_peg_test → O1 gelatin_box | A_under_B | 不可行 | place(O1,table) 現在通過；pick(O0) 太寬 | 失敗 | 6 | 不可行（place 無 IK）/失敗 |
 | stkb3_scene0006 | O2 fork → O1 gelatin_box | both_clear | 不可行 | pick(O2 fork) 太寬／無夾取高度 | 失敗 | 6 | 不可行（同因）/失敗 |
-LLM 成功：全部 1/8；參考解可行者 1/3。44 輪中 17 輪輸出到 800 token 上限。
+LLM 成功：全部 1/8；參考解可行者 1/3。44 輪中 16 輪輸出到 800 token 上限。
 參考解可行但 LLM 失敗的 2 題（0015 第 1、2 題）：6 輪計畫不變，未照回饋 "O1 is ontop_of O0" 先移走 O1。
 0006 O2→O0 第 2–4 輪 LLM 有先移走 O1（place(O1,table) 通過），但 fork 本身不可夾。
