@@ -4,7 +4,8 @@
 指令（stdin 一行 JSON → stdout 一行 JSON；啟動印 READY）：
   {"cmd":"grasp", "scene", "target", "present", "moved", "on", "q":[6 deg]}  → grasp_g17.grasp（從 q 出發）
   {"cmd":"place", "scene", "target", "present", "moved", "on", "q", "grip", "dest":"table"|<int>}
-      dest="table"：dd＝grasp_oracle_g12.spot_far（空位規則同 g12：2 cm 網格、工作空間球、離其他物體最遠、間距 ≥ 2 cm），z 再加 PLACE_OFFSET；
+      dest="table"：候選＝grasp_g17.spots_ordered（同 g12 spot_far 的格子與排序；第一名須等於 spot_far，否則 raise），
+        依序做放置運動檢查，第一個通過者為空位（使用者 2026-11-08：選到手臂到不了的位置＝選錯）；全不通過 → no_spot。z 加 PLACE_OFFSET；
       dest=j：dd＝grasp_g17.dd_on（xy 對準 j 質心、最低點高於 j 最高點 0.1 mm）。→ grasp_g17.place
   {"cmd":"home"} → {"q": HOME_DEG}（stage1_poses_ik，起始姿態）
   moved／on 為目前狀態；目標 X 被夾著時 moved 仍是夾取前的位置（grip 由 grasp 回傳）。
@@ -55,10 +56,22 @@ def main():
                     res = G17.grasp(S, Gr, x, present, sg2, m2, objs, d["q"])
                 elif d["cmd"] == "place":
                     if d["dest"] == "table":
-                        dd, dmin = O12.spot_far(m2, x, present, sg2["nodes"][x]["centroid_m"])
-                        if dd is None:
-                            print(json.dumps(dict(ok=False, gate="no_spot")), flush=True); continue
-                        dd = list(np.asarray(dd, float) + np.array([0, 0, G17.PLACE_OFFSET]))
+                        spots = G17.spots_ordered(m2, x, present, sg2["nodes"][x]["centroid_m"])
+                        sp0 = O12.spot_far(m2, x, present, sg2["nodes"][x]["centroid_m"])[0]
+                        if spots and [round(v, 9) for v in spots[0][0]] != [round(v, 9) for v in sp0]:
+                            raise RuntimeError(f"spots_ordered 第一名 {spots[0][0]} != spot_far {sp0}")
+                        res, tried = None, []
+                        for rank, (dd0, dmin) in enumerate(spots):
+                            dd = list(np.asarray(dd0, float) + np.array([0, 0, G17.PLACE_OFFSET]))
+                            r = G17.place(S, x, present, m2, objs, d["q"], d["grip"], dd)
+                            tried.append(dict(rank=rank, dd=dd, dmin=dmin, gate=r["gate"]))
+                            if r["ok"]:
+                                res = dict(r, spot_rank=rank, spot_dist=dmin); break
+                        if res is None:
+                            print(json.dumps(dict(ok=False, gate="no_spot", n_spots=len(spots), spots_tried=tried)), flush=True); continue
+                        prev = np.asarray(moved.get(x, [0, 0, 0]), float)
+                        res.update(new_moved=(prev + np.asarray(res["dd"])).tolist(), n_spots=len(spots), spots_tried=tried)
+                        print(json.dumps(res), flush=True); continue
                     else:
                         j = int(d["dest"])
                         if j not in present or j == x:

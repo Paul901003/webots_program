@@ -359,3 +359,31 @@ def dd_on(meshes, sg, x, j):
     cx, cj = np.array(sg["nodes"][x]["centroid_m"]), np.array(sg["nodes"][j]["centroid_m"])
     dz = float(meshes[j].vertices[:, 2].max()) - float(meshes[x].vertices[:, 2].min()) + PLACE_OFFSET
     return [float(cj[0] - cx[0]), float(cj[1] - cx[1]), dz]
+
+
+def spots_ordered(meshes2, x, present, centroid):
+    """桌面空位候選（規則同 grasp_oracle_g12.spot_far：以目前 xy 為原點的 2 cm 網格、放下後重心在工作空間球內、
+    與其他物體 xy 凸包最小距離 ≥ CLEAR 2 cm），依 spot_far 的鍵排序（最小距離大者優先、再離目前近、再 dx、dy）。
+    回傳 [(dd, dmin)]，dd 的 z 已讓最低點貼桌（未加 PLACE_OFFSET）。
+    使用者 2026-11-08：spot_far 只取第一名、可能選到手臂到不了的位置（stkb3_scene0006 O1：距底座 1.048 m）＝選錯；
+    改由 oracle 依此順序逐一做放置運動檢查，第一個通過者才是空位。"""
+    import grasp_oracle_g11 as O11
+    import grasp_oracle_g12 as O12
+    from shapely.affinity import translate
+    hx = O11.hull(meshes2[x])
+    others = [O11.hull(meshes2[i]) for i in present if i != x]
+    dz = -float(meshes2[x].vertices[:, 2].min())
+    c = np.asarray(centroid, float)
+    k = int(np.ceil((np.linalg.norm(c[:2] - O12.WS_CENTER[:2]) + O12.WS_R) / O12.GRID))
+    out = []
+    for dx in range(-k, k + 1):
+        for dy in range(-k, k + 1):
+            if np.linalg.norm(c + np.array([dx * O12.GRID, dy * O12.GRID, dz]) - O12.WS_CENTER) > O12.WS_R:
+                continue
+            h = translate(hx, dx * O12.GRID, dy * O12.GRID)
+            dmin = min((h.distance(o) for o in others), default=float("inf"))
+            if dmin < O12.CLEAR:
+                continue
+            out.append(((-dmin, round(float(np.hypot(dx, dy) * O12.GRID), 6), dx, dy), [dx * O12.GRID, dy * O12.GRID, dz], dmin))
+    return [(dd, dm) for _, dd, dm in sorted(out, key=lambda t: t[0])]
+
