@@ -71,3 +71,18 @@ oracle 改為：候選格子與排序同 g12 spot_far（grasp_g17.spots_ordered�
 | stkb3_scene0006 | 668 | 31（第 32 個） | 0.414 m | 0–7 名皆 no_ik（1.048、1.064、1.032、1.028、1.078、1.044、1.061、1.076） | 39.4 s |
 | stkb3_scene0004 | 764 | 0（第 1 個） | 0.781 m | 0 名 ok（0.781） | 8.2 s |
 試跑 §5 的資料是修正前跑的，scene0006 三題的參考解結果因此失效，需重跑。
+
+## 7. 重跑試跑（空位修正後；data/eval/llm_label_plan_stkb_g17_8b_pilot2/）
+| 場景 | 題目 | 起始狀況 | 參考解 | 參考解卡在哪 | LLM | 輪數 | 前次（§5）參考解/LLM |
+|---|---|---|---|---|---|---|---|
+| stkb3_scene0015 | O2 cracker_box → O0 pudding_box | B_covered | 可行 | — | 失敗 | 6 | 可行/失敗 |
+| stkb3_scene0015 | O0 pudding_box → O1 master_chef_can | A_under_B | 可行 | — | 失敗 | 6 | 可行/失敗 |
+| stkb3_scene0015 | O2 cracker_box → O1 master_chef_can | both_clear | 可行 | — | 成功 | 2 | 可行/成功 |
+| stkb3_scene0015 | O0 pudding_box → O2 cracker_box | A_covered | 不可行 | place(O0,O2) 放置姿態無 IK | 失敗 | 6 | 不可行（同因）/失敗 |
+| stkb3_scene0015 | O1 master_chef_can → O2 cracker_box | both_clear | 不可行 | place(O1,O2) 放置姿態無 IK | 失敗 | 6 | 不可行（同因）/失敗 |
+| stkb3_scene0006 | O2 fork → O0 nine_hole_peg_test | B_covered | 不可行 | place(O1,table) 現在通過；pick(O2 fork) 太寬／無夾取高度 | 失敗 | 6 | 不可行（place 無 IK）/失敗 |
+| stkb3_scene0006 | O0 nine_hole_peg_test → O1 gelatin_box | A_under_B | 不可行 | place(O1,table) 現在通過；pick(O0) 太寬 | 失敗 | 6 | 不可行（place 無 IK）/失敗 |
+| stkb3_scene0006 | O2 fork → O1 gelatin_box | both_clear | 不可行 | pick(O2 fork) 太寬／無夾取高度 | 失敗 | 6 | 不可行（同因）/失敗 |
+LLM 成功：全部 1/8；參考解可行者 1/3。44 輪中 17 輪輸出到 800 token 上限。
+參考解可行但 LLM 失敗的 2 題（0015 第 1、2 題）：6 輪計畫不變，未照回饋 "O1 is ontop_of O0" 先移走 O1。
+0006 O2→O0 第 2–4 輪 LLM 有先移走 O1（place(O1,table) 通過），但 fork 本身不可夾。
