@@ -11,7 +11,8 @@
   6. 場景圖加前後左右（定案第 13 點）：in_front_of / behind / left_of / right_of；前方＝世界 +x、右邊＝世界 −y；
      比兩物體 scene_graph centroid_m，差 < DIR_THR 0.03 m 不產生；HEADER Environment State 各加一行定義；
      2 個範例的 3D Scene Graph 也加（範例其他內容、environment_before/after 不變——environment 只記 ontop_of/under/inside_hand）。
-  範例：沿用 g12 的 2 個拿取範例（定案第 3 點）。
+  範例：沿用 g12 的 2 個拿取範例（定案第 3 點）；--example-t2 時加範例 3（T2：stkb3_scene0021 Put O0 on O1，A 壓在 B 下；
+    試跑 2 次 LLM 不照 "O1 is ontop_of O0" 回饋後，使用者 2026-11-08 決定加；原 Put O2(hammer) on O0 因 hammer 不可夾不能用）。
 檢查器：plan_check_g17（oracle exec/grasp_oracle_g17.py，FCL＋nodup move_group，ROS_DOMAIN_ID=59）。
 每題另跑參考解（t2_tasks_g17 ref_plan）的檢查結果存在 ref_check（第二種分母用；不影響 LLM）。
 輸出：data/eval/<out-root>/<scene>/plans.json（已存在則 raise）；通過的計畫附 trajectory（每步軌跡段，執行時照用）。
@@ -101,6 +102,37 @@ def build_examples():
     return ex, ex_src, ex12
 
 
+EX3_TASK = (0, 1)        # stkb3_scene0021：Put O0 (wood block) on O1 (tuna fish can)；使用者 2026-11-08 確認
+EX3_FAIL = [{"action": "pick", "target": "O0"}, {"action": "place", "target": "O0", "destination": "O1"}, {"action": "done"}]
+EX3_PLAN = [{"action": "pick", "target": "O1"}, {"action": "place", "target": "O1", "destination": "table"},
+            {"action": "pick", "target": "O0"}, {"action": "place", "target": "O0", "destination": "O1"}, {"action": "done"}]
+EX3_COT = "the feedback says O1 is ontop_of O0 -> pick O1 and place it on the table first -> then pick O0 and place it on O1 -> O0 is ontop_of O1 -> done"
+
+
+def _example(instr, sg, trace_lines, planner):
+    return "\n".join([f"Instruction: {instr}", f"3D Scene Graph: {sg_json(sg)}", "The trace is: "] + trace_lines
+                     + ["Planner: " + json.dumps(planner), "Scene Graph Simulator: Plan Verified"])
+
+
+def build_example3(ex):
+    """範例 3（T2，A 壓在 B 下）：格式同範例 1；回饋句由 plan_check_g17 符號層產生（不呼叫 oracle）；正確計畫由呼叫端以真 oracle 驗證。"""
+    sg, s0 = PC.load(PL.SG_ROOT / PG.EX_UNDER / "scene_graph.json", [0.0] * 6)
+    d1 = json.loads(ex[0].split("\n")[4][len("Planner: "):])
+    if _example(ex[0].split("\n")[0][len("Instruction: "):], sg, [ex[0].split("\n")[3]], d1) != ex[0]:
+        raise RuntimeError("範例 1 無法用同一格式重建，範例 3 格式不可信")
+
+    def no_oracle(*a, **k):
+        raise AssertionError("範例 3 失敗計畫應在符號層被擋")
+    fb = PC.check(EX3_FAIL, sg, s0, EX3_TASK, no_oracle)["feedback"]
+    a, b = EX3_TASK; N = len(sg["nodes"])
+    on0 = {(x, y) for x in range(N) for y in range(N) if sg["on"][x][y]}
+    on1 = (on0 - {(1, 0)}) | {(0, 1)}
+    instr = f"Put O{a} ({PL.gt_noun(sg['nodes'][a]['name'])}) on O{b} ({PL.gt_noun(sg['nodes'][b]['name'])}). The task is done when O{a} is ontop_of O{b}."
+    planner = {"chain_of_thought": EX3_COT, "reasoning": d1["reasoning"], "plan": EX3_PLAN,
+               "environment_before": G12.env(sg, on0, []), "environment_after": G12.env(sg, on1, [])}
+    return _example(instr, sg, [f"Plan: {fb}"], planner)
+
+
 def prompt_body(ex, task, sg, fbs):
     return (HEADER + "\n\n" + "\n\n".join(f"Example {k + 1}:\n{e}" for k, e in enumerate(ex))
             + f"\n\nNow solve the new task.\nInstruction: {task}\n3D Scene Graph: {sg_json(sg)}\nThe trace is: {G8.trace_text(fbs)}").rstrip("\n")
@@ -116,6 +148,7 @@ def main():
     ap.add_argument("--show-prompt", action="store_true")
     ap.add_argument("--out-root", default="llm_label_plan_stkb_g17_8b")
     ap.add_argument("--lenient-json", action="store_true")
+    ap.add_argument("--example-t2", action="store_true", help="加範例 3（T2：Put O0 on O1，stkb3_scene0021；使用者 2026-11-08）；開跑前以真 oracle 驗證正確計畫")
     a = ap.parse_args()
     out_root = REPO / "data" / "eval" / a.out_root
     T = json.loads(TASKS.read_text())
@@ -130,6 +163,8 @@ def main():
     wrap = lambda txt: PL.chat([("user", txt)])
     gen_kw = dict(max_new_tokens=MAX_NEW, do_sample=False, repetition_penalty=1.0)
     ex, ex_src, ex12 = build_examples()
+    if a.example_t2:
+        ex = ex + [build_example3(ex)]
     if a.show_prompt:
         for sc in a.scenes:
             sg, _ = PC.PC.load_sg(PL.SG_ROOT / sc / "scene_graph.json")
@@ -139,6 +174,13 @@ def main():
     proc = PC.OracleProc()
     try:
         home = proc.ask(cmd="home")["q"]
+        ex3_check = None
+        if a.example_t2:
+            sgx, sx = PC.load(PL.SG_ROOT / PG.EX_UNDER / "scene_graph.json", home)
+            ex3_check = strip_traj(PC.check(EX3_PLAN, sgx, sx, EX3_TASK, PC.Oracle(proc, PG.EX_UNDER, len(sgx["nodes"]))))
+            if not ex3_check["feasible"]:
+                raise RuntimeError(f"範例 3 正確計畫未通過 g17 檢查器：{ex3_check}")
+            print("範例 3 正確計畫：g17 檢查器通過", flush=True)
         t0 = time.perf_counter()
         qc = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.float16)
         model = LlavaNextForConditionalGeneration.from_pretrained(PL.MODEL, local_files_only=True, quantization_config=qc, device_map="cuda:0").eval()
@@ -189,7 +231,7 @@ def main():
                 lenient_json=a.lenient_json, model=PL.MODEL, chat="plan_llava.chat（Llama-3）", quant="bnb 4bit nf4, compute fp16",
                 decode=json.dumps(gen_kw), text_only=True, max_rounds=PL.MAX_ROUNDS, ctx_limit=PL.CTX_LIMIT, t_model_load=t_model_load,
                 prompt_basis="g12（plan_llava_g12）＋6 處改動（見 docstring）", replan_input=f"每輪單一 user 訊息 + LLM³ trace（最多 {G8.TRACE_SIZE} 筆回饋）",
-                header=HEADER, examples=ex, examples_g12=ex12, examples_source=str(ex_src.relative_to(REPO)), dir_thr=DIR_THR,
+                header=HEADER, examples=ex, example_t2=a.example_t2, example3_check=ex3_check, examples_g12=ex12, examples_source=str(ex_src.relative_to(REPO)), dir_thr=DIR_THR,
                 dir_convention="in_front_of: Δx>+thr；behind: Δx<−thr；left_of: Δy>+thr；right_of: Δy<−thr（世界座標、centroid_m）",
                 scene_graph_text=sg_json(sg), tasks_file=str(TASKS.relative_to(REPO)), tasks_meta=T["build_meta"], home_deg=home,
                 checker="llm_label/plan_check_g17.py", oracle="llm_label/exec/grasp_oracle_g17.py（grasp_g17；faithful_v2；FCL＋nodup，ROS_DOMAIN_ID=59）",

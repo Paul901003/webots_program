@@ -86,3 +86,24 @@ oracle 改為：候選格子與排序同 g12 spot_far（grasp_g17.spots_ordered�
 LLM 成功：全部 1/8；參考解可行者 1/3。44 輪中 16 輪輸出到 800 token 上限。
 參考解可行但 LLM 失敗的 2 題（0015 第 1、2 題）：6 輪計畫不變，未照回饋 "O1 is ontop_of O0" 先移走 O1。
 0006 O2→O0 第 2–4 輪 LLM 有先移走 O1（place(O1,table) 通過），但 fork 本身不可夾。
+
+## 8. 加範例 3 後試跑（--example-t2；data/eval/llm_label_plan_stkb_g17_8b_pilot3/）
+範例 3：stkb3_scene0021「Put O0 (wood block) on O1 (tuna fish can)」（A 壓在 B 下）；原定「Put O2 (hammer) on O0」因 hammer 不可夾（the object is wider than the gripper opening）不能用，
+該場景無其他 B_covered 組合。驗證（scripts/g17_ex3_verify.py）：失敗計畫回饋 = 範例 trace 原句；正確計畫 g17 檢查器可行（27 s）；開跑時再驗一次（build_meta.example3_check）。
+
+| 場景 | 題目 | 起始狀況 | 參考解 | LLM 試跑3 | 輪數 | LLM 試跑2（§7） | 輪數 |
+|---|---|---|---|---|---|---|---|
+| stkb3_scene0015 | O2 cracker_box → O0 pudding_box | B_covered | 可行 | 失敗 | 6 | 失敗 | 6 |
+| stkb3_scene0015 | O0 pudding_box → O1 master_chef_can | A_under_B | 可行 | **成功** | 2 | 失敗 | 6 |
+| stkb3_scene0015 | O2 cracker_box → O1 master_chef_can | both_clear | 可行 | 成功 | 1 | 成功 | 2 |
+| stkb3_scene0015 | O0 pudding_box → O2 cracker_box | A_covered | 不可行 | 失敗 | 6 | 失敗 | 6 |
+| stkb3_scene0015 | O1 master_chef_can → O2 cracker_box | both_clear | 不可行 | 失敗 | 6 | 失敗 | 6 |
+| stkb3_scene0006 | O2 fork → O0 nine_hole_peg_test | B_covered | 不可行 | 失敗 | 6 | 失敗 | 6 |
+| stkb3_scene0006 | O0 nine_hole_peg_test → O1 gelatin_box | A_under_B | 不可行 | 失敗 | 6 | 失敗 | 6 |
+| stkb3_scene0006 | O2 fork → O1 gelatin_box | both_clear | 不可行 | 失敗 | 6 | 失敗 | 6 |
+LLM 成功：全部 2/8（試跑2 1/8）；參考解可行者 2/3（試跑2 1/3）。39 輪中 14 輪輸出到 800 token 上限。
+- 0015 第 1 題（B_covered）6 輪計畫仍不變：pick(O2) place(O2,O0)，未先移走 O1。
+- 0015 第 2 題（A_under_B）第 2 輪照回饋先移走 O1 後通過；與範例 3 同題型（是否只是照抄範例：待驗證，n=1）。
+- 0015 第 4 題（A_covered，參考解不可行）第 2–3 輪有先移走 O1，失敗在 place(O0,O2) 無 IK。
+- 0015 第 3 題（both_clear）第 1 輪即通過，但多做了不必要的 pick(O1) place(O1,table)。
+- n=8 太小，題目間差異不能當結論。
