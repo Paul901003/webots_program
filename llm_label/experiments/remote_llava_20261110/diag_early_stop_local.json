@@ -1,0 +1,55 @@
+{
+ "env": {
+  "torch": "2.6.0+cu124",
+  "transformers": "5.17.0",
+  "bitsandbytes": "0.50.2",
+  "gpu": "NVIDIA GeForce RTX 4070 Ti",
+  "eos_token_id": 128009
+ },
+ "rounds": [
+  {
+   "scene": "stkb5_scene0261",
+   "a": 4,
+   "b": 0,
+   "round": 6,
+   "prompt_tokens": 2355,
+   "remote_out_tokens": 453,
+   "local_out_tokens": 453,
+   "identical": true,
+   "first_diff_char": 1204,
+   "local_last5_ids": [
+    18,
+    11844,
+    330,
+    2414,
+    128009
+   ],
+   "local_last5_decoded": "3)\", \"left<|eot_id|>",
+   "remote_tail": ", \"state\": [\"behind(O0)\", \"right_of(O0)\", \"behind(O1)\", \"right_of(O1)\", \"behind(O2)\", \"left_of(O2)\", \"behind(O3)\", \"left",
+   "local_tail": ", \"state\": [\"behind(O0)\", \"right_of(O0)\", \"behind(O1)\", \"right_of(O1)\", \"behind(O2)\", \"left_of(O2)\", \"behind(O3)\", \"left",
+   "local_parse_ok": false
+  },
+  {
+   "scene": "stkb5_scene0266",
+   "a": 4,
+   "b": 0,
+   "round": 2,
+   "prompt_tokens": 2277,
+   "remote_out_tokens": 438,
+   "local_out_tokens": 438,
+   "identical": true,
+   "first_diff_char": 1160,
+   "local_last5_ids": [
+    18,
+    11844,
+    330,
+    2414,
+    128009
+   ],
+   "local_last5_decoded": "3)\", \"left<|eot_id|>",
+   "remote_tail": "\": [\"in_front_of(O0)\", \"left_of(O0)\", \"in_front_of(O1)\", \"left_of(O1)\", \"behind(O2)\", \"left_of(O2)\", \"behind(O3)\", \"left",
+   "local_tail": "\": [\"in_front_of(O0)\", \"left_of(O0)\", \"in_front_of(O1)\", \"left_of(O1)\", \"behind(O2)\", \"left_of(O2)\", \"behind(O3)\", \"left",
+   "local_parse_ok": false
+  }
+ ]
+}

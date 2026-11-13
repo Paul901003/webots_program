@@ -33,6 +33,17 @@ MAX_NEW = 400
 STOP = "[PLAN END]"
 
 
+def bloom_cut(response):
+    """repo plan-bench/utils/llm_utils.py send_query bloom 分支（第 20–26 行）逐字照抄。"""
+    resp_string = ""
+    for line in response.split('\n'):
+        if '[PLAN END]' in line:
+            break
+        else:
+            resp_string += f'{line}\n'
+    return resp_string
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", required=True)
@@ -43,6 +54,7 @@ def main():
     ap.add_argument("--no-stop", action="store_true", help="不設 stop_strings（照 repo send_query 的 _chat 分支）")
     ap.add_argument("--stop", default=STOP, help="停止詞（預設 [PLAN END]；[STATEMENT]＝repo 文字接龍分支、論文 text-davinci-002 的設定）；輸出結尾的停止詞會去掉（同 OpenAI API）")
     ap.add_argument("--max-new", type=int, default=MAX_NEW)
+    ap.add_argument("--bloom-cut", action="store_true", help="照 repo utils/llm_utils.py send_query 的 bloom 分支：只保留第一個含 [PLAN END] 的行之前的內容（完整原文另存 llm_raw_response_full）")
     ap.add_argument("--repetition-penalty", type=float, help="明確指定（覆蓋模型 generation_config 預設，例 Qwen 1.05）")
     ap.add_argument("--model", default=PL.MODEL, help="預設 LLaVA-NeXT 8B（plan_llava.chat）；其他純文字模型用 AutoModelForCausalLM＋該 tokenizer 的 chat template")
     a = ap.parse_args()
@@ -95,7 +107,10 @@ def main():
         if not a.no_stop and a.stop != STOP and raw.rstrip().endswith(a.stop):
             raw = raw.rstrip()[: -len(a.stop)]
         n_trunc += n_out >= a.max_new
-        res.append(dict(it, llm_raw_response=raw, prompt_tokens=Lt, out_tokens=n_out, t_gen=time.perf_counter() - Tg))
+        full = raw
+        if a.bloom_cut:
+            raw = bloom_cut(raw)
+        res.append(dict(it, llm_raw_response=raw, llm_raw_response_full=full, prompt_tokens=Lt, out_tokens=n_out, t_gen=time.perf_counter() - Tg))
         print(f"[{k + 1}/{len(ins)}] id={it['instance_id']} tok={Lt} out={n_out} {raw[:80]!r}", flush=True)
     out_dir.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(dict(d, instances=res), indent=4))
@@ -103,7 +118,7 @@ def main():
         script="llm_label/planbench_gen.py", built=datetime.datetime.now().isoformat(timespec="seconds"),
         engine=a.engine, source_prompts=str(src), planbench_commit="fc638a1", n_instances=len(res), limit=a.limit,
         model=a.model, model_revision=revs, gpu_mem_gib=torch.cuda.max_memory_allocated() / 2**30, quant="bnb 4bit nf4, compute fp16", text_only=True, system=SYSTEM,
-        decode=json.dumps({k: v for k, v in gen_kw.items()}), prompt_source=a.prompt_source,
+        decode=json.dumps({k: v for k, v in gen_kw.items()}), prompt_source=a.prompt_source, bloom_cut=a.bloom_cut,
         generation_config_effective={k: getattr(model.generation_config, k, None) for k in ("repetition_penalty", "do_sample", "temperature", "top_p", "top_k")}, chat=chat_desc,
         n_hit_max_new=n_trunc, t_model_load=t_load, transformers=__import__("transformers").__version__), indent=1, ensure_ascii=False))
     print(f"寫入 {out}；{len(res)} 題；達 max_new {n_trunc}", flush=True)

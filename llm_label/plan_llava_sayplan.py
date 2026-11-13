@@ -22,6 +22,8 @@
   --ex2-view   範例 2 改用 EX_VIEW 場景（stkb3_scene0023）中「未被壓、views[0] 被擋、其他視角可抓」的目標，
                BFS 最短計畫因此使用 views[0] 以外的視角（示範換視角）；chain_of_thought 模板改為點出被擋視角。
   --json-hint  JSON 解析失敗且輸出含 `\_` 時，回饋改為明確指出 `\_` 不是合法 JSON 跳脫（只改回饋文字，解析器不放寬）。
+  --unblocked-views  場景圖每個節點加欄位 "unblocked_views"（初始場景中沒有任何物體擋住它的視角清單），
+               Environment State 加一行定義；範例與測試題同樣加（使用者 2026-10-12 選項 2）。
   --out-root   輸出 root 名（預設 llm_label_plan_stkb3_sayplan）
 """
 import argparse
@@ -67,7 +69,10 @@ Output Response Format:
 Ensure the response can be parsed by Python json.loads."""
 
 
-def sg_json(sg):
+UNBLK_STATE = "unblocked_views: Views in which no object blocks this object (in the initial scene)"
+
+
+def sg_json(sg, unblocked=False):
     """文字化場景圖（SayPlan：Text-serialised JSON description of a 3D scene graph）。"""
     N = len(sg["nodes"])
     nodes = []
@@ -83,7 +88,12 @@ def sg_json(sg):
                   for b in range(N) if sg["front_back"][v][a][b]]
             if r:
                 per[v] = r
-        nodes.append({"id": f"O{a}", "name": PL.gt_noun(n["name"]), "state": st, "per_view": per})
+        node = {"id": f"O{a}", "name": PL.gt_noun(n["name"]), "state": st}
+        if unblocked:
+            node["unblocked_views"] = [v for v in sg["views"]
+                                       if not any(sg["blocks_access"][v][z][a] for z in range(N))]
+        node["per_view"] = per
+        nodes.append(node)
     return json.dumps({"nodes": nodes, "views": sg["views"]}, separators=(", ", ": "))
 
 
@@ -91,7 +101,7 @@ def planner(cot, reason, plan):
     return json.dumps({"chain_of_thought": cot, "reasoning": reason, "plan": plan})
 
 
-def examples(ex2_view=False):
+def examples(ex2_view=False, unblocked=False):
     out = []
     # 範例 1：被壓目標（naive → 回饋 → 最短計畫）
     sg, s0 = PCP.load_sg(PL.SG_ROOT / EX_UNDER / "scene_graph.json")
@@ -110,7 +120,7 @@ def examples(ex2_view=False):
     tz = ", ".join(f"O{z}" for z in tops)
     out.append("\n".join([
         f"Instruction: {TASK_TMPL.format(i=t, noun=noun)}",
-        f"3D Scene Graph: {sg_json(sg)}",
+        f"3D Scene Graph: {sg_json(sg, unblocked)}",
         "Planner: " + planner(
             f"the task is to pick up O{t} -> pick O{t} from a view where nothing blocks it -> "
             f"O{t} is held above the table -> done",
@@ -137,7 +147,7 @@ def examples(ex2_view=False):
             raise ValueError("ex2-view 範例最短計畫仍用 views[0]")
         out.append("\n".join([
             f"Instruction: {TASK_TMPL.format(i=t, noun=PL.gt_noun(sg['nodes'][t]['name']))}",
-            f"3D Scene Graph: {sg_json(sg)}",
+            f"3D Scene Graph: {sg_json(sg, unblocked)}",
             "Planner: " + planner(
                 f"the task is to pick up O{t} -> nothing is ontop_of O{t} -> {bl} blocks O{t} in {v0} -> "
                 f"choose a view where nothing blocks O{t}: {opt[0]['view']} -> pick O{t} from {opt[0]['view']} -> "
@@ -156,7 +166,7 @@ def examples(ex2_view=False):
     opt = PC.optimal_plan(sg, s0, t)
     out.append("\n".join([
         f"Instruction: {TASK_TMPL.format(i=t, noun=PL.gt_noun(sg['nodes'][t]['name']))}",
-        f"3D Scene Graph: {sg_json(sg)}",
+        f"3D Scene Graph: {sg_json(sg, unblocked)}",
         "Planner: " + planner(
             f"the task is to pick up O{t} -> nothing is ontop_of O{t} -> pick O{t} from a view where nothing "
             f"blocks it -> O{t} is held above the table -> done",
@@ -165,11 +175,12 @@ def examples(ex2_view=False):
     return out
 
 
-def build_prompt(sg, t, ex2_view=False):
-    ex = examples(ex2_view)
+def build_prompt(sg, t, ex2_view=False, unblocked=False):
+    ex = examples(ex2_view, unblocked)
+    header = HEADER.replace("Output Response Format:", UNBLK_STATE + "\nOutput Response Format:") if unblocked else HEADER
     task = TASK_TMPL.format(i=t, noun=PL.gt_noun(sg["nodes"][t]["name"]))
-    body = (HEADER + "\n\n" + "\n\n".join(f"Example {k + 1}:\n{e}" for k, e in enumerate(ex))
-            + f"\n\nNow solve the new task.\nInstruction: {task}\n3D Scene Graph: {sg_json(sg)}")
+    body = (header + "\n\n" + "\n\n".join(f"Example {k + 1}:\n{e}" for k, e in enumerate(ex))
+            + f"\n\nNow solve the new task.\nInstruction: {task}\n3D Scene Graph: {sg_json(sg, unblocked)}")
     return body, task
 
 
@@ -178,6 +189,7 @@ def main():
     ap.add_argument("scenes", nargs="+")
     ap.add_argument("--ex2-view", action="store_true")
     ap.add_argument("--json-hint", action="store_true")
+    ap.add_argument("--unblocked-views", action="store_true")
     ap.add_argument("--out-root", default=OUT_ROOT_DEFAULT)
     a = ap.parse_args()
     OUT_ROOT = REPO / "data" / "eval" / a.out_root
@@ -199,7 +211,7 @@ def main():
         recs = []
         for n in sg["nodes"]:
             t = n["id"]
-            body, task = build_prompt(sg, t, a.ex2_view)
+            body, task = build_prompt(sg, t, a.ex2_view, a.unblocked_views)
             turns = [("user", body)]
             rounds = []
             for r in range(PL.MAX_ROUNDS):
@@ -231,7 +243,7 @@ def main():
             model=PL.MODEL, quant="bnb 4bit nf4, compute fp16", decode=f"greedy, max_new_tokens={MAX_NEW}",
             text_only=True, max_rounds=PL.MAX_ROUNDS, ctx_limit=PL.CTX_LIMIT,
             prompt_basis="SayPlan arXiv 2307.06135v2 App. J/L structure (adapted, not verbatim)",
-            header=HEADER, example_scenes=[EX_UNDER, EX_VIEW if a.ex2_view else EX_FREE], examples=examples(a.ex2_view),
+            header=HEADER, example_scenes=[EX_UNDER, EX_VIEW if a.ex2_view else EX_FREE], examples=examples(a.ex2_view, a.unblocked_views), unblocked_views=a.unblocked_views,
             ex2_view=a.ex2_view, json_hint=a.json_hint, json_hint_text=JSON_HINT if a.json_hint else None,
             task_template=TASK_TMPL + " (本實驗自訂模板；目標直接給 GT 節點)",
             checker="llm_label/plan_check_sayplan.py (+ plan_check_prim.py)",

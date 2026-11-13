@@ -1,0 +1,1379 @@
+{
+ "rule": "filter.py — pool.json 標題＋摘要 regex 篩選（2026-11-08 規格，使用者確認）：\n  SG  = scene graph(s)\n  LLM = LLM / VLM / large language / vision-language / language model / GPT / foundation model\n  PLAN= plan / planning / planner\n  篩選條件 = SG ∧ LLM ∧ PLAN（拿掉第二輪的幾何/運動檢查條件）。\n  另標 GEN（摘要提到 construct/build/generat/creat/perception/segment/reconstruct ＋ scene graph）＝可能自己生成場景圖，只供排序，不當條件。\n  無摘要者只能看標題 → 另列 no_abstract_title_hits（標題含 SG 即列，供人工看）。\n輸出 candidates.json、candidates.tsv。",
+ "n_pool": 988,
+ "n_hit": 46,
+ "hits": [
+  {
+   "id": "https://openalex.org/W4401414715",
+   "title": "ConceptGraphs: Open-Vocabulary 3D Scene Graphs for Perception and Planning",
+   "year": 2024,
+   "cited": 405,
+   "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+   "ids": {
+    "openalex": "https://openalex.org/W4401414715",
+    "doi": "https://doi.org/10.1109/icra57147.2024.10610243"
+   },
+   "abstract": "For robots to perform a wide variety of tasks, they require a 3D representation of the world that is semantically rich, yet compact and efficient for task-driven perception and planning. Recent approaches have attempted to leverage features from large vision-language models to encode semantics in 3D representations. However, these approaches tend to produce maps with per-point feature vectors, which do not scale well in larger environments, nor do they contain semantic spatial relationships between entities in the environment, which are useful for downstream planning. In this work, we propose ConceptGraphs, an open-vocabulary graph-structured representation for 3D scenes. ConceptGraphs is built by leveraging 2D foundation models and fusing their output to 3D by multi-view association. The resulting representations generalize to novel semantic classes, without the need to collect large 3D datasets or finetune models. We demonstrate the utility of this representation through a number of downstream planning tasks that are specified through abstract (language) prompts and require complex reasoning over spatial and semantic concepts. To explore the full scope of our experiments and results, we encourage readers to visit our project webpage.",
+   "seeds": [
+    "Hydra",
+    "3DSSG"
+   ],
+   "gen": true
+  },
+  {
+   "id": "https://openalex.org/W4399177289",
+   "title": "SayNav: Grounding Large Language Models for Dynamic Planning to Navigation in New Environments",
+   "year": 2024,
+   "cited": 94,
+   "venue": "Proceedings of the International Conference on Automated Planning and Scheduling",
+   "ids": {
+    "openalex": "https://openalex.org/W4399177289",
+    "doi": "https://doi.org/10.1609/icaps.v34i1.31506"
+   },
+   "abstract": "Semantic reasoning and dynamic planning capabilities are crucial for an autonomous agent to perform complex navigation tasks in unknown environments. It requires a large amount of common-sense knowledge, that humans possess, to succeed in these tasks. We present SayNav, a new approach that leverages human knowledge from Large Language Models (LLMs) for efficient generalization to complex navigation tasks in unknown large-scale environments. SayNav uses a novel grounding mechanism, that incrementally builds a 3D scene graph of the explored environment as inputs to LLMs, for generating feasible and contextually appropriate high-level plans for navigation. The LLM-generated plan is then executed by a pre-trained low-level planner, that treats each planned step as a short-distance point-goal navigation sub-task. SayNav dynamically generates step-by-step instructions during navigation and continuously refines future steps based on newly perceived information. We evaluate SayNav on multi-object navigation (MultiON) task, that requires the agent to utilize a massive amount of human knowledge to efficiently search multiple different objects in an unknown environment. We also introduce a benchmark dataset for MultiON task employing ProcTHOR framework that provides large photo-realistic indoor environments with variety of objects. SayNav achieves state-of-the-art results and even outperforms an oracle based baseline with strong ground-truth assumptions by more than 8% in terms of success rate, highlighting its ability to generate dynamic plans for successfully locating objects in large-scale new environments. The code, benchmark dataset and demonstration videos are accessible at https://www.sri.com/ics/computer-vision/saynav.",
+   "seeds": [
+    "SayPlan",
+    "3DSSG"
+   ],
+   "gen": true
+  },
+  {
+   "id": "https://openalex.org/W4413945106",
+   "title": "DELTA: Decomposed Efficient Long-Term Robot Task Planning Using Large Language Models",
+   "year": 2025,
+   "cited": 60,
+   "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+   "ids": {
+    "openalex": "https://openalex.org/W4413945106",
+    "doi": "https://doi.org/10.1109/icra55743.2025.11127838"
+   },
+   "abstract": "Recent advancements in Large Language Models (LLMs) have sparked a revolution across many research fields. In robotics, the integration of common-sense knowledge from LLMs into task and motion planning has drastically advanced the field by unlocking unprecedented levels of context awareness. Despite their vast collection of knowledge, large language models may generate infeasible plans due to hal-lucinations or missing domain information. To address these challenges and improve plan feasibility and computational efficiency, we introduce DELTA, a novel LLM-informed task planning approach. By using scene graphs as environment representations within LLMs, DELTA achieves rapid generation of precise planning problem descriptions. To enhance planning performance, DELTA decomposes long-term task goals with LLMs into an autoregressive sequence of sub-goals, enabling automated task planners to efficiently solve complex problems. In our extensive evaluation, we show that DELTA enables an efficient and fully automatic task planning pipeline, achieving higher planning success rates and significantly shorter planning times compared to the state of the art. Project webpage: https://delta-llm.github.io/",
+   "seeds": [
+    "ConceptGraphs",
+    "Hydra",
+    "3DSSG"
+   ],
+   "gen": true
+  },
+  {
+   "id": "https://openalex.org/W4405787186",
+   "title": "GRID: Scene-Graph-based Instruction-driven Robotic Task Planning",
+   "year": 2024,
+   "cited": 42,
+   "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+   "ids": {
+    "openalex": "https://openalex.org/W4405787186",
+    "doi": "https://doi.org/10.1109/iros58592.2024.10801291"
+   },
+   "abstract": "Recent works have shown that Large Language Models (LLMs) can facilitate the grounding of instructions for robotic task planning. Despite this progress, most existing works have primarily focused on utilizing raw images to aid LLMs in understanding environmental information. However, this approach not only limits the scope of observation but also typically necessitates extensive multimodal data collection and large-scale models. In this paper, we propose a novel approach called Graph-based Robotic Instruction Decomposer (GRID), which leverages scene graphs instead of images to perceive global scene information and iteratively plan subtasks for a given instruction. Our method encodes object attributes and relationships in graphs through an LLM and Graph Attention Networks, integrating instruction features to predict subtasks consisting of pre-defined robot actions and target objects in the scene graph. This strategy enables robots to acquire semantic knowledge widely observed in the environment from the scene graph. To train and evaluate GRID, we establish a dataset construction pipeline to generate synthetic datasets for graph-based robotic task planning. Experiments have shown that our method outperforms GPT-4 by over 25.4% in subtask accuracy and 43.6% in task accuracy. Moreover, our method achieves a real-time speed of 0.11s per inference. Experiments conducted on datasets of unseen scenes and scenes with varying numbers of objects demonstrate that the task accuracy of GRID declined by at most 3.8%, showcasing its robust cross-scene generalization ability. We validate our method in both physical simulation and the real world. More details can be found on the project page https://jackyzengl.github.io/GRID.github.io/.",
+   "seeds": [
+    "3DSSG"
+   ],
+   "gen": true
+  },
+  {
+   "id": "https://openalex.org/W4408100258",
+   "title": "Dynamic Open-Vocabulary 3D Scene Graphs for Long-Term Language-Guided Mobile Manipulation",
+   "year": 2025,
+   "cited": 39,
+   "venue": "IEEE Robotics and Automation Letters",
+   "ids": {
+    "openalex": "https://openalex.org/W4408100258",
+    "doi": "https://doi.org/10.1109/lra.2025.3547643"
+   },
+   "abstract": "Enabling mobile robots to perform long-term tasks in dynamic real-world environments is a formidable challenge, especially when the environment changes frequently due to human-robot interactions or the robot's own actions. Traditional methods typically assume static scenes, which limits their applicability in the continuously changing real world. To overcome these limitations, we presentDovSG, a novel mobile manipulation framework that leverages dynamic open-vocabulary 3D scene graphs and a language-guided task planning module for long-term task execution.DovSGtakes RGB-D sequences as input and utilizes vision-language models (VLMs) for object detection to obtain high-level object semantic features. Based on the segmented objects, a structured 3D scene graph is generated for low-level spatial relationships. Furthermore, an efficient mechanism for locally updating the scene graph, allows the robot to adjust parts of the graph dynamically during interactions without the need for full scene reconstruction. This mechanism is particularly valuable in dynamic environments, enabling the robot to continually adapt to scene changes and effectively support the execution of long-term tasks. We validated our system in real-world environments with varying degrees of manual modifications, demonstrating its effectiveness and superior performance in long-term tasks.",
+   "seeds": [
+    "ConceptGraphs"
+   ],
+   "gen": true
+  },
+  {
+   "id": "https://openalex.org/W4401413894",
+   "title": "Optimal Scene Graph Planning with Large Language Model Guidance",
+   "year": 2024,
+   "cited": 32,
+   "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+   "ids": {
+    "openalex": "https://openalex.org/W4401413894",
+    "doi": "https://doi.org/10.1109/icra57147.2024.10610599"
+   },
+   "abstract": "Recent advances in metric, semantic, and topological mapping have equipped autonomous robots with concept grounding capabilities to interpret natural language tasks. Leveraging these capabilities, this work develops an efficient task planning algorithm for hierarchical metric-semantic models. We consider a scene graph model of the environment and utilize a large language model (LLM) to convert a natural language task into a linear temporal logic (LTL) automaton. Our main contribution is to enable optimal hierarchical LTL planning with LLM guidance over scene graphs. To achieve efficiency, we construct a hierarchical planning domain that captures the attributes and connectivity of the scene graph and the task automaton, and provide semantic guidance via an LLM heuristic function. To guarantee optimality, we design an LTL heuristic function that is provably consistent and supplements the potentially inadmissible LLM guidance in multi-heuristic planning. We demonstrate efficient planning of complex natural language tasks in scene graphs of virtualized real environments.",
+   "seeds": [
+    "Hydra"
+   ],
+   "gen": true
+  },
+  {
+   "id": "https://openalex.org/W4412610813",
+   "title": "OpenIN: Open-Vocabulary Instance-Oriented Navigation in Dynamic Domestic Environments",
+   "year": 2025,
+   "cited": 23,
+   "venue": "IEEE Robotics and Automation Letters",
+   "ids": {
+    "openalex": "https://openalex.org/W4412610813",
+    "doi": "https://doi.org/10.1109/lra.2025.3592071"
+   },
+   "abstract": "In daily domestic settings, frequently used objects likecupsoften have unfixed positions and multiple instances within the same category, and their carriers also frequently change. As a result, it becomes challenging for a robot to efficiently navigate to a specific instance. To tackle this challenge, the robot must capture and update scene changes and plans continuously. However, current object-navigation approaches primarily focus on the semantic level and lack the ability to dynamically update the scene representation. In contrast, this paper captures the relationships between frequently used objects and their static carriers. It constructs an open-vocabulary Carrier-Relationship Scene Graph (CRSG) and updates the carrying status during robot navigation to reflect the dynamic changes of the scene. Based on CRSG, we further propose an instance navigation strategy that models the navigation process as a Markov Decision Process. At each step, decisions are informed by the Large Language Model's commonsense knowledge and visual-language feature similarity. We designed a series of long-horizon navigation tasks for frequently used everyday items in the Habitat simulator. The results demonstrate that by updating the CRSG, the robot can navigate efficiently to moved targets. Additionally, we conducted extensive experiments on a real robot, demonstrating the effectiveness of our method and exploring its limitations. The project page can be found here:https://OpenIN-nav.github.io.",
+   "seeds": [
+    "ConceptGraphs"
+   ],
+   "gen": true
+  },
+  {
+   "id": "https://openalex.org/W4416254954",
+   "title": "FSR-VLN: Fast and Slow Reasoning for Vision-Language Navigation with Hierarchical Multi-modal Scene Graph",
+   "year": 2025,
+   "cited": 20,
+   "venue": "arXiv (Cornell University)",
+   "ids": {
+    "openalex": "https://openalex.org/W4416254954",
+    "doi": "https://doi.org/10.48550/arxiv.2509.13733"
+   },
+   "abstract": "Visual-Language Navigation (VLN) is a fundamental challenge in robotic systems, with broad applications for the deployment of embodied agents in real-world environments. Despite recent advances, existing approaches are limited in long-range spatial reasoning, often exhibiting low success rates and high inference latency, particularly in long-range navigation tasks. To address these limitations, we propose FSR-VLN, a vision-language navigation system that combines a Hierarchical Multi-modal Scene Graph (HMSG) with Fast-to-Slow Navigation Reasoning (FSR). The HMSG provides a multi-modal map representation supporting progressive retrieval, from coarse room-level localization to fine-grained goal view and object identification. Building on HMSG, FSR first performs fast matching to efficiently select candidate rooms, views, and objects, then applies VLM-driven refinement for final goal selection. We evaluated FSR-VLN across four comprehensive indoor datasets collected by humanoid robots, utilizing 87 instructions that encompass a diverse range of object categories. FSR-VLN achieves state-of-the-art (SOTA) performance in all datasets, measured by the retrieval success rate (RSR), while reducing the response time by 82% compared to VLM-based methods on tour videos by activating slow reasoning only when fast intuition fails. Furthermore, we integrate FSR-VLN with speech interaction, planning, and control modules on a Unitree-G1 humanoid robot, enabling natural language interaction and real-time navigation.",
+   "seeds": [
+    "ConceptGraphs",
+    "Hydra"
+   ],
+   "gen": true
+  },
+  {
+   "id": "https://openalex.org/W4395065774",
+   "title": "LLM-Personalize: Aligning LLM Planners with Human Preferences via Reinforced Self-Training for Housekeeping Robots",
+   "year": 2024,
+   "cited": 18,
+   "venue": "arXiv (Cornell University)",
+   "ids": {
+    "openalex": "https://openalex.org/W4395065774",
+    "doi": "https://doi.org/10.48550/arxiv.2404.14285"
+   },
+   "abstract": "Large language models (LLMs) have shown significant potential for robotics applications, particularly task planning, by harnessing their language comprehension and text generation capabilities. However, in applications such as household robotics, a critical gap remains in the personalization of these models to individual user preferences. We introduce LLM-Personalize, a novel framework with an optimization pipeline designed to personalize LLM planners for household robotics. Our LLM-Personalize framework features an LLM planner that performs iterative planning in multi-room, partially-observable household scenarios, making use of a scene graph constructed with local observations. The generated plan consists of a sequence of high-level actions which are subsequently executed by a controller. Central to our approach is the optimization pipeline, which combines imitation learning and iterative self-training to personalize the LLM planner. In particular, the imitation learning phase performs initial LLM alignment from demonstrations, and bootstraps the model to facilitate effective iterative self-training, which further explores and aligns the model to user preferences. We evaluate LLM-Personalize on Housekeep, a challenging simulated real-world 3D benchmark for household rearrangements, and show that LLM-Personalize achieves more than a 30 percent increase in success rate over existing LLM planners, showcasing significantly improved alignment with human preferences. Project page: https://gdg94.github.io/projectllmpersonalize/.",
+   "seeds": [
+    "SayPlan"
+   ],
+   "gen": true
+  },
+  {
+   "id": "https://openalex.org/W4404569814",
+   "title": "VeriGraph: Scene Graphs for Execution Verifiable Robot Planning",
+   "year": 2026,
+   "cited": 13,
+   "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+   "ids": {
+    "openalex": "https://openalex.org/W4404569814",
+    "doi": "https://doi.org/10.1109/icra57385.2026.11697591"
+   },
+   "abstract": "Recent progress in vision-language models (VLMs) has opened new possibilities for robot task planning, but these models often produce incorrect action sequences. To address these limitations, we propose VeriGraph, a novel framework that integrates VLMs for robotic planning while verifying action feasibility. VeriGraph uses scene graphs as an intermediate representation to capture key objects and spatial relationships, enabling more reliable plan verification and refinement. The system generates a scene graph from input images and uses it to iteratively check and correct action sequences generated by an LLM-based task planner, ensuring constraints are respected and actions are executable. Our approach significantly enhances task completion rates across diverse manipulation scenarios, outperforming baseline methods by 58% on language-based tasks, 56% on tangram puzzle tasks, and 30% on image-based tasks. Qualitative results and code can be found at https://verigraph-agent.github.io.",
+   "seeds": [
+    "ConceptGraphs"
+   ],
+   "gen": true
+  },
+  {
+   "id": "https://openalex.org/W4414810205",
+   "title": "KeySG: Hierarchical Keyframe-Based 3D Scene Graphs",
+   "year": 2026,
+   "cited": 13,
+   "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+   "ids": {
+    "openalex": "https://openalex.org/W4414810205",
+    "doi": "https://doi.org/10.1109/icra57385.2026.11697466"
+   },
+   "abstract": "In recent years, 3D scene graphs have emerged as a powerful world representation, offering both geometric accuracy and semantic richness. Combining 3D scene graphs with large language models enables robots to reason, plan, and navigate in complex human-centered environments. However, current approaches for constructing 3D scene graphs are semantically limited to a predefined set of relationships, and their serialization in large environments can easily exceed an LLM's context window. We introduce KeySG, a framework that represents 3D scenes as a hierarchical graph consisting of floors, rooms, objects, and functional elements, where nodes are augmented with multi-modal information extracted from keyframes selected to optimize geometric and visual coverage. The keyframes allow us to efficiently leverage VLMs to extract scene information, alleviating the need to explicitly model relationship edges between objects, enabling more general, task-agnostic reasoning and planning. Our approach can process complex and ambiguous queries while mitigating the scalability issues associated with large scene graphs by utilizing a hierarchical multi-modal retrieval-augmented generation (RAG) pipeline to extract relevant context from the graph. Evaluated across three distinct benchmarks, 3D object semantic segmentation, functional element segmentation, and complex query retrieval, KeySG outperforms prior approaches on most metrics, demonstrating its superior semantic richness and efficiency.",
+   "seeds": [
+    "Hydra",
+    "3DSSG"
+   ],
+   "gen": true
+  },
+  {
+   "id": "https://openalex.org/W7138229367",
+   "title": "Schema-Guided Scene-Graph Reasoning Based on Multi-Agent Large Language Model System",
+   "year": 2026,
+   "cited": 11,
+   "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+   "ids": {
+    "openalex": "https://openalex.org/W7138229367",
+    "doi": "https://doi.org/10.1609/aaai.v40i36.40285"
+   },
+   "abstract": "Scene graphs have emerged as a structured and serializable environment representation for grounded spatial reasoning with Large Language Models (LLMs). In this work, we propose SG2, an iterative Schema-Guided Scene-Graph reasoning framework based on multi-agent LLMs. The agents are grouped into two modules: a (1) Reasoner module for abstract task planning and graph information queries generation, and a (2) Retriever module for extracting corresponding graph information based on code-writing following the queries. Two modules collaborate iteratively, enabling sequential reasoning and adaptive attention to graph information. The scene graph schema, prompted to both modules, serves to not only streamline both reasoning and retrieval process, but also guide the cooperation between two modules. This eliminates the need to prompt LLMs with full graph data, reducing the chance of hallucination due to irrelevant information. Through experiments in multiple simulation environments, we show that our framework surpasses existing LLM-based approaches and baseline single-agent, tool-based Reason-while-Retrieve strategy in numerical Q&A and planning tasks.",
+   "seeds": [
+    "Hydra"
+   ],
+   "gen": true
+  },
+  {
+   "id": "https://openalex.org/W4416749694",
+   "title": "OpenObject-NAV: Open-Vocabulary Object-Oriented Navigation Based on Dynamic Carrier-Relationship Scene Graph",
+   "year": 2025,
+   "cited": 6,
+   "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+   "ids": {
+    "openalex": "https://openalex.org/W4416749694",
+    "doi": "https://doi.org/10.1109/iros60139.2025.11247413"
+   },
+   "abstract": "In everyday life, frequently used objects like cups often have unfixed positions and multiple instances within the same category, and their carriers frequently change as well. As a result, it becomes challenging for a robot to efficiently navigate to a specific instance. To tackle this challenge, the robot must capture and update scene changes and plans continuously. However, current object navigation approaches primarily focus on the semantic level and lack the ability to dynamically update scene representation. To address these limitations, this paper captures the relationships between frequently used objects and their static carriers. Specifically, it constructs an open-vocabulary Carrier-Relationship Scene Graph (CRSG) and updates the carrying status during robot navigation to reflect the dynamic changes of the scene. Based on the CRSG, we further propose an instance navigation strategy that models the navigation process as a Markov Decision Process. At each step, decisions are informed by Large Language Model’s commonsense knowledge and visual-language feature similarity. We designed a series of long-sequence navigation tasks for frequently used everyday items in the Habitat simulator. The results demonstrate that by updating the CRSG, the robot can efficiently navigate to moved targets. Additionally, we deployed our algorithm on a real robot and validated its practical effectiveness. The project page can be found here: https://OpenObject-Nav.github.io.",
+   "seeds": [
+    "ConceptGraphs",
+    "Hydra"
+   ],
+   "gen": true
+  },
+  {
+   "id": "https://openalex.org/W4402904308",
+   "title": "Robot Navigation Based on 3D Scene Graphs with the LLM Tooling*",
+   "year": 2024,
+   "cited": 6,
+   "venue": "WRC Symposium on Advanced Robotics and Automation (WRC SARA)",
+   "ids": {
+    "openalex": "https://openalex.org/W4402904308",
+    "doi": "https://doi.org/10.1109/wrcsara64167.2024.10685831"
+   },
+   "abstract": "This contribution addresses the integration of 3D Scene Graphs (3DSGs) and Large Language Models (LLMs) to advance robotic navigation. We explore how to best prepare 3DSGs for navigation and examine how key features of 3DSGs affect the way LLMs interpret the information encoded in the 3DSGs and create instructions from it. To improve the reliability and accuracy of the generated instructions for navigation, we introduce prompting methods and scoring mechanisms that reduce uncertainty in LLM responses and ensure the validity of the task planning results. In addition, we focus on difficult navigation task queries involving negation and numbers, analyzing how this approach combining 3DSGs with LLMs behaves and devising strategies that lead to an enhanced performance. These findings and results accomplish our goal of contributing to the development of more robust and intelligent robotic navigation systems that effectively leverage the power of 3DSGs and LLMs.",
+   "seeds": [
+    "ConceptGraphs"
+   ],
+   "gen": true
+  },
+  {
+   "id": "https://openalex.org/W7127370489",
+   "title": "USS-Nav: Unified Spatio-Semantic Scene Graph for Lightweight UAV Zero-Shot Object Navigation",
+   "year": 2026,
+   "cited": 6,
+   "venue": "arXiv (Cornell University)",
+   "ids": {
+    "openalex": "https://openalex.org/W7127370489",
+    "doi": "https://doi.org/10.48550/arxiv.2602.00708"
+   },
+   "abstract": "Zero-Shot Object Navigation in unknown environments poses significant challenges for Unmanned Aerial Vehicles (UAVs) due to the conflict between high-level semantic reasoning requirements and limited onboard computational resources. To address this, we present USS-Nav, a lightweight framework that incrementally constructs a Unified Spatio-Semantic scene graph and enables efficient Large Language Model (LLM)-augmented Zero-Shot Object Navigation in unknown environments. Specifically, we introduce an incremental Spatial Connectivity Graph generation method utilizing polyhedral expansion to capture global geometric topology, which is dynamically partitioned into semantic regions via graph clustering. Concurrently, open-vocabulary object semantics are instantiated and anchored to this topology to form a hierarchical environmental representation. Leveraging this hierarchical structure, we present a coarse-to-fine exploration strategy: LLM grounded in the scene graph's semantics to determine global target regions, while a local planner optimizes frontier coverage based on information gain. Experimental results demonstrate that our framework outperforms state-of-the-art methods in terms of computational efficiency and real-time update frequency (15 Hz) on a resource-constrained platform. Furthermore, ablation studies confirm the effectiveness of our framework, showing substantial improvements in Success weighted by Path Length (SPL). The source code will be made publicly available to foster further research.",
+   "seeds": [
+    "Hydra"
+   ],
+   "gen": true
+  },
+  {
+   "id": "https://openalex.org/W7117306577",
+   "title": "LookPlanGraph: Embodied Instruction Following Method with VLM Graph Augmentation",
+   "year": 2026,
+   "cited": 4,
+   "venue": "IEEE Robotics and Automation Letters",
+   "ids": {
+    "openalex": "https://openalex.org/W7117306577",
+    "doi": "https://doi.org/10.1109/lra.2026.3748667"
+   },
+   "abstract": "Large Language Models (LLM) are increasingly used as task planners for embodied instruction following, yet they must be grounded in the agent's environment to produce executable plans. Scene graphs offer a natural grounding mechanism, but existing methods assume that a pre-built graph remains accurate at execution time. This assumption breaks down in practice, as everyday human activity inevitably shifts object positions between map construction and task execution. To address this, we propose LookPlanGraph, an LLM-based planning framework that models objects as unverified priors that require perceptual confirmation. The method maintains a Memory Graph composed of the static scene structure, immovable assets, and object location priors. During execution, a Graph Augmentation Module processes egocentric camera views through a Vision Language Model to update the graph during task execution. A Scene Graph Simulator validates each action proposed by the language model, automatically resolving preconditions and correcting infeasible plans. We evaluate LookPlanGraph in VirtualHome and OmniGibson simulated environments where object positions were altered after the scene graph was built, as well as in a real-world office setting. In these settings, LookPlanGraph achieves a 25% relative improvement over the strongest baseline, while Memory Graph reduces token consumption without significant loss in plan quality. We evaluate LookPlanGraph on GraSIF (GraphScenes forInstructionFollowing), a benchmark we introduce to fill the lack of a unified evaluation suite for graph-based planners: 514 curated manipulation tasks with scene graphs, natural language instructions, and automated validation.",
+   "seeds": [
+    "ConceptGraphs",
+    "VeriGraph",
+    "Hydra"
+   ],
+   "gen": true
+  },
+  {
+   "id": "https://openalex.org/W4416749655",
+   "title": "Domain-Conditioned Scene Graphs for State-Grounded Task Planning",
+   "year": 2025,
+   "cited": 4,
+   "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+   "ids": {
+    "openalex": "https://openalex.org/W4416749655",
+    "doi": "https://doi.org/10.1109/iros60139.2025.11247213"
+   },
+   "abstract": "Recent robotic task planning frameworks have integrated large multimodal models (LMMs) such as GPT-4o. To address grounding issues of such models, it has been suggested to split the pipeline into perceptional state grounding and subsequent state-based planning. As we show in this work, the state grounding ability of LMM-based approaches is still limited by weaknesses in granular, structured, domain-specific scene understanding. To address this shortcoming, we develop a more structured state grounding framework that features a domain-conditioned scene graph as its scene representation. We show that such representation is actionable in nature as it is directly mappable to a symbolic state in planning languages such as the Planning Domain Definition Language (PDDL). We provide an instantiation of our state grounding framework where the domain-conditioned scene graph generation is implemented with a lightweight vision-language approach that classifies domain-specific predicates on top of domain-relevant object detections. Evaluated across three domains, our approach achieves significantly higher state grounding accuracy and task planning success rates compared to LMM-based approaches. https://github.com/Vision-Kek/DC-SGG",
+   "seeds": [
+    "ConceptGraphs"
+   ],
+   "gen": true
+  },
+  {
+   "id": "https://openalex.org/W4417536909",
+   "title": "Context Matters! Relaxing Goals with LLMs for Feasible 3D Scene Planning",
+   "year": 2026,
+   "cited": 3,
+   "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+   "ids": {
+    "openalex": "https://openalex.org/W4417536909",
+    "doi": "https://doi.org/10.1109/icra57385.2026.11696962"
+   },
+   "abstract": "Embodied agents need to plan and act reliably in real and complex 3D environments. Classical planning (e.g., PDDL) offers structure and guarantees, but in practice it fails under noisy perception and incorrect predicate grounding. On the other hand, Large Language Models (LLMs)-based planners leverage commonsense reasoning, yet frequently propose actions that are unfeasible or unsafe. Following recent works that combine the two approaches, we introduce ContextMatters, a framework that fuses LLMs and classical planning to perform hierarchical goal relaxation: the LLM helps ground symbols to the scene and, when the target is unreachable, it proposes functionally equivalent goals that progressively relax constraints, adapting the goal to the context of the agent's environment. Operating on 3D Scene Graphs, this mechanism turns many nominally unfeasible tasks into tractable plans and enables context-aware partial achievement when full completion is not achievable. Our experimental results show a +52.45% Success Rate improvement over state-of-the-art LLMs+PDDL baseline, demonstrating the effectiveness of our approach. Moreover, we validate the execution of ContextMatter in a real world scenario by deploying it on a TIAGo robot. Code, dataset, and supplementary materials are available to the community at https://lab-rococo-sapienza.github.io/context-matters/.",
+   "seeds": [
+    "ConceptGraphs",
+    "SayPlan"
+   ],
+   "gen": true
+  },
+  {
+   "id": "https://openalex.org/W7159612751",
+   "title": "Robot Planning and Situation Handling with Active Perception",
+   "year": 2026,
+   "cited": 3,
+   "venue": "arXiv (Cornell University)",
+   "ids": {
+    "openalex": "https://openalex.org/W7159612751",
+    "doi": "https://doi.org/10.48550/arxiv.2604.26988"
+   },
+   "abstract": "Current robots are capable of computing plans to accomplish complex tasks. However, real-world environments are inherently open and dynamic, and unforeseen situations frequently arise during plan execution, such as jamming doors and fallen objects on the floor. These situations may result from the robot's own action failures or from external disturbances, such as human activities. Detecting and handling such execution - time situations remains a significant challenge, limiting those robots' ability to achieve long-term autonomy. In this paper, we develop a planning and situation-handling framework, called VAP-TAMP, that enables robots to actively perceive and address unforeseen situations during plan execution. VAP-TAMP leverages action knowledge to strategically prompt vision-language models for active view selection and situation assessment, while constructing and reasoning over scene graphs for integrated task and motion planning. We evaluated VAP-TAMP using service tasks in simulation and on a mobile manipulation platform.",
+   "seeds": [
+    "SayPlan",
+    "Hydra"
+   ],
+   "gen": true
+  },
+  {
+   "id": "https://openalex.org/W4413945170",
+   "title": "Graph2Nav: 3D Object-Relation Graph Generation to Robot Navigation",
+   "year": 2025,
+   "cited": 3,
+   "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+   "ids": {
+    "openalex": "https://openalex.org/W4413945170",
+    "doi": "https://doi.org/10.1109/icra55743.2025.11128782"
+   },
+   "abstract": "We propose Graph2Nav, a real-time 3D object-relation graph generation framework, for autonomous navigation in the real world. Our framework fully generates and exploits both 3D objects and a rich set of semantic relationships among objects in a 3D layered scene graph, which is applicable to both indoor and outdoor scenes. It learns to generate 3D semantic relations among objects, by leveraging and advancing state-of-the-art 2D panoptic scene graph works into the 3D world via 3D semantic mapping techniques. This approach avoids previous training data constraints in learning 3D scene graphs directly from 3D data. We conduct experiments to validate the accuracy in locating 3D objects and labeling object-relations in our 3D scene graphs. We also evaluate the impact of Graph2Nav via integration with SayNav, a state-of-the-art planner based on large language models, on an unmanned ground robot to object search tasks in real environments. Our results demonstrate that modeling object relations in our scene graphs improves search efficiency in these navigation tasks.",
+   "seeds": [
+    "Hydra",
+    "3DSSG"
+   ],
+   "gen": true
+  },
+  {
+   "id": "https://openalex.org/W7171767878",
+   "title": "CinemaTraj: Composing Atomic Camera Trajectories for 3D Scenes with LLM Agents",
+   "year": 2026,
+   "cited": 2,
+   "venue": "ACM International Conference on Multimedia (ACM MM)",
+   "ids": {
+    "openalex": "https://openalex.org/W7171767878",
+    "doi": "https://doi.org/10.1145/3767308.3835366"
+   },
+   "abstract": "Automatically generating cinematically expressive camera trajectories through 3D scenes from natural language descriptions is a challenging task of high practical value, with applications ranging from real-estate advertising to virtual tour creation. Existing methods either lack true 3D spatial awareness by relying on 2D image priors, or treat trajectory generation as a geometric path planning problem divorced from cinematographic semantics. We present CinemaTraj, a framework that reframes camera trajectory planning as a language-grounded spatial reasoning problem. Given a set of RGB-D images and a user prompt, CinemaTraj equips an LLM agent with a structured 3D scene graph: the agent decomposes the prompt into a sequence of atomic cinematographic movements (dolly, orbit, crane, pan, tilt, zoom, arc). Each movement is instantiated via a novel parametric trajectory representation that is both cinematographically expressive and optimizable for collision avoidance. The scene graph acts as a structured spatial prior, grounding the agent's reasoning in accurate geometric and semantic knowledge of the environment. CinemaTraj further generates synchronized voiceover and subtitles aligned with camera motion, producing narrated cinematic video outputs. We evaluate CinemaTraj on real-world ScanNet++ environments, and show that it produces prompt-faithful, collision-free trajectories with high cinematographic quality, outperforming existing approaches on prompt alignment, trajectory quality, and safety metrics.",
+   "seeds": [
+    "ConceptGraphs",
+    "Hydra"
+   ],
+   "gen": true
+  },
+  {
+   "id": "https://openalex.org/W4399424243",
+   "title": "Leveraging foundation models for scene understanding in human-robot teaming",
+   "year": 2024,
+   "cited": 2,
+   "venue": "Artificial Intelligence and Machine Learning for Multi-Domain Operations Applications",
+   "ids": {
+    "openalex": "https://openalex.org/W4399424243",
+    "doi": "https://doi.org/10.1117/12.3013906"
+   },
+   "abstract": "The evolution of robots from tools to teammates will require them to derive meaningful information about the world around them, translate knowledge and skill into effective planning and action based on stated goals, and communicate with human partners in a natural way. Recent advances in foundation models, large pre-trained models such as large language models and visual language models, will help enable these capabilities. We describe how we are using open-vocabulary 3D scene graphs based on foundation models to add scene understanding and natural language interaction to our human-robot teaming research. Open-vocabulary scene graphs enable a robot to build and reason about a semantic map of the environment, as well as answer complex queries about it. We are exploring how semantic scene information can be shared with human teammates and inform context-aware decision making and planning to improve task performance and increase autonomy. We highlight human-robot teaming scenarios involving robotic casualty evacuation and stealthy movement through an environment that could benefit from enhanced scene understanding, describe our approach to enabling this enhanced understanding, and present preliminary results using a one-armed quadruped robot interacting with simplified environments. It is anticipated that advanced perception and planning capabilities provided by foundation models will give robots the ability to better understand their environment, share that information with human teammates, and generate novel courses of action.",
+   "seeds": [
+    "ConceptGraphs"
+   ],
+   "gen": true
+  },
+  {
+   "id": "https://openalex.org/W4402904224",
+   "title": "Intelligent Spatial Perception by Building Hierarchical 3D Scene Graphs for Indoor Scenarios with the Help of LLMs*",
+   "year": 2024,
+   "cited": 2,
+   "venue": "WRC Symposium on Advanced Robotics and Automation (WRC SARA)",
+   "ids": {
+    "openalex": "https://openalex.org/W4402904224",
+    "doi": "https://doi.org/10.1109/wrcsara64167.2024.10685765"
+   },
+   "abstract": "This paper addresses the high demand in advanced intelligent robot navigation for a more holistic understanding of spatial environments, by introducing a novel system that harnesses the capabilities of Large Language Models (LLMs) to construct hierarchical 3D Scene Graphs (3DSGs) for indoor scenarios. The proposed framework constructs 3DSGs consisting of a fundamental layer with rich metric-semantic information, an object layer featuring precise point-cloud representation of object nodes as well as visual descriptors, and higher layers of room, floor, and building nodes. Thanks to the innovative application of LLMs, not only object nodes but also nodes of higher layers, e.g., room nodes, are annotated in an intelligent and accurate manner. A polling mechanism for room classification using LLMs is proposed to enhance the accuracy and reliability of the room node annotation. Thorough numerical experiments demonstrate the system’s ability to integrate semantic descriptions with geometric data, creating an accurate and comprehensive representation of the environment instrumental for context-aware navigation and task planning.",
+   "seeds": [
+    "ConceptGraphs"
+   ],
+   "gen": true
+  },
+  {
+   "id": "https://openalex.org/W4413945688",
+   "title": "Large Language Model Based Autonomous Task Planning for Abstract Commands",
+   "year": 2025,
+   "cited": 2,
+   "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+   "ids": {
+    "openalex": "https://openalex.org/W4413945688",
+    "doi": "https://doi.org/10.1109/icra55743.2025.11128343"
+   },
+   "abstract": "Recent advances in large language models (LLMs) have demonstrated exceptional reasoning capabilities in natural language processing, sparking interest in applying LLMs to task planning problems in robotics. Most studies focused on task planning for clear natural language commands that specify target objects and their locations. However, for more user-friendly task execution, it is crucial for robots to autonomously plan and carry out tasks based on abstract natural language commands that may not explicitly mention target objects or locations, such as ‘Put the food ingredients in the same place.’ In this study, we propose an LLM-based autonomous task planning framework that generates task plans for abstract natural language commands. This framework consists of two phases: an environment recognition phase and a task planning phase. In the environment recognition phase, a large vision-language model generates a hierarchical scene graph that captures the relationships between objects and spaces in the environment surrounding a robot agent. During the task planning phase, an LLM uses the scene graph and the abstract user command to formulate a plan for the given task. We validate the effectiveness of the proposed framework in the AI2THOR simulation environment, demonstrating its superior performance in task execution when handling abstract commands.",
+   "seeds": [
+    "ConceptGraphs",
+    "Hydra"
+   ],
+   "gen": true
+  },
+  {
+   "id": "https://openalex.org/W4413945312",
+   "title": "Interaction-Driven Updates: 3D Scene Graph Maintenance During Robot Task Execution",
+   "year": 2025,
+   "cited": 1,
+   "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+   "ids": {
+    "openalex": "https://openalex.org/W4413945312",
+    "doi": "https://doi.org/10.1109/icra55743.2025.11128194"
+   },
+   "abstract": "Robots powered by large language model (LLM) demonstrate significant research and application potential by effectively interpreting scene information to respond to human commands. However, when robots rely on static scene information during task execution, they face difficulties in adapting to changes in the environment, posing a major challenge for dynamic scene perception. To address the above issues, we propose an innovative interaction-driven approach to enhance robots' ability to perceive dynamic scene information. This approach consists of two contributions, the observation point selection module and the dynamic scene maintenance module. Specifically, first, the robot uses the 3D scene graph (3DSG) containing assets and objects to perceive static scene information through the LLM planner. Next, the best observation point for each asset is obtained through the observation point selection module. Then, with the help of the best observation point, the dynamic scene maintenance module interacts with the asset-related objects to dynamically update all the object node information related to the asset node. This approach enables robots to maintain dynamic scene information, enhancing their adaptability in unpredictable environments and improving task reliability. We evaluated our method using the iTHOR and RoboTHOR datasets within the AI2-THOR simulator and in real-world scenarios. Experimental results demonstrate that our method effectively and accurately maintains robots' perception of dynamic scene information.",
+   "seeds": [
+    "ConceptGraphs",
+    "Hydra",
+    "3DSSG"
+   ],
+   "gen": true
+  },
+  {
+   "id": "https://openalex.org/W7161631950",
+   "title": "HOSG-Nav: Hierarchical Open-Vocabulary Semantic Graph Navigation for Language-Guided Global Planning in 3D Gaussian Scenes",
+   "year": 2026,
+   "cited": 1,
+   "venue": "Electronics",
+   "ids": {
+    "openalex": "https://openalex.org/W7161631950",
+    "doi": "https://doi.org/10.3390/electronics15102179"
+   },
+   "abstract": "Natural-language-driven robot navigation in complex indoor environments requires the joint capability of high-fidelity scene representation, structured semantic reasoning, and executable path planning. To address this challenge, this paper proposes HOSG-Nav, a unified framework for natural-language-driven global navigation that integrates open-vocabulary 3D Gaussian scene representation, hierarchical semantic scene graph construction, and large-language-model-driven planning. First, an open-vocabulary 3D Gaussian field is constructed to jointly encode scene geometry, appearance, and semantic information, where compressed CLIP features are lifted into continuous 3D space and depth supervision is introduced to enhance geometric stability and metric-scale consistency. Second, the optimized Gaussian primitives are further abstracted into a semantic scene graph with a region–object hierarchical structure and traversable topological relations to support structured environment understanding. Finally, for natural language instructions, hierarchical semantic parsing is performed with the assistance of a large language model, and executable global navigation paths are generated through cross-modal target retrieval and graph-search-based planning. Experimental results on the Replica dataset demonstrate that HOSG-Nav achieves competitive performance in scene representation, semantic target retrieval, and global navigation, validating the effectiveness of jointly integrating multimodal 3D representation, hierarchical semantic abstraction, and language-guided planning.",
+   "seeds": [
+    "ConceptGraphs",
+    "3DSSG"
+   ],
+   "gen": true
+  },
+  {
+   "id": "https://openalex.org/W7207785881",
+   "title": "Adaptive Task Planning for Long-Horizon Robotic Manipulation Based on Video Priors and Dynamic Scene Graphs",
+   "year": 2026,
+   "cited": 1,
+   "venue": "Sensors",
+   "ids": {
+    "openalex": "https://openalex.org/W7207785881",
+    "doi": "https://doi.org/10.3390/s26175595",
+    "pmid": "https://pubmed.ncbi.nlm.nih.gov/42740215",
+    "pmcid": "https://www.ncbi.nlm.nih.gov/pmc/articles/13568281"
+   },
+   "abstract": "Robots are now expected to execute increasingly complex long-horizon tasks in unstructured environments. Despite the strong potential of pretrained Vision-Language Models (VLMs) in task planning, their direct application to robotic manipulation is hindered by logical reasoning deviations and inadequate geometric scene perception. This work proposes an adaptive task planning method based on video priors and dynamic scene graphs (ATP-VPDSG). It leverages the VLM to extract manipulation logic from video demonstrations, thus supplementing manipulation priors. Meanwhile, scene graphs were integrated to convert unstructured environments into structured representations with spatial topological relations, compensating for perceptual deficiencies. A dual-track feedback mechanism based on visual expectations was further incorporated to enable failure diagnosis and adaptive replanning in complex environments. Extensive long-horizon robotic manipulation experiments were conducted on the LIBERO-10 benchmark with Qwen3-VL as the core VLM. Results showed that ATP-VPDSG achieved an average task planning accuracy of 91.2% and a task execution success rate of 74.67%, outperforming the selected task planning baselines. Ablation studies verified that video priors and dynamic scene graphs exerted complementary effects on logical constraints and physical feasibility. Furthermore, a real-robot experiment on an industrial slider-rail assembly task demonstrated successful sim-to-real transfer, achieving an 82.0% success rate without task-specific fine-tuning.",
+   "seeds": [
+    "ConceptGraphs"
+   ],
+   "gen": true
+  },
+  {
+   "id": "https://openalex.org/W4404972248",
+   "title": "Time Is on My Side: Scene Graph Filtering for Dynamic Environment Perception in an LLM-Driven Robot",
+   "year": 2024,
+   "cited": 1,
+   "venue": "Qeios",
+   "ids": {
+    "openalex": "https://openalex.org/W4404972248",
+    "doi": "https://doi.org/10.32388/ixaddn"
+   },
+   "abstract": "Robots are increasingly being used in dynamic environments like workplaces, hospitals, and homes. As a result, interactions with robots must be simple and intuitive, with robots’ perception adapting efficiently to human-induced changes. This paper presents a robot control architecture that addresses key challenges in human-robot interaction, with a particular focus on the dynamic creation and continuous update of the robot’s state representation. The architecture uses Large Language Models to integrate diverse information sources, including natural language commands, robotic skills representation, real-time dynamic semantic mapping of the perceived scene. This enables flexible and adaptive robotic behavior in complex, dynamic environments. Traditional robotic systems often rely on static, pre-programmed instructions and settings, limiting their adaptability to dynamic environments and real-time collaboration. In contrast, this architecture uses LLMs to interpret complex, high-level instructions and generate actionable plans that enhance human-robot collaboration. At its core, the system’s Perception Module generates and continuously updates a semantic scene graph using RGB-D sensor data, providing a detailed and structured representation of the environment. A particle filter is employed to ensure accurate object localization in dynamic, real-world settings. The Planner Module leverages this up-to-date semantic map to break down high-level tasks into sub-tasks and link them to robotic skills such as navigation, object manipulation (e.g., PICK and PLACE), and movement (e.g., GOTO). By combining real-time perception, state tracking, and LLM-driven communication and task planning, the architecture enhances adaptability, task efficiency, and human-robot collaboration in dynamic environments.",
+   "seeds": [
+    "ConceptGraphs",
+    "SayPlan"
+   ],
+   "gen": true
+  },
+  {
+   "id": "https://openalex.org/W7215131257",
+   "title": "ChronoGraph: Functional 4D Scene Graphs with Vision-Language Models for Interaction Understanding and Grounded Planning",
+   "year": 2026,
+   "cited": 1,
+   "venue": "arXiv (Cornell University)",
+   "ids": {
+    "openalex": "https://openalex.org/W7215131257",
+    "doi": "https://doi.org/10.48550/arxiv.2609.39665"
+   },
+   "abstract": "Embodied agents must determine where to act, anticipate the resulting scene changes, and interpret observed outcomes to guide subsequent actions. This requires connecting 4D interaction understanding, which explains how past actions changed the scene, with spatially grounded planning, which determines how and where to act toward a goal and anticipates the resulting scene changes. We introduce ChronoGraph, a functional 4D scene graph that links actions on affordance parts to semantic and geometric state changes. By representing observed and anticipated transitions in the same form, it provides a shared basis for understanding and planning. We construct ChronoGraphBench through an automatic data engine that converts human-interaction videos and simulated robot trajectories into graph-annotated questions for training and evaluating Vision-Language Models (VLMs) on both tasks. Using these annotations, we train ChronoGraphVLM by adapting pretrained VLMs in two stages. Graph-as-Chain-of-Thought supervised fine-tuning teaches the models to reconstruct observed transitions and predict future ones as graph traces before answering. Subsequent joint 4D graph reinforcement learning directly rewards graph properties and answer correctness. Experiments across model scales show improvements over the corresponding pretrained baselines and zero-shot transfer to VLM4D. Real-world demonstrations further show that graph-based planning and affordance grounding support mobile manipulation through existing robot skills without additional fine-tuning.",
+   "seeds": [
+    "SayPlan",
+    "VeriGraph"
+   ],
+   "gen": true
+  },
+  {
+   "id": "https://openalex.org/W7123357626",
+   "title": "CAUSALNAV: A Long-Term Embodied Navigation System for Autonomous Mobile Robots in Dynamic Outdoor Scenarios",
+   "year": 2026,
+   "cited": 1,
+   "venue": "IEEE Robotics and Automation Letters",
+   "ids": {
+    "openalex": "https://openalex.org/W7123357626",
+    "doi": "https://doi.org/10.1109/lra.2026.3653283"
+   },
+   "abstract": "Autonomous language-guided navigation in large-scale outdoor environments remains a key challenge in mobile robotics, due to difficulties in semantic reasoning, dynamic conditions, and long-term stability. We propose CausalNav, the first scene graph-based semantic navigation framework tailored for dynamic outdoor environments. We construct a multi-level semantic scene graph using LLMs, referred to as theEmbodied Graph, that hierarchically integrates coarse-grained map data with fine-grained object entities. The constructed graph serves as a retrievable knowledge base for Retrieval-Augmented Generation (RAG), enabling semantic navigation and long-range planning under open-vocabulary queries. By fusing real-time perception with offline map data, theEmbodied Graphsupports robust navigation across varying spatial granularities in dynamic outdoor environments. Dynamic objects are explicitly handled in both the scene graph construction and hierarchical planning modules. TheEmbodied Graphis continuously updated within a temporal window to reflect environmental changes and support real-time semantic navigation. Extensive experiments in both simulation and real-world settings demonstrate superior robustness and efficiency.",
+   "seeds": [
+    "Hydra"
+   ],
+   "gen": true
+  },
+  {
+   "id": "https://openalex.org/W7130567090",
+   "title": "Large language model-based copilot for planning and executing of co-active USAR missions using actionable semantic scene graphs",
+   "year": 2025,
+   "cited": 0,
+   "venue": "IEEE International Symposium on Safety, Security, and Rescue Robotics (SSRR)",
+   "ids": {
+    "openalex": "https://openalex.org/W7130567090",
+    "doi": "https://doi.org/10.1109/ssrr68451.2025.11391310"
+   },
+   "abstract": "Remote operation of robots in urban search and rescue (USAR) scenarios can impose significant physical and cognitive demands on human operators. To alleviate this, modern robotic systems can offer (semi-)autonomous capabilities and teleoperation assistance. However, effective mission planning remains difficult due to the complexity and variability of disaster environments. In this work, we introduce a novel AI assistant system designed to support the planning and execution of such USAR missions by accepting natural language task descriptions and generating grounded task plans for the robotic system. Our copilot system facilitates coactive planning, dynamically adapting between autonomous execution, assisted operation, or teleoperation based on expected costs and operator-provided specifications. We combine the capabilities of large language models (LLMs) and graph optimization, leveraging information from a scene graph-based environment representation to propose a novel, robust framework that translates natural language instructions into a grounded sequence of actions. Our evaluations in a complex USAR scenario show superior and more robust planning performance over direct LLMs prompting, especially for long-horizon tasks and in reliably avoiding task-related hallucinations.",
+   "seeds": [
+    "ConceptGraphs"
+   ],
+   "gen": true
+  },
+  {
+   "id": "https://openalex.org/W7164516863",
+   "title": "GSR-Nav: Graph-based Semantic Reasoning for Zero-Shot Object Navigation",
+   "year": 2025,
+   "cited": 0,
+   "venue": "IEEE International Conference on Control Science and Systems Engineering (ICCSSE)",
+   "ids": {
+    "openalex": "https://openalex.org/W7164516863",
+    "doi": "https://doi.org/10.1109/iccsse67426.2025.11552579"
+   },
+   "abstract": "Zero-Shot Object Navigation (ZSON) requires an embodied agent to locate a target in unseen environments without task-specific training. Existing vision-language approaches often rely on pixel-level cues or geometric partitions, limiting global reasoning and robustness in cluttered, dynamic, or occluded scenes. We propose GSR-Nav, a Graph-based Semantic Reasoning framework that incrementally constructs an online scene graph from RGB-D observations. Objects are represented as nodes with categories, attributes, and positions, while edges encode spatial and semantic relations. A relation-chain inference module ranks candidate goal locations by combining direct node-goal similarity with relational reasoning over unobserved targets, guiding a hierarchical planner that integrates global semantic context with local motion planning. We detail object detection, 3D localization, relation extraction, incremental updates, and inference weighting to ensure reproducibility. Experiments on HM3D and MP3D show that GSR-Nav surpasses state-of-the-art ZSON baselines in Success Rate (SR) and Success weighted by Path Length (SPL) [30]. Ablations and parameter analyses validate each module’s contribution, and tests in dynamic and occluded environments confirm the robustness of structured scene graph modeling.",
+   "seeds": [
+    "ConceptGraphs"
+   ],
+   "gen": true
+  },
+  {
+   "id": "https://openalex.org/W7204465287",
+   "title": "Automating Spatial Reasoning and Component Localization for Sustainable Demolition Using Hierarchical BIM Scene Graphs and Multimodal AI",
+   "year": 2026,
+   "cited": 0,
+   "venue": "ASCE Construction Research Congress (CRC)",
+   "ids": {
+    "openalex": "https://openalex.org/W7204465287",
+    "doi": "https://doi.org/10.1061/9780784486979.030"
+   },
+   "abstract": "Sustainable building demolition presents an opportunity to recover valuable materials and reduce environmental impact. The time-sensitive and hazardous nature of demolition requires intelligent systems that can support rapid decision-making and execution. Robotic systems, equipped with spatial awareness and planning capabilities, offer a promising solution to automatically identify, localize, and extract reusable components. To enable this, recent studies have applied AI agents with graph-based scene representations to support robotic perception. However, these approaches often focus on general spatial understanding and overlook downstream tasks such as salvage planning. Additionally, they underutilize the information inherently available in a building, such as the rich geometric, topological, and semantic data embedded in BIM models, which can lead to incomplete reasoning and inaccurate assessment. To address these limitations, this research develops a method that transforms BIM data into a hierarchical scene graph, enabling enhanced spatial reasoning within building interiors. This structured representation is used to generate contextual prompts for Vision-Language Models, allowing them to assess component locations, spatial constraints, and extraction feasibility. We evaluate the method in a pre-demolition building. Results show that integrating BIM-derived scene graphs with VLMs improves spatial understanding, localized inspection, and robot-assisted salvage planning, supporting scalable task-conditioned reasoning in sustainable demolition scenarios.",
+   "seeds": [
+    "ConceptGraphs"
+   ],
+   "gen": true
+  },
+  {
+   "id": "https://openalex.org/W7212217278",
+   "title": "Evaluating scene-graph representations for spatial reasoning with local large language models",
+   "year": 2026,
+   "cited": 0,
+   "venue": "UPM Digital Archive (Technical University of Madrid)",
+   "ids": {
+    "openalex": "https://openalex.org/W7212217278"
+   },
+   "abstract": "Este Trabajo de Fin de Máster estudia cómo afecta la representación textual de grafos de escena 3D al razonamiento espacial de modelos de lenguaje grandes ejecutados en local. El trabajo parte de grafos generados con Hydra a partir de tres entornos de uHumans2 (oficina, apartamento y estación de metro) y los transforma en varias serializaciones YAML diseñadas para aislar distintos tipos de información: representación completa, representación topológica, topológica con coordenadas, semántica alterada y jerárquica aplanada. El objetivo principal es determinar qué información debe recibir un LLM para responder de forma fiable a preguntas espaciales y generar comandos de navegación sobre un entorno estructurado. La evaluación se organiza en una taxonomía de cinco niveles: recuperación factual, razonamiento espacial, comandos de navegación, planificación multi-paso y razonamiento de sentido común. Se comparan configuraciones de agente único, en las que el modelo recibe el grafo completo en el contexto, y configuraciones multi-agente con herramientas deterministas para consultar conectividad, inventarios, rutas y validez de acciones. Los experimentos se ejecutan con modelos locales sub-10B (Qwen3.5- 9B, Gemma-4-E4B-it y NVIDIA Nemotron 3 Nano 4B), repitiendo las consultas para medir consistencia además de precisión. Los resultados muestran que el formato de entrada es una variable de primer orden: la representación yaml_topological_coords, que combina conectividad explícita con coordenadas, obtiene el mejor rendimiento en la configuración de agente único. Los fallos se concentran especialmente en el nivel de planificación multi-paso, donde los saltos ilegales entre habitaciones revelan si el modelo está usando el grafo como una estructura de conectividad real o solo como una lista de nombres. El sistema multi-agente mejora la fiabilidad operacional y reduce reintentos, pero no aumenta de forma uniforme la precisión. En conjunto, el trabajo proporciona una evaluación controlada de formatos de representación para razonamiento espacial con LLMs locales y una guía práctica para diseñar interfaces entre grafos de escena 3D y modelos de lenguaje. --ABSTRACT-- This Master’s thesis studies how textual representations of 3D scene graphs affect the spatial reasoning performance of locally deployed large language models. The work starts from Hydra-generated scene graphs extracted from three uHumans2 environments (office, apartment, and subway) and converts them into several YAML serializations designed to isolate different information sources: complete representation, topology-only representation, topology with coordinates, semantic disruption, and hierarchy removal. The central goal is to determine what information an LLM needs in order to answer spatial questions and generate navigation commands over a structured environment. The evaluation is organized around a five-level taxonomy: factual retrieval, spatial reasoning, navigation commands, multi-step planning, and common-sense reasoning. The thesis compares a single-agent pipeline, where the model receives the full serialized graph in context, with a multi-agent system that can call deterministic graph tools for connectivity, inventories, shortest paths, proximity checks, and action validation. The experiments use local sub-10B models (Qwen3.5-9B, Gemma4-E4B-it, and NVIDIA Nemotron 3 Nano 4B), with repeated queries used to estimate consistency as well as accuracy. The results indicate that input format is a first-order design variable for LLM-based spatial reasoning. In the single-agent setting, yaml_topological_coords, which combines explicit connectivity with coordinate grounding, is the strongest observed representation. Most errors concentrate at the multi-step planning level, where illegal room transitions reveal whether the model is using the graph as a true connectivity structure rather than as a list of room and object names. The multi-agent system improves operational reliability and reduces retries, but it does not uniformly improve accuracy. Overall, the thesis provides a controlled evaluation of representation formats for local LLM spatial reasoning and practical guidance for designing interfaces between 3D scene graphs and language models.",
+   "seeds": [
+    "ConceptGraphs"
+   ],
+   "gen": true
+  },
+  {
+   "id": "https://openalex.org/W7216113609",
+   "title": "A Survey of Map Construction and Management Methods for Single Embodied Agents",
+   "year": 2026,
+   "cited": 0,
+   "venue": "Sensors",
+   "ids": {
+    "openalex": "https://openalex.org/W7216113609",
+    "doi": "https://doi.org/10.3390/s26196242",
+    "pmid": "https://pubmed.ncbi.nlm.nih.gov/42884444",
+    "pmcid": "https://www.ncbi.nlm.nih.gov/pmc/articles/13667649"
+   },
+   "abstract": "Embodied intelligent systems need to complete the closed loop of perception-understanding-decision-execution in the real world. One of their core capabilities is constructing, maintaining, and utilizing environmental maps. Maps not only support localization and navigation but also directly influence obstacle avoidance, safe interaction, mobile manipulation, long-term memory, and task planning. With the rapid development of multi-sensor fusion Simultaneous Localization and Mapping (SLAM), semantic understanding, and neural scene representations, robot maps have evolved from traditional two-dimensional occupancy grids to three-dimensional point clouds, voxel/octree, distance fields, mesh models, topological maps, object-level semantic maps, and dynamic scene graphs, further progressing toward continuous implicit maps centered on Neural Radiance Fields (NeRF), 3D Gaussian Splatting (3DGS), and open-vocabulary/foundation models. However, different map representations exhibit significant differences in geometric accuracy, queryability, updatability, computational/storage overhead, and support for downstream tasks. Meanwhile, long-running embodied systems also face engineering and theoretical challenges such as dynamic environments, sensor drift, multi-session fusion, version management, and forgetting/compression. This paper, oriented toward embodied intelligence applications, systematically reviews map representation forms, corresponding construction methods, and map management and update mechanisms. In terms of representation, a hierarchical classification of geometric/metric maps, semantic/structural maps, and neural/foundation model maps is presented, and their adaptability in navigation, manipulation, and language interaction is discussed. In terms of construction, traditional probabilistic mapping, geometric registration (ICP/NDT), graph optimization and factor graphs, semantic fusion and scene graph construction, as well as online optimization methods for neural implicit maps and 3DGS maps are systematically reviewed. In terms of management, key technologies such as submap management, map indexing and compression, dynamic environment updating, change detection, multi-session map fusion, and neural map continual learning and catastrophic forgetting mitigation are summarized. Finally, the paper concludes and envisions future development trends, emphasizing that hierarchical hybrid maps, task-driven cognition, and long-term continuous maintenance will be the key to deploying embodied intelligence in real-world settings.",
+   "seeds": [
+    "ConceptGraphs",
+    "Hydra"
+   ],
+   "gen": true
+  },
+  {
+   "id": "https://openalex.org/W7139921780",
+   "title": "SG-CoT: An Ambiguity-Aware Robotic Planning Framework using Scene Graph Representations",
+   "year": 2026,
+   "cited": 0,
+   "venue": "arXiv (Cornell University)",
+   "ids": {
+    "openalex": "https://openalex.org/W7139921780",
+    "doi": "https://doi.org/10.48550/arxiv.2603.18271"
+   },
+   "abstract": "Ambiguity poses a major challenge to large language models (LLMs) used as robotic planners. In this letter, we present Scene Graph-Chain-of-Thought (SG-CoT), a two-stage framework where LLMs iteratively query a scene graph representation of the environment to detect and clarify ambiguities. First, a structured scene graph representation of the environment is constructed from input observations, capturing objects, their attributes, and relationships with other objects. Second, the LLM is equipped with retrieval functions to query portions of the scene graph that are relevant to the provided instruction. This grounds the reasoning process of the LLM in the observation, increasing the reliability of robotic planners under ambiguous situations. SG-CoT also allows the LLM to identify the source of ambiguity and pose a relevant disambiguation question to the user or another robot. Extensive experimentation demonstrates that SG-CoT consistently outperforms prior methods, with a minimum of 10% improvement in question accuracy and a minimum success rate increase of 4% in single-agent and 15% in multi-agent environments, validating its effectiveness for more generalizable robot planning.",
+   "seeds": [
+    "VeriGraph"
+   ],
+   "gen": true
+  },
+  {
+   "id": "https://openalex.org/W7138826442",
+   "title": "Human-in-the-Loop Task Directed Exploration and Planning in Unknown Environments",
+   "year": 2025,
+   "cited": 0,
+   "venue": "DSpace@MIT (Massachusetts Institute of Technology)",
+   "ids": {
+    "openalex": "https://openalex.org/W7138826442"
+   },
+   "abstract": "For robots to perform everyday tasks autonomously, like humans, they should be able to perceive, explore and act in novel environments while pursuing high level goals. This capability is known as task-directed exploration, and is essential in domains ranging from household assistance robots to disaster response. However, existing approaches each fall short in fulfilling the task directed exploration problem. Classical symbolic planners require brittle, hand crafted domain models and assume complete knowledge of the environment. POMDP based formulations provide a principled approach to planning under uncertainty but are computationally intractable in large, open world settings. Foundation models such as large language models (LLMs) and vision language models (VLMs) offer strong commonsense knowledge and pattern recognition capabilities but lack the structured spatial grounding and adaptivity required for embodied execution. This thesis presents a unified framework that closes this gap by tightly integrating foundation models with a real time semantic mapping and planning stack. The system consists of four components: (i) a dual layer perception module that combines a deterministic 3D scene graph with a frontier based probabilistic belief field, using vision language models for object labeling and large language models for room classification; (ii) a symbolic task planner that converts natural language instructions into high level activity plans; (iii) an exploration executive that selects informative waypoints, monitors task progress, and dynamically triggers replanning and human queries; and (iv) a unified value of information (VoI) metric that governs both autonomous exploration and selective human interaction, enabling the robot to reason about uncertainty and task utility in a principled way. Demonstrated in realistic simulated environments, the proposed framework allows agents to ground natural language goals in their surroundings, explore efficiently, reason over partial knowledge, and adapt plans as new information is acquired, while involving the user only when doing so meaningfully improves performance.",
+   "seeds": [
+    "Hydra"
+   ],
+   "gen": true
+  },
+  {
+   "id": "https://openalex.org/W7220452062",
+   "title": "CORNAV: Construction-Aware Reasoning for Robot Navigation on Active Worksites",
+   "year": 2026,
+   "cited": 0,
+   "venue": "arXiv (Cornell University)",
+   "ids": {
+    "openalex": "https://openalex.org/W7220452062",
+    "doi": "https://doi.org/10.48550/arxiv.2610.03622"
+   },
+   "abstract": "The construction industry faces persistent labor shortages, low productivity that costs the global economy over $1.6 trillion annually, and one of the highest injury rates among major industries. These factors motivate the use of autonomous robots to improve efficiency and worker safety. Existing language-grounded navigation systems, however, rely on semantic scene understanding alone and lack access to construction-specific context such as architectural plans, evolving work schedules, and safety constraints. As a result, they localize permanent building features unreliably and cannot safely navigate active jobsites. We present CORNAV, a blueprint-grounded, schedule-aware navigation framework that operates from 2D CAD drawings and project schedules without requiring a Building Information Model. CORNAV aligns architectural blueprints against hierarchical open-vocabulary 3D scene graphs to ground object queries, converts project schedules into time-varying navigation constraints, and validates requests through an LLM-based safety module that escalates hazardous zones before planning. An A* planner then enforces mandatory exclusion zones while preferentially avoiding higher-risk areas. Across an indoor office and a real construction site, blueprint grounding raises task success from 13.0% to 72.2% over semantic retrieval alone, schedule awareness eliminates all hard-zone violations, and the safety module correctly rejects hazardous requests arising from mislabeled project schedules.",
+   "seeds": [
+    "Hydra"
+   ],
+   "gen": true
+  },
+  {
+   "id": "https://openalex.org/W4405627573",
+   "title": "GraphEQA: Using 3D Semantic Scene Graphs for Real-time Embodied Question Answering",
+   "year": 2024,
+   "cited": 28,
+   "venue": "arXiv (Cornell University)",
+   "ids": {
+    "openalex": "https://openalex.org/W4405627573",
+    "doi": "https://doi.org/10.48550/arxiv.2412.14480"
+   },
+   "abstract": "In Embodied Question Answering (EQA), agents must explore and develop a semantic understanding of an unseen environment to answer a situated question with confidence. This problem remains challenging in robotics, due to the difficulties in obtaining useful semantic representations, updating these representations online, and leveraging prior world knowledge for efficient planning and exploration. To address these limitations, we propose GraphEQA, a novel approach that utilizes real-time 3D metric-semantic scene graphs (3DSGs) and task relevant images as multi-modal memory for grounding Vision-Language Models (VLMs) to perform EQA tasks in unseen environments. We employ a hierarchical planning approach that exploits the hierarchical nature of 3DSGs for structured planning and semantics-guided exploration. We evaluate GraphEQA in simulation on two benchmark datasets, HM-EQA and OpenEQA, and demonstrate that it outperforms key baselines by completing EQA tasks with higher success rates and fewer planning steps. We further demonstrate GraphEQA in multiple real-world home and office environments.",
+   "seeds": [
+    "ConceptGraphs",
+    "SayPlan"
+   ],
+   "gen": false
+  },
+  {
+   "id": "https://openalex.org/W4403446304",
+   "title": "Long-Term Human Trajectory Prediction Using 3D Dynamic Scene Graphs",
+   "year": 2024,
+   "cited": 20,
+   "venue": "IEEE Robotics and Automation Letters",
+   "ids": {
+    "openalex": "https://openalex.org/W4403446304",
+    "doi": "https://doi.org/10.1109/lra.2024.3482169"
+   },
+   "abstract": "We present a novel approach for long-term human trajectory prediction in indoor human-centric environments, which is essential for long-horizon robot planning in these environments. State-of-the-art human trajectory prediction methods are limited by their focus on collision avoidance and short-term planning, and their inability to model complex interactions of humans with the environment. In contrast, our approach overcomes these limitations by predicting sequences of human interactions with the environment and using this information to guide trajectory predictions over a horizon of up to$\\mathrm{60}$$\\mathrm{s}$. We leverage Large Language Models (LLMs) to predict interactions with the environment by conditioning the LLM prediction on rich contextual information about the scene. This information is given as a 3D Dynamic Scene Graph that encodes the geometry, semantics, and traversability of the environment into a hierarchical representation. We then ground these interaction sequences into multi-modal spatio-temporal distributions over human positions using a probabilistic approach based on continuous-time Markov Chains. To evaluate our approach, we introduce a new semi-synthetic dataset of long-term human trajectories in complex indoor environments, which also includes annotations of human-object interactions. We show in thorough experimental evaluations that our approach achieves a 54% lower average negative log-likelihood and a 26.5% lower Best-of-20 displacement error compared to the best non-privileged (i.e., evaluated in a zero-shot fashion on the dataset) baselines for a time horizon of$\\mathrm{60}$$\\mathrm{s}$.",
+   "seeds": [
+    "Hydra"
+   ],
+   "gen": false
+  },
+  {
+   "id": "https://openalex.org/W4417531502",
+   "title": "MomaGraph: State-Aware Unified Scene Graphs with Vision-Language Model for Embodied Task Planning",
+   "year": 2025,
+   "cited": 9,
+   "venue": "arXiv (Cornell University)",
+   "ids": {
+    "openalex": "https://openalex.org/W4417531502",
+    "doi": "https://doi.org/10.48550/arxiv.2512.16909"
+   },
+   "abstract": "Mobile manipulators in households must both navigate and manipulate. This requires a compact, semantically rich scene representation that captures where objects are, how they function, and which parts are actionable. Scene graphs are a natural choice, yet prior work often separates spatial and functional relations, treats scenes as static snapshots without object states or temporal updates, and overlooks information most relevant for accomplishing the current task. To address these limitations, we introduce MomaGraph, a unified scene representation for embodied agents that integrates spatial-functional relationships and part-level interactive elements. However, advancing such a representation requires both suitable data and rigorous evaluation, which have been largely missing. We thus contribute MomaGraph-Scenes, the first large-scale dataset of richly annotated, task-driven scene graphs in household environments, along with MomaGraph-Bench, a systematic evaluation suite spanning six reasoning capabilities from high-level planning to fine-grained scene understanding. Built upon this foundation, we further develop MomaGraph-R1, a 7B vision-language model trained with reinforcement learning on MomaGraph-Scenes. MomaGraph-R1 predicts task-oriented scene graphs and serves as a zero-shot task planner under a Graph-then-Plan framework. Extensive experiments demonstrate that our model achieves state-of-the-art results among open-source models, reaching 71.6% accuracy on the benchmark (+11.4% over the best baseline), while generalizing across public benchmarks and transferring effectively to real-robot experiments.",
+   "seeds": [
+    "SayPlan",
+    "VeriGraph"
+   ],
+   "gen": false
+  },
+  {
+   "id": "https://openalex.org/W4394948383",
+   "title": "Towards Human Awareness in Robot Task Planning with Large Language Models",
+   "year": 2024,
+   "cited": 7,
+   "venue": "arXiv (Cornell University)",
+   "ids": {
+    "openalex": "https://openalex.org/W4394948383",
+    "doi": "https://doi.org/10.48550/arxiv.2404.11267"
+   },
+   "abstract": "The recent breakthroughs in the research on Large Language Models (LLMs) have triggered a transformation across several research domains. Notably, the integration of LLMs has greatly enhanced performance in robot Task And Motion Planning (TAMP). However, previous approaches often neglect the consideration of dynamic environments, i.e., the presence of dynamic objects such as humans. In this paper, we propose a novel approach to address this gap by incorporating human awareness into LLM-based robot task planning. To obtain an effective representation of the dynamic environment, our approach integrates humans' information into a hierarchical scene graph. To ensure the plan's executability, we leverage LLMs to ground the environmental topology and actionable knowledge into formal planning language. Most importantly, we use LLMs to predict future human activities and plan tasks for the robot considering the predictions. Our contribution facilitates the development of integrating human awareness into LLM-driven robot task planning, and paves the way for proactive robot decision-making in dynamic environments.",
+   "seeds": [
+    "ConceptGraphs"
+   ],
+   "gen": false
+  },
+  {
+   "id": "https://openalex.org/W4416749249",
+   "title": "MORE: Mobile Manipulation Rearrangement Through Grounded Language Reasoning",
+   "year": 2025,
+   "cited": 5,
+   "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+   "ids": {
+    "openalex": "https://openalex.org/W4416749249",
+    "doi": "https://doi.org/10.1109/iros60139.2025.11247596"
+   },
+   "abstract": "Autonomous long-horizon mobile manipulation encompasses a multitude of challenges, including scene dynamics, unexplored areas, and error recovery. Recent works have leveraged foundation models for scene-level robotic reasoning and planning. However, the performance of these methods degrades when dealing with a large number of objects and largescale environments. To address these limitations, we propose MORE, a novel approach for enhancing the capabilities of language models to solve zero-shot mobile manipulation planning for rearrangement tasks. MORE leverages scene graphs to represent environments, incorporates instance differentiation, and introduces an active filtering scheme that extracts task-relevant subgraphs of object and region instances. These steps yield a bounded planning problem, effectively mitigating hallucinations and improving reliability. Additionally, we introduce several enhancements that enable planning across both indoor and outdoor environments. We evaluate MORE on 81 diverse rearrangement tasks from the BEHAVIOR-1K benchmark, where it becomes the first approach to successfully solve a significant share of the benchmark, outperforming recent foundation model-based approaches. Furthermore, we demonstrate the capabilities of our approach in several complex real-world tasks, mimicking everyday activities. We make the code publicly available at https://more-model.cs.uni-freiburg.de.",
+   "seeds": [
+    "ConceptGraphs",
+    "Hydra"
+   ],
+   "gen": false
+  },
+  {
+   "id": "https://openalex.org/W7140183236",
+   "title": "IGV-RRT: Prior-Real-Time Observation Fusion for Active Object Search in Changing Environments",
+   "year": 2026,
+   "cited": 2,
+   "venue": "arXiv (Cornell University)",
+   "ids": {
+    "openalex": "https://openalex.org/W7140183236",
+    "doi": "https://doi.org/10.48550/arxiv.2603.21887"
+   },
+   "abstract": "Object Goal Navigation (ObjectNav) in temporally changing indoor environments is challenging because object relocation can invalidate historical scene knowledge. To address this issue, we propose a probabilistic planning framework that combines uncertainty-aware scene priors with online target relevance estimates derived from a Vision Language Model (VLM). The framework contains a dual-layer semantic mapping module and a real-time planner. The mapping module includes an Information Gain Map (IGM) built from a 3D scene graph (3DSG) during prior exploration to model object co-occurrence relations and provide global guidance on likely target regions. It also maintains a VLM score map (VLM-SM) that fuses confidence-weighted semantic observations into the map for local validation of the current scene. Based on these two cues, we develop a planner that jointly exploits information gain and semantic evidence for online decision making. The planner biases tree expansion toward semantically salient regions with high prior likelihood and strong online relevance (IGV-RRT), while preserving kinematic feasibility through gradient-based analysis. Simulation and real-world experiments demonstrate that the proposed method effectively mitigates the impact of object rearrangement, achieving higher search efficiency and success rates than representative baselines in complex indoor environments.",
+   "seeds": [
+    "Hydra"
+   ],
+   "gen": false
+  },
+  {
+   "id": "https://openalex.org/W7202157644",
+   "title": "GraphThink: Graph-Enhanced LLM Thinking for Long-Horizon Embodied Task Planning",
+   "year": 2026,
+   "cited": 0,
+   "venue": "arXiv (Cornell University)",
+   "ids": {
+    "openalex": "https://openalex.org/W7202157644",
+    "doi": "https://doi.org/10.48550/arxiv.2608.07905"
+   },
+   "abstract": "Embodied agents using LLM-based planners often struggle with physical hallucinations, poor generalization to long-horizon tasks, and lack of environmental awareness. We propose GraphThink, a novel framework that integrates a task graph to provide structured knowledge for robust planning and a scene graph to maintain environmental memory for event-driven replanning. Specifically, the task graph guides LLM thinking through contextual prompting and iterative refinement, effectively mitigating planning hallucinations. Furthermore, within the GRPO framework, the task graph offers delicate reward design to train the LLM planner, enhancing long-horizon planning capabilities and improving generalization. Finally, an event-driven replanning module, powered by the scene graph, enables closed-loop environment awareness and error correction. GraphThink achieves state-of-the-art performance on the ALFRED benchmark. In particular, our high-level planner surpasses leading API-based LLMs on both the validation set and held-out long-horizon tasks, underscoring its robust zero-shot and few-shot capabilities. Additional evaluations further demonstrate strong out-of-distribution generalization to novel tasks and environments.",
+   "seeds": [
+    "SayPlan"
+   ],
+   "gen": false
+  },
+  {
+   "id": "https://openalex.org/W7124758722",
+   "title": "Semantic–Geometric Task Representations for Bimanual Manipulation From Human Demonstrations to Robot Action Planning",
+   "year": 2026,
+   "cited": 0,
+   "venue": "IEEE Robotics and Automation Letters",
+   "ids": {
+    "openalex": "https://openalex.org/W7124758722",
+    "doi": "https://doi.org/10.1109/lra.2026.3703251"
+   },
+   "abstract": "Learning structured task representations from human demonstrations is essential for bimanual manipulation, where action ordering, object involvement, and interaction geometry vary significantly across executions. A key challenge lies in jointly capturing the discrete semantic task structure and the temporal evolution of object-centric geometric relations in a form that supports reasoning over task progression. We introduce a semantic–geometric graph-based task representation that jointly encodes object identities, inter-object semantic relations, and per-object motion histories, via a Message Passing Neural Network (MPNN) encoder and a Transformer-based decoder. The encoder operates solely on the temporal scene graph, producing structured representations decoupled from action labels. The decoder then conditions on action-context to forecast future actions, associated objects, and object motions. This decoupling learns task-agnostic representations, enabling encoder reuse across embodiments through decoder-only finetuning on a small robot dataset. Across eleven bimanual tasks from two datasets, we find that the benefit of structured semantic–geometric representations over simpler sequence-based models grows with task variability in action ordering and object involvement. At deployment, a planner couples the action and motion predictions with learned Probabilistic Movement Primitives, achieving full task success on two real-robot bimanual tasks and outperforming graph ablations, Transformer, decoder-only, and finetuned vision-language model baselines. Website:https://frherbert.github.io/bimanual-task-graphs",
+   "seeds": [
+    "3DSSG"
+   ],
+   "gen": false
+  }
+ ],
+ "no_abstract_title_hits": [
+  {
+   "id": "https://openalex.org/W4403888666",
+   "title": "Scene-Graph ViT: End-to-End Open-Vocabulary Visual Relationship Detection",
+   "year": 2024,
+   "cited": 8,
+   "venue": "Lecture notes in computer science",
+   "ids": {
+    "openalex": "https://openalex.org/W4403888666",
+    "doi": "https://doi.org/10.1007/978-3-031-72907-2_12"
+   },
+   "abstract": "",
+   "seeds": [
+    "ConceptGraphs",
+    "Hydra"
+   ]
+  },
+  {
+   "id": "https://openalex.org/W7124433997",
+   "title": "RAG-3DSG: Enhancing 3D Scene Graphs with Re-Shot Guided Retrieval-Augmented Generation",
+   "year": 2026,
+   "cited": 4,
+   "venue": "Lecture notes in computer science",
+   "ids": {
+    "openalex": "https://openalex.org/W7124433997",
+    "doi": "https://doi.org/10.1007/978-3-032-37350-2_13"
+   },
+   "abstract": "",
+   "seeds": [
+    "ConceptGraphs",
+    "SayPlan",
+    "Hydra",
+    "3DSSG"
+   ]
+  },
+  {
+   "id": "https://openalex.org/W4412448819",
+   "title": "Learning Bird’s Eye View scene graph and knowledge-inspired policy for embodied visual navigation",
+   "year": 2025,
+   "cited": 3,
+   "venue": "Knowledge-Based Systems",
+   "ids": {
+    "openalex": "https://openalex.org/W4412448819",
+    "doi": "https://doi.org/10.1016/j.knosys.2025.113959"
+   },
+   "abstract": "",
+   "seeds": [
+    "ConceptGraphs"
+   ]
+  },
+  {
+   "id": "https://openalex.org/W7161599255",
+   "title": "Hierarchical and Holistic Open-Vocabulary Functional 3D Scene Graphs for Indoor Spaces",
+   "year": 2026,
+   "cited": 3,
+   "venue": "Lecture notes in computer science",
+   "ids": {
+    "openalex": "https://openalex.org/W7161599255",
+    "doi": "https://doi.org/10.1007/978-3-032-37553-7_9"
+   },
+   "abstract": "",
+   "seeds": [
+    "ConceptGraphs",
+    "3DSSG"
+   ]
+  },
+  {
+   "id": "https://openalex.org/W4402952513",
+   "title": "Structured-NeRF: Hierarchical Scene Graph with Neural Representation",
+   "year": 2024,
+   "cited": 4,
+   "venue": "Lecture notes in computer science",
+   "ids": {
+    "openalex": "https://openalex.org/W4402952513",
+    "doi": "https://doi.org/10.1007/978-3-031-72761-0_11"
+   },
+   "abstract": "",
+   "seeds": [
+    "ConceptGraphs"
+   ]
+  },
+  {
+   "id": "https://openalex.org/W7160088002",
+   "title": "Hierarchical 3D Scene Graphs Construction Outdoors",
+   "year": 2025,
+   "cited": 1,
+   "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+   "ids": {
+    "openalex": "https://openalex.org/W7160088002",
+    "doi": "https://doi.org/10.1109/iccv51701.2025.02489"
+   },
+   "abstract": "",
+   "seeds": [
+    "ConceptGraphs"
+   ]
+  },
+  {
+   "id": "https://openalex.org/W7166710934",
+   "title": "OP3DSG: Open-Vocabulary Part-Aware 3D Scene Graph Generation for Real-World Environments",
+   "year": 2026,
+   "cited": 1,
+   "venue": "Lecture notes in computer science",
+   "ids": {
+    "openalex": "https://openalex.org/W7166710934",
+    "doi": "https://doi.org/10.1007/978-3-032-37450-9_5"
+   },
+   "abstract": "",
+   "seeds": [
+    "ConceptGraphs",
+    "Hydra",
+    "3DSSG"
+   ]
+  },
+  {
+   "id": "https://openalex.org/W7166806428",
+   "title": "Think While You Map: Asynchronous Vision-Language Agents for Incremental 3D Scene Graphs",
+   "year": 2026,
+   "cited": 1,
+   "venue": "Lecture notes in computer science",
+   "ids": {
+    "openalex": "https://openalex.org/W7166806428",
+    "doi": "https://doi.org/10.1007/978-3-032-37550-6_24"
+   },
+   "abstract": "",
+   "seeds": [
+    "ConceptGraphs",
+    "Hydra"
+   ]
+  },
+  {
+   "id": "https://openalex.org/W7167018119",
+   "title": "DeWorldSG: Depth-Aware 3D Semantic Scene Graph Generation via World-Model Priors",
+   "year": 2026,
+   "cited": 1,
+   "venue": "Lecture notes in computer science",
+   "ids": {
+    "openalex": "https://openalex.org/W7167018119",
+    "doi": "https://doi.org/10.1007/978-3-032-37356-4_1"
+   },
+   "abstract": "",
+   "seeds": [
+    "ConceptGraphs",
+    "Hydra",
+    "3DSSG"
+   ]
+  },
+  {
+   "id": "https://openalex.org/W7134212272",
+   "title": "An Open-Vocabulary 3D Scene Graph Framework for LLM-Based Robot Task Planning",
+   "year": 2025,
+   "cited": 0,
+   "venue": "International Symposium on Robotics & Intelligent Manufacturing Technology (ISRIMT)",
+   "ids": {
+    "openalex": "https://openalex.org/W7134212272",
+    "doi": "https://doi.org/10.1109/isrimt67769.2025.11413222"
+   },
+   "abstract": "",
+   "seeds": [
+    "ConceptGraphs",
+    "Hydra",
+    "3DSSG"
+   ]
+  },
+  {
+   "id": "https://openalex.org/W7155383908",
+   "title": "Leverage visual attention and multimodal scene graph for visual navigation",
+   "year": 2026,
+   "cited": 0,
+   "venue": "Applied Intelligence",
+   "ids": {
+    "openalex": "https://openalex.org/W7155383908",
+    "doi": "https://doi.org/10.1007/s10489-026-07222-0"
+   },
+   "abstract": "",
+   "seeds": [
+    "ConceptGraphs"
+   ]
+  },
+  {
+   "id": "https://openalex.org/W7166742689",
+   "title": "Graph-GSReg: Leveraging 3D Scene Graphs for Gaussian Splatting Registration",
+   "year": 2026,
+   "cited": 0,
+   "venue": "Lecture notes in computer science",
+   "ids": {
+    "openalex": "https://openalex.org/W7166742689",
+    "doi": "https://doi.org/10.1007/978-3-032-37135-5_26"
+   },
+   "abstract": "",
+   "seeds": [
+    "ConceptGraphs",
+    "Hydra"
+   ]
+  },
+  {
+   "id": "https://openalex.org/W7166847551",
+   "title": "Hierarchical 3D Scene Graph Construction and Belief-Based Planning for Semantic Navigation",
+   "year": 2026,
+   "cited": 0,
+   "venue": "Lecture notes in computer science",
+   "ids": {
+    "openalex": "https://openalex.org/W7166847551",
+    "doi": "https://doi.org/10.1007/978-3-032-37174-4_14"
+   },
+   "abstract": "",
+   "seeds": [
+    "ConceptGraphs"
+   ]
+  },
+  {
+   "id": "https://openalex.org/W7167103438",
+   "title": "NoPA: Non-Parametric Online 3D Scene Graph Generation",
+   "year": 2026,
+   "cited": 0,
+   "venue": "Lecture notes in computer science",
+   "ids": {
+    "openalex": "https://openalex.org/W7167103438",
+    "doi": "https://doi.org/10.1007/978-3-032-37577-3_6"
+   },
+   "abstract": "",
+   "seeds": [
+    "ConceptGraphs",
+    "3DSSG"
+   ]
+  },
+  {
+   "id": "https://openalex.org/W7167639631",
+   "title": "Beyond Isolated Objects: Relationship-Aware Open Vocabulary Scene Understanding via 3D Scene Graph Analysis",
+   "year": 2026,
+   "cited": 0,
+   "venue": "Lecture notes in computer science",
+   "ids": {
+    "openalex": "https://openalex.org/W7167639631",
+    "doi": "https://doi.org/10.1007/978-3-032-37550-6_35"
+   },
+   "abstract": "",
+   "seeds": [
+    "ConceptGraphs",
+    "3DSSG"
+   ]
+  },
+  {
+   "id": "https://openalex.org/W7167738165",
+   "title": "Interactive 3D scene graph alignment for zero-shot object navigation",
+   "year": 2026,
+   "cited": 0,
+   "venue": "Neural Networks",
+   "ids": {
+    "openalex": "https://openalex.org/W7167738165",
+    "doi": "https://doi.org/10.1016/j.neunet.2026.109323",
+    "pmid": "https://pubmed.ncbi.nlm.nih.gov/42470807"
+   },
+   "abstract": "",
+   "seeds": [
+    "ConceptGraphs"
+   ]
+  },
+  {
+   "id": "https://openalex.org/W7167821114",
+   "title": "PUF: Plug-and-Play Uncertainty-Aware Fusion for Online 3D Scene Graph Generation",
+   "year": 2026,
+   "cited": 0,
+   "venue": "Lecture notes in computer science",
+   "ids": {
+    "openalex": "https://openalex.org/W7167821114",
+    "doi": "https://doi.org/10.1007/978-3-032-37132-4_26"
+   },
+   "abstract": "",
+   "seeds": [
+    "ConceptGraphs",
+    "3DSSG"
+   ]
+  },
+  {
+   "id": "https://openalex.org/W7212157707",
+   "title": "ActiveStructure: Plane Scene Graph–Guided Active 3D Gaussian Splatting",
+   "year": 2026,
+   "cited": 0,
+   "venue": "Lecture notes in computer science",
+   "ids": {
+    "openalex": "https://openalex.org/W7212157707",
+    "doi": "https://doi.org/10.1007/978-3-032-37393-9_24"
+   },
+   "abstract": "",
+   "seeds": [
+    "ConceptGraphs",
+    "Hydra"
+   ]
+  },
+  {
+   "id": "https://openalex.org/W7212165911",
+   "title": "ROSE: Real-Time Open-World Scene Understanding from Monocular Video via Compact Multimodal 4D Scene Graphs",
+   "year": 2026,
+   "cited": 0,
+   "venue": "Lecture notes in computer science",
+   "ids": {
+    "openalex": "https://openalex.org/W7212165911",
+    "doi": "https://doi.org/10.1007/978-3-032-37362-5_28"
+   },
+   "abstract": "",
+   "seeds": [
+    "ConceptGraphs",
+    "3DSSG"
+   ]
+  },
+  {
+   "id": "https://openalex.org/W7223655622",
+   "title": "Open-Vocabulary 3D Scene Graph Generation from Monocular RGB via Context-Aware Ambiguity Filtering",
+   "year": 2026,
+   "cited": 0,
+   "venue": "SICE Annual Conference (SICE)",
+   "ids": {
+    "openalex": "https://openalex.org/W7223655622",
+    "doi": "https://doi.org/10.23919/sicefes71276.2026.11739207"
+   },
+   "abstract": "",
+   "seeds": [
+    "ConceptGraphs",
+    "Hydra"
+   ]
+  },
+  {
+   "id": "https://openalex.org/W4408062412",
+   "title": "Scene Graph-Enhanced Embodied Decision Making for Autonomous Object Search",
+   "year": 2025,
+   "cited": 0,
+   "venue": "Lecture notes in electrical engineering",
+   "ids": {
+    "openalex": "https://openalex.org/W4408062412",
+    "doi": "https://doi.org/10.1007/978-981-96-2260-3_47"
+   },
+   "abstract": "",
+   "seeds": [
+    "SayPlan",
+    "Hydra"
+   ]
+  },
+  {
+   "id": "https://openalex.org/W4403809026",
+   "title": "SceneGraphLoc: Cross-Modal Coarse Visual Localization on 3D Scene Graphs",
+   "year": 2024,
+   "cited": 19,
+   "venue": "Lecture notes in computer science",
+   "ids": {
+    "openalex": "https://openalex.org/W4403809026",
+    "doi": "https://doi.org/10.1007/978-3-031-73242-3_8"
+   },
+   "abstract": "",
+   "seeds": [
+    "Hydra",
+    "3DSSG"
+   ]
+  },
+  {
+   "id": "https://openalex.org/W4322704425",
+   "title": "A Survey on 3D Scene Graphs: Definition, Generation and Application",
+   "year": 2023,
+   "cited": 10,
+   "venue": "Lecture notes in networks and systems",
+   "ids": {
+    "openalex": "https://openalex.org/W4322704425",
+    "doi": "https://doi.org/10.1007/978-3-031-26889-2_13"
+   },
+   "abstract": "",
+   "seeds": [
+    "Hydra",
+    "3DSSG"
+   ]
+  },
+  {
+   "id": "https://openalex.org/W7152364646",
+   "title": "WPIS: From In-the-Wild Web Images to Physics-Aware 3D Scene Graphs for Physical Reasoning",
+   "year": 2026,
+   "cited": 2,
+   "venue": "International World Wide Web Conference (WWW)",
+   "ids": {
+    "openalex": "https://openalex.org/W7152364646",
+    "doi": "https://doi.org/10.1145/3774904.3792591"
+   },
+   "abstract": "",
+   "seeds": [
+    "Hydra",
+    "3DSSG"
+   ]
+  },
+  {
+   "id": "https://openalex.org/W7117959808",
+   "title": "Fast Path Planning with Hierarchical Approach Based on 3D Scene Graphs",
+   "year": 2026,
+   "cited": 0,
+   "venue": "Lecture notes in computer science",
+   "ids": {
+    "openalex": "https://openalex.org/W7117959808",
+    "doi": "https://doi.org/10.1007/978-3-032-11900-1_26"
+   },
+   "abstract": "",
+   "seeds": [
+    "Hydra"
+   ]
+  },
+  {
+   "id": "https://openalex.org/W7221039301",
+   "title": "Synchronized RGB-D Inpainting for Privacy-Aware 3D Scene Graph Construction",
+   "year": 2026,
+   "cited": 0,
+   "venue": "Lecture notes in computer science",
+   "ids": {
+    "openalex": "https://openalex.org/W7221039301",
+    "doi": "https://doi.org/10.1007/978-3-032-39388-3_2"
+   },
+   "abstract": "",
+   "seeds": [
+    "Hydra"
+   ]
+  },
+  {
+   "id": "https://openalex.org/W4296195896",
+   "title": "4D-OR: Semantic Scene Graphs for OR Domain Modeling",
+   "year": 2022,
+   "cited": 58,
+   "venue": "Lecture notes in computer science",
+   "ids": {
+    "openalex": "https://openalex.org/W4296195896",
+    "doi": "https://doi.org/10.1007/978-3-031-16449-1_45"
+   },
+   "abstract": "",
+   "seeds": [
+    "3DSSG"
+   ]
+  },
+  {
+   "id": "https://openalex.org/W4403760883",
+   "title": "EchoScene: Indoor Scene Generation via Information Echo Over Scene Graph Diffusion",
+   "year": 2024,
+   "cited": 45,
+   "venue": "Lecture notes in computer science",
+   "ids": {
+    "openalex": "https://openalex.org/W4403760883",
+    "doi": "https://doi.org/10.1007/978-3-031-72664-4_10"
+   },
+   "abstract": "",
+   "seeds": [
+    "3DSSG"
+   ]
+  },
+  {
+   "id": "https://openalex.org/W3206790637",
+   "title": "Embodied Semantic Scene Graph Generation",
+   "year": 2021,
+   "cited": 19,
+   "venue": "Conference on Robot Learning",
+   "ids": {
+    "openalex": "https://openalex.org/W3206790637",
+    "mag": "3206790637"
+   },
+   "abstract": "",
+   "seeds": [
+    "3DSSG"
+   ]
+  },
+  {
+   "id": "https://openalex.org/W4387211779",
+   "title": "LABRAD-OR: Lightweight Memory Scene Graphs for Accurate Bimodal Reasoning in Dynamic Operating Rooms",
+   "year": 2023,
+   "cited": 19,
+   "venue": "Lecture notes in computer science",
+   "ids": {
+    "openalex": "https://openalex.org/W4387211779",
+    "doi": "https://doi.org/10.1007/978-3-031-43996-4_29"
+   },
+   "abstract": "",
+   "seeds": [
+    "3DSSG"
+   ]
+  },
+  {
+   "id": "https://openalex.org/W4399565495",
+   "title": "A causality guided loss for imbalanced learning in scene graph generation",
+   "year": 2024,
+   "cited": 10,
+   "venue": "Neurocomputing",
+   "ids": {
+    "openalex": "https://openalex.org/W4399565495",
+    "doi": "https://doi.org/10.1016/j.neucom.2024.128042"
+   },
+   "abstract": "",
+   "seeds": [
+    "3DSSG"
+   ]
+  },
+  {
+   "id": "https://openalex.org/W4396623002",
+   "title": "Granular3D: Delving into multi-granularity 3D scene graph prediction",
+   "year": 2024,
+   "cited": 7,
+   "venue": "Pattern Recognition",
+   "ids": {
+    "openalex": "https://openalex.org/W4396623002",
+    "doi": "https://doi.org/10.1016/j.patcog.2024.110562"
+   },
+   "abstract": "",
+   "seeds": [
+    "3DSSG"
+   ]
+  },
+  {
+   "id": "https://openalex.org/W4403062659",
+   "title": "Tri-Modal Confluence with Temporal Dynamics for Scene Graph Generation in Operating Rooms",
+   "year": 2024,
+   "cited": 7,
+   "venue": "Lecture notes in computer science",
+   "ids": {
+    "openalex": "https://openalex.org/W4403062659",
+    "doi": "https://doi.org/10.1007/978-3-031-72089-5_67"
+   },
+   "abstract": "",
+   "seeds": [
+    "3DSSG"
+   ]
+  },
+  {
+   "id": "https://openalex.org/W7128676363",
+   "title": "Scene graph-driven reasoning for action planning of humanoid robot",
+   "year": 2026,
+   "cited": 4,
+   "venue": "Engineering Applications of Artificial Intelligence",
+   "ids": {
+    "openalex": "https://openalex.org/W7128676363",
+    "doi": "https://doi.org/10.1016/j.engappai.2026.114150"
+   },
+   "abstract": "",
+   "seeds": [
+    "3DSSG"
+   ]
+  },
+  {
+   "id": "https://openalex.org/W4401077909",
+   "title": "Structure-aware sign language recognition with spatial–temporal scene graph",
+   "year": 2024,
+   "cited": 7,
+   "venue": "Information Processing & Management",
+   "ids": {
+    "openalex": "https://openalex.org/W4401077909",
+    "doi": "https://doi.org/10.1016/j.ipm.2024.103850"
+   },
+   "abstract": "",
+   "seeds": [
+    "3DSSG"
+   ]
+  },
+  {
+   "id": "https://openalex.org/W4403842111",
+   "title": "Heterogeneous Graph Learning for Scene Graph Prediction in 3D Point Clouds",
+   "year": 2024,
+   "cited": 6,
+   "venue": "Lecture notes in computer science",
+   "ids": {
+    "openalex": "https://openalex.org/W4403842111",
+    "doi": "https://doi.org/10.1007/978-3-031-73347-5_16"
+   },
+   "abstract": "",
+   "seeds": [
+    "3DSSG"
+   ]
+  },
+  {
+   "id": "https://openalex.org/W4411635655",
+   "title": "3D Scene Graph Generation with Cross-Modal Alignment and Adversarial Learning",
+   "year": 2025,
+   "cited": 1,
+   "venue": "International Conference on Multimedia Retrieval",
+   "ids": {
+    "openalex": "https://openalex.org/W4411635655",
+    "doi": "https://doi.org/10.1145/3731715.3733257"
+   },
+   "abstract": "",
+   "seeds": [
+    "3DSSG"
+   ]
+  },
+  {
+   "id": "https://openalex.org/W4205956864",
+   "title": "MCTS-Based Robotic Exploration for Scene Graph Generation",
+   "year": 2022,
+   "cited": 0,
+   "venue": "Communications in computer and information science",
+   "ids": {
+    "openalex": "https://openalex.org/W4205956864",
+    "doi": "https://doi.org/10.1007/978-981-16-9247-5_31"
+   },
+   "abstract": "",
+   "seeds": [
+    "3DSSG"
+   ]
+  },
+  {
+   "id": "https://openalex.org/W7220841794",
+   "title": "CityGML-Based Scene Graphs for Spatially Grounded Sensor-Aware Building Digital Twins",
+   "year": 2026,
+   "cited": 0,
+   "venue": "Lecture notes in computer science",
+   "ids": {
+    "openalex": "https://openalex.org/W7220841794",
+    "doi": "https://doi.org/10.1007/978-3-032-41867-8_22"
+   },
+   "abstract": "",
+   "seeds": [
+    "3DSSG"
+   ]
+  }
+ ]
+}

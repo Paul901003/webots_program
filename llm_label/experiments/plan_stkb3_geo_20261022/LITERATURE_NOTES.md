@@ -154,3 +154,19 @@
 ## 第二輪：由全文引用追到、依摘要排除（未讀全文）
 - VLM-TAMP（arXiv 2410.02193）、OWL-TAMP（RA-L, arXiv 2411.08253）、VIZ-COAST（arXiv 2510.25548）：VLM 產生子目標或約束去引導傳統 TAMP 搜尋器，LLM 不直接出動作序列。
 - GRID（IROS 2024, arXiv 2309.07726）：場景圖＋LLM 特徵＋**訓練的 Graph Attention Network** 預測子任務（非現成 LLM 直接規劃）。
+
+---
+# 第三輪補讀（2026-11-11）
+
+## SayPlan（Rana et al., CoRL 2023, arXiv 2307.06135）— QUT、CSIRO、Adelaide；OpenAlex 引用 223（S2 554）
+- 讀到：全文 50 頁（正文＋附錄 A–L）。附錄 F（逐條搜尋節點序列，Table 13–16）與 G Table 19（逐條計畫）的成功/失敗以顏色標示，pdftotext 抽不出顏色，逐條成敗只能從 Table 17/18（✓✗ 抽成 3/7）讀到。先前（2026-10-28）只讀正文＋部分附錄，RESULT 文獻表誤列「全文讀過」。
+- 環境：Office（37 房、151 物件、真實辦公室）＋ Home（Stanford 3DSG Klickitat，3 層 28 房 112 物件）；場景圖預先建好、JSON，節點含 type/location/affordances/state/attributes/position，關係 ontop_of / inside_of / inside_hand 及開關狀態。
+- LLM：GPT-4（語意搜尋另比 GPT-3.5）；固定 prompt ≈3900 token；重新規劃最多 5 次。
+- 任務（附錄 C，90 條，每條 1 次）：
+  - Simple Search 30：每條註明測哪種圖推理——無語意線索、依節點名、依屬性、依父節點、依子節點、依兄弟節點、否定、合取、合取＋否定、多個答案。
+  - Complex Search 30：圖上沒有直接寫的資訊（世界知識推斷、子節點數量、節點距離、數字性質、使用者提示、無解、限定範圍搜尋）。
+  - Simple Planning 15、Long-Horizon Planning 15：自然語言指令，需搜尋＋因果推理＋操作（開冰箱才能拿）。
+- 評估：搜尋＝是否找到正確子圖（對照人類＋GPT-3.5）；規劃＝Correctness（目標對、合乎人會怎麼做）＋Executability（圖模擬器上可執行），對照 LLM-As-Planner（開迴路）、LLM+P（只加路徑規劃、無重規劃）。
+- 數字：搜尋 Simple 86.7%（兩環境）、Complex 73.3%；GPT-3.5 0–6.6%。規劃（Table 3）SayPlan Simple Corr 93.3/Exec 100、Long Corr 73.3/Exec 86.6；Table 17/18 逐條：Simple 正確 14/15、可執行 15/15；Long 正確 11/15、可執行 13/15，與 Table 3 一致。
+- 失敗型態（§5.1、§6）：否定（「沒有 X 的房間」）、距離推理、數量推理。附錄 H：房間節點 30→300，失敗全來自超過 8192 token 上限。
+- 和我們：同＝場景圖 JSON 給 LLM、圖模擬器前置條件回饋、重規劃；prompt 結構我們沿用。異＝行動機器人多房間、場景圖階層＋屬性、指令不給 ID（要先在圖上找到目標）、GPT-4、每條只跑 1 次、Correctness 為人工判定。
