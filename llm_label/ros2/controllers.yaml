@@ -1,0 +1,27 @@
+# controllers.yaml — webots_ros2_control 的 controller_manager 設定（使用者 2026-11-11「a」）。
+# 排查步驟 1（2026-11-11）：改成與官方 webots_ros2_universal_robot ros2_control_config.yaml 相同的寫法（namespace ur5e、update_rate 50、
+#   JTC state_interfaces 只有 position）；先只控制手臂 6 軸，夾爪控制器之後再加。
+ur5e/controller_manager:
+  ros__parameters:
+    update_rate: 50
+    arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+    gripper_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+ur5e/arm_controller:
+  ros__parameters:
+    joints: [shoulder_pan_joint, shoulder_lift_joint, elbow_joint, wrist_1_joint, wrist_2_joint, wrist_3_joint]
+    command_interfaces: [position]
+    state_interfaces: [position]
+    allow_partial_joints_goal: true
+
+# 排查步驟 2（2026-11-11）：步驟 1 手臂驗證通過（誤差 ≤ 0.003°）後加回夾爪控制器（JTC，2F-140 左右手指 position）。
+ur5e/gripper_controller:
+  ros__parameters:
+    joints: ["ROBOTIQ 2F-140 Gripper::left finger joint", "ROBOTIQ 2F-140 Gripper::right finger joint"]
+    command_interfaces: [position]
+    state_interfaces: [position]
+    allow_partial_joints_goal: false

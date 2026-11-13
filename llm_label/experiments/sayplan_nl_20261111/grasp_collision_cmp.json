@@ -1,0 +1,74 @@
+{
+ "build_meta": {
+  "script": "grasp_collision_cmp.py",
+  "name": "008_pudding_box",
+  "yaw": 0,
+  "idle_s": 3.0,
+  "contact_s": 2.0,
+  "hold_s": 2.0,
+  "torque": 0.85,
+  "mode": "FAST"
+ },
+ "rows": [
+  {
+   "variant": "box_orig",
+   "collision": null,
+   "speed_idle": 15.92,
+   "speed_contact": 16.03,
+   "speed_hold": 15.97,
+   "z_settle": 0.01944,
+   "z_drift_idle": 0.0,
+   "grip_detect": "object",
+   "fingers_closed": [
+    -0.01,
+    -0.01
+   ],
+   "fingers_after_lift": [
+    0.6999,
+    0.6999
+   ],
+   "dz": 0.0,
+   "close_finger_planned": 0.20066732792138284
+  },
+  {
+   "variant": "mesh_16k",
+   "collision": "/home/cho/webots_program_arm/urdfs/ycb_assets/008_pudding_box/google_16k/textured.obj",
+   "speed_idle": 15.96,
+   "speed_contact": 16.0,
+   "speed_hold": null,
+   "z_settle": 0.01936,
+   "z_drift_idle": 0.0,
+   "grip_detect": "timeout",
+   "fingers_closed": [
+    0.701,
+    0.7
+   ],
+   "fingers_after_lift": [
+    0.701,
+    0.7
+   ],
+   "dz": -69.9805,
+   "close_finger_planned": 0.20066732792138284
+  },
+  {
+   "variant": "mesh_f1000",
+   "collision": "/home/cho/webots_program_arm/llm_label/experiments/sayplan_nl_20261111/collision_meshes/008_pudding_box_f1000.obj",
+   "speed_idle": 15.87,
+   "speed_contact": 16.03,
+   "speed_hold": 16.0,
+   "z_settle": 0.01928,
+   "z_drift_idle": 0.0,
+   "grip_detect": "object",
+   "fingers_closed": [
+    0.2174,
+    0.2024
+   ],
+   "fingers_after_lift": [
+    0.7,
+    0.7
+   ],
+   "dz": 3695.2216,
+   "close_finger_planned": 0.20066732792138284
+  }
+ ]
+}

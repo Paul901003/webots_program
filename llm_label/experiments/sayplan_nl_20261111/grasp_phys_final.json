@@ -1,0 +1,3662 @@
+{
+ "build_meta": {
+  "script": "grasp_final_report.py",
+  "sources": {
+   "obb": "grasp_phys_ros2_obb.json",
+   "mbox": "grasp_phys_ros2_mbox.json",
+   "orig": "grasp_phys_ros2_orig_contacts.json"
+  },
+  "before": "grasp_phys_ros2.json",
+  "select": "collision_select.json"
+ },
+ "rows": [
+  {
+   "name": "002_master_chef_can",
+   "yaw": 0,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1001,
+   "fingers_closed": [
+    0.1582,
+    0.1783
+   ],
+   "close_finger_planned": 0.12494624086574771,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 0.7,
+   "contact_dist_max_mm": 1.4,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "002_master_chef_can",
+   "yaw": 45,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0997,
+   "fingers_closed": [
+    0.1412,
+    0.1888
+   ],
+   "close_finger_planned": 0.12494624086576792,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 0.7,
+   "contact_dist_max_mm": 1.5,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "002_master_chef_can",
+   "yaw": 90,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1001,
+   "fingers_closed": [
+    0.1582,
+    0.1783
+   ],
+   "close_finger_planned": 0.12494624086573776,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 0.7,
+   "contact_dist_max_mm": 1.4,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "002_master_chef_can",
+   "yaw": 135,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0997,
+   "fingers_closed": [
+    0.1413,
+    0.1888
+   ],
+   "close_finger_planned": 0.12494624086574638,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 0.7,
+   "contact_dist_max_mm": 1.5,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "003_cracker_box",
+   "yaw": 0,
+   "collision": "obb",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0998,
+   "fingers_closed": [
+    0.3441,
+    0.3221
+   ],
+   "close_finger_planned": 0.33458502993192424,
+   "n_contacts": 8,
+   "contact_dist_med_mm": 6.4,
+   "contact_dist_max_mm": 9.3,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_obb.json"
+  },
+  {
+   "name": "003_cracker_box",
+   "yaw": 45,
+   "collision": "obb",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1002,
+   "fingers_closed": [
+    0.32,
+    0.3429
+   ],
+   "close_finger_planned": 0.3239170136077041,
+   "n_contacts": 6,
+   "contact_dist_med_mm": 8.6,
+   "contact_dist_max_mm": 9.4,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_obb.json"
+  },
+  {
+   "name": "003_cracker_box",
+   "yaw": 90,
+   "collision": "obb",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0998,
+   "fingers_closed": [
+    0.3441,
+    0.3226
+   ],
+   "close_finger_planned": 0.3345850299319353,
+   "n_contacts": 7,
+   "contact_dist_med_mm": 4.2,
+   "contact_dist_max_mm": 9.3,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_obb.json"
+  },
+  {
+   "name": "003_cracker_box",
+   "yaw": 135,
+   "collision": "obb",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1002,
+   "fingers_closed": [
+    0.3205,
+    0.3433
+   ],
+   "close_finger_planned": 0.32391701360770764,
+   "n_contacts": 6,
+   "contact_dist_med_mm": 4.0,
+   "contact_dist_max_mm": 8.8,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_obb.json"
+  },
+  {
+   "name": "004_sugar_box",
+   "yaw": 0,
+   "collision": "obb",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1002,
+   "fingers_closed": [
+    0.4512,
+    0.4712
+   ],
+   "close_finger_planned": 0.4644461334899325,
+   "n_contacts": 9,
+   "contact_dist_med_mm": 2.4,
+   "contact_dist_max_mm": 8.9,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_obb.json"
+  },
+  {
+   "name": "004_sugar_box",
+   "yaw": 45,
+   "collision": "obb",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1,
+   "fingers_closed": [
+    0.4593,
+    0.4644
+   ],
+   "close_finger_planned": 0.46444613348992814,
+   "n_contacts": 10,
+   "contact_dist_med_mm": 2.5,
+   "contact_dist_max_mm": 8.9,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_obb.json"
+  },
+  {
+   "name": "004_sugar_box",
+   "yaw": 90,
+   "collision": "obb",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0999,
+   "fingers_closed": [
+    0.4637,
+    0.461
+   ],
+   "close_finger_planned": 0.4644461334899319,
+   "n_contacts": 11,
+   "contact_dist_med_mm": 2.4,
+   "contact_dist_max_mm": 8.9,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_obb.json"
+  },
+  {
+   "name": "004_sugar_box",
+   "yaw": 135,
+   "collision": "obb",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1,
+   "fingers_closed": [
+    0.4595,
+    0.4642
+   ],
+   "close_finger_planned": 0.4644461334899433,
+   "n_contacts": 10,
+   "contact_dist_med_mm": 2.5,
+   "contact_dist_max_mm": 9.0,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_obb.json"
+  },
+  {
+   "name": "005_tomato_soup_can",
+   "yaw": 0,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1,
+   "fingers_closed": [
+    0.3581,
+    0.3625
+   ],
+   "close_finger_planned": 0.3461060349618674,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 0.9,
+   "contact_dist_max_mm": 3.5,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "005_tomato_soup_can",
+   "yaw": 45,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1,
+   "fingers_closed": [
+    0.3582,
+    0.3625
+   ],
+   "close_finger_planned": 0.34610603496185954,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 0.9,
+   "contact_dist_max_mm": 3.6,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "005_tomato_soup_can",
+   "yaw": 90,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1,
+   "fingers_closed": [
+    0.3581,
+    0.3624
+   ],
+   "close_finger_planned": 0.34610603496185416,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 0.9,
+   "contact_dist_max_mm": 3.4,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "005_tomato_soup_can",
+   "yaw": 135,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1,
+   "fingers_closed": [
+    0.3582,
+    0.3625
+   ],
+   "close_finger_planned": 0.3461060349618671,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 0.9,
+   "contact_dist_max_mm": 3.6,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "006_mustard_bottle",
+   "yaw": 0,
+   "collision": "obb",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0998,
+   "fingers_closed": [
+    0.4183,
+    0.397
+   ],
+   "close_finger_planned": 0.39796621955556766,
+   "n_contacts": 8,
+   "contact_dist_med_mm": 9.2,
+   "contact_dist_max_mm": 22.9,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_obb.json"
+  },
+  {
+   "name": "006_mustard_bottle",
+   "yaw": 45,
+   "collision": "obb",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0998,
+   "fingers_closed": [
+    0.4148,
+    0.4006
+   ],
+   "close_finger_planned": 0.3979662195555701,
+   "n_contacts": 8,
+   "contact_dist_med_mm": 9.2,
+   "contact_dist_max_mm": 22.9,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_obb.json"
+  },
+  {
+   "name": "006_mustard_bottle",
+   "yaw": 90,
+   "collision": "obb",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1,
+   "fingers_closed": [
+    0.4,
+    0.4179
+   ],
+   "close_finger_planned": 0.38743095229946084,
+   "n_contacts": 10,
+   "contact_dist_med_mm": 11.8,
+   "contact_dist_max_mm": 22.9,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_obb.json"
+  },
+  {
+   "name": "006_mustard_bottle",
+   "yaw": 135,
+   "collision": "obb",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0998,
+   "fingers_closed": [
+    0.4147,
+    0.4007
+   ],
+   "close_finger_planned": 0.3979662195555696,
+   "n_contacts": 8,
+   "contact_dist_med_mm": 9.2,
+   "contact_dist_max_mm": 22.9,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_obb.json"
+  },
+  {
+   "name": "007_tuna_fish_can",
+   "yaw": 0,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1004,
+   "fingers_closed": [
+    0.2664,
+    0.264
+   ],
+   "close_finger_planned": 0.25472413912757186,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 0.9,
+   "contact_dist_max_mm": 1.1,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "007_tuna_fish_can",
+   "yaw": 45,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1004,
+   "fingers_closed": [
+    0.2664,
+    0.264
+   ],
+   "close_finger_planned": 0.25472413912758896,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 0.9,
+   "contact_dist_max_mm": 1.1,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "007_tuna_fish_can",
+   "yaw": 90,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1004,
+   "fingers_closed": [
+    0.2664,
+    0.264
+   ],
+   "close_finger_planned": 0.25472413912757763,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 0.9,
+   "contact_dist_max_mm": 1.1,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "007_tuna_fish_can",
+   "yaw": 135,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1004,
+   "fingers_closed": [
+    0.2663,
+    0.2641
+   ],
+   "close_finger_planned": 0.2547241391275848,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 1.0,
+   "contact_dist_max_mm": 1.1,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "008_pudding_box",
+   "yaw": 0,
+   "collision": "obb",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0999,
+   "fingers_closed": [
+    0.2394,
+    0.2401
+   ],
+   "close_finger_planned": 0.20066732792138284,
+   "n_contacts": 8,
+   "contact_dist_med_mm": 2.0,
+   "contact_dist_max_mm": 4.8,
+   "before_success": false,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_obb.json"
+  },
+  {
+   "name": "008_pudding_box",
+   "yaw": 45,
+   "collision": "obb",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0999,
+   "fingers_closed": [
+    0.2395,
+    0.2401
+   ],
+   "close_finger_planned": 0.20066732792138148,
+   "n_contacts": 8,
+   "contact_dist_med_mm": 2.1,
+   "contact_dist_max_mm": 4.8,
+   "before_success": false,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_obb.json"
+  },
+  {
+   "name": "008_pudding_box",
+   "yaw": 90,
+   "collision": "obb",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0999,
+   "fingers_closed": [
+    0.24,
+    0.2396
+   ],
+   "close_finger_planned": 0.21207745066516015,
+   "n_contacts": 8,
+   "contact_dist_med_mm": 1.9,
+   "contact_dist_max_mm": 4.8,
+   "before_success": false,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_obb.json"
+  },
+  {
+   "name": "008_pudding_box",
+   "yaw": 135,
+   "collision": "obb",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0999,
+   "fingers_closed": [
+    0.2394,
+    0.2401
+   ],
+   "close_finger_planned": 0.20066732792137815,
+   "n_contacts": 8,
+   "contact_dist_med_mm": 2.1,
+   "contact_dist_max_mm": 4.8,
+   "before_success": false,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_obb.json"
+  },
+  {
+   "name": "009_gelatin_box",
+   "yaw": 0,
+   "collision": "obb",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0996,
+   "fingers_closed": [
+    0.3163,
+    0.3407
+   ],
+   "close_finger_planned": 0.31117166050105893,
+   "n_contacts": 8,
+   "contact_dist_med_mm": 1.5,
+   "contact_dist_max_mm": 3.1,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_obb.json"
+  },
+  {
+   "name": "009_gelatin_box",
+   "yaw": 45,
+   "collision": "obb",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0996,
+   "fingers_closed": [
+    0.316,
+    0.3411
+   ],
+   "close_finger_planned": 0.31117166050104816,
+   "n_contacts": 8,
+   "contact_dist_med_mm": 1.5,
+   "contact_dist_max_mm": 3.1,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_obb.json"
+  },
+  {
+   "name": "009_gelatin_box",
+   "yaw": 90,
+   "collision": "obb",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0996,
+   "fingers_closed": [
+    0.3163,
+    0.3407
+   ],
+   "close_finger_planned": 0.31117166050105477,
+   "n_contacts": 8,
+   "contact_dist_med_mm": 1.5,
+   "contact_dist_max_mm": 3.1,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_obb.json"
+  },
+  {
+   "name": "009_gelatin_box",
+   "yaw": 135,
+   "collision": "obb",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0996,
+   "fingers_closed": [
+    0.3159,
+    0.3411
+   ],
+   "close_finger_planned": 0.311171660501047,
+   "n_contacts": 8,
+   "contact_dist_med_mm": 1.5,
+   "contact_dist_max_mm": 3.1,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_obb.json"
+  },
+  {
+   "name": "010_potted_meat_can",
+   "yaw": 0,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.098,
+   "fingers_closed": [
+    0.3915,
+    0.4078
+   ],
+   "close_finger_planned": 0.4071753709555252,
+   "n_contacts": 3,
+   "contact_dist_med_mm": 2.9,
+   "contact_dist_max_mm": 3.6,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "010_potted_meat_can",
+   "yaw": 45,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0977,
+   "fingers_closed": [
+    0.4107,
+    0.3908
+   ],
+   "close_finger_planned": 0.4071753709555265,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 3.2,
+   "contact_dist_max_mm": 3.6,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "010_potted_meat_can",
+   "yaw": 90,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.098,
+   "fingers_closed": [
+    0.408,
+    0.3913
+   ],
+   "close_finger_planned": 0.4021877891749771,
+   "n_contacts": 3,
+   "contact_dist_med_mm": 2.9,
+   "contact_dist_max_mm": 3.6,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "010_potted_meat_can",
+   "yaw": 135,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0973,
+   "fingers_closed": [
+    0.4072,
+    0.3927
+   ],
+   "close_finger_planned": 0.40218778917498504,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 3.4,
+   "contact_dist_max_mm": 3.6,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "011_banana",
+   "yaw": 0,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0988,
+   "fingers_closed": [
+    0.4672,
+    0.458
+   ],
+   "close_finger_planned": 0.36451842758566594,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 8.7,
+   "contact_dist_max_mm": 12.1,
+   "before_success": false,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "011_banana",
+   "yaw": 45,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0979,
+   "fingers_closed": [
+    0.4909,
+    0.4689
+   ],
+   "close_finger_planned": 0.36451842758566844,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 7.3,
+   "contact_dist_max_mm": 9.9,
+   "before_success": false,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "011_banana",
+   "yaw": 90,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0985,
+   "fingers_closed": [
+    0.4668,
+    0.4576
+   ],
+   "close_finger_planned": 0.3645184275856799,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 8.7,
+   "contact_dist_max_mm": 12.0,
+   "before_success": false,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "011_banana",
+   "yaw": 135,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0983,
+   "fingers_closed": [
+    0.5035,
+    0.4578
+   ],
+   "close_finger_planned": 0.36451842758566977,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 7.4,
+   "contact_dist_max_mm": 10.1,
+   "before_success": false,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "012_strawberry",
+   "yaw": 0,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1002,
+   "fingers_closed": [
+    0.483,
+    0.4818
+   ],
+   "close_finger_planned": 0.45432242962624597,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 1.5,
+   "contact_dist_max_mm": 2.5,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "012_strawberry",
+   "yaw": 45,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1002,
+   "fingers_closed": [
+    0.483,
+    0.4817
+   ],
+   "close_finger_planned": 0.454322429626247,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 1.4,
+   "contact_dist_max_mm": 2.4,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "012_strawberry",
+   "yaw": 90,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1002,
+   "fingers_closed": [
+    0.483,
+    0.4818
+   ],
+   "close_finger_planned": 0.45432242962624314,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 1.5,
+   "contact_dist_max_mm": 2.5,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "012_strawberry",
+   "yaw": 135,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1002,
+   "fingers_closed": [
+    0.483,
+    0.4817
+   ],
+   "close_finger_planned": 0.4543224296262443,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 1.4,
+   "contact_dist_max_mm": 2.4,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "013_apple",
+   "yaw": 0,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0999,
+   "fingers_closed": [
+    0.331,
+    0.3305
+   ],
+   "close_finger_planned": 0.3140848352316487,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 0.8,
+   "contact_dist_max_mm": 1.1,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "013_apple",
+   "yaw": 45,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0999,
+   "fingers_closed": [
+    0.3309,
+    0.3305
+   ],
+   "close_finger_planned": 0.3140848352316465,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 0.8,
+   "contact_dist_max_mm": 1.1,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "013_apple",
+   "yaw": 90,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0999,
+   "fingers_closed": [
+    0.3309,
+    0.3305
+   ],
+   "close_finger_planned": 0.31408483523165714,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 0.8,
+   "contact_dist_max_mm": 1.1,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "013_apple",
+   "yaw": 135,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0999,
+   "fingers_closed": [
+    0.331,
+    0.3305
+   ],
+   "close_finger_planned": 0.3140848352316529,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 0.8,
+   "contact_dist_max_mm": 1.1,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "014_lemon",
+   "yaw": 0,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1002,
+   "fingers_closed": [
+    0.4191,
+    0.4181
+   ],
+   "close_finger_planned": 0.40042999512595984,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 0.2,
+   "contact_dist_max_mm": 0.5,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "014_lemon",
+   "yaw": 45,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1002,
+   "fingers_closed": [
+    0.4191,
+    0.418
+   ],
+   "close_finger_planned": 0.4004299951259522,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 0.3,
+   "contact_dist_max_mm": 0.6,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "014_lemon",
+   "yaw": 90,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1002,
+   "fingers_closed": [
+    0.4191,
+    0.418
+   ],
+   "close_finger_planned": 0.40042999512597466,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 0.2,
+   "contact_dist_max_mm": 0.5,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "014_lemon",
+   "yaw": 135,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1002,
+   "fingers_closed": [
+    0.4191,
+    0.418
+   ],
+   "close_finger_planned": 0.4004299951259587,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 0.3,
+   "contact_dist_max_mm": 0.6,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "015_peach",
+   "yaw": 0,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0998,
+   "fingers_closed": [
+    0.3939,
+    0.4044
+   ],
+   "close_finger_planned": 0.39312914046718395,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 2.3,
+   "contact_dist_max_mm": 3.5,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "015_peach",
+   "yaw": 45,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0998,
+   "fingers_closed": [
+    0.4048,
+    0.3934
+   ],
+   "close_finger_planned": 0.382577377943261,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 2.3,
+   "contact_dist_max_mm": 3.5,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "015_peach",
+   "yaw": 90,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0998,
+   "fingers_closed": [
+    0.3939,
+    0.4044
+   ],
+   "close_finger_planned": 0.3931291404671908,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 2.3,
+   "contact_dist_max_mm": 3.5,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "015_peach",
+   "yaw": 135,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0998,
+   "fingers_closed": [
+    0.4049,
+    0.3934
+   ],
+   "close_finger_planned": 0.38257737794324986,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 2.3,
+   "contact_dist_max_mm": 3.5,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "016_pear",
+   "yaw": 0,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1014,
+   "fingers_closed": [
+    0.3297,
+    0.363
+   ],
+   "close_finger_planned": 0.32230843353103644,
+   "n_contacts": 3,
+   "contact_dist_med_mm": 12.3,
+   "contact_dist_max_mm": 21.3,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "016_pear",
+   "yaw": 45,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1009,
+   "fingers_closed": [
+    0.339,
+    0.3748
+   ],
+   "close_finger_planned": 0.3223084335310675,
+   "n_contacts": 7,
+   "contact_dist_med_mm": 12.4,
+   "contact_dist_max_mm": 21.3,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "016_pear",
+   "yaw": 90,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1003,
+   "fingers_closed": [
+    0.3883,
+    0.3246
+   ],
+   "close_finger_planned": 0.32230843353104266,
+   "n_contacts": 6,
+   "contact_dist_med_mm": 13.4,
+   "contact_dist_max_mm": 21.3,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "016_pear",
+   "yaw": 135,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.101,
+   "fingers_closed": [
+    0.3785,
+    0.3362
+   ],
+   "close_finger_planned": 0.32230843353105154,
+   "n_contacts": 6,
+   "contact_dist_med_mm": 12.8,
+   "contact_dist_max_mm": 21.3,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "017_orange",
+   "yaw": 0,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1004,
+   "fingers_closed": [
+    0.3401,
+    0.3395
+   ],
+   "close_finger_planned": 0.3208472675542176,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 0.4,
+   "contact_dist_max_mm": 0.7,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "017_orange",
+   "yaw": 45,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1004,
+   "fingers_closed": [
+    0.3401,
+    0.3395
+   ],
+   "close_finger_planned": 0.32084726755422327,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 0.4,
+   "contact_dist_max_mm": 0.7,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "017_orange",
+   "yaw": 90,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1004,
+   "fingers_closed": [
+    0.3401,
+    0.3395
+   ],
+   "close_finger_planned": 0.3208472675542191,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 0.4,
+   "contact_dist_max_mm": 0.7,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "017_orange",
+   "yaw": 135,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1004,
+   "fingers_closed": [
+    0.3401,
+    0.3395
+   ],
+   "close_finger_planned": 0.32084726755422194,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 0.4,
+   "contact_dist_max_mm": 0.7,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "018_plum",
+   "yaw": 0,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1002,
+   "fingers_closed": [
+    0.4327,
+    0.4315
+   ],
+   "close_finger_planned": 0.4170011944457966,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 1.3,
+   "contact_dist_max_mm": 2.3,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "018_plum",
+   "yaw": 45,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1002,
+   "fingers_closed": [
+    0.4327,
+    0.4315
+   ],
+   "close_finger_planned": 0.4170011944457902,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 1.1,
+   "contact_dist_max_mm": 2.0,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "018_plum",
+   "yaw": 90,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1002,
+   "fingers_closed": [
+    0.4327,
+    0.4315
+   ],
+   "close_finger_planned": 0.4170011944457935,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 1.3,
+   "contact_dist_max_mm": 2.3,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "018_plum",
+   "yaw": 135,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1002,
+   "fingers_closed": [
+    0.4327,
+    0.4315
+   ],
+   "close_finger_planned": 0.4274421754347632,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 1.1,
+   "contact_dist_max_mm": 2.0,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "021_bleach_cleanser",
+   "yaw": 0,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1001,
+   "fingers_closed": [
+    0.3959,
+    0.4047
+   ],
+   "close_finger_planned": 0.40302011572925983,
+   "n_contacts": 8,
+   "contact_dist_med_mm": 8.4,
+   "contact_dist_max_mm": 13.0,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "021_bleach_cleanser",
+   "yaw": 45,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1001,
+   "fingers_closed": [
+    0.3966,
+    0.404
+   ],
+   "close_finger_planned": 0.4030201157292658,
+   "n_contacts": 8,
+   "contact_dist_med_mm": 8.4,
+   "contact_dist_max_mm": 13.0,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "021_bleach_cleanser",
+   "yaw": 90,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1001,
+   "fingers_closed": [
+    0.4042,
+    0.3964
+   ],
+   "close_finger_planned": 0.413504296208546,
+   "n_contacts": 8,
+   "contact_dist_med_mm": 8.3,
+   "contact_dist_max_mm": 12.8,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "021_bleach_cleanser",
+   "yaw": 135,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0998,
+   "fingers_closed": [
+    0.4083,
+    0.389
+   ],
+   "close_finger_planned": 0.4030201157292649,
+   "n_contacts": 8,
+   "contact_dist_med_mm": 8.7,
+   "contact_dist_max_mm": 13.1,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "025_mug",
+   "yaw": 0,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1007,
+   "fingers_closed": [
+    0.0733,
+    0.0928
+   ],
+   "close_finger_planned": 0.23694229898864416,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 15.2,
+   "contact_dist_max_mm": 21.1,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "025_mug",
+   "yaw": 45,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0986,
+   "fingers_closed": [
+    0.073,
+    0.1259
+   ],
+   "close_finger_planned": 0.23694229898863314,
+   "n_contacts": 3,
+   "contact_dist_med_mm": 9.5,
+   "contact_dist_max_mm": 15.4,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "025_mug",
+   "yaw": 90,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1007,
+   "fingers_closed": [
+    0.0733,
+    0.0928
+   ],
+   "close_finger_planned": 0.23694229898865596,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 15.2,
+   "contact_dist_max_mm": 21.1,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "025_mug",
+   "yaw": 135,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1006,
+   "fingers_closed": [
+    0.0734,
+    0.0925
+   ],
+   "close_finger_planned": 0.2369422989886416,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 15.2,
+   "contact_dist_max_mm": 21.1,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "026_sponge",
+   "yaw": 0,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0966,
+   "fingers_closed": [
+    0.2937,
+    0.3149
+   ],
+   "close_finger_planned": 0.3154664472900069,
+   "n_contacts": 6,
+   "contact_dist_med_mm": 3.4,
+   "contact_dist_max_mm": 5.6,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "026_sponge",
+   "yaw": 45,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0969,
+   "fingers_closed": [
+    0.308,
+    0.3019
+   ],
+   "close_finger_planned": 0.3154664472899999,
+   "n_contacts": 6,
+   "contact_dist_med_mm": 3.4,
+   "contact_dist_max_mm": 5.6,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "026_sponge",
+   "yaw": 90,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0964,
+   "fingers_closed": [
+    0.2963,
+    0.3103
+   ],
+   "close_finger_planned": 0.3154664472900024,
+   "n_contacts": 6,
+   "contact_dist_med_mm": 3.4,
+   "contact_dist_max_mm": 5.7,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "026_sponge",
+   "yaw": 135,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0966,
+   "fingers_closed": [
+    0.2936,
+    0.315
+   ],
+   "close_finger_planned": 0.31546644729000073,
+   "n_contacts": 6,
+   "contact_dist_med_mm": 3.4,
+   "contact_dist_max_mm": 5.6,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "030_fork",
+   "yaw": 0,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0649,
+   "fingers_closed": [
+    0.6283,
+    0.5842
+   ],
+   "close_finger_planned": 0.6174708478024308,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 4.0,
+   "contact_dist_max_mm": 9.2,
+   "before_success": false,
+   "before_grip_detect": "timeout",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "030_fork",
+   "yaw": 45,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0641,
+   "fingers_closed": [
+    0.6518,
+    0.5116
+   ],
+   "close_finger_planned": 0.6174708478024038,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 5.4,
+   "contact_dist_max_mm": 5.8,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "030_fork",
+   "yaw": 90,
+   "collision": "mbox",
+   "success": false,
+   "grip_detect": "object",
+   "dz": 0.0,
+   "fingers_closed": [
+    0.6216,
+    0.5911
+   ],
+   "close_finger_planned": 0.6469497830371667,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 6.3,
+   "contact_dist_max_mm": 9.4,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "030_fork",
+   "yaw": 135,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0832,
+   "fingers_closed": [
+    0.6466,
+    0.5685
+   ],
+   "close_finger_planned": 0.646973798379475,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 6.4,
+   "contact_dist_max_mm": 9.4,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "031_spoon",
+   "yaw": 0,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1013,
+   "fingers_closed": [
+    0.6176,
+    0.6194
+   ],
+   "close_finger_planned": 0.5458954751110707,
+   "n_contacts": 8,
+   "contact_dist_med_mm": 6.9,
+   "contact_dist_max_mm": 7.8,
+   "before_success": false,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "031_spoon",
+   "yaw": 45,
+   "collision": "mbox",
+   "success": false,
+   "grip_detect": "empty",
+   "dz": -0.0001,
+   "fingers_closed": [
+    0.695,
+    0.5434
+   ],
+   "close_finger_planned": 0.5458954751110747,
+   "n_contacts": 10,
+   "contact_dist_med_mm": 7.0,
+   "contact_dist_max_mm": 7.9,
+   "before_success": false,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "031_spoon",
+   "yaw": 90,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1013,
+   "fingers_closed": [
+    0.6325,
+    0.6047
+   ],
+   "close_finger_planned": 0.545895475111091,
+   "n_contacts": 8,
+   "contact_dist_med_mm": 6.9,
+   "contact_dist_max_mm": 7.8,
+   "before_success": false,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "031_spoon",
+   "yaw": 135,
+   "collision": "mbox",
+   "success": false,
+   "grip_detect": "empty",
+   "dz": -0.0001,
+   "fingers_closed": [
+    0.5454,
+    0.6931
+   ],
+   "close_finger_planned": 0.5575298802754952,
+   "n_contacts": 7,
+   "contact_dist_med_mm": 7.1,
+   "contact_dist_max_mm": 7.9,
+   "before_success": false,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "032_knife",
+   "yaw": 0,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0999,
+   "fingers_closed": [
+    0.6115,
+    0.6257
+   ],
+   "close_finger_planned": 0.5982770529791677,
+   "n_contacts": 5,
+   "contact_dist_med_mm": 0.6,
+   "contact_dist_max_mm": 1.9,
+   "before_success": false,
+   "before_grip_detect": "timeout",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "032_knife",
+   "yaw": 45,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0999,
+   "fingers_closed": [
+    0.6132,
+    0.624
+   ],
+   "close_finger_planned": 0.5982770529791576,
+   "n_contacts": 5,
+   "contact_dist_med_mm": 0.6,
+   "contact_dist_max_mm": 1.9,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "032_knife",
+   "yaw": 90,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0999,
+   "fingers_closed": [
+    0.6115,
+    0.6257
+   ],
+   "close_finger_planned": 0.5982770529791478,
+   "n_contacts": 5,
+   "contact_dist_med_mm": 0.6,
+   "contact_dist_max_mm": 1.9,
+   "before_success": false,
+   "before_grip_detect": "timeout",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "032_knife",
+   "yaw": 135,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0999,
+   "fingers_closed": [
+    0.6244,
+    0.6128
+   ],
+   "close_finger_planned": 0.6031691309755987,
+   "n_contacts": 5,
+   "contact_dist_med_mm": 0.6,
+   "contact_dist_max_mm": 1.9,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "033_spatula",
+   "yaw": 0,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0995,
+   "fingers_closed": [
+    0.5823,
+    0.5473
+   ],
+   "close_finger_planned": 0.6020688557744682,
+   "n_contacts": 3,
+   "contact_dist_med_mm": 7.9,
+   "contact_dist_max_mm": 8.7,
+   "before_success": false,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "033_spatula",
+   "yaw": 45,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0995,
+   "fingers_closed": [
+    0.547,
+    0.5825
+   ],
+   "close_finger_planned": 0.592614345248121,
+   "n_contacts": 3,
+   "contact_dist_med_mm": 7.9,
+   "contact_dist_max_mm": 8.7,
+   "before_success": false,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "033_spatula",
+   "yaw": 90,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0995,
+   "fingers_closed": [
+    0.5823,
+    0.5472
+   ],
+   "close_finger_planned": 0.6020688557744626,
+   "n_contacts": 3,
+   "contact_dist_med_mm": 7.9,
+   "contact_dist_max_mm": 8.7,
+   "before_success": false,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "033_spatula",
+   "yaw": 135,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0995,
+   "fingers_closed": [
+    0.4981,
+    0.6309
+   ],
+   "close_finger_planned": 0.592614345248118,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 6.6,
+   "contact_dist_max_mm": 8.7,
+   "before_success": false,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "036_wood_block",
+   "yaw": 0,
+   "collision": "obb",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.099,
+   "fingers_closed": [
+    0.2196,
+    0.2416
+   ],
+   "close_finger_planned": 0.22443131227219462,
+   "n_contacts": 6,
+   "contact_dist_med_mm": 1.8,
+   "contact_dist_max_mm": 2.1,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_obb.json"
+  },
+  {
+   "name": "036_wood_block",
+   "yaw": 45,
+   "collision": "obb",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0989,
+   "fingers_closed": [
+    0.2196,
+    0.2417
+   ],
+   "close_finger_planned": 0.22443131227219815,
+   "n_contacts": 6,
+   "contact_dist_med_mm": 1.8,
+   "contact_dist_max_mm": 2.1,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_obb.json"
+  },
+  {
+   "name": "036_wood_block",
+   "yaw": 90,
+   "collision": "obb",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0989,
+   "fingers_closed": [
+    0.2201,
+    0.2409
+   ],
+   "close_finger_planned": 0.22443131227217852,
+   "n_contacts": 6,
+   "contact_dist_med_mm": 1.8,
+   "contact_dist_max_mm": 2.1,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_obb.json"
+  },
+  {
+   "name": "036_wood_block",
+   "yaw": 135,
+   "collision": "obb",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.099,
+   "fingers_closed": [
+    0.2195,
+    0.2418
+   ],
+   "close_finger_planned": 0.22443131227218172,
+   "n_contacts": 6,
+   "contact_dist_med_mm": 1.8,
+   "contact_dist_max_mm": 2.1,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_obb.json"
+  },
+  {
+   "name": "037_scissors",
+   "yaw": 0,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0733,
+   "fingers_closed": [
+    0.4687,
+    0.4692
+   ],
+   "close_finger_planned": 0.2992833437085789,
+   "n_contacts": 6,
+   "contact_dist_med_mm": 9.8,
+   "contact_dist_max_mm": 15.0,
+   "before_success": false,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "037_scissors",
+   "yaw": 45,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0812,
+   "fingers_closed": [
+    0.4689,
+    0.4692
+   ],
+   "close_finger_planned": 0.29928334370858334,
+   "n_contacts": 6,
+   "contact_dist_med_mm": 8.3,
+   "contact_dist_max_mm": 14.5,
+   "before_success": false,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "037_scissors",
+   "yaw": 90,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0825,
+   "fingers_closed": [
+    0.4119,
+    0.3986
+   ],
+   "close_finger_planned": 0.30284025805064646,
+   "n_contacts": 3,
+   "contact_dist_med_mm": 6.8,
+   "contact_dist_max_mm": 8.0,
+   "before_success": false,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "037_scissors",
+   "yaw": 135,
+   "collision": "mbox",
+   "success": false,
+   "grip_detect": "object",
+   "dz": 0.0,
+   "fingers_closed": [
+    0.4479,
+    0.4505
+   ],
+   "close_finger_planned": 0.3028402580506591,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 2.1,
+   "contact_dist_max_mm": 2.8,
+   "before_success": false,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "038_padlock",
+   "yaw": 0,
+   "collision": "mbox",
+   "success": false,
+   "grip_detect": "object",
+   "dz": -0.0008,
+   "fingers_closed": [
+    0.3761,
+    0.3895
+   ],
+   "close_finger_planned": 0.4236672452577415,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 6.5,
+   "contact_dist_max_mm": 7.8,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "038_padlock",
+   "yaw": 45,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0725,
+   "fingers_closed": [
+    0.3807,
+    0.3839
+   ],
+   "close_finger_planned": 0.41577823624095134,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 8.1,
+   "contact_dist_max_mm": 9.5,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "038_padlock",
+   "yaw": 90,
+   "collision": "mbox",
+   "success": false,
+   "grip_detect": "object",
+   "dz": -0.0008,
+   "fingers_closed": [
+    0.3761,
+    0.3895
+   ],
+   "close_finger_planned": 0.4236672452577504,
+   "n_contacts": 3,
+   "contact_dist_med_mm": 8.0,
+   "contact_dist_max_mm": 9.5,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "038_padlock",
+   "yaw": 135,
+   "collision": "mbox",
+   "success": false,
+   "grip_detect": "object",
+   "dz": -0.0008,
+   "fingers_closed": [
+    0.3808,
+    0.3838
+   ],
+   "close_finger_planned": 0.4157782362409445,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 8.1,
+   "contact_dist_max_mm": 9.5,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "040_large_marker",
+   "yaw": 0,
+   "collision": "obb",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0901,
+   "fingers_closed": [
+    0.6111,
+    0.6129
+   ],
+   "close_finger_planned": 0.6066370939506821,
+   "n_contacts": 8,
+   "contact_dist_med_mm": 3.2,
+   "contact_dist_max_mm": 4.8,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_obb.json"
+  },
+  {
+   "name": "040_large_marker",
+   "yaw": 45,
+   "collision": "obb",
+   "success": false,
+   "grip_detect": "timeout",
+   "dz": 0.0,
+   "fingers_closed": [
+    0.6148,
+    0.6196
+   ],
+   "close_finger_planned": 0.6039954492106298,
+   "n_contacts": 5,
+   "contact_dist_med_mm": 4.0,
+   "contact_dist_max_mm": 5.1,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_obb.json"
+  },
+  {
+   "name": "040_large_marker",
+   "yaw": 90,
+   "collision": "obb",
+   "success": false,
+   "grip_detect": "timeout",
+   "dz": 0.0,
+   "fingers_closed": [
+    0.6158,
+    0.6176
+   ],
+   "close_finger_planned": 0.6039954492106262,
+   "n_contacts": 5,
+   "contact_dist_med_mm": 4.0,
+   "contact_dist_max_mm": 5.0,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_obb.json"
+  },
+  {
+   "name": "040_large_marker",
+   "yaw": 135,
+   "collision": "obb",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0892,
+   "fingers_closed": [
+    0.6119,
+    0.6136
+   ],
+   "close_finger_planned": 0.6066370939506884,
+   "n_contacts": 8,
+   "contact_dist_med_mm": 3.2,
+   "contact_dist_max_mm": 4.8,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_obb.json"
+  },
+  {
+   "name": "043_phillips_screwdriver",
+   "yaw": 0,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1001,
+   "fingers_closed": [
+    0.4196,
+    0.4334
+   ],
+   "close_finger_planned": 0.5504847620130328,
+   "n_contacts": 5,
+   "contact_dist_med_mm": 8.0,
+   "contact_dist_max_mm": 25.5,
+   "before_success": false,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "043_phillips_screwdriver",
+   "yaw": 45,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1,
+   "fingers_closed": [
+    0.4614,
+    0.3886
+   ],
+   "close_finger_planned": 0.5504847620130419,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 8.9,
+   "contact_dist_max_mm": 25.6,
+   "before_success": false,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "043_phillips_screwdriver",
+   "yaw": 90,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1001,
+   "fingers_closed": [
+    0.4194,
+    0.4336
+   ],
+   "close_finger_planned": 0.5504847620130425,
+   "n_contacts": 5,
+   "contact_dist_med_mm": 8.1,
+   "contact_dist_max_mm": 25.6,
+   "before_success": false,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "043_phillips_screwdriver",
+   "yaw": 135,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1,
+   "fingers_closed": [
+    0.461,
+    0.3889
+   ],
+   "close_finger_planned": 0.5504847620130464,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 8.9,
+   "contact_dist_max_mm": 25.6,
+   "before_success": false,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "044_flat_screwdriver",
+   "yaw": 0,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0999,
+   "fingers_closed": [
+    0.4957,
+    0.4833
+   ],
+   "close_finger_planned": 0.5464715851882497,
+   "n_contacts": 3,
+   "contact_dist_med_mm": 12.6,
+   "contact_dist_max_mm": 15.8,
+   "before_success": false,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "044_flat_screwdriver",
+   "yaw": 45,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1001,
+   "fingers_closed": [
+    0.4955,
+    0.4822
+   ],
+   "close_finger_planned": 0.5464715851882467,
+   "n_contacts": 3,
+   "contact_dist_med_mm": 12.6,
+   "contact_dist_max_mm": 15.8,
+   "before_success": false,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "044_flat_screwdriver",
+   "yaw": 90,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0998,
+   "fingers_closed": [
+    0.4955,
+    0.4832
+   ],
+   "close_finger_planned": 0.5464715851882436,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 14.3,
+   "contact_dist_max_mm": 16.8,
+   "before_success": false,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "044_flat_screwdriver",
+   "yaw": 135,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0998,
+   "fingers_closed": [
+    0.4951,
+    0.4821
+   ],
+   "close_finger_planned": 0.5464715851882392,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 14.3,
+   "contact_dist_max_mm": 16.8,
+   "before_success": false,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "050_medium_clamp",
+   "yaw": 0,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1005,
+   "fingers_closed": [
+    0.4727,
+    0.4525
+   ],
+   "close_finger_planned": 0.42233233086485344,
+   "n_contacts": 3,
+   "contact_dist_med_mm": 5.7,
+   "contact_dist_max_mm": 9.6,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "050_medium_clamp",
+   "yaw": 45,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1005,
+   "fingers_closed": [
+    0.454,
+    0.469
+   ],
+   "close_finger_planned": 0.4223323308648402,
+   "n_contacts": 5,
+   "contact_dist_med_mm": 5.7,
+   "contact_dist_max_mm": 9.6,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "050_medium_clamp",
+   "yaw": 90,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0997,
+   "fingers_closed": [
+    0.4543,
+    0.476
+   ],
+   "close_finger_planned": 0.42233233086485394,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 7.7,
+   "contact_dist_max_mm": 9.6,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "050_medium_clamp",
+   "yaw": 135,
+   "collision": "mbox",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1002,
+   "fingers_closed": [
+    0.4716,
+    0.4575
+   ],
+   "close_finger_planned": 0.42233233086485866,
+   "n_contacts": 3,
+   "contact_dist_med_mm": 7.0,
+   "contact_dist_max_mm": 9.6,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_mbox.json"
+  },
+  {
+   "name": "054_softball",
+   "yaw": 0,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1006,
+   "fingers_closed": [
+    0.2147,
+    0.2143
+   ],
+   "close_finger_planned": 0.1886725357425674,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 0.7,
+   "contact_dist_max_mm": 0.8,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "054_softball",
+   "yaw": 45,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1006,
+   "fingers_closed": [
+    0.2147,
+    0.2143
+   ],
+   "close_finger_planned": 0.20015785356142624,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 0.7,
+   "contact_dist_max_mm": 0.8,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "054_softball",
+   "yaw": 90,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1006,
+   "fingers_closed": [
+    0.2147,
+    0.2143
+   ],
+   "close_finger_planned": 0.20015785356142757,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 0.7,
+   "contact_dist_max_mm": 0.8,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "054_softball",
+   "yaw": 135,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1006,
+   "fingers_closed": [
+    0.2147,
+    0.2143
+   ],
+   "close_finger_planned": 0.20015785356143423,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 0.7,
+   "contact_dist_max_mm": 0.8,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "055_baseball",
+   "yaw": 0,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1005,
+   "fingers_closed": [
+    0.337,
+    0.3364
+   ],
+   "close_finger_planned": 0.3232976959468228,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 0.2,
+   "contact_dist_max_mm": 0.4,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "055_baseball",
+   "yaw": 45,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1005,
+   "fingers_closed": [
+    0.337,
+    0.3364
+   ],
+   "close_finger_planned": 0.3232976959468265,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 0.2,
+   "contact_dist_max_mm": 0.4,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "055_baseball",
+   "yaw": 90,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1005,
+   "fingers_closed": [
+    0.337,
+    0.3364
+   ],
+   "close_finger_planned": 0.312472898717896,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 0.2,
+   "contact_dist_max_mm": 0.4,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "055_baseball",
+   "yaw": 135,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1005,
+   "fingers_closed": [
+    0.337,
+    0.3364
+   ],
+   "close_finger_planned": 0.3232976959468207,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 0.2,
+   "contact_dist_max_mm": 0.4,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "056_tennis_ball",
+   "yaw": 0,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1001,
+   "fingers_closed": [
+    0.3706,
+    0.3697
+   ],
+   "close_finger_planned": 0.3585953528347723,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 0.4,
+   "contact_dist_max_mm": 0.7,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "056_tennis_ball",
+   "yaw": 45,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1001,
+   "fingers_closed": [
+    0.3705,
+    0.3698
+   ],
+   "close_finger_planned": 0.35859535283475974,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 0.4,
+   "contact_dist_max_mm": 0.7,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "056_tennis_ball",
+   "yaw": 90,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1001,
+   "fingers_closed": [
+    0.3705,
+    0.3698
+   ],
+   "close_finger_planned": 0.35859535283476107,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 0.4,
+   "contact_dist_max_mm": 0.7,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "056_tennis_ball",
+   "yaw": 135,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1001,
+   "fingers_closed": [
+    0.3705,
+    0.3698
+   ],
+   "close_finger_planned": 0.35859535283477617,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 0.4,
+   "contact_dist_max_mm": 0.7,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "057_racquetball",
+   "yaw": 0,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1001,
+   "fingers_closed": [
+    0.4288,
+    0.4276
+   ],
+   "close_finger_planned": 0.4140385608652482,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 0.7,
+   "contact_dist_max_mm": 0.7,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "057_racquetball",
+   "yaw": 45,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1001,
+   "fingers_closed": [
+    0.4288,
+    0.4277
+   ],
+   "close_finger_planned": 0.41403856086525415,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 0.7,
+   "contact_dist_max_mm": 0.7,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "057_racquetball",
+   "yaw": 90,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1001,
+   "fingers_closed": [
+    0.4288,
+    0.4277
+   ],
+   "close_finger_planned": 0.4140385608652477,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 0.7,
+   "contact_dist_max_mm": 0.7,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "057_racquetball",
+   "yaw": 135,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1001,
+   "fingers_closed": [
+    0.4287,
+    0.4277
+   ],
+   "close_finger_planned": 0.4140385608652584,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 0.7,
+   "contact_dist_max_mm": 0.7,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "058_golf_ball",
+   "yaw": 0,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1002,
+   "fingers_closed": [
+    0.4976,
+    0.4963
+   ],
+   "close_finger_planned": 0.48265963893537617,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 0.7,
+   "contact_dist_max_mm": 0.7,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "058_golf_ball",
+   "yaw": 45,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1002,
+   "fingers_closed": [
+    0.4976,
+    0.4963
+   ],
+   "close_finger_planned": 0.48265963893536795,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 0.7,
+   "contact_dist_max_mm": 0.7,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "058_golf_ball",
+   "yaw": 90,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1002,
+   "fingers_closed": [
+    0.4976,
+    0.4963
+   ],
+   "close_finger_planned": 0.48265963893538427,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 0.7,
+   "contact_dist_max_mm": 0.7,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "058_golf_ball",
+   "yaw": 135,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1002,
+   "fingers_closed": [
+    0.4977,
+    0.4963
+   ],
+   "close_finger_planned": 0.4826596389353835,
+   "n_contacts": 2,
+   "contact_dist_med_mm": 0.7,
+   "contact_dist_max_mm": 0.7,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "061_foam_brick",
+   "yaw": 0,
+   "collision": "obb",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1003,
+   "fingers_closed": [
+    0.4421,
+    0.4423
+   ],
+   "close_finger_planned": 0.4390988386733746,
+   "n_contacts": 8,
+   "contact_dist_med_mm": 0.9,
+   "contact_dist_max_mm": 1.8,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_obb.json"
+  },
+  {
+   "name": "061_foam_brick",
+   "yaw": 45,
+   "collision": "obb",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1003,
+   "fingers_closed": [
+    0.442,
+    0.4423
+   ],
+   "close_finger_planned": 0.43909883867335747,
+   "n_contacts": 8,
+   "contact_dist_med_mm": 0.9,
+   "contact_dist_max_mm": 1.8,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_obb.json"
+  },
+  {
+   "name": "061_foam_brick",
+   "yaw": 90,
+   "collision": "obb",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0997,
+   "fingers_closed": [
+    0.4468,
+    0.4336
+   ],
+   "close_finger_planned": 0.4390988386733649,
+   "n_contacts": 8,
+   "contact_dist_med_mm": 1.0,
+   "contact_dist_max_mm": 1.8,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_obb.json"
+  },
+  {
+   "name": "061_foam_brick",
+   "yaw": 135,
+   "collision": "obb",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1003,
+   "fingers_closed": [
+    0.4419,
+    0.4424
+   ],
+   "close_finger_planned": 0.43909883867337623,
+   "n_contacts": 8,
+   "contact_dist_med_mm": 0.9,
+   "contact_dist_max_mm": 1.8,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_obb.json"
+  },
+  {
+   "name": "065-a_cups",
+   "yaw": 0,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1003,
+   "fingers_closed": [
+    0.4164,
+    0.4159
+   ],
+   "close_finger_planned": 0.4029441360173593,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 3.9,
+   "contact_dist_max_mm": 7.1,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "065-a_cups",
+   "yaw": 45,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1003,
+   "fingers_closed": [
+    0.4164,
+    0.4159
+   ],
+   "close_finger_planned": 0.40294413601736073,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 4.0,
+   "contact_dist_max_mm": 7.1,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "065-a_cups",
+   "yaw": 90,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1003,
+   "fingers_closed": [
+    0.4164,
+    0.4159
+   ],
+   "close_finger_planned": 0.40294413601734885,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 3.9,
+   "contact_dist_max_mm": 7.1,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "065-a_cups",
+   "yaw": 135,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1003,
+   "fingers_closed": [
+    0.4164,
+    0.416
+   ],
+   "close_finger_planned": 0.4029441360173447,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 4.0,
+   "contact_dist_max_mm": 7.1,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "065-b_cups",
+   "yaw": 0,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0999,
+   "fingers_closed": [
+    0.396,
+    0.3968
+   ],
+   "close_finger_planned": 0.3893365038609787,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 3.9,
+   "contact_dist_max_mm": 6.6,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "065-b_cups",
+   "yaw": 45,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0999,
+   "fingers_closed": [
+    0.396,
+    0.3968
+   ],
+   "close_finger_planned": 0.3893365038609709,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 3.9,
+   "contact_dist_max_mm": 6.6,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "065-b_cups",
+   "yaw": 90,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0999,
+   "fingers_closed": [
+    0.3961,
+    0.3968
+   ],
+   "close_finger_planned": 0.3893365038609723,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 3.9,
+   "contact_dist_max_mm": 6.6,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "065-b_cups",
+   "yaw": 135,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1003,
+   "fingers_closed": [
+    0.3965,
+    0.3967
+   ],
+   "close_finger_planned": 0.3893365038609719,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 4.0,
+   "contact_dist_max_mm": 6.8,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "065-c_cups",
+   "yaw": 0,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1003,
+   "fingers_closed": [
+    0.375,
+    0.3747
+   ],
+   "close_finger_planned": 0.35761950103898454,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 3.8,
+   "contact_dist_max_mm": 6.5,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "065-c_cups",
+   "yaw": 45,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1003,
+   "fingers_closed": [
+    0.3748,
+    0.3749
+   ],
+   "close_finger_planned": 0.3682609180908339,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 3.7,
+   "contact_dist_max_mm": 6.3,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "065-c_cups",
+   "yaw": 90,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1003,
+   "fingers_closed": [
+    0.3748,
+    0.3749
+   ],
+   "close_finger_planned": 0.3682609180908361,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 3.7,
+   "contact_dist_max_mm": 6.3,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "065-c_cups",
+   "yaw": 135,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1003,
+   "fingers_closed": [
+    0.3748,
+    0.375
+   ],
+   "close_finger_planned": 0.3682609180908418,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 3.7,
+   "contact_dist_max_mm": 6.3,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "065-d_cups",
+   "yaw": 0,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1002,
+   "fingers_closed": [
+    0.3421,
+    0.3469
+   ],
+   "close_finger_planned": 0.3392982950862419,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 4.0,
+   "contact_dist_max_mm": 7.0,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "065-d_cups",
+   "yaw": 45,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1002,
+   "fingers_closed": [
+    0.3421,
+    0.3469
+   ],
+   "close_finger_planned": 0.33929829508624854,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 4.0,
+   "contact_dist_max_mm": 6.9,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "065-d_cups",
+   "yaw": 90,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1002,
+   "fingers_closed": [
+    0.342,
+    0.3469
+   ],
+   "close_finger_planned": 0.3392982950862504,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 4.0,
+   "contact_dist_max_mm": 7.0,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "065-d_cups",
+   "yaw": 135,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1002,
+   "fingers_closed": [
+    0.342,
+    0.347
+   ],
+   "close_finger_planned": 0.33929829508623877,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 4.0,
+   "contact_dist_max_mm": 6.9,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "065-e_cups",
+   "yaw": 0,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0999,
+   "fingers_closed": [
+    0.3183,
+    0.3183
+   ],
+   "close_finger_planned": 0.30737756066722416,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 4.0,
+   "contact_dist_max_mm": 6.8,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "065-e_cups",
+   "yaw": 45,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0999,
+   "fingers_closed": [
+    0.3183,
+    0.3183
+   ],
+   "close_finger_planned": 0.30737756066721944,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 4.0,
+   "contact_dist_max_mm": 6.8,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "065-e_cups",
+   "yaw": 90,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0999,
+   "fingers_closed": [
+    0.3183,
+    0.3183
+   ],
+   "close_finger_planned": 0.3073775606672144,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 4.0,
+   "contact_dist_max_mm": 6.8,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "065-e_cups",
+   "yaw": 135,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0999,
+   "fingers_closed": [
+    0.3183,
+    0.3183
+   ],
+   "close_finger_planned": 0.3073775606672175,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 4.0,
+   "contact_dist_max_mm": 6.8,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "065-f_cups",
+   "yaw": 0,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1007,
+   "fingers_closed": [
+    0.2898,
+    0.2892
+   ],
+   "close_finger_planned": 0.27933977600571297,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 4.4,
+   "contact_dist_max_mm": 7.8,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "065-f_cups",
+   "yaw": 45,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1007,
+   "fingers_closed": [
+    0.2892,
+    0.2897
+   ],
+   "close_finger_planned": 0.2683074040971544,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 4.5,
+   "contact_dist_max_mm": 7.9,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "065-f_cups",
+   "yaw": 90,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1007,
+   "fingers_closed": [
+    0.2898,
+    0.2892
+   ],
+   "close_finger_planned": 0.2793397760057006,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 4.4,
+   "contact_dist_max_mm": 7.8,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "065-f_cups",
+   "yaw": 135,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1007,
+   "fingers_closed": [
+    0.2892,
+    0.2897
+   ],
+   "close_finger_planned": 0.26830740409714354,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 4.5,
+   "contact_dist_max_mm": 7.9,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "065-g_cups",
+   "yaw": 0,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1003,
+   "fingers_closed": [
+    0.2557,
+    0.2518
+   ],
+   "close_finger_planned": 0.23739436419480542,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 4.7,
+   "contact_dist_max_mm": 8.3,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "065-g_cups",
+   "yaw": 45,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1003,
+   "fingers_closed": [
+    0.2557,
+    0.2518
+   ],
+   "close_finger_planned": 0.2373943641948149,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 4.7,
+   "contact_dist_max_mm": 8.3,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "065-g_cups",
+   "yaw": 90,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1003,
+   "fingers_closed": [
+    0.2558,
+    0.2518
+   ],
+   "close_finger_planned": 0.23739436419479837,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 4.7,
+   "contact_dist_max_mm": 8.3,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "065-g_cups",
+   "yaw": 135,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1003,
+   "fingers_closed": [
+    0.2559,
+    0.2517
+   ],
+   "close_finger_planned": 0.23739436419480403,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 4.7,
+   "contact_dist_max_mm": 8.3,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "065-h_cups",
+   "yaw": 0,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0999,
+   "fingers_closed": [
+    0.2289,
+    0.2289
+   ],
+   "close_finger_planned": 0.21939285054244237,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 4.5,
+   "contact_dist_max_mm": 8.0,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "065-h_cups",
+   "yaw": 45,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0999,
+   "fingers_closed": [
+    0.2289,
+    0.2289
+   ],
+   "close_finger_planned": 0.22047822926575086,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 4.5,
+   "contact_dist_max_mm": 8.0,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "065-h_cups",
+   "yaw": 90,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0999,
+   "fingers_closed": [
+    0.2288,
+    0.2289
+   ],
+   "close_finger_planned": 0.2204782292657279,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 4.5,
+   "contact_dist_max_mm": 8.0,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "065-h_cups",
+   "yaw": 135,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0999,
+   "fingers_closed": [
+    0.2289,
+    0.2289
+   ],
+   "close_finger_planned": 0.22047822926574004,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 4.5,
+   "contact_dist_max_mm": 8.0,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "065-i_cups",
+   "yaw": 0,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0995,
+   "fingers_closed": [
+    0.1897,
+    0.1855
+   ],
+   "close_finger_planned": 0.17976049693482313,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 8.1,
+   "contact_dist_max_mm": 9.0,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "065-i_cups",
+   "yaw": 45,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0995,
+   "fingers_closed": [
+    0.1893,
+    0.1862
+   ],
+   "close_finger_planned": 0.17976049693479965,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 8.1,
+   "contact_dist_max_mm": 9.0,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "065-i_cups",
+   "yaw": 90,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0995,
+   "fingers_closed": [
+    0.1888,
+    0.1863
+   ],
+   "close_finger_planned": 0.17976049693480656,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 8.1,
+   "contact_dist_max_mm": 9.0,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "065-i_cups",
+   "yaw": 135,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0995,
+   "fingers_closed": [
+    0.1863,
+    0.1888
+   ],
+   "close_finger_planned": 0.1822517448133739,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 8.1,
+   "contact_dist_max_mm": 9.0,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "065-j_cups",
+   "yaw": 0,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0998,
+   "fingers_closed": [
+    0.1637,
+    0.1635
+   ],
+   "close_finger_planned": 0.14430474879547525,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 5.8,
+   "contact_dist_max_mm": 9.3,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "065-j_cups",
+   "yaw": 45,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0998,
+   "fingers_closed": [
+    0.1636,
+    0.1634
+   ],
+   "close_finger_planned": 0.14430474879547417,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 6.6,
+   "contact_dist_max_mm": 9.3,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "065-j_cups",
+   "yaw": 90,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0998,
+   "fingers_closed": [
+    0.1637,
+    0.1635
+   ],
+   "close_finger_planned": 0.14430474879547106,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 5.7,
+   "contact_dist_max_mm": 9.3,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "065-j_cups",
+   "yaw": 135,
+   "collision": "orig",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0995,
+   "fingers_closed": [
+    0.1528,
+    0.1687
+   ],
+   "close_finger_planned": 0.14430474879546984,
+   "n_contacts": 4,
+   "contact_dist_med_mm": 8.2,
+   "contact_dist_max_mm": 9.3,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_orig_contacts.json"
+  },
+  {
+   "name": "077_rubiks_cube",
+   "yaw": 0,
+   "collision": "obb",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0997,
+   "fingers_closed": [
+    0.4088,
+    0.4085
+   ],
+   "close_finger_planned": 0.40116665234671306,
+   "n_contacts": 8,
+   "contact_dist_med_mm": 1.1,
+   "contact_dist_max_mm": 2.1,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_obb.json"
+  },
+  {
+   "name": "077_rubiks_cube",
+   "yaw": 45,
+   "collision": "obb",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0997,
+   "fingers_closed": [
+    0.4087,
+    0.4086
+   ],
+   "close_finger_planned": 0.4019425993481036,
+   "n_contacts": 8,
+   "contact_dist_med_mm": 1.1,
+   "contact_dist_max_mm": 2.1,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_obb.json"
+  },
+  {
+   "name": "077_rubiks_cube",
+   "yaw": 90,
+   "collision": "obb",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.0997,
+   "fingers_closed": [
+    0.4088,
+    0.4085
+   ],
+   "close_finger_planned": 0.4011666523467064,
+   "n_contacts": 8,
+   "contact_dist_med_mm": 1.1,
+   "contact_dist_max_mm": 2.1,
+   "before_success": false,
+   "before_grip_detect": "timeout",
+   "source": "grasp_phys_ros2_obb.json"
+  },
+  {
+   "name": "077_rubiks_cube",
+   "yaw": 135,
+   "collision": "obb",
+   "success": true,
+   "grip_detect": "object",
+   "dz": 0.1002,
+   "fingers_closed": [
+    0.4105,
+    0.4107
+   ],
+   "close_finger_planned": 0.4019425993480802,
+   "n_contacts": 8,
+   "contact_dist_med_mm": 1.1,
+   "contact_dist_max_mm": 2.0,
+   "before_success": true,
+   "before_grip_detect": "object",
+   "source": "grasp_phys_ros2_obb.json"
+  }
+ ]
+}

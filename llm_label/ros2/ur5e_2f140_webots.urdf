@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<!-- ur5e_2f140_webots.urdf — webots_ros2_control 用（使用者 2026-11-11「a」）。寫法照 webots_ros2_universal_robot/resource/ur5e_with_gripper.urdf
+     的 <webots> 與 <ros2_control> 段；joint name 即 Webots 馬達名（UR5e proto：shoulder_pan_joint…；Robotiq2f140Gripper proto：
+     "ROBOTIQ 2F-140 Gripper::left/right finger joint"）。只給 ros2_control 用，不含運動學（規劃仍用 ros2_ws 的 MoveIt URDF）。 -->
+<robot name="UR5e">
+  <link name="base_link"/>
+  <!-- 最小關節鏈：只為讓 ros2_control 解析器找到同名 joint（2026-11-11 啟動錯誤「Joint 'shoulder_pan_joint' not found in URDF」）；幾何/軸向不用於控制（webots_ros2_control 直接對 Webots 同名馬達下 position 指令），不可拿來算運動學。 -->
+  <link name="l1"/>
+  <joint name="shoulder_pan_joint" type="revolute"><parent link="base_link"/><child link="l1"/><axis xyz="0 0 1"/><limit lower="-6.2832" upper="6.2832" effort="150" velocity="3.14"/></joint>
+  <link name="l2"/>
+  <joint name="shoulder_lift_joint" type="revolute"><parent link="l1"/><child link="l2"/><axis xyz="0 0 1"/><limit lower="-6.2832" upper="6.2832" effort="150" velocity="3.14"/></joint>
+  <link name="l3"/>
+  <joint name="elbow_joint" type="revolute"><parent link="l2"/><child link="l3"/><axis xyz="0 0 1"/><limit lower="-6.2832" upper="6.2832" effort="150" velocity="3.14"/></joint>
+  <link name="l4"/>
+  <joint name="wrist_1_joint" type="revolute"><parent link="l3"/><child link="l4"/><axis xyz="0 0 1"/><limit lower="-6.2832" upper="6.2832" effort="150" velocity="3.14"/></joint>
+  <link name="l5"/>
+  <joint name="wrist_2_joint" type="revolute"><parent link="l4"/><child link="l5"/><axis xyz="0 0 1"/><limit lower="-6.2832" upper="6.2832" effort="150" velocity="3.14"/></joint>
+  <link name="l6"/>
+  <joint name="wrist_3_joint" type="revolute"><parent link="l5"/><child link="l6"/><axis xyz="0 0 1"/><limit lower="-6.2832" upper="6.2832" effort="150" velocity="3.14"/></joint>
+  <link name="left_finger"/>
+  <joint name="ROBOTIQ 2F-140 Gripper::left finger joint" type="revolute"><parent link="l6"/><child link="left_finger"/><axis xyz="1 0 0"/><limit lower="0" upper="0.8" effort="10" velocity="2"/></joint>
+  <link name="right_finger"/>
+  <joint name="ROBOTIQ 2F-140 Gripper::right finger joint" type="revolute"><parent link="l6"/><child link="right_finger"/><axis xyz="1 0 0"/><limit lower="0" upper="0.8" effort="10" velocity="2"/></joint>
+  <webots>
+    <plugin type="webots_ros2_control::Ros2Control"/>
+    <!-- 2026-11-11 加：夾爪力度感測（gripper_effort_plugin.py，發布 /ur5e/gripper_effort）；launch 以 PYTHONPATH 指向本資料夾 -->
+    <!-- torque：兩指初始可用力矩 N·m，0.85 同 protos/llm_label/Robotiq2f140GripperLL.proto（2026-10-21 使用者選定）；執行中可由 /ur5e/gripper_torque_limit 改 -->
+    <plugin type="gripper_effort_plugin.GripperEffort"><torque>0.85</torque></plugin>
+  </webots>
+  <ros2_control name="WebotsControl" type="system">
+    <hardware>
+      <plugin>webots_ros2_control::Ros2ControlSystem</plugin>
+    </hardware>
+    <joint name="shoulder_pan_joint"><command_interface name="position"/><state_interface name="position"/><state_interface name="velocity"/></joint>
+    <joint name="shoulder_lift_joint"><command_interface name="position"/><state_interface name="position"/><state_interface name="velocity"/></joint>
+    <joint name="elbow_joint"><command_interface name="position"/><state_interface name="position"/><state_interface name="velocity"/></joint>
+    <joint name="wrist_1_joint"><command_interface name="position"/><state_interface name="position"/><state_interface name="velocity"/></joint>
+    <joint name="wrist_2_joint"><command_interface name="position"/><state_interface name="position"/><state_interface name="velocity"/></joint>
+    <joint name="wrist_3_joint"><command_interface name="position"/><state_interface name="position"/><state_interface name="velocity"/></joint>
+    <joint name="ROBOTIQ 2F-140 Gripper::left finger joint"><command_interface name="position"/><state_interface name="position"/></joint>
+    <joint name="ROBOTIQ 2F-140 Gripper::right finger joint"><command_interface name="position"/><state_interface name="position"/></joint>
+  </ros2_control>
+</robot>
