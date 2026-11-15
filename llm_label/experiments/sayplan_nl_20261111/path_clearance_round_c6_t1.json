@@ -1,0 +1,229 @@
+{
+ "build_meta": {
+  "script": "path_clearance_round.py",
+  "traj_src": "recheck_qwen_round_c6.json",
+  "plan_root": "data/eval/llm_label_plan_sp_p1_qwen14b_v3_remote",
+  "dense_deg": 0.05,
+  "dd_src": "traj_src rows[].oracle_log（ok place）",
+  "note": "題目設計不夠嚴謹，暫時驗證",
+  "urdf": "llm_label/moveit/ur5e_2f140_camfix_nodup.urdf.xacro"
+ },
+ "rows": [
+  {
+   "scene": "stkb4_scene0364",
+   "task_index": 0,
+   "plan": [
+    "pick(O3)",
+    "place(O3, table)",
+    "pick(O1)",
+    "place(O1, O2)"
+   ],
+   "segments": [
+    {
+     "step": "pick(O3)",
+     "phase": "pick_rrt",
+     "n_orig": 39,
+     "n_dense": 2018,
+     "min_dense_mm": 59.58,
+     "pair_dense": [
+      "right_inner_finger_pad",
+      "065-a_cups"
+     ],
+     "frac": 0.799,
+     "min_orig_mm": 59.58,
+     "pair_orig": [
+      "right_inner_finger_pad",
+      "065-a_cups"
+     ]
+    },
+    {
+     "step": "pick(O3)",
+     "phase": "pick_down",
+     "n_orig": 8,
+     "n_dense": 347,
+     "min_dense_mm": 31.78,
+     "pair_dense": [
+      "left_inner_finger_pad",
+      "003_cracker_box"
+     ],
+     "frac": 1.0,
+     "min_orig_mm": 31.78,
+     "pair_orig": [
+      "left_inner_finger_pad",
+      "003_cracker_box"
+     ]
+    },
+    {
+     "step": "pick(O3)",
+     "phase": "pick_up",
+     "n_orig": 8,
+     "n_dense": 346,
+     "min_dense_mm": 5.31,
+     "pair_dense": [
+      "left_inner_finger_pad",
+      "003_cracker_box"
+     ],
+     "frac": 0.0,
+     "min_orig_mm": 5.31,
+     "pair_orig": [
+      "left_inner_finger_pad",
+      "003_cracker_box"
+     ]
+    },
+    {
+     "step": "place(O3, table)",
+     "phase": "place_rrt",
+     "n_orig": 31,
+     "n_dense": 1409,
+     "min_dense_mm": 73.95,
+     "pair_dense": [
+      "held:065-a_cups",
+      "003_cracker_box"
+     ],
+     "frac": 0.142,
+     "min_orig_mm": 74.84,
+     "pair_orig": [
+      "held:065-a_cups",
+      "003_cracker_box"
+     ]
+    },
+    {
+     "step": "place(O3, table)",
+     "phase": "place_down",
+     "n_orig": 7,
+     "n_dense": 284,
+     "min_dense_mm": 423.86,
+     "pair_dense": [
+      "right_outer_finger",
+      "009_gelatin_box"
+     ],
+     "frac": 1.0,
+     "min_orig_mm": 423.86,
+     "pair_orig": [
+      "right_outer_finger",
+      "009_gelatin_box"
+     ]
+    },
+    {
+     "step": "place(O3, table)",
+     "phase": "place_retreat",
+     "n_orig": 7,
+     "n_dense": 282,
+     "min_dense_mm": 392.27,
+     "pair_dense": [
+      "right_outer_finger",
+      "009_gelatin_box"
+     ],
+     "frac": 0.0,
+     "min_orig_mm": 392.27,
+     "pair_orig": [
+      "right_outer_finger",
+      "009_gelatin_box"
+     ]
+    },
+    {
+     "step": "pick(O1)",
+     "phase": "pick_rrt",
+     "n_orig": 74,
+     "n_dense": 4598,
+     "min_dense_mm": 66.56,
+     "pair_dense": [
+      "left_inner_finger_pad",
+      "065-a_cups"
+     ],
+     "frac": 0.061,
+     "min_orig_mm": 66.58,
+     "pair_orig": [
+      "left_inner_finger_pad",
+      "065-a_cups"
+     ]
+    },
+    {
+     "step": "pick(O1)",
+     "phase": "pick_down",
+     "n_orig": 7,
+     "n_dense": 263,
+     "min_dense_mm": 29.46,
+     "pair_dense": [
+      "right_inner_finger_pad",
+      "009_gelatin_box"
+     ],
+     "frac": 1.0,
+     "min_orig_mm": 29.46,
+     "pair_orig": [
+      "right_inner_finger_pad",
+      "009_gelatin_box"
+     ]
+    },
+    {
+     "step": "pick(O1)",
+     "phase": "pick_up",
+     "n_orig": 7,
+     "n_dense": 261,
+     "min_dense_mm": 5.11,
+     "pair_dense": [
+      "left_inner_finger_pad",
+      "009_gelatin_box"
+     ],
+     "frac": 0.0,
+     "min_orig_mm": 5.11,
+     "pair_orig": [
+      "left_inner_finger_pad",
+      "009_gelatin_box"
+     ]
+    },
+    {
+     "step": "place(O1, O2)",
+     "phase": "place_rrt",
+     "n_orig": 53,
+     "n_dense": 2292,
+     "min_dense_mm": 101.11,
+     "pair_dense": [
+      "held:038_padlock",
+      "003_cracker_box"
+     ],
+     "frac": 1.0,
+     "min_orig_mm": 101.11,
+     "pair_orig": [
+      "held:038_padlock",
+      "003_cracker_box"
+     ]
+    },
+    {
+     "step": "place(O1, O2)",
+     "phase": "place_down",
+     "n_orig": 8,
+     "n_dense": 347,
+     "min_dense_mm": 0.36,
+     "pair_dense": [
+      "held:038_padlock",
+      "003_cracker_box"
+     ],
+     "frac": 1.0,
+     "min_orig_mm": 0.36,
+     "pair_orig": [
+      "held:038_padlock",
+      "003_cracker_box"
+     ]
+    },
+    {
+     "step": "place(O1, O2)",
+     "phase": "place_retreat",
+     "n_orig": 8,
+     "n_dense": 346,
+     "min_dense_mm": 35.44,
+     "pair_dense": [
+      "right_inner_finger_pad",
+      "003_cracker_box"
+     ],
+     "frac": 0.0,
+     "min_orig_mm": 35.44,
+     "pair_orig": [
+      "right_inner_finger_pad",
+      "003_cracker_box"
+     ]
+    }
+   ]
+  }
+ ]
+}

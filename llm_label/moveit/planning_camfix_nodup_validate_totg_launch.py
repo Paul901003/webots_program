@@ -1,0 +1,79 @@
+"""planning_camfix_nodup_validate_totg_launch.py — 同 planning_camfix_nodup_validate_launch.py，唯一差別：TOTG path_tolerance 由環境變數
+LLM_TOTG_PATH_TOL（必填，rad）設定（參數 ompl.totg.path_tolerance；moveit2 jazzy default_response_adapter_params.yaml 預設 0.1）。
+目的（使用者 2026-11-14「好」）：驗證 C 類 6 題（ValidateSolution 擋下 RRT 路徑）是否因 TOTG 削圓角偏離已檢查路徑。
+以下為原說明：
+planning_camfix_nodup_validate_launch.py — 同 planning_camfix_nodup_launch.py，唯一差別：OMPL response_adapters 加入
+default_planning_response_adapters/ValidateSolution（接在 AddTimeOptimalParameterization 之後，2026-11-13 使用者「好」）。
+原因：主線 ompl_planning.yaml 只有 AddTimeOptimalParameterization、DisplayMotionPath；MoveIt 官方範例
+  （moveit_resources ros2 分支 panda／dual_arm_panda／fanuc 的 ompl_planning.yaml）皆為 TOTG → ValidateSolution → DisplayMotionPath。
+  TOTG 每 resample_dt 0.1 s 重新取樣、允許偏離原路徑 path_tolerance 0.1 rad（moveit2 jazzy default_response_adapter_params.yaml），
+  重新取樣後的點未再做碰撞檢查；stkb6_scene0409#0 兩個存檔路徑點經 /check_state_validity 判為碰撞（path_clearance_diag）。
+  ValidateSolution 對最終路徑點做 isPathValid（validate_path.cpp:101），無效則回 INVALID_MOTION_PLAN。只影響 /plan_kinematic_path（RRT），不影響 /compute_cartesian_path。
+原說明（planning_camfix_nodup_launch.py）：同 planning_camfix_launch.py，唯一差別 robot_description 改讀 ur5e_2f140_camfix_nodup.urdf.xacro（刪除重複的 world_joint，2026-11-08）。
+原說明：planning_camfix_launch.py — 與主線 ur5e_2f140_planning/launch/planning_bridge_launch.py 相同，
+唯一差別：robot_description 改用 arm worktree 的 llm_label/moveit/ur5e_2f140_camfix.urdf.xacro（只修正 camera_mount）。
+SRDF、kinematics、joint_limits、OMPL 設定與 planning_bridge 節點皆沿用主線 ros2_ws（只讀，不修改）。
+用法：source /opt/ros/jazzy/setup.bash && source /home/cho/webots_program/ros2_ws/install/setup.bash
+      ros2 launch /home/cho/webots_program_arm/llm_label/moveit/planning_camfix_launch.py
+"""
+import os
+from launch import LaunchDescription
+from launch_ros.actions import Node
+from moveit_configs_utils import MoveItConfigsBuilder
+
+XACRO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ur5e_2f140_camfix_nodup.urdf.xacro")
+
+
+def generate_launch_description():
+    moveit_config = (
+        MoveItConfigsBuilder("ur5e_2f140", package_name="ur5e_2f140_planning")
+        .robot_description(file_path=XACRO)
+        .robot_description_semantic(file_path="config/ur5e_2f140.srdf")
+        .robot_description_kinematics(file_path="config/kinematics.yaml")
+        .planning_pipelines(pipelines=["ompl"])
+        .joint_limits(file_path="config/joint_limits.yaml")
+        .to_moveit_configs()
+    )
+    ra = list(moveit_config.planning_pipelines["ompl"]["response_adapters"])
+    if ra != ["default_planning_response_adapters/AddTimeOptimalParameterization", "default_planning_response_adapters/DisplayMotionPath"]:
+        raise RuntimeError(f"主線 response_adapters 與預期不同：{ra}")
+    moveit_config.planning_pipelines["ompl"]["response_adapters"] = [ra[0], "default_planning_response_adapters/ValidateSolution", ra[1]]
+    if "totg" in moveit_config.planning_pipelines["ompl"]:
+        raise RuntimeError(f"主線已設定 totg：{moveit_config.planning_pipelines['ompl']['totg']}")
+    moveit_config.planning_pipelines["ompl"]["totg"] = {"path_tolerance": float(os.environ["LLM_TOTG_PATH_TOL"])}
+
+    robot_state_publisher = Node(
+        package="robot_state_publisher",
+        executable="robot_state_publisher",
+        parameters=[moveit_config.robot_description],
+    )
+
+    joint_state_publisher = Node(
+        package="joint_state_publisher",
+        executable="joint_state_publisher",
+        parameters=[moveit_config.robot_description],
+    )
+
+    # 可選：環境變數 LLM_COLLISION_DETECTOR（例 Bullet）設定 move_group 的 collision_detector；未設定＝MoveIt 預設（FCL）
+    mg_params = [moveit_config.to_dict()]
+    if os.environ.get("LLM_COLLISION_DETECTOR"):
+        mg_params.append({"collision_detector": os.environ["LLM_COLLISION_DETECTOR"]})
+    move_group = Node(
+        package="moveit_ros_move_group",
+        executable="move_group",
+        output="screen",
+        parameters=mg_params,
+    )
+
+    planning_bridge = Node(
+        package="ur5e_2f140_planning",
+        executable="planning_bridge",
+        output="screen",
+    )
+
+    return LaunchDescription([
+        robot_state_publisher,
+        joint_state_publisher,
+        move_group,
+        planning_bridge,
+    ])

@@ -1,0 +1,1091 @@
+{
+ "build_meta": {
+  "script": "path_clearance_diag_src.py",
+  "traj_src": "recheck_qwen_box3cm_pilot6.json",
+  "plan_root": "data/eval/llm_label_plan_sp_p1_qwen14b_v3_remote",
+  "dense_deg": 0.5,
+  "urdf": "llm_label/moveit/ur5e_2f140_camfix_nodup.urdf.xacro"
+ },
+ "rows": [
+  {
+   "scene": "stkb3_scene0002",
+   "task_index": 0,
+   "plan": [
+    "pick(O1)",
+    "place(O1, table)",
+    "pick(O0)",
+    "place(O0, O2)"
+   ],
+   "segments": [
+    {
+     "step": "pick(O1)",
+     "phase": "pick_rrt",
+     "n_orig": 26,
+     "n_dense": 116,
+     "min_dense_mm": 56.11,
+     "pair_dense": [
+      "left_inner_finger_pad",
+      "065-e_cups"
+     ],
+     "frac": 1.0,
+     "min_orig_mm": 56.11,
+     "pair_orig": [
+      "left_inner_finger_pad",
+      "065-e_cups"
+     ]
+    },
+    {
+     "step": "pick(O1)",
+     "phase": "pick_down",
+     "n_orig": 7,
+     "n_dense": 31,
+     "min_dense_mm": 28.81,
+     "pair_dense": [
+      "left_inner_finger_pad",
+      "008_pudding_box"
+     ],
+     "frac": 1.0,
+     "min_orig_mm": 28.81,
+     "pair_orig": [
+      "left_inner_finger_pad",
+      "008_pudding_box"
+     ]
+    },
+    {
+     "step": "pick(O1)",
+     "phase": "pick_up",
+     "n_orig": 7,
+     "n_dense": 31,
+     "min_dense_mm": 6.57,
+     "pair_dense": [
+      "left_inner_finger_pad",
+      "008_pudding_box"
+     ],
+     "frac": 0.0,
+     "min_orig_mm": 6.57,
+     "pair_orig": [
+      "left_inner_finger_pad",
+      "008_pudding_box"
+     ]
+    },
+    {
+     "step": "place(O1, table)",
+     "phase": "place_rrt",
+     "n_orig": 31,
+     "n_dense": 161,
+     "min_dense_mm": 100.52,
+     "pair_dense": [
+      "held:065-e_cups",
+      "008_pudding_box"
+     ],
+     "frac": 0.006,
+     "min_orig_mm": 100.52,
+     "pair_orig": [
+      "held:065-e_cups",
+      "008_pudding_box"
+     ]
+    },
+    {
+     "step": "place(O1, table)",
+     "phase": "place_down",
+     "n_orig": 7,
+     "n_dense": 31,
+     "min_dense_mm": 534.89,
+     "pair_dense": [
+      "base_link_inertia",
+      "077_rubiks_cube"
+     ],
+     "frac": 0.0,
+     "min_orig_mm": 534.89,
+     "pair_orig": [
+      "base_link_inertia",
+      "077_rubiks_cube"
+     ]
+    },
+    {
+     "step": "place(O1, table)",
+     "phase": "place_retreat",
+     "n_orig": 7,
+     "n_dense": 31,
+     "min_dense_mm": 534.89,
+     "pair_dense": [
+      "base_link_inertia",
+      "077_rubiks_cube"
+     ],
+     "frac": 0.0,
+     "min_orig_mm": 534.89,
+     "pair_orig": [
+      "base_link_inertia",
+      "077_rubiks_cube"
+     ]
+    },
+    {
+     "step": "pick(O0)",
+     "phase": "pick_rrt",
+     "n_orig": 32,
+     "n_dense": 171,
+     "min_dense_mm": 53.35,
+     "pair_dense": [
+      "right_inner_finger_pad",
+      "065-e_cups"
+     ],
+     "frac": 0.059,
+     "min_orig_mm": 53.47,
+     "pair_orig": [
+      "right_inner_finger_pad",
+      "065-e_cups"
+     ]
+    },
+    {
+     "step": "pick(O0)",
+     "phase": "pick_down",
+     "n_orig": 7,
+     "n_dense": 29,
+     "min_dense_mm": 190.86,
+     "pair_dense": [
+      "wrist_3_link",
+      "008_pudding_box"
+     ],
+     "frac": 1.0,
+     "min_orig_mm": 190.86,
+     "pair_orig": [
+      "wrist_3_link",
+      "008_pudding_box"
+     ]
+    },
+    {
+     "step": "pick(O0)",
+     "phase": "pick_up",
+     "n_orig": 7,
+     "n_dense": 29,
+     "min_dense_mm": 148.41,
+     "pair_dense": [
+      "held:008_pudding_box",
+      "077_rubiks_cube"
+     ],
+     "frac": 0.286,
+     "min_orig_mm": 148.41,
+     "pair_orig": [
+      "held:008_pudding_box",
+      "077_rubiks_cube"
+     ]
+    },
+    {
+     "step": "place(O0, O2)",
+     "phase": "place_rrt",
+     "n_orig": 21,
+     "n_dense": 81,
+     "min_dense_mm": 88.35,
+     "pair_dense": [
+      "held:008_pudding_box",
+      "077_rubiks_cube"
+     ],
+     "frac": 0.575,
+     "min_orig_mm": 88.57,
+     "pair_orig": [
+      "held:008_pudding_box",
+      "077_rubiks_cube"
+     ]
+    },
+    {
+     "step": "place(O0, O2)",
+     "phase": "place_down",
+     "n_orig": 7,
+     "n_dense": 31,
+     "min_dense_mm": 0.46,
+     "pair_dense": [
+      "held:008_pudding_box",
+      "077_rubiks_cube"
+     ],
+     "frac": 1.0,
+     "min_orig_mm": 0.46,
+     "pair_orig": [
+      "held:008_pudding_box",
+      "077_rubiks_cube"
+     ]
+    },
+    {
+     "step": "place(O0, O2)",
+     "phase": "place_retreat",
+     "n_orig": 7,
+     "n_dense": 31,
+     "min_dense_mm": 40.14,
+     "pair_dense": [
+      "right_inner_finger_pad",
+      "077_rubiks_cube"
+     ],
+     "frac": 0.0,
+     "min_orig_mm": 40.14,
+     "pair_orig": [
+      "right_inner_finger_pad",
+      "077_rubiks_cube"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "stkb3_scene0002",
+   "task_index": 1,
+   "plan": [
+    "pick(O1)",
+    "place(O1, table)",
+    "pick(O0)",
+    "place(O0, O2)"
+   ],
+   "segments": [
+    {
+     "step": "pick(O1)",
+     "phase": "pick_rrt",
+     "n_orig": 26,
+     "n_dense": 116,
+     "min_dense_mm": 56.51,
+     "pair_dense": [
+      "left_inner_finger_pad",
+      "065-e_cups"
+     ],
+     "frac": 1.0,
+     "min_orig_mm": 56.51,
+     "pair_orig": [
+      "left_inner_finger_pad",
+      "065-e_cups"
+     ]
+    },
+    {
+     "step": "pick(O1)",
+     "phase": "pick_down",
+     "n_orig": 7,
+     "n_dense": 31,
+     "min_dense_mm": 28.81,
+     "pair_dense": [
+      "left_inner_finger_pad",
+      "008_pudding_box"
+     ],
+     "frac": 1.0,
+     "min_orig_mm": 28.81,
+     "pair_orig": [
+      "left_inner_finger_pad",
+      "008_pudding_box"
+     ]
+    },
+    {
+     "step": "pick(O1)",
+     "phase": "pick_up",
+     "n_orig": 7,
+     "n_dense": 31,
+     "min_dense_mm": 6.57,
+     "pair_dense": [
+      "left_inner_finger_pad",
+      "008_pudding_box"
+     ],
+     "frac": 0.0,
+     "min_orig_mm": 6.57,
+     "pair_orig": [
+      "left_inner_finger_pad",
+      "008_pudding_box"
+     ]
+    },
+    {
+     "step": "place(O1, table)",
+     "phase": "place_rrt",
+     "n_orig": 31,
+     "n_dense": 161,
+     "min_dense_mm": 100.52,
+     "pair_dense": [
+      "held:065-e_cups",
+      "008_pudding_box"
+     ],
+     "frac": 0.006,
+     "min_orig_mm": 100.52,
+     "pair_orig": [
+      "held:065-e_cups",
+      "008_pudding_box"
+     ]
+    },
+    {
+     "step": "place(O1, table)",
+     "phase": "place_down",
+     "n_orig": 7,
+     "n_dense": 31,
+     "min_dense_mm": 534.89,
+     "pair_dense": [
+      "base_link_inertia",
+      "077_rubiks_cube"
+     ],
+     "frac": 0.0,
+     "min_orig_mm": 534.89,
+     "pair_orig": [
+      "base_link_inertia",
+      "077_rubiks_cube"
+     ]
+    },
+    {
+     "step": "place(O1, table)",
+     "phase": "place_retreat",
+     "n_orig": 7,
+     "n_dense": 31,
+     "min_dense_mm": 534.89,
+     "pair_dense": [
+      "base_link_inertia",
+      "077_rubiks_cube"
+     ],
+     "frac": 0.0,
+     "min_orig_mm": 534.89,
+     "pair_orig": [
+      "base_link_inertia",
+      "077_rubiks_cube"
+     ]
+    },
+    {
+     "step": "pick(O0)",
+     "phase": "pick_rrt",
+     "n_orig": 32,
+     "n_dense": 171,
+     "min_dense_mm": 53.29,
+     "pair_dense": [
+      "right_inner_finger_pad",
+      "065-e_cups"
+     ],
+     "frac": 0.059,
+     "min_orig_mm": 53.42,
+     "pair_orig": [
+      "right_inner_finger_pad",
+      "065-e_cups"
+     ]
+    },
+    {
+     "step": "pick(O0)",
+     "phase": "pick_down",
+     "n_orig": 7,
+     "n_dense": 29,
+     "min_dense_mm": 190.86,
+     "pair_dense": [
+      "wrist_3_link",
+      "008_pudding_box"
+     ],
+     "frac": 1.0,
+     "min_orig_mm": 190.86,
+     "pair_orig": [
+      "wrist_3_link",
+      "008_pudding_box"
+     ]
+    },
+    {
+     "step": "pick(O0)",
+     "phase": "pick_up",
+     "n_orig": 7,
+     "n_dense": 29,
+     "min_dense_mm": 148.41,
+     "pair_dense": [
+      "held:008_pudding_box",
+      "077_rubiks_cube"
+     ],
+     "frac": 0.286,
+     "min_orig_mm": 148.41,
+     "pair_orig": [
+      "held:008_pudding_box",
+      "077_rubiks_cube"
+     ]
+    },
+    {
+     "step": "place(O0, O2)",
+     "phase": "place_rrt",
+     "n_orig": 21,
+     "n_dense": 81,
+     "min_dense_mm": 88.62,
+     "pair_dense": [
+      "held:008_pudding_box",
+      "077_rubiks_cube"
+     ],
+     "frac": 0.575,
+     "min_orig_mm": 88.87,
+     "pair_orig": [
+      "held:008_pudding_box",
+      "077_rubiks_cube"
+     ]
+    },
+    {
+     "step": "place(O0, O2)",
+     "phase": "place_down",
+     "n_orig": 7,
+     "n_dense": 31,
+     "min_dense_mm": 0.46,
+     "pair_dense": [
+      "held:008_pudding_box",
+      "077_rubiks_cube"
+     ],
+     "frac": 1.0,
+     "min_orig_mm": 0.46,
+     "pair_orig": [
+      "held:008_pudding_box",
+      "077_rubiks_cube"
+     ]
+    },
+    {
+     "step": "place(O0, O2)",
+     "phase": "place_retreat",
+     "n_orig": 7,
+     "n_dense": 31,
+     "min_dense_mm": 40.14,
+     "pair_dense": [
+      "right_inner_finger_pad",
+      "077_rubiks_cube"
+     ],
+     "frac": 0.0,
+     "min_orig_mm": 40.14,
+     "pair_orig": [
+      "right_inner_finger_pad",
+      "077_rubiks_cube"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "stkb3_scene0002",
+   "task_index": 2,
+   "plan": [
+    "pick(O1)",
+    "place(O1, table)",
+    "pick(O0)",
+    "place(O0, O2)"
+   ],
+   "segments": [
+    {
+     "step": "pick(O1)",
+     "phase": "pick_rrt",
+     "n_orig": 26,
+     "n_dense": 116,
+     "min_dense_mm": 55.96,
+     "pair_dense": [
+      "left_inner_finger_pad",
+      "065-e_cups"
+     ],
+     "frac": 1.0,
+     "min_orig_mm": 55.96,
+     "pair_orig": [
+      "left_inner_finger_pad",
+      "065-e_cups"
+     ]
+    },
+    {
+     "step": "pick(O1)",
+     "phase": "pick_down",
+     "n_orig": 7,
+     "n_dense": 31,
+     "min_dense_mm": 28.81,
+     "pair_dense": [
+      "left_inner_finger_pad",
+      "008_pudding_box"
+     ],
+     "frac": 1.0,
+     "min_orig_mm": 28.81,
+     "pair_orig": [
+      "left_inner_finger_pad",
+      "008_pudding_box"
+     ]
+    },
+    {
+     "step": "pick(O1)",
+     "phase": "pick_up",
+     "n_orig": 7,
+     "n_dense": 31,
+     "min_dense_mm": 6.57,
+     "pair_dense": [
+      "left_inner_finger_pad",
+      "008_pudding_box"
+     ],
+     "frac": 0.0,
+     "min_orig_mm": 6.57,
+     "pair_orig": [
+      "left_inner_finger_pad",
+      "008_pudding_box"
+     ]
+    },
+    {
+     "step": "place(O1, table)",
+     "phase": "place_rrt",
+     "n_orig": 31,
+     "n_dense": 161,
+     "min_dense_mm": 100.52,
+     "pair_dense": [
+      "held:065-e_cups",
+      "008_pudding_box"
+     ],
+     "frac": 0.006,
+     "min_orig_mm": 100.52,
+     "pair_orig": [
+      "held:065-e_cups",
+      "008_pudding_box"
+     ]
+    },
+    {
+     "step": "place(O1, table)",
+     "phase": "place_down",
+     "n_orig": 7,
+     "n_dense": 31,
+     "min_dense_mm": 534.89,
+     "pair_dense": [
+      "base_link_inertia",
+      "077_rubiks_cube"
+     ],
+     "frac": 0.0,
+     "min_orig_mm": 534.89,
+     "pair_orig": [
+      "base_link_inertia",
+      "077_rubiks_cube"
+     ]
+    },
+    {
+     "step": "place(O1, table)",
+     "phase": "place_retreat",
+     "n_orig": 7,
+     "n_dense": 31,
+     "min_dense_mm": 534.89,
+     "pair_dense": [
+      "base_link_inertia",
+      "077_rubiks_cube"
+     ],
+     "frac": 0.0,
+     "min_orig_mm": 534.89,
+     "pair_orig": [
+      "base_link_inertia",
+      "077_rubiks_cube"
+     ]
+    },
+    {
+     "step": "pick(O0)",
+     "phase": "pick_rrt",
+     "n_orig": 32,
+     "n_dense": 171,
+     "min_dense_mm": 53.33,
+     "pair_dense": [
+      "right_inner_finger_pad",
+      "065-e_cups"
+     ],
+     "frac": 0.059,
+     "min_orig_mm": 53.45,
+     "pair_orig": [
+      "right_inner_finger_pad",
+      "065-e_cups"
+     ]
+    },
+    {
+     "step": "pick(O0)",
+     "phase": "pick_down",
+     "n_orig": 7,
+     "n_dense": 29,
+     "min_dense_mm": 190.86,
+     "pair_dense": [
+      "wrist_3_link",
+      "008_pudding_box"
+     ],
+     "frac": 1.0,
+     "min_orig_mm": 190.86,
+     "pair_orig": [
+      "wrist_3_link",
+      "008_pudding_box"
+     ]
+    },
+    {
+     "step": "pick(O0)",
+     "phase": "pick_up",
+     "n_orig": 7,
+     "n_dense": 29,
+     "min_dense_mm": 148.41,
+     "pair_dense": [
+      "held:008_pudding_box",
+      "077_rubiks_cube"
+     ],
+     "frac": 0.286,
+     "min_orig_mm": 148.41,
+     "pair_orig": [
+      "held:008_pudding_box",
+      "077_rubiks_cube"
+     ]
+    },
+    {
+     "step": "place(O0, O2)",
+     "phase": "place_rrt",
+     "n_orig": 21,
+     "n_dense": 81,
+     "min_dense_mm": 88.32,
+     "pair_dense": [
+      "held:008_pudding_box",
+      "077_rubiks_cube"
+     ],
+     "frac": 0.575,
+     "min_orig_mm": 88.53,
+     "pair_orig": [
+      "held:008_pudding_box",
+      "077_rubiks_cube"
+     ]
+    },
+    {
+     "step": "place(O0, O2)",
+     "phase": "place_down",
+     "n_orig": 7,
+     "n_dense": 31,
+     "min_dense_mm": 0.46,
+     "pair_dense": [
+      "held:008_pudding_box",
+      "077_rubiks_cube"
+     ],
+     "frac": 1.0,
+     "min_orig_mm": 0.46,
+     "pair_orig": [
+      "held:008_pudding_box",
+      "077_rubiks_cube"
+     ]
+    },
+    {
+     "step": "place(O0, O2)",
+     "phase": "place_retreat",
+     "n_orig": 7,
+     "n_dense": 31,
+     "min_dense_mm": 40.14,
+     "pair_dense": [
+      "right_inner_finger_pad",
+      "077_rubiks_cube"
+     ],
+     "frac": 0.0,
+     "min_orig_mm": 40.14,
+     "pair_orig": [
+      "right_inner_finger_pad",
+      "077_rubiks_cube"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "stkb3_scene0008",
+   "task_index": 0,
+   "plan": [
+    "pick(O1)",
+    "place(O1, table)",
+    "pick(O2)",
+    "place(O2, O0)"
+   ],
+   "segments": [
+    {
+     "step": "pick(O1)",
+     "phase": "pick_rrt",
+     "n_orig": 39,
+     "n_dense": 225,
+     "min_dense_mm": 66.35,
+     "pair_dense": [
+      "right_inner_finger_pad",
+      "065-a_cups"
+     ],
+     "frac": 0.862,
+     "min_orig_mm": 66.37,
+     "pair_orig": [
+      "right_inner_finger_pad",
+      "065-a_cups"
+     ]
+    },
+    {
+     "step": "pick(O1)",
+     "phase": "pick_down",
+     "n_orig": 8,
+     "n_dense": 46,
+     "min_dense_mm": 28.28,
+     "pair_dense": [
+      "right_inner_finger_pad",
+      "036_wood_block"
+     ],
+     "frac": 1.0,
+     "min_orig_mm": 28.28,
+     "pair_orig": [
+      "right_inner_finger_pad",
+      "036_wood_block"
+     ]
+    },
+    {
+     "step": "pick(O1)",
+     "phase": "pick_up",
+     "n_orig": 8,
+     "n_dense": 47,
+     "min_dense_mm": 5.25,
+     "pair_dense": [
+      "right_inner_finger_pad",
+      "036_wood_block"
+     ],
+     "frac": 0.0,
+     "min_orig_mm": 5.25,
+     "pair_orig": [
+      "right_inner_finger_pad",
+      "036_wood_block"
+     ]
+    },
+    {
+     "step": "place(O1, table)",
+     "phase": "place_rrt",
+     "n_orig": 31,
+     "n_dense": 157,
+     "min_dense_mm": 86.55,
+     "pair_dense": [
+      "held:065-a_cups",
+      "036_wood_block"
+     ],
+     "frac": 0.103,
+     "min_orig_mm": 86.55,
+     "pair_orig": [
+      "held:065-a_cups",
+      "036_wood_block"
+     ]
+    },
+    {
+     "step": "place(O1, table)",
+     "phase": "place_down",
+     "n_orig": 7,
+     "n_dense": 31,
+     "min_dense_mm": 530.32,
+     "pair_dense": [
+      "forearm_link",
+      "036_wood_block"
+     ],
+     "frac": 1.0,
+     "min_orig_mm": 530.32,
+     "pair_orig": [
+      "forearm_link",
+      "036_wood_block"
+     ]
+    },
+    {
+     "step": "place(O1, table)",
+     "phase": "place_retreat",
+     "n_orig": 7,
+     "n_dense": 31,
+     "min_dense_mm": 530.32,
+     "pair_dense": [
+      "forearm_link",
+      "036_wood_block"
+     ],
+     "frac": 0.0,
+     "min_orig_mm": 530.32,
+     "pair_orig": [
+      "forearm_link",
+      "036_wood_block"
+     ]
+    },
+    {
+     "step": "pick(O2)",
+     "phase": "pick_rrt",
+     "n_orig": 58,
+     "n_dense": 346,
+     "min_dense_mm": 56.84,
+     "pair_dense": [
+      "left_inner_knuckle",
+      "036_wood_block"
+     ],
+     "frac": 0.971,
+     "min_orig_mm": 57.38,
+     "pair_orig": [
+      "left_inner_knuckle",
+      "036_wood_block"
+     ]
+    },
+    {
+     "step": "pick(O2)",
+     "phase": "pick_down",
+     "n_orig": 6,
+     "n_dense": 21,
+     "min_dense_mm": 50.02,
+     "pair_dense": [
+      "wrist_1_link",
+      "036_wood_block"
+     ],
+     "frac": 1.0,
+     "min_orig_mm": 50.02,
+     "pair_orig": [
+      "wrist_1_link",
+      "036_wood_block"
+     ]
+    },
+    {
+     "step": "pick(O2)",
+     "phase": "pick_up",
+     "n_orig": 6,
+     "n_dense": 21,
+     "min_dense_mm": 50.02,
+     "pair_dense": [
+      "wrist_1_link",
+      "036_wood_block"
+     ],
+     "frac": 0.0,
+     "min_orig_mm": 50.02,
+     "pair_orig": [
+      "wrist_1_link",
+      "036_wood_block"
+     ]
+    },
+    {
+     "step": "place(O2, O0)",
+     "phase": "place_rrt",
+     "n_orig": 31,
+     "n_dense": 95,
+     "min_dense_mm": 59.94,
+     "pair_dense": [
+      "left_inner_knuckle",
+      "036_wood_block"
+     ],
+     "frac": 0.085,
+     "min_orig_mm": 59.94,
+     "pair_orig": [
+      "left_inner_knuckle",
+      "036_wood_block"
+     ]
+    },
+    {
+     "step": "place(O2, O0)",
+     "phase": "place_down",
+     "n_orig": 7,
+     "n_dense": 30,
+     "min_dense_mm": 0.75,
+     "pair_dense": [
+      "held:015_peach",
+      "036_wood_block"
+     ],
+     "frac": 1.0,
+     "min_orig_mm": 0.75,
+     "pair_orig": [
+      "held:015_peach",
+      "036_wood_block"
+     ]
+    },
+    {
+     "step": "place(O2, O0)",
+     "phase": "place_retreat",
+     "n_orig": 7,
+     "n_dense": 30,
+     "min_dense_mm": 26.07,
+     "pair_dense": [
+      "left_inner_finger_pad",
+      "036_wood_block"
+     ],
+     "frac": 0.0,
+     "min_orig_mm": 26.07,
+     "pair_orig": [
+      "left_inner_finger_pad",
+      "036_wood_block"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "stkb3_scene0132",
+   "task_index": 0,
+   "plan": [
+    "pick(O1)",
+    "place(O1, table)",
+    "pick(O0)",
+    "place(O0, O2)"
+   ],
+   "segments": [
+    {
+     "step": "pick(O1)",
+     "phase": "pick_rrt",
+     "n_orig": 54,
+     "n_dense": 346,
+     "min_dense_mm": 72.92,
+     "pair_dense": [
+      "left_inner_finger_pad",
+      "077_rubiks_cube"
+     ],
+     "frac": 1.0,
+     "min_orig_mm": 72.92,
+     "pair_orig": [
+      "left_inner_finger_pad",
+      "077_rubiks_cube"
+     ]
+    },
+    {
+     "step": "pick(O1)",
+     "phase": "pick_down",
+     "n_orig": 6,
+     "n_dense": 21,
+     "min_dense_mm": 33.08,
+     "pair_dense": [
+      "right_inner_finger_pad",
+      "008_pudding_box"
+     ],
+     "frac": 1.0,
+     "min_orig_mm": 33.08,
+     "pair_orig": [
+      "right_inner_finger_pad",
+      "008_pudding_box"
+     ]
+    },
+    {
+     "step": "pick(O1)",
+     "phase": "pick_up",
+     "n_orig": 6,
+     "n_dense": 21,
+     "min_dense_mm": 6.84,
+     "pair_dense": [
+      "right_inner_finger_pad",
+      "008_pudding_box"
+     ],
+     "frac": 0.0,
+     "min_orig_mm": 6.84,
+     "pair_orig": [
+      "right_inner_finger_pad",
+      "008_pudding_box"
+     ]
+    },
+    {
+     "step": "place(O1, table)",
+     "phase": "place_rrt",
+     "n_orig": 96,
+     "n_dense": 680,
+     "min_dense_mm": 98.12,
+     "pair_dense": [
+      "held:077_rubiks_cube",
+      "008_pudding_box"
+     ],
+     "frac": 0.0,
+     "min_orig_mm": 98.12,
+     "pair_orig": [
+      "held:077_rubiks_cube",
+      "008_pudding_box"
+     ]
+    },
+    {
+     "step": "place(O1, table)",
+     "phase": "place_down",
+     "n_orig": 7,
+     "n_dense": 32,
+     "min_dense_mm": 608.87,
+     "pair_dense": [
+      "forearm_link",
+      "008_pudding_box"
+     ],
+     "frac": 1.0,
+     "min_orig_mm": 608.87,
+     "pair_orig": [
+      "forearm_link",
+      "008_pudding_box"
+     ]
+    },
+    {
+     "step": "place(O1, table)",
+     "phase": "place_retreat",
+     "n_orig": 7,
+     "n_dense": 32,
+     "min_dense_mm": 594.85,
+     "pair_dense": [
+      "right_outer_finger",
+      "008_pudding_box"
+     ],
+     "frac": 0.0,
+     "min_orig_mm": 594.85,
+     "pair_orig": [
+      "right_outer_finger",
+      "008_pudding_box"
+     ]
+    },
+    {
+     "step": "pick(O0)",
+     "phase": "pick_rrt",
+     "n_orig": 46,
+     "n_dense": 279,
+     "min_dense_mm": 72.77,
+     "pair_dense": [
+      "left_inner_finger_pad",
+      "077_rubiks_cube"
+     ],
+     "frac": 0.014,
+     "min_orig_mm": 72.79,
+     "pair_orig": [
+      "left_inner_finger_pad",
+      "077_rubiks_cube"
+     ]
+    },
+    {
+     "step": "pick(O0)",
+     "phase": "pick_down",
+     "n_orig": 6,
+     "n_dense": 21,
+     "min_dense_mm": 75.82,
+     "pair_dense": [
+      "forearm_link",
+      "003_cracker_box"
+     ],
+     "frac": 1.0,
+     "min_orig_mm": 75.82,
+     "pair_orig": [
+      "forearm_link",
+      "003_cracker_box"
+     ]
+    },
+    {
+     "step": "pick(O0)",
+     "phase": "pick_up",
+     "n_orig": 6,
+     "n_dense": 21,
+     "min_dense_mm": 75.82,
+     "pair_dense": [
+      "forearm_link",
+      "003_cracker_box"
+     ],
+     "frac": 0.0,
+     "min_orig_mm": 75.82,
+     "pair_orig": [
+      "forearm_link",
+      "003_cracker_box"
+     ]
+    },
+    {
+     "step": "place(O0, O2)",
+     "phase": "place_rrt",
+     "n_orig": 35,
+     "n_dense": 129,
+     "min_dense_mm": 96.33,
+     "pair_dense": [
+      "held:008_pudding_box",
+      "003_cracker_box"
+     ],
+     "frac": 1.0,
+     "min_orig_mm": 96.33,
+     "pair_orig": [
+      "held:008_pudding_box",
+      "003_cracker_box"
+     ]
+    },
+    {
+     "step": "place(O0, O2)",
+     "phase": "place_down",
+     "n_orig": 7,
+     "n_dense": 32,
+     "min_dense_mm": 0.4,
+     "pair_dense": [
+      "held:008_pudding_box",
+      "003_cracker_box"
+     ],
+     "frac": 1.0,
+     "min_orig_mm": 0.4,
+     "pair_orig": [
+      "held:008_pudding_box",
+      "003_cracker_box"
+     ]
+    },
+    {
+     "step": "place(O0, O2)",
+     "phase": "place_retreat",
+     "n_orig": 7,
+     "n_dense": 32,
+     "min_dense_mm": 18.07,
+     "pair_dense": [
+      "left_inner_finger_pad",
+      "003_cracker_box"
+     ],
+     "frac": 0.0,
+     "min_orig_mm": 18.07,
+     "pair_orig": [
+      "left_inner_finger_pad",
+      "003_cracker_box"
+     ]
+    }
+   ]
+  }
+ ]
+}
