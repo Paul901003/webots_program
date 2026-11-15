@@ -1,0 +1,166 @@
+[INFO] [launch]: All log files can be found below /home/cho/.ros/log/2026-11-15-14-27-20-686855-cho-344622
+[INFO] [launch]: Default logging verbosity is set to INFO
+WARNING: No valid Webots directory specified in `ROS2_WEBOTS_HOME` and `WEBOTS_HOME`, fallback to default installation folder /usr/local/webots.
+[INFO] [webots-1]: process started with pid [344642]
+[INFO] [ros2_supervisor.py-2]: process started with pid [344643]
+[INFO] [webots-controller-3]: process started with pid [344644]
+[INFO] [robot_state_publisher-4]: process started with pid [344646]
+[INFO] [webots_controller_UR5e-5]: process started with pid [344647]
+[INFO] [spawner-6]: process started with pid [344649]
+[INFO] [spawner-7]: process started with pid [344650]
+[INFO] [spawner-8]: process started with pid [344673]
+[robot_state_publisher-4] [INFO] [1794724040.761633768] [ur5e.robot_state_publisher]: Robot initialized
+[webots-controller-3] Cannot connect to Webots instance, retrying for another 50 seconds...
+[webots_controller_UR5e-5] The specified robot (at /tmp/webots/cho/1234/ipc/UR5e/extern) is not in the list of robots with <extern> controllers, retrying for another 50 seconds...
+[spawner-7] [INFO] [1794724040.991800575] [spawner_arm_controller]: waiting for service /ur5e/controller_manager/list_controllers to become available...
+[ros2_supervisor.py-2] The specified robot (at /tmp/webots/cho/1234/ipc/Ros2Supervisor/extern) is not in the list of robots with <extern> controllers, retrying for another 50 seconds...
+[webots-1] INFO: 'UR5e' extern controller: Waiting for local or remote connection on port 1234 targeting robot named 'UR5e'.
+[webots-1] INFO: 'LABSUP' extern controller: Waiting for local or remote connection on port 1234 targeting robot named 'LABSUP'.
+[webots-1] INFO: 'Ros2Supervisor' extern controller: Waiting for local or remote connection on port 1234 targeting robot named 'Ros2Supervisor'.
+[webots-1] INFO: 'LABSUP' extern controller: connected.
+[webots-controller-3] [sup] 等待連線 127.0.0.1:5578
+[webots-1] INFO: 'UR5e' extern controller: connected.
+[webots_controller_UR5e-5] [INFO] [1794724042.913908320] [ur5e.controller_manager]: Using ROS clock for triggering controller manager cycles.
+[webots_controller_UR5e-5] [INFO] [1794724042.915081890] [ur5e.controller_manager]: Subscribing to '/ur5e/robot_description' topic for robot description.
+[webots_controller_UR5e-5] [WARN] [1794724042.916086595] [ur5e.UR5e]: Desired controller update period (20ms / 50Hz) is different from the Webots timestep (16ms). Please adjust the `update_rate` parameter in the `controller_manager` or the `basicTimeStep` parameter in the Webots `WorldInfo` node.
+[webots_controller_UR5e-5] Device "left inner finger pad" was not found on robot "UR5e"
+[webots_controller_UR5e-5] Device "right inner finger pad" was not found on robot "UR5e"
+[webots-1] INFO: 'Ros2Supervisor' extern controller: connected.
+[webots_controller_UR5e-5] [INFO] [1794724043.092255518] [ur5e.controller_manager]: Received robot description from topic.
+[webots_controller_UR5e-5] [INFO] [1794724043.092301973] [ur5e.controller_manager]: Enforcing command limits is disabled. Command limits from URDF will be ignored.
+[webots_controller_UR5e-5] [INFO] [1794724043.094810638] [ur5e.controller_manager]: Initialize hardware 'WebotsControl' 
+[webots_controller_UR5e-5] [WARN] [1794724043.094831833] [ur5e.controller_manager.hardware_component.system.WebotsControl]: Executor is not available during hardware component initialization for 'WebotsControl'. Skipping node creation!
+[webots_controller_UR5e-5] [INFO] [1794724043.094866613] [ur5e.controller_manager]: Successful initialization of hardware 'WebotsControl'
+[webots_controller_UR5e-5] [INFO] [1794724043.095212847] [ur5e.controller_manager]: Activating component 'WebotsControl'.
+[webots_controller_UR5e-5] [INFO] [1794724043.095221393] [resource_manager]: 'configure' hardware 'WebotsControl' 
+[webots_controller_UR5e-5] [INFO] [1794724043.095224634] [resource_manager]: Successful 'configure' of hardware 'WebotsControl'
+[webots_controller_UR5e-5] [INFO] [1794724043.095230108] [resource_manager]: 'activate' hardware 'WebotsControl' 
+[webots_controller_UR5e-5] [INFO] [1794724043.095235273] [resource_manager]: Successful 'activate' of hardware 'WebotsControl'
+[webots_controller_UR5e-5] [WARN] [1794724043.095274621] [ur5e.controller_manager]: Component 'WebotsControl' does not have read or write statistics initialized, skipping registration.
+[webots_controller_UR5e-5] [INFO] [1794724043.095278852] [ur5e.controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+[webots_controller_UR5e-5] [INFO] [1794724043.141023141] [ur5e.UR5e]: Controller successfully connected to robot in Webots simulation.
+[webots_controller_UR5e-5] [INFO] [1794724043.324657308] [ur5e.controller_manager]: Loading controller : 'arm_controller' of type 'joint_trajectory_controller/JointTrajectoryController'
+[webots_controller_UR5e-5] [INFO] [1794724043.324680848] [ur5e.controller_manager]: Loading controller 'arm_controller'
+[webots_controller_UR5e-5] [INFO] [1794724043.326594141] [ur5e.controller_manager]: Controller 'arm_controller' node arguments: --ros-args -p use_sim_time:=True --params-file /home/cho/webots_program_arm/llm_label/ros2/controllers.yaml --param use_sim_time:=true 
+[spawner-7] [INFO] [1794724043.336069442] [spawner_arm_controller]: Loaded arm_controller
+[webots_controller_UR5e-5] [INFO] [1794724043.336539785] [ur5e.controller_manager]: Configuring controller: 'arm_controller'
+[webots_controller_UR5e-5] [INFO] [1794724043.336675367] [ur5e.arm_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[webots_controller_UR5e-5] [INFO] [1794724043.336687201] [ur5e.arm_controller]: Command interfaces are [position] and state interfaces are [position].
+[webots_controller_UR5e-5] [INFO] [1794724043.336697902] [ur5e.arm_controller]: Using 'splines' interpolation method.
+[webots_controller_UR5e-5] [INFO] [1794724043.339691435] [ur5e.arm_controller]: Goals with partial set of joints are allowed
+[webots_controller_UR5e-5] [INFO] [1794724043.339702466] [ur5e.arm_controller]: Action status changes will be monitored at 20.00 Hz.
+[webots_controller_UR5e-5] [INFO] [1794724043.341841408] [ur5e.arm_controller]: Setting initial scaling factor to 1.000000
+[webots_controller_UR5e-5] [INFO] [1794724043.341852147] [ur5e.arm_controller]: No scaling interface set. This controller will not read speed scaling from the hardware.
+[webots_controller_UR5e-5] [INFO] [1794724043.366956512] [ur5e.controller_manager]: Activating controllers: [ arm_controller ]
+[webots_controller_UR5e-5] [INFO] [1794724043.399272657] [ur5e.controller_manager]: Successfully switched controllers!
+[spawner-7] [INFO] [1794724043.434096777] [spawner_arm_controller]: Configured and activated arm_controller
+[spawner-6] [INFO] [1794724043.502595696] [spawner_joint_state_broadcaster]: waiting for service /ur5e/controller_manager/list_controllers to become available...
+[INFO] [spawner-7]: process has finished cleanly [pid 344650]
+[webots_controller_UR5e-5] [INFO] [1794724043.753753542] [ur5e.controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+[webots_controller_UR5e-5] [INFO] [1794724043.753773247] [ur5e.controller_manager]: Loading controller 'joint_state_broadcaster'
+[webots_controller_UR5e-5] [INFO] [1794724043.754602552] [ur5e.controller_manager]: Controller 'joint_state_broadcaster' node arguments: --ros-args -p use_sim_time:=True --params-file /home/cho/webots_program_arm/llm_label/ros2/controllers.yaml --param use_sim_time:=true 
+[spawner-6] [INFO] [1794724043.770689261] [spawner_joint_state_broadcaster]: Loaded joint_state_broadcaster
+[webots_controller_UR5e-5] [INFO] [1794724043.771120093] [ur5e.controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[webots_controller_UR5e-5] [INFO] [1794724043.771157561] [ur5e.joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[webots_controller_UR5e-5] [INFO] [1794724043.803644481] [ur5e.controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+[webots_controller_UR5e-5] [INFO] [1794724043.835084334] [ur5e.controller_manager]: Successfully switched controllers!
+[spawner-6] [INFO] [1794724043.866008732] [spawner_joint_state_broadcaster]: Configured and activated joint_state_broadcaster
+[spawner-8] [INFO] [1794724043.964783116] [spawner_gripper_controller]: waiting for service /ur5e/controller_manager/list_controllers to become available...
+[INFO] [spawner-6]: process has finished cleanly [pid 344649]
+[webots_controller_UR5e-5] [INFO] [1794724045.216474763] [ur5e.controller_manager]: Loading controller : 'gripper_controller' of type 'joint_trajectory_controller/JointTrajectoryController'
+[webots_controller_UR5e-5] [INFO] [1794724045.216502758] [ur5e.controller_manager]: Loading controller 'gripper_controller'
+[webots_controller_UR5e-5] [INFO] [1794724045.216626328] [ur5e.controller_manager]: Controller 'gripper_controller' node arguments: --ros-args -p use_sim_time:=True --params-file /home/cho/webots_program_arm/llm_label/ros2/controllers.yaml --param use_sim_time:=true 
+[spawner-8] [INFO] [1794724045.255275386] [spawner_gripper_controller]: Loaded gripper_controller
+[webots_controller_UR5e-5] [INFO] [1794724045.256268500] [ur5e.controller_manager]: Configuring controller: 'gripper_controller'
+[webots_controller_UR5e-5] [INFO] [1794724045.256333100] [ur5e.gripper_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[webots_controller_UR5e-5] [INFO] [1794724045.256339861] [ur5e.gripper_controller]: Command interfaces are [position] and state interfaces are [position].
+[webots_controller_UR5e-5] [INFO] [1794724045.256344192] [ur5e.gripper_controller]: Using 'splines' interpolation method.
+[webots_controller_UR5e-5] [INFO] [1794724045.256912937] [ur5e.gripper_controller]: Action status changes will be monitored at 20.00 Hz.
+[webots_controller_UR5e-5] [INFO] [1794724045.258330307] [ur5e.gripper_controller]: Setting initial scaling factor to 1.000000
+[webots_controller_UR5e-5] [INFO] [1794724045.258341354] [ur5e.gripper_controller]: No scaling interface set. This controller will not read speed scaling from the hardware.
+[webots_controller_UR5e-5] [INFO] [1794724045.289237445] [ur5e.controller_manager]: Activating controllers: [ gripper_controller ]
+[webots_controller_UR5e-5] [INFO] [1794724045.324386612] [ur5e.controller_manager]: Successfully switched controllers!
+[spawner-8] [INFO] [1794724045.360208814] [spawner_gripper_controller]: Configured and activated gripper_controller
+[INFO] [spawner-8]: process has finished cleanly [pid 344673]
+[webots_controller_UR5e-5] [INFO] [1794724047.859137404] [ur5e.gripper_controller]: Received new action goal
+[webots_controller_UR5e-5] [INFO] [1794724047.859169911] [ur5e.gripper_controller]: Accepted new action goal
+[webots_controller_UR5e-5] [INFO] [1794724047.983014557] [ur5e.gripper_controller]: Goal reached, success!
+[webots_controller_UR5e-5] [INFO] [1794724048.015250428] [ur5e.arm_controller]: Received new action goal
+[webots_controller_UR5e-5] [INFO] [1794724048.015274564] [ur5e.arm_controller]: Accepted new action goal
+[webots_controller_UR5e-5] [INFO] [1794724048.387927426] [ur5e.arm_controller]: Goal reached, success!
+[webots-1] WARNING: Solid "030_fork": Webots has detected that this solid is light and oblong according to its inertia matrix. This belongs in the physics edge cases, and can imply weird physical results. Increasing the weight of the object or reducing its eccentricity are recommended.
+[webots_controller_UR5e-5] [INFO] [1794724050.097803570] [ur5e.arm_controller]: Received new action goal
+[webots_controller_UR5e-5] [INFO] [1794724050.097829788] [ur5e.arm_controller]: Accepted new action goal
+[webots_controller_UR5e-5] [INFO] [1794724050.632625326] [ur5e.arm_controller]: Goal reached, success!
+[webots_controller_UR5e-5] [INFO] [1794724050.663361179] [ur5e.arm_controller]: Received new action goal
+[webots_controller_UR5e-5] [INFO] [1794724050.663388816] [ur5e.arm_controller]: Accepted new action goal
+[webots_controller_UR5e-5] [INFO] [1794724050.848482433] [ur5e.arm_controller]: Goal reached, success!
+[webots_controller_UR5e-5] [INFO] [1794724050.879550209] [ur5e.gripper_controller]: Received new action goal
+[webots_controller_UR5e-5] [INFO] [1794724050.879573689] [ur5e.gripper_controller]: Accepted new action goal
+[webots_controller_UR5e-5] [INFO] [1794724051.003051364] [ur5e.gripper_controller]: Goal reached, success!
+[webots_controller_UR5e-5] [INFO] [1794724051.455307778] [ur5e.arm_controller]: Received new action goal
+[webots_controller_UR5e-5] [INFO] [1794724051.455330604] [ur5e.arm_controller]: Accepted new action goal
+[webots_controller_UR5e-5] [INFO] [1794724051.603645432] [ur5e.arm_controller]: Goal reached, success!
+[webots_controller_UR5e-5] [INFO] [1794724051.865595550] [ur5e.gripper_controller]: Received new action goal
+[webots_controller_UR5e-5] [INFO] [1794724051.865631130] [ur5e.gripper_controller]: Accepted new action goal
+[webots_controller_UR5e-5] [INFO] [1794724051.960596515] [ur5e.gripper_controller]: Goal reached, success!
+[webots_controller_UR5e-5] [INFO] [1794724051.995851773] [ur5e.arm_controller]: Received new action goal
+[webots_controller_UR5e-5] [INFO] [1794724051.995876091] [ur5e.arm_controller]: Accepted new action goal
+[webots_controller_UR5e-5] [INFO] [1794724052.369007974] [ur5e.arm_controller]: Goal reached, success!
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [webots_controller_UR5e-5]: sending signal 'SIGINT' to process[webots_controller_UR5e-5]
+[ERROR] [webots-controller-3]: process has died [pid 344644, exit code -2, cmd '/usr/local/webots/webots-controller --robot-name=LABSUP --protocol=ipc --port=1234 /home/cho/webots_program_arm/controllers/llm_label_grasp_sup_rec/llm_label_grasp_sup_rec.py'].
+[INFO] [robot_state_publisher-4]: sending signal 'SIGINT' to process[robot_state_publisher-4]
+[INFO] [ros2_supervisor.py-2]: sending signal 'SIGINT' to process[ros2_supervisor.py-2]
+[INFO] [webots-1]: sending signal 'SIGINT' to process[webots-1]
+[robot_state_publisher-4] [INFO] [1794724052.643641221] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[webots_controller_UR5e-5] [INFO] [1794724052.643636022] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[webots-1] INFO: <extern>: Terminating.
+[webots-1] INFO: <extern>: Terminating.
+[webots-1] INFO: <extern>: Terminating.
+[ERROR] [webots-1]: process has died [pid 344642, exit code -2, cmd '/usr/local/webots/webots --port=1234 --no-rendering --stdout --stderr --minimize /tmp/tmp5mj0vjm8_world_with_URDF_robot.wbt --batch --mode=realtime'].
+[robot_state_publisher-4] [INFO] [1794724052.645824535] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ERROR] [ros2_supervisor.py-2]: process has died [pid 344643, exit code -2, cmd '/home/cho/webots_ws/install/webots_ros2_driver/lib/webots_ros2_driver/ros2_supervisor.py --ros-args -r __ns:=/Ros2Supervisor -r /Ros2Supervisor/clock:=/clock'].
+[webots_controller_UR5e-5] Traceback (most recent call last):
+[webots_controller_UR5e-5]   File "/home/cho/webots_program_arm/llm_label/ros2/gripper_effort_plugin.py", line 60, in step
+[webots_controller_UR5e-5]     rclpy.spin_once(self.node, timeout_sec=0)
+[webots_controller_UR5e-5]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 226, in spin_once
+[webots_controller_UR5e-5]     executor.spin_once(timeout_sec=timeout_sec)
+[webots_controller_UR5e-5]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+[webots_controller_UR5e-5]     self._spin_once_impl(timeout_sec)
+[webots_controller_UR5e-5]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 907, in _spin_once_impl
+[webots_controller_UR5e-5]     handler, entity, node = self.wait_for_ready_callbacks(
+[webots_controller_UR5e-5]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[webots_controller_UR5e-5]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 877, in wait_for_ready_callbacks
+[webots_controller_UR5e-5]     return next(self._cb_iter)
+[webots_controller_UR5e-5]            ^^^^^^^^^^^^^^^^^^^
+[webots_controller_UR5e-5]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 757, in _wait_for_ready_callbacks
+[webots_controller_UR5e-5]     wait_set = _rclpy.WaitSet(
+[webots_controller_UR5e-5]                ^^^^^^^^^^^^^^^
+[webots_controller_UR5e-5] rclpy._rclpy_pybind11.RCLError: failed to initialize wait set: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/wait.c:130
+[webots_controller_UR5e-5] [INFO] [1794724052.696464231] [ur5e.UR5e]: Controller successfully disconnected from robot in Webots simulation.
+[webots_controller_UR5e-5] [INFO] [1794724052.696504279] [ur5e.controller_manager]: Shutdown request received....
+[webots_controller_UR5e-5] [INFO] [1794724052.696516425] [ur5e.controller_manager]: Shutting down all controllers in the controller manager.
+[webots_controller_UR5e-5] [INFO] [1794724052.696525699] [ur5e.controller_manager]: Deactivating controller 'gripper_controller'
+[webots_controller_UR5e-5] [INFO] [1794724052.696560066] [ur5e.controller_manager]: Shutting down controller 'gripper_controller'
+[webots_controller_UR5e-5] [INFO] [1794724052.696599485] [ur5e.controller_manager]: Deactivating controller 'joint_state_broadcaster'
+[webots_controller_UR5e-5] [INFO] [1794724052.696612220] [ur5e.controller_manager]: Shutting down controller 'joint_state_broadcaster'
+[webots_controller_UR5e-5] [INFO] [1794724052.696617062] [ur5e.controller_manager]: Deactivating controller 'arm_controller'
+[webots_controller_UR5e-5] [INFO] [1794724052.696626593] [ur5e.controller_manager]: Shutting down controller 'arm_controller'
+[webots_controller_UR5e-5] [INFO] [1794724052.696637544] [resource_manager]: 'deactivate' hardware 'WebotsControl' 
+[webots_controller_UR5e-5] [INFO] [1794724052.696642195] [resource_manager]: Successful 'deactivate' of hardware 'WebotsControl'
+[webots_controller_UR5e-5] [INFO] [1794724052.696643835] [resource_manager]: 'shutdown' hardware 'WebotsControl' 
+[webots_controller_UR5e-5] [INFO] [1794724052.696645429] [resource_manager]: Successful 'shutdown' of hardware 'WebotsControl'
+[webots_controller_UR5e-5] [INFO] [1794724052.696663292] [ur5e.controller_manager]: Shutting down the controller manager.
+[webots_controller_UR5e-5] [ERROR] [1794724052.696739633] [ur5e.controller_manager.pal_statistics]: Exception in publisher thread: context cannot be slept with because it's invalid!. Aborting!
+[webots_controller_UR5e-5] [ERROR] [1794724052.696739644] [ur5e.controller_manager.pal_statistics]: Exception in publisher thread: context cannot be slept with because it's invalid!. Aborting!
+[webots_controller_UR5e-5] [INFO] [1794724052.700103982] [ur5e.controller_manager.pal_statistics]: Async messages lost 0
+[webots_controller_UR5e-5] [INFO] [1794724052.700111616] [ur5e.controller_manager.pal_statistics]: publish_async_failures_ 0
+[webots_controller_UR5e-5] [INFO] [1794724052.700538840] [ur5e.controller_manager.pal_statistics]: Async messages lost 0
+[webots_controller_UR5e-5] [INFO] [1794724052.700541825] [ur5e.controller_manager.pal_statistics]: publish_async_failures_ 0
+[webots_controller_UR5e-5] Warning: class_loader.ClassLoader: SEVERE WARNING!!! Attempting to unload library while objects created by this loader exist in the heap! You should delete your objects before attempting to unload the library or destroying the ClassLoader. The library will NOT be unloaded.
+[webots_controller_UR5e-5]          at line 127 in ./src/class_loader.cpp
+[webots_controller_UR5e-5] Warning: class_loader.ClassLoader: SEVERE WARNING!!! Attempting to unload library while objects created by this loader exist in the heap! You should delete your objects before attempting to unload the library or destroying the ClassLoader. The library will NOT be unloaded.
+[webots_controller_UR5e-5]          at line 127 in ./src/class_loader.cpp
+[INFO] [robot_state_publisher-4]: process has finished cleanly [pid 344646]
+[INFO] [webots_controller_UR5e-5]: process has finished cleanly [pid 344647]

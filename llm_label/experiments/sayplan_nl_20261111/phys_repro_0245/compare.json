@@ -1,0 +1,414 @@
+{
+ "C0": {
+  "n": 5,
+  "outcomes": [
+   {
+    "completed": true,
+    "stop": null,
+    "lift_dz": [
+     0.0955,
+     null
+    ],
+    "final_A": [
+     0.05985,
+     -0.16209,
+     0.00717
+    ]
+   },
+   {
+    "completed": true,
+    "stop": null,
+    "lift_dz": [
+     0.0957,
+     null
+    ],
+    "final_A": [
+     0.06004,
+     -0.16267,
+     0.00717
+    ]
+   },
+   {
+    "completed": true,
+    "stop": null,
+    "lift_dz": [
+     0.0955,
+     null
+    ],
+    "final_A": [
+     0.05985,
+     -0.16209,
+     0.00717
+    ]
+   },
+   {
+    "completed": true,
+    "stop": null,
+    "lift_dz": [
+     0.0954,
+     null
+    ],
+    "final_A": [
+     0.0607,
+     -0.16041,
+     0.00717
+    ]
+   },
+   {
+    "completed": true,
+    "stop": null,
+    "lift_dz": [
+     0.0955,
+     null
+    ],
+    "final_A": [
+     0.05941,
+     -0.16283,
+     0.00717
+    ]
+   }
+  ],
+  "final_A_spread_m": 0.0024200000000000055,
+  "milestone_maxdiff_vs_run0_m": [
+   0.0,
+   0.0005799999999999972,
+   0.0,
+   0.0016800000000000148,
+   0.0010000000000000009
+  ],
+  "timing": [
+   {
+    "run": 0,
+    "n_entries": 33,
+    "sim_dur_s": 31.84
+   },
+   {
+    "run": 1,
+    "n_entries": 30,
+    "sim_dur_s": 31.808
+   },
+   {
+    "run": 2,
+    "n_entries": 34,
+    "sim_dur_s": 31.728
+   },
+   {
+    "run": 3,
+    "n_entries": 36,
+    "sim_dur_s": 31.808
+   },
+   {
+    "run": 4,
+    "n_entries": 32,
+    "sim_dur_s": 31.776
+   }
+  ]
+ },
+ "C1": {
+  "n": 5,
+  "outcomes": [
+   {
+    "completed": true,
+    "stop": null,
+    "lift_dz": [
+     0.0957,
+     null
+    ],
+    "final_A": [
+     0.06135,
+     -0.16189,
+     0.00717
+    ]
+   },
+   {
+    "completed": true,
+    "stop": null,
+    "lift_dz": [
+     0.0955,
+     null
+    ],
+    "final_A": [
+     0.05985,
+     -0.16209,
+     0.00717
+    ]
+   },
+   {
+    "completed": true,
+    "stop": null,
+    "lift_dz": [
+     0.0955,
+     null
+    ],
+    "final_A": [
+     0.05985,
+     -0.16209,
+     0.00717
+    ]
+   },
+   {
+    "completed": true,
+    "stop": null,
+    "lift_dz": [
+     0.0955,
+     null
+    ],
+    "final_A": [
+     0.05985,
+     -0.16209,
+     0.00717
+    ]
+   },
+   {
+    "completed": true,
+    "stop": null,
+    "lift_dz": [
+     0.0957,
+     null
+    ],
+    "final_A": [
+     0.06135,
+     -0.16189,
+     0.00717
+    ]
+   }
+  ],
+  "final_A_spread_m": 0.0015000000000000013,
+  "milestone_maxdiff_vs_run0_m": [
+   0.0,
+   0.0015000000000000013,
+   0.0015000000000000013,
+   0.0015000000000000013,
+   0.0
+  ],
+  "timing": [
+   {
+    "run": 0,
+    "n_entries": 31,
+    "sim_dur_s": 31.824
+   },
+   {
+    "run": 1,
+    "n_entries": 33,
+    "sim_dur_s": 31.84
+   },
+   {
+    "run": 2,
+    "n_entries": 31,
+    "sim_dur_s": 31.792
+   },
+   {
+    "run": 3,
+    "n_entries": 33,
+    "sim_dur_s": 31.84
+   },
+   {
+    "run": 4,
+    "n_entries": 33,
+    "sim_dur_s": 31.872
+   }
+  ]
+ },
+ "C2": {
+  "n": 5,
+  "outcomes": [
+   {
+    "completed": false,
+    "stop": "lift_fail",
+    "lift_dz": [
+     0.0
+    ],
+    "final_A": [
+     0.11552,
+     -0.16673,
+     0.00717
+    ]
+   },
+   {
+    "completed": false,
+    "stop": "lift_fail",
+    "lift_dz": [
+     0.0
+    ],
+    "final_A": [
+     0.11552,
+     -0.16673,
+     0.00717
+    ]
+   },
+   {
+    "completed": false,
+    "stop": "lift_fail",
+    "lift_dz": [
+     0.0
+    ],
+    "final_A": [
+     0.11552,
+     -0.16673,
+     0.00717
+    ]
+   },
+   {
+    "completed": false,
+    "stop": "lift_fail",
+    "lift_dz": [
+     0.0
+    ],
+    "final_A": [
+     0.11552,
+     -0.16673,
+     0.00717
+    ]
+   },
+   {
+    "completed": false,
+    "stop": "lift_fail",
+    "lift_dz": [
+     0.0
+    ],
+    "final_A": [
+     0.11552,
+     -0.16673,
+     0.00717
+    ]
+   }
+  ],
+  "final_A_spread_m": 0.0,
+  "milestone_maxdiff_vs_run0_m": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "timing": [
+   {
+    "run": 0,
+    "n_entries": 27,
+    "sim_dur_s": 20.512
+   },
+   {
+    "run": 1,
+    "n_entries": 26,
+    "sim_dur_s": 20.512
+   },
+   {
+    "run": 2,
+    "n_entries": 31,
+    "sim_dur_s": 20.512
+   },
+   {
+    "run": 3,
+    "n_entries": 32,
+    "sim_dur_s": 20.512
+   },
+   {
+    "run": 4,
+    "n_entries": 31,
+    "sim_dur_s": 20.512
+   }
+  ]
+ },
+ "C3": {
+  "n": 5,
+  "outcomes": [
+   {
+    "completed": false,
+    "stop": "lift_fail",
+    "lift_dz": [
+     -0.0004
+    ],
+    "final_A": [
+     0.06087,
+     -0.16261,
+     0.00717
+    ]
+   },
+   {
+    "completed": false,
+    "stop": "lift_fail",
+    "lift_dz": [
+     -0.0004
+    ],
+    "final_A": [
+     0.06087,
+     -0.16261,
+     0.00717
+    ]
+   },
+   {
+    "completed": false,
+    "stop": "lift_fail",
+    "lift_dz": [
+     -0.0005
+    ],
+    "final_A": [
+     0.06082,
+     -0.16259,
+     0.00717
+    ]
+   },
+   {
+    "completed": false,
+    "stop": "lift_fail",
+    "lift_dz": [
+     -0.0001
+    ],
+    "final_A": [
+     0.05973,
+     -0.16384,
+     0.00717
+    ]
+   },
+   {
+    "completed": false,
+    "stop": "lift_fail",
+    "lift_dz": [
+     -0.0004
+    ],
+    "final_A": [
+     0.06087,
+     -0.16261,
+     0.00717
+    ]
+   }
+  ],
+  "final_A_spread_m": 0.0012500000000000011,
+  "milestone_maxdiff_vs_run0_m": [
+   0.0,
+   0.000300000000000078,
+   0.00010000000000000026,
+   0.0012300000000000089,
+   0.0
+  ]
+ },
+ "C4": {
+  "n": 1,
+  "outcomes": [
+   {
+    "completed": true,
+    "stop": null,
+    "lift_dz": [
+     0.0955,
+     null
+    ],
+    "final_A": [
+     0.05985,
+     -0.16209,
+     0.00717
+    ]
+   }
+  ],
+  "final_A_spread_m": 0.0,
+  "milestone_maxdiff_vs_run0_m": [
+   0.0
+  ],
+  "timing": [
+   {
+    "run": 0,
+    "n_entries": 32,
+    "sim_dur_s": 31.808
+   }
+  ]
+ }
+}

@@ -1,0 +1,529 @@
+[INFO] [launch]: All log files can be found below /home/cho/.ros/log/2026-11-15-11-09-58-751341-cho-329446
+[INFO] [launch]: Default logging verbosity is set to INFO
+WARNING: No valid Webots directory specified in `ROS2_WEBOTS_HOME` and `WEBOTS_HOME`, fallback to default installation folder /usr/local/webots.
+[INFO] [webots-1]: process started with pid [329466]
+[INFO] [ros2_supervisor.py-2]: process started with pid [329467]
+[INFO] [webots-controller-3]: process started with pid [329468]
+[INFO] [robot_state_publisher-4]: process started with pid [329469]
+[INFO] [webots_controller_UR5e-5]: process started with pid [329470]
+[INFO] [spawner-6]: process started with pid [329471]
+[INFO] [spawner-7]: process started with pid [329473]
+[INFO] [spawner-8]: process started with pid [329509]
+[robot_state_publisher-4] [INFO] [1794712198.819189573] [ur5e.robot_state_publisher]: Robot initialized
+[webots-controller-3] Cannot connect to Webots instance, retrying for another 50 seconds...
+[webots_controller_UR5e-5] The specified robot (at /tmp/webots/cho/1234/ipc/UR5e/extern) is not in the list of robots with <extern> controllers, retrying for another 50 seconds...
+[spawner-6] [INFO] [1794712199.058580951] [spawner_joint_state_broadcaster]: waiting for service /ur5e/controller_manager/list_controllers to become available...
+[ros2_supervisor.py-2] The specified robot (at /tmp/webots/cho/1234/ipc/Ros2Supervisor/extern) is not in the list of robots with <extern> controllers, retrying for another 50 seconds...
+[webots-1] INFO: 'UR5e' extern controller: Waiting for local or remote connection on port 1234 targeting robot named 'UR5e'.
+[webots-1] INFO: 'LABSUP' extern controller: Waiting for local or remote connection on port 1234 targeting robot named 'LABSUP'.
+[webots-1] INFO: 'Ros2Supervisor' extern controller: Waiting for local or remote connection on port 1234 targeting robot named 'Ros2Supervisor'.
+[webots-1] INFO: 'LABSUP' extern controller: connected.
+[webots-controller-3] [sup] 等待連線 127.0.0.1:5578
+[webots-1] INFO: 'UR5e' extern controller: connected.
+[webots_controller_UR5e-5] [INFO] [1794712200.989321493] [ur5e.controller_manager]: Using ROS clock for triggering controller manager cycles.
+[webots_controller_UR5e-5] [INFO] [1794712200.990542899] [ur5e.controller_manager]: Subscribing to '/ur5e/robot_description' topic for robot description.
+[webots_controller_UR5e-5] [WARN] [1794712200.991576688] [ur5e.UR5e]: Desired controller update period (20ms / 50Hz) is different from the Webots timestep (16ms). Please adjust the `update_rate` parameter in the `controller_manager` or the `basicTimeStep` parameter in the Webots `WorldInfo` node.
+[webots-1] INFO: 'Ros2Supervisor' extern controller: connected.
+[webots_controller_UR5e-5] Device "left inner finger pad" was not found on robot "UR5e"
+[webots_controller_UR5e-5] Device "right inner finger pad" was not found on robot "UR5e"
+[webots_controller_UR5e-5] [INFO] [1794712201.166755592] [ur5e.controller_manager]: Received robot description from topic.
+[webots_controller_UR5e-5] [INFO] [1794712201.166793110] [ur5e.controller_manager]: Enforcing command limits is disabled. Command limits from URDF will be ignored.
+[webots_controller_UR5e-5] [INFO] [1794712201.169238818] [ur5e.controller_manager]: Initialize hardware 'WebotsControl' 
+[webots_controller_UR5e-5] [WARN] [1794712201.169267646] [ur5e.controller_manager.hardware_component.system.WebotsControl]: Executor is not available during hardware component initialization for 'WebotsControl'. Skipping node creation!
+[webots_controller_UR5e-5] [INFO] [1794712201.169305720] [ur5e.controller_manager]: Successful initialization of hardware 'WebotsControl'
+[webots_controller_UR5e-5] [INFO] [1794712201.169665845] [ur5e.controller_manager]: Activating component 'WebotsControl'.
+[webots_controller_UR5e-5] [INFO] [1794712201.169674312] [resource_manager]: 'configure' hardware 'WebotsControl' 
+[webots_controller_UR5e-5] [INFO] [1794712201.169677074] [resource_manager]: Successful 'configure' of hardware 'WebotsControl'
+[webots_controller_UR5e-5] [INFO] [1794712201.169682172] [resource_manager]: 'activate' hardware 'WebotsControl' 
+[webots_controller_UR5e-5] [INFO] [1794712201.169687077] [resource_manager]: Successful 'activate' of hardware 'WebotsControl'
+[webots_controller_UR5e-5] [WARN] [1794712201.169723508] [ur5e.controller_manager]: Component 'WebotsControl' does not have read or write statistics initialized, skipping registration.
+[webots_controller_UR5e-5] [INFO] [1794712201.169727598] [ur5e.controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+[webots_controller_UR5e-5] [INFO] [1794712201.215559929] [ur5e.UR5e]: Controller successfully connected to robot in Webots simulation.
+[webots_controller_UR5e-5] [INFO] [1794712201.310779215] [ur5e.controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+[webots_controller_UR5e-5] [INFO] [1794712201.310802488] [ur5e.controller_manager]: Loading controller 'joint_state_broadcaster'
+[webots_controller_UR5e-5] [INFO] [1794712201.312222525] [ur5e.controller_manager]: Controller 'joint_state_broadcaster' node arguments: --ros-args -p use_sim_time:=True --params-file /home/cho/webots_program_arm/llm_label/ros2/controllers.yaml --param use_sim_time:=true 
+[spawner-6] [INFO] [1794712201.318949048] [spawner_joint_state_broadcaster]: Loaded joint_state_broadcaster
+[webots_controller_UR5e-5] [INFO] [1794712201.319368740] [ur5e.controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[webots_controller_UR5e-5] [INFO] [1794712201.319431079] [ur5e.joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[webots_controller_UR5e-5] [INFO] [1794712201.343682638] [ur5e.controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+[webots_controller_UR5e-5] [INFO] [1794712201.370195988] [ur5e.controller_manager]: Successfully switched controllers!
+[spawner-6] [INFO] [1794712201.399898141] [spawner_joint_state_broadcaster]: Configured and activated joint_state_broadcaster
+[spawner-8] [INFO] [1794712201.481865733] [spawner_gripper_controller]: waiting for service /ur5e/controller_manager/list_controllers to become available...
+[INFO] [spawner-6]: process has finished cleanly [pid 329471]
+[webots_controller_UR5e-5] [INFO] [1794712201.733017996] [ur5e.controller_manager]: Loading controller : 'gripper_controller' of type 'joint_trajectory_controller/JointTrajectoryController'
+[webots_controller_UR5e-5] [INFO] [1794712201.733037019] [ur5e.controller_manager]: Loading controller 'gripper_controller'
+[webots_controller_UR5e-5] [INFO] [1794712201.734346719] [ur5e.controller_manager]: Controller 'gripper_controller' node arguments: --ros-args -p use_sim_time:=True --params-file /home/cho/webots_program_arm/llm_label/ros2/controllers.yaml --param use_sim_time:=true 
+[spawner-8] [INFO] [1794712201.762742590] [spawner_gripper_controller]: Loaded gripper_controller
+[webots_controller_UR5e-5] [INFO] [1794712201.763187049] [ur5e.controller_manager]: Configuring controller: 'gripper_controller'
+[webots_controller_UR5e-5] [INFO] [1794712201.763252617] [ur5e.gripper_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[webots_controller_UR5e-5] [INFO] [1794712201.763266607] [ur5e.gripper_controller]: Command interfaces are [position] and state interfaces are [position].
+[webots_controller_UR5e-5] [INFO] [1794712201.763278823] [ur5e.gripper_controller]: Using 'splines' interpolation method.
+[webots_controller_UR5e-5] [INFO] [1794712201.764402594] [ur5e.gripper_controller]: Action status changes will be monitored at 20.00 Hz.
+[webots_controller_UR5e-5] [INFO] [1794712201.766651184] [ur5e.gripper_controller]: Setting initial scaling factor to 1.000000
+[webots_controller_UR5e-5] [INFO] [1794712201.766679394] [ur5e.gripper_controller]: No scaling interface set. This controller will not read speed scaling from the hardware.
+[webots_controller_UR5e-5] [INFO] [1794712201.798456288] [ur5e.controller_manager]: Activating controllers: [ gripper_controller ]
+[webots_controller_UR5e-5] [INFO] [1794712201.832850896] [ur5e.controller_manager]: Successfully switched controllers!
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[spawner-8] [INFO] [1794712201.866499533] [spawner_gripper_controller]: Configured and activated gripper_controller
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[spawner-7] [INFO] [1794712201.938243725] [spawner_arm_controller]: waiting for service /ur5e/controller_manager/list_controllers to become available...
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[INFO] [spawner-8]: process has finished cleanly [pid 329509]
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots_controller_UR5e-5] [INFO] [1794712202.770256498] [ur5e.controller_manager]: Loading controller : 'arm_controller' of type 'joint_trajectory_controller/JointTrajectoryController'
+[webots_controller_UR5e-5] [INFO] [1794712202.770281804] [ur5e.controller_manager]: Loading controller 'arm_controller'
+[webots_controller_UR5e-5] [INFO] [1794712202.770381764] [ur5e.controller_manager]: Controller 'arm_controller' node arguments: --ros-args -p use_sim_time:=True --params-file /home/cho/webots_program_arm/llm_label/ros2/controllers.yaml --param use_sim_time:=true 
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[spawner-7] [INFO] [1794712202.786858282] [spawner_arm_controller]: Loaded arm_controller
+[webots_controller_UR5e-5] [INFO] [1794712202.789132764] [ur5e.controller_manager]: Configuring controller: 'arm_controller'
+[webots_controller_UR5e-5] [INFO] [1794712202.789243330] [ur5e.arm_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[webots_controller_UR5e-5] [INFO] [1794712202.789251321] [ur5e.arm_controller]: Command interfaces are [position] and state interfaces are [position].
+[webots_controller_UR5e-5] [INFO] [1794712202.789256184] [ur5e.arm_controller]: Using 'splines' interpolation method.
+[webots_controller_UR5e-5] [INFO] [1794712202.789833474] [ur5e.arm_controller]: Goals with partial set of joints are allowed
+[webots_controller_UR5e-5] [INFO] [1794712202.789842324] [ur5e.arm_controller]: Action status changes will be monitored at 20.00 Hz.
+[webots_controller_UR5e-5] [INFO] [1794712202.791232686] [ur5e.arm_controller]: Setting initial scaling factor to 1.000000
+[webots_controller_UR5e-5] [INFO] [1794712202.791242243] [ur5e.arm_controller]: No scaling interface set. This controller will not read speed scaling from the hardware.
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots_controller_UR5e-5] [INFO] [1794712202.818634095] [ur5e.controller_manager]: Activating controllers: [ arm_controller ]
+[webots_controller_UR5e-5] [INFO] [1794712202.850972979] [ur5e.controller_manager]: Successfully switched controllers!
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[spawner-7] [INFO] [1794712202.886307747] [spawner_arm_controller]: Configured and activated arm_controller
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[INFO] [spawner-7]: process has finished cleanly [pid 329473]
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "right outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::right finger joint": too low requested position: -2.25017e-08 < 0
+[webots-1] WARNING: DEF UR5E UR5e > Pose  > DEF GRIPPER Robotiq2f140GripperF > HingeJoint "left outer knuckle" > RotationalMotor "ROBOTIQ 2F-140 Gripper::left finger joint": too low requested position: -2.25017e-08 < 0
+[webots_controller_UR5e-5] [INFO] [1794712204.969640709] [ur5e.gripper_controller]: Received new action goal
+[webots_controller_UR5e-5] [INFO] [1794712204.969682375] [ur5e.gripper_controller]: Accepted new action goal
+[webots_controller_UR5e-5] [INFO] [1794712205.031030896] [ur5e.gripper_controller]: Goal reached, success!
+[webots_controller_UR5e-5] [INFO] [1794712205.070277220] [ur5e.arm_controller]: Received new action goal
+[webots_controller_UR5e-5] [INFO] [1794712205.070294589] [ur5e.arm_controller]: Accepted new action goal
+[webots_controller_UR5e-5] [INFO] [1794712205.383006144] [ur5e.arm_controller]: Goal reached, success!
+[webots-1] WARNING: Solid "030_fork": Webots has detected that this solid is light and oblong according to its inertia matrix. This belongs in the physics edge cases, and can imply weird physical results. Increasing the weight of the object or reducing its eccentricity are recommended.
+[webots_controller_UR5e-5] [INFO] [1794712207.523836929] [ur5e.arm_controller]: Received new action goal
+[webots_controller_UR5e-5] [INFO] [1794712207.523870598] [ur5e.arm_controller]: Accepted new action goal
+[webots_controller_UR5e-5] [INFO] [1794712208.027021133] [ur5e.arm_controller]: Goal reached, success!
+[webots_controller_UR5e-5] [INFO] [1794712208.074492363] [ur5e.arm_controller]: Received new action goal
+[webots_controller_UR5e-5] [INFO] [1794712208.074510672] [ur5e.arm_controller]: Accepted new action goal
+[webots_controller_UR5e-5] [INFO] [1794712208.193014813] [ur5e.arm_controller]: Goal reached, success!
+[webots_controller_UR5e-5] [INFO] [1794712208.224913598] [ur5e.gripper_controller]: Received new action goal
+[webots_controller_UR5e-5] [INFO] [1794712208.224937426] [ur5e.gripper_controller]: Accepted new action goal
+[webots_controller_UR5e-5] [INFO] [1794712208.287024954] [ur5e.gripper_controller]: Goal reached, success!
+[webots_controller_UR5e-5] [INFO] [1794712208.338685195] [ur5e.arm_controller]: Received new action goal
+[webots_controller_UR5e-5] [INFO] [1794712208.338713624] [ur5e.arm_controller]: Accepted new action goal
+[webots_controller_UR5e-5] [INFO] [1794712208.457080730] [ur5e.arm_controller]: Goal reached, success!
+[webots_controller_UR5e-5] [INFO] [1794712208.629554575] [ur5e.gripper_controller]: Received new action goal
+[webots_controller_UR5e-5] [INFO] [1794712208.629588755] [ur5e.gripper_controller]: Accepted new action goal
+[webots_controller_UR5e-5] [INFO] [1794712208.693020835] [ur5e.gripper_controller]: Goal reached, success!
+[webots_controller_UR5e-5] [INFO] [1794712208.730059555] [ur5e.arm_controller]: Received new action goal
+[webots_controller_UR5e-5] [INFO] [1794712208.730082676] [ur5e.arm_controller]: Accepted new action goal
+[webots_controller_UR5e-5] [INFO] [1794712209.043012363] [ur5e.arm_controller]: Goal reached, success!
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [webots_controller_UR5e-5]: sending signal 'SIGINT' to process[webots_controller_UR5e-5]
+[ERROR] [webots-controller-3]: process has died [pid 329468, exit code -2, cmd '/usr/local/webots/webots-controller --robot-name=LABSUP --protocol=ipc --port=1234 /home/cho/webots_program_arm/controllers/llm_label_grasp_sup_reset/llm_label_grasp_sup_reset.py'].
+[INFO] [robot_state_publisher-4]: sending signal 'SIGINT' to process[robot_state_publisher-4]
+[INFO] [ros2_supervisor.py-2]: sending signal 'SIGINT' to process[ros2_supervisor.py-2]
+[INFO] [webots-1]: sending signal 'SIGINT' to process[webots-1]
+[webots_controller_UR5e-5] [INFO] [1794712209.730350562] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ERROR] [ros2_supervisor.py-2]: process has died [pid 329467, exit code -2, cmd '/home/cho/webots_ws/install/webots_ros2_driver/lib/webots_ros2_driver/ros2_supervisor.py --ros-args -r __ns:=/Ros2Supervisor -r /Ros2Supervisor/clock:=/clock'].
+[robot_state_publisher-4] [INFO] [1794712209.730356928] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ERROR] [webots-1]: process has died [pid 329466, exit code -2, cmd '/usr/local/webots/webots --port=1234 --no-rendering --stdout --stderr --minimize /tmp/tmpkktdg6mn_world_with_URDF_robot.wbt --batch --mode=realtime'].
+[webots-1] INFO: <extern>: Terminating.
+[webots-1] INFO: <extern>: Terminating.
+[webots-1] INFO: <extern>: Terminating.
+[robot_state_publisher-4] [INFO] [1794712209.732454948] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[webots_controller_UR5e-5] [INFO] [1794712209.754963946] [ur5e.UR5e]: Controller successfully disconnected from robot in Webots simulation.
+[webots_controller_UR5e-5] [INFO] [1794712209.755007412] [ur5e.controller_manager]: Shutdown request received....
+[webots_controller_UR5e-5] [INFO] [1794712209.755020696] [ur5e.controller_manager]: Shutting down all controllers in the controller manager.
+[webots_controller_UR5e-5] [INFO] [1794712209.755030763] [ur5e.controller_manager]: Deactivating controller 'arm_controller'
+[webots_controller_UR5e-5] [INFO] [1794712209.755066685] [ur5e.controller_manager]: Shutting down controller 'arm_controller'
+[webots_controller_UR5e-5] [INFO] [1794712209.755083388] [ur5e.controller_manager]: Deactivating controller 'gripper_controller'
+[webots_controller_UR5e-5] [INFO] [1794712209.755091306] [ur5e.controller_manager]: Shutting down controller 'gripper_controller'
+[webots_controller_UR5e-5] [INFO] [1794712209.755097324] [ur5e.controller_manager]: Deactivating controller 'joint_state_broadcaster'
+[webots_controller_UR5e-5] [INFO] [1794712209.755106911] [ur5e.controller_manager]: Shutting down controller 'joint_state_broadcaster'
+[webots_controller_UR5e-5] [INFO] [1794712209.755116416] [resource_manager]: 'deactivate' hardware 'WebotsControl' 
+[webots_controller_UR5e-5] [INFO] [1794712209.755121105] [resource_manager]: Successful 'deactivate' of hardware 'WebotsControl'
+[webots_controller_UR5e-5] [INFO] [1794712209.755122526] [resource_manager]: 'shutdown' hardware 'WebotsControl' 
+[webots_controller_UR5e-5] [INFO] [1794712209.755124058] [resource_manager]: Successful 'shutdown' of hardware 'WebotsControl'
+[webots_controller_UR5e-5] [INFO] [1794712209.755142873] [ur5e.controller_manager]: Shutting down the controller manager.
+[webots_controller_UR5e-5] [ERROR] [1794712209.755236019] [ur5e.controller_manager.pal_statistics]: Exception in publisher thread: context cannot be slept with because it's invalid!. Aborting!
+[webots_controller_UR5e-5] [ERROR] [1794712209.755236143] [ur5e.controller_manager.pal_statistics]: Exception in publisher thread: context cannot be slept with because it's invalid!. Aborting!
+[webots_controller_UR5e-5] [INFO] [1794712209.758675311] [ur5e.controller_manager.pal_statistics]: Async messages lost 0
+[webots_controller_UR5e-5] [INFO] [1794712209.758684979] [ur5e.controller_manager.pal_statistics]: publish_async_failures_ 0
+[webots_controller_UR5e-5] [INFO] [1794712209.759155288] [ur5e.controller_manager.pal_statistics]: Async messages lost 0
+[webots_controller_UR5e-5] [INFO] [1794712209.759159920] [ur5e.controller_manager.pal_statistics]: publish_async_failures_ 0
+[webots_controller_UR5e-5] Warning: class_loader.ClassLoader: SEVERE WARNING!!! Attempting to unload library while objects created by this loader exist in the heap! You should delete your objects before attempting to unload the library or destroying the ClassLoader. The library will NOT be unloaded.
+[webots_controller_UR5e-5]          at line 127 in ./src/class_loader.cpp
+[webots_controller_UR5e-5] Warning: class_loader.ClassLoader: SEVERE WARNING!!! Attempting to unload library while objects created by this loader exist in the heap! You should delete your objects before attempting to unload the library or destroying the ClassLoader. The library will NOT be unloaded.
+[webots_controller_UR5e-5]          at line 127 in ./src/class_loader.cpp
+[INFO] [robot_state_publisher-4]: process has finished cleanly [pid 329469]
+[INFO] [webots_controller_UR5e-5]: process has finished cleanly [pid 329470]

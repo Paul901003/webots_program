@@ -1,0 +1,5 @@
+[1/5] stkb6_scene0245#0 2步 pick(O5) place(O5, O1)  完成=False stop=lift_fail  夾取判定 ['empty']  (4.0s)
+[2/5] stkb6_scene0245#0 2步 pick(O5) place(O5, O1)  完成=False stop=lift_fail  夾取判定 ['empty']  (4.0s)
+[3/5] stkb6_scene0245#0 2步 pick(O5) place(O5, O1)  完成=False stop=lift_fail  夾取判定 ['empty']  (4.1s)
+[4/5] stkb6_scene0245#0 2步 pick(O5) place(O5, O1)  完成=False stop=lift_fail  夾取判定 ['empty']  (4.2s)
+[5/5] stkb6_scene0245#0 2步 pick(O5) place(O5, O1)  完成=False stop=lift_fail  夾取判定 ['empty']  (4.1s)

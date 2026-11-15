@@ -1,0 +1,309 @@
+{
+ "build_meta": {
+  "script": "plan_exec_phys_report.py",
+  "source": "plan_exec_phys_round_c6.json",
+  "success_rule": "completed ∧ A–B 接觸點座標重合(1µm) ∧ cenz(A)>cenz(B)",
+  "on_rule_ref": "srp/stage3_graph/gt_relations.compute_on",
+  "PEN": 0.015,
+  "GAP": 0.03,
+  "ON_XY": 0.3
+ },
+ "rows": [
+  {
+   "scene": "stkb4_scene0364",
+   "task_index": 0,
+   "n_steps": 4,
+   "plan": [
+    "pick(O3)",
+    "place(O3, table)",
+    "pick(O1)",
+    "place(O1, O2)"
+   ],
+   "A": "038_padlock",
+   "B": "003_cracker_box",
+   "completed": true,
+   "stop": null,
+   "contact_ab": 3,
+   "a_above_b": true,
+   "a_last_contact_t": 117.776,
+   "t_end_sim": 117.776,
+   "goal_on_gtrule": true,
+   "success": true,
+   "grips": [
+    "object",
+    "object"
+   ],
+   "lifts": [
+    {
+     "obj": "065-a_cups",
+     "lift_dz_cm": 10.0
+    },
+    {
+     "obj": "038_padlock",
+     "lift_dz_cm": 6.79
+    }
+   ],
+   "others_max_cm": 2.4,
+   "others_max_obj": "003_cracker_box",
+   "on_final": [
+    [
+     "038_padlock",
+     "003_cracker_box"
+    ]
+   ],
+   "on_init": [
+    [
+     "038_padlock",
+     "009_gelatin_box"
+    ],
+    [
+     "065-a_cups",
+     "003_cracker_box"
+    ]
+   ],
+   "moved_settle": {
+    "A": true,
+    "B": false,
+    "other_picked": false,
+    "bystander": false
+   }
+  },
+  {
+   "scene": "stkb4_scene0364",
+   "task_index": 2,
+   "n_steps": 4,
+   "plan": [
+    "pick(O3)",
+    "place(O3, table)",
+    "pick(O1)",
+    "place(O1, O2)"
+   ],
+   "A": "038_padlock",
+   "B": "003_cracker_box",
+   "completed": true,
+   "stop": null,
+   "contact_ab": 0,
+   "a_above_b": false,
+   "a_last_contact_t": 228.464,
+   "t_end_sim": 237.392,
+   "goal_on_gtrule": false,
+   "success": false,
+   "grips": [
+    "object",
+    "object"
+   ],
+   "lifts": [
+    {
+     "obj": "065-a_cups",
+     "lift_dz_cm": 10.0
+    },
+    {
+     "obj": "038_padlock",
+     "lift_dz_cm": 9.96
+    }
+   ],
+   "others_max_cm": 0.1,
+   "others_max_obj": "003_cracker_box",
+   "on_final": [],
+   "on_init": [
+    [
+     "038_padlock",
+     "009_gelatin_box"
+    ],
+    [
+     "065-a_cups",
+     "003_cracker_box"
+    ]
+   ],
+   "moved_settle": {
+    "A": true,
+    "B": false,
+    "other_picked": false,
+    "bystander": false
+   }
+  },
+  {
+   "scene": "stkb4_scene0389",
+   "task_index": 2,
+   "n_steps": 8,
+   "plan": [
+    "pick(O3)",
+    "place(O3, table)",
+    "pick(O2)",
+    "place(O2, table)",
+    "pick(O1)",
+    "place(O1, table)",
+    "pick(O2)",
+    "place(O2, O0)"
+   ],
+   "A": "007_tuna_fish_can",
+   "B": "071_nine_hole_peg_test",
+   "completed": true,
+   "stop": null,
+   "contact_ab": 6,
+   "a_above_b": true,
+   "a_last_contact_t": 417.536,
+   "t_end_sim": 417.536,
+   "goal_on_gtrule": true,
+   "success": true,
+   "grips": [
+    "object",
+    "object",
+    "object",
+    "object"
+   ],
+   "lifts": [
+    {
+     "obj": "005_tomato_soup_can",
+     "lift_dz_cm": 10.02
+    },
+    {
+     "obj": "007_tuna_fish_can",
+     "lift_dz_cm": 10.07
+    },
+    {
+     "obj": "065-h_cups",
+     "lift_dz_cm": 9.99
+    },
+    {
+     "obj": "007_tuna_fish_can",
+     "lift_dz_cm": 9.99
+    }
+   ],
+   "others_max_cm": 0.0,
+   "others_max_obj": "071_nine_hole_peg_test",
+   "on_final": [
+    [
+     "007_tuna_fish_can",
+     "071_nine_hole_peg_test"
+    ]
+   ],
+   "on_init": [
+    [
+     "005_tomato_soup_can",
+     "007_tuna_fish_can"
+    ],
+    [
+     "065-h_cups",
+     "071_nine_hole_peg_test"
+    ]
+   ],
+   "moved_settle": {
+    "A": false,
+    "B": false,
+    "other_picked": false,
+    "bystander": false
+   }
+  },
+  {
+   "scene": "stkb5_scene0157",
+   "task_index": 0,
+   "n_steps": 4,
+   "plan": [
+    "pick(O1)",
+    "place(O1, table)",
+    "pick(O0)",
+    "place(O0, O4)"
+   ],
+   "A": "026_sponge",
+   "B": "005_tomato_soup_can",
+   "completed": true,
+   "stop": null,
+   "contact_ab": 7,
+   "a_above_b": true,
+   "a_last_contact_t": 489.36,
+   "t_end_sim": 493.888,
+   "goal_on_gtrule": true,
+   "success": true,
+   "grips": [
+    "object",
+    "object"
+   ],
+   "lifts": [
+    {
+     "obj": "065-a_cups",
+     "lift_dz_cm": 9.67
+    },
+    {
+     "obj": "026_sponge",
+     "lift_dz_cm": 9.67
+    }
+   ],
+   "others_max_cm": 0.0,
+   "others_max_obj": "005_tomato_soup_can",
+   "on_final": [
+    [
+     "026_sponge",
+     "005_tomato_soup_can"
+    ]
+   ],
+   "on_init": [
+    [
+     "065-a_cups",
+     "026_sponge"
+    ]
+   ],
+   "moved_settle": {
+    "A": false,
+    "B": false,
+    "other_picked": true,
+    "bystander": false
+   }
+  },
+  {
+   "scene": "stkb5_scene0157",
+   "task_index": 2,
+   "n_steps": 4,
+   "plan": [
+    "pick(O1)",
+    "place(O1, table)",
+    "pick(O0)",
+    "place(O0, O4)"
+   ],
+   "A": "026_sponge",
+   "B": "005_tomato_soup_can",
+   "completed": true,
+   "stop": null,
+   "contact_ab": 7,
+   "a_above_b": true,
+   "a_last_contact_t": 565.712,
+   "t_end_sim": 570.288,
+   "goal_on_gtrule": true,
+   "success": true,
+   "grips": [
+    "object",
+    "object"
+   ],
+   "lifts": [
+    {
+     "obj": "065-a_cups",
+     "lift_dz_cm": 9.69
+    },
+    {
+     "obj": "026_sponge",
+     "lift_dz_cm": 9.68
+    }
+   ],
+   "others_max_cm": 0.0,
+   "others_max_obj": "005_tomato_soup_can",
+   "on_final": [
+    [
+     "026_sponge",
+     "005_tomato_soup_can"
+    ]
+   ],
+   "on_init": [
+    [
+     "065-a_cups",
+     "026_sponge"
+    ]
+   ],
+   "moved_settle": {
+    "A": false,
+    "B": false,
+    "other_picked": true,
+    "bystander": false
+   }
+  }
+ ]
+}

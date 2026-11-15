@@ -1,0 +1,48 @@
+| 輪 | 題數 | 執行完 | 成功 |
+|---|---|---|---|
+| 原本（非同步，1 次） | 341 | 337 | 325 |
+| 同步 r0 | 341 | 339 | 327 |
+| 同步 r1 | 341 | 338 | 325 |
+| 同步 r2 | 341 | 339 | 325 |
+| 同步 r3 | 341 | 338 | 327 |
+| 同步 r4 | 341 | 339 | 326 |
+
+| 5 次中成功次數 | 題數 |
+|---|---|
+| 5/5 | 319 |
+| 4/5 | 4 |
+| 3/5 | 2 |
+| 2/5 | 4 |
+| 1/5 | 5 |
+| 0/5 | 7 |
+
+穩定成功(5/5) 319；穩定失敗(0/5) 7；不穩(1–4/5) 15
+每題成功比例平均 0.9560（= 1630/1705）
+
+非 5/5 的題（全部列出）：
+| 場景#題 | A → B | 同步 5 次成功 | 同步 5 次執行完 | 各輪成功 r0..r4 | 各輪停止原因 r0..r4 | 原本執行完 | 原本成功 | 原本 stop |
+|---|---|---|---|---|---|---|---|---|
+| stkb3_scene0030#1 | 017_orange → 007_tuna_fish_can | 0/5 | 5/5 | XXXXX | None / None / None / None / None | 是 | 是 | None |
+| stkb4_scene0288#0 | 009_gelatin_box → 077_rubiks_cube | 4/5 | 5/5 | OOOOX | None / None / None / None / None | 是 | 是 | None |
+| stkb4_scene0310#0 | 036_wood_block → 002_master_chef_can | 0/5 | 5/5 | XXXXX | None / None / None / None / None | 是 | 否 | None |
+| stkb4_scene0310#2 | 036_wood_block → 002_master_chef_can | 1/5 | 5/5 | XXXOX | None / None / None / None / None | 是 | 否 | None |
+| stkb4_scene0363#0 | 009_gelatin_box → 005_tomato_soup_can | 4/5 | 5/5 | OOXOO | None / None / None / None / None | 是 | 否 | None |
+| stkb4_scene0364#2 | 038_padlock → 003_cracker_box | 3/5 | 5/5 | XXOOO | None / None / None / None / None | 是 | 否 | None |
+| stkb5_scene0059#1 | 014_lemon → 005_tomato_soup_can | 4/5 | 5/5 | OOOOX | None / None / None / None / None | 是 | 是 | None |
+| stkb5_scene0164#1 | 054_softball → 026_sponge | 0/5 | 5/5 | XXXXX | None / None / None / None / None | 是 | 否 | None |
+| stkb5_scene0164#2 | 054_softball → 026_sponge | 1/5 | 5/5 | OXXXX | None / None / None / None / None | 是 | 否 | None |
+| stkb5_scene0280#0 | 021_bleach_cleanser → 036_wood_block | 0/5 | 5/5 | XXXXX | None / None / None / None / None | 是 | 否 | None |
+| stkb5_scene0287#0 | 008_pudding_box → 009_gelatin_box | 2/5 | 5/5 | OXXOX | None / None / None / None / None | 是 | 是 | None |
+| stkb5_scene0332#0 | 002_master_chef_can → 008_pudding_box | 1/5 | 1/5 | XXXXO | lift_fail / lift_fail / lift_fail / lift_fail / None | 是 | 是 | None |
+| stkb5_scene0332#1 | 002_master_chef_can → 008_pudding_box | 2/5 | 2/5 | OOXXX | None / None / lift_fail / lift_fail / lift_fail | 是 | 是 | None |
+| stkb5_scene0332#2 | 002_master_chef_can → 008_pudding_box | 2/5 | 2/5 | XXOOX | lift_fail / lift_fail / None / None / lift_fail | 否 | 否 | lift_fail |
+| stkb6_scene0231#0 | 038_padlock → 005_tomato_soup_can | 4/5 | 5/5 | OOOXO | None / None / None / None / None | 是 | 否 | None |
+| stkb6_scene0231#2 | 038_padlock → 005_tomato_soup_can | 2/5 | 5/5 | XOXOX | None / None / None / None / None | 是 | 否 | None |
+| stkb6_scene0239#1 | 012_strawberry → 002_master_chef_can | 3/5 | 3/5 | OXOXO | None / lift_fail / None / lift_fail / None | 是 | 是 | None |
+| stkb6_scene0245#0 | 030_fork → 009_gelatin_box | 1/5 | 5/5 | XXXXO | None / None / None / None / None | 否 | 否 | lift_fail |
+| stkb6_scene0245#2 | 030_fork → 009_gelatin_box | 1/5 | 5/5 | XXXXO | None / None / None / None / None | 否 | 否 | lift_fail |
+| stkb6_scene0330#0 | 002_master_chef_can → 007_tuna_fish_can | 0/5 | 5/5 | XXXXX | None / None / None / None / None | 是 | 否 | None |
+| stkb6_scene0409#1 | 009_gelatin_box → 036_wood_block | 0/5 | 5/5 | XXXXX | None / None / None / None / None | 是 | 否 | None |
+| stkb6_scene0496#0 | 008_pudding_box → 009_gelatin_box | 0/5 | 5/5 | XXXXX | None / None / None / None / None | 是 | 是 | None |
+
+原本失敗但同步 5/5 成功：2 題 ['stkb5_scene0235#2', 'stkb6_scene0239#0']
