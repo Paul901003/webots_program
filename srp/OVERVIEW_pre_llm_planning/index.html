@@ -1,0 +1,479 @@
+<title>SRP 管線總覽</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 版面：左側固定步驟目錄＋右側長文；每步同一結構（做什麼／程式／輸入輸出／結果／狀態） */
+:root{
+  --bg:#f6f7f6; --panel:#ffffff; --fg:#1d2422; --muted:#5b6662; --line:#d9dfdc;
+  --accent:#1f6f62; --accent-soft:#e3f0ec;
+  --ok:#2c7a3f; --ok-bg:#e4f3e7; --warn:#9a5b00; --warn-bg:#fbefd9; --bad:#a1322b; --bad-bg:#f9e3e1;
+  --code-bg:#eef1ef;
+  --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121615; --panel:#1a201e; --fg:#e3e8e6; --muted:#9aa6a1; --line:#2d3633;
+  --accent:#6cc2b0; --accent-soft:#1f302c;
+  --ok:#7fd093; --ok-bg:#1d3324; --warn:#e8b468; --warn-bg:#3a2c14; --bad:#f08a80; --bad-bg:#3d1f1c;
+  --code-bg:#222a27; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121615; --panel:#1a201e; --fg:#e3e8e6; --muted:#9aa6a1; --line:#2d3633;
+  --accent:#6cc2b0; --accent-soft:#1f302c;
+  --ok:#7fd093; --ok-bg:#1d3324; --warn:#e8b468; --warn-bg:#3a2c14; --bad:#f08a80; --bad-bg:#3d1f1c;
+  --code-bg:#222a27; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.7}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);align-self:start;font-size:13px}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+nav.toc a{color:var(--muted);text-decoration:none;display:block;padding:3px 8px;border-radius:4px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--accent-soft);color:var(--fg);outline:none}
+nav.toc .k{font-family:var(--f-mono);color:var(--accent);margin-right:6px}
+main{min-width:0}
+h1{font-size:28px;line-height:1.3;margin:0 0 6px;text-wrap:balance}
+h2{font-size:21px;margin:0 0 4px;text-wrap:balance;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+h2 .n{font-family:var(--f-mono);color:var(--accent);font-size:16px}
+h3{font-size:15px;margin:18px 0 6px;color:var(--fg)}
+p{margin:6px 0;max-width:70ch}
+.sub{color:var(--muted);margin:0 0 18px}
+section.step{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px 22px;margin-top:22px}
+code,.mono{font-family:var(--f-mono);font-size:12.5px;background:var(--code-bg);padding:1px 5px;border-radius:3px;word-break:break-all}
+.tw{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;min-width:100%}
+th,td{border-bottom:1px solid var(--line);padding:5px 9px;text-align:left;vertical-align:top}
+th{font-weight:500;color:var(--muted);background:var(--bg);white-space:nowrap}
+td.r,th.r{text-align:right}
+tr.hl td{background:var(--accent-soft)}
+.chip{font-size:12px;font-weight:500;padding:1px 9px;border-radius:999px;white-space:nowrap}
+.ok{background:var(--ok-bg);color:var(--ok)}
+.warn{background:var(--warn-bg);color:var(--warn)}
+.bad{background:var(--bad-bg);color:var(--bad)}
+.note{border-left:3px solid var(--warn);background:var(--warn-bg);padding:8px 12px;margin:10px 0;border-radius:0 4px 4px 0;max-width:none}
+.note.red{border-color:var(--bad);background:var(--bad-bg)}
+.src{color:var(--muted);font-size:12.5px}
+ul{margin:6px 0;padding-left:20px}
+li{margin:2px 0}
+figure{margin:12px 0}
+figure img{border:1px solid var(--line);border-radius:4px;background:#fff}
+figcaption{font-size:12.5px;color:var(--muted)}
+pre.mermaid{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:8px}nav.toc{position:static}nav.toc ol{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+</style>
+
+<div class="wrap">
+<nav class="toc" aria-label="步驟目錄">
+<ol>
+<li><a href="#top"><span class="k">··</span>總覽與排除項</a></li>
+<li><a href="#s0"><span class="k">0</span>資料集</a></li>
+<li><a href="#s1"><span class="k">1</span>視角規劃</a></li>
+<li><a href="#s2"><span class="k">2</span>拍攝</a></li>
+<li><a href="#s3"><span class="k">3</span>遮罩</a></li>
+<li><a href="#s4"><span class="k">4</span>手臂剪影</a></li>
+<li><a href="#s5"><span class="k">5</span>Visual hull</a></li>
+<li><a href="#s6"><span class="k">6</span>語意分群</a></li>
+<li><a href="#s7"><span class="k">7</span>合併決策 GNN</a></li>
+<li><a href="#s8"><span class="k">8</span>實例評估</a></li>
+<li><a href="#s9"><span class="k">9</span>GT 場景圖</a></li>
+<li><a href="#s10"><span class="k">10</span>預測場景圖</a></li>
+<li><a href="#s11"><span class="k">11</span>出題與篩題</a></li>
+<li><a href="#next"><span class="k">→</span>下一步：LLM 規劃</a></li>
+</ol>
+</nav>
+
+<main>
+<header id="top">
+<h1>SRP 管線總覽：拍攝到 LLM 任務規劃之前</h1>
+<p class="sub">整理日期 2026-11-18。所有數字都引自既有的結果檔，每段標出來源；這份整理沒有重算任何東西。資料集只講平衡資料集 nb／occb／stkb。</p>
+
+<pre class="mermaid">
+flowchart LR
+  A[0 場景生成] --> B[1 視角規劃] --> C[2 拍攝 12 視角]
+  C --> D[3 MobileSAMv2 遮罩] --> F[5 visual hull]
+  C --> E[4 FK 手臂剪影] --> F
+  F --> G[6 CLIP 語意分群] --> H[7 GNN 合併決策] --> I[8 實例評估]
+  H --> J[10 預測場景圖]
+  K[9 GT 場景圖] --> L[11 出題與篩題]
+  K --> J
+  L --> M[LLM 規劃 G-G / P-G / P-P]
+  J --> M
+</pre>
+
+<h3>狀態標記</h3>
+<p><span class="chip ok">定案</span> 已確認、下游照用　<span class="chip warn">待重做</span> 有已知原因要重建　<span class="chip bad">未做</span> 還沒開始　<span class="chip warn">已知缺陷</span> 有量到的問題但沒修</p>
+
+<h3>排除項（全文適用）</h3>
+<div class="tw"><table>
+<thead><tr><th>項目</th><th>內容</th><th>從哪一步開始排除</th><th>來源</th></tr></thead>
+<tbody>
+<tr><td>GLOBAL_EXCLUDE（5 種物體）</td><td><code>022_windex_bottle</code>、<code>028_skillet_lid</code>、<code>062_dice</code>、<code>070-a_colored_wood_blocks</code>、<code>070-b_colored_wood_blocks</code>；64 種物體剩 59 種可用</td><td>場景生成就沒放進去；評估端 GEX 因此實際排除 0 個</td><td><code>srp/RESULT_END2END.md</code> 步驟 0</td></tr>
+<tr><td><code>nb6_scene0111</code></td><td>057_racquetball 物理模擬滾到 x=0.7638，整顆在 hull 網格 x∈[0,0.70] 外</td><td>GNN 訓練（cv3 起）、場景圖評估、出題、規劃</td><td><code>task_design_20261115/EXCLUDED_SCENES.json</code></td></tr>
+<tr><td><code>nb6_scene0056</code></td><td>055_baseball 網格 y 超出 hull 網格 24.9 mm（約三分之一在外）</td><td>同上</td><td>同上；判準：物體網格超出 hull 網格 &gt; 1 體素（5 mm）</td></tr>
+</tbody></table></div>
+<p class="src">⚠ 早於排除決定（2026-11-17）的結果，例如現行下游讀的 GNL390 實例，訓練時還含這 2 場。</p>
+</header>
+
+<!-- 0 -->
+<section class="step" id="s0">
+<h2><span class="n">0</span>資料集 <span class="chip ok">定案</span></h2>
+<p>產生三類場景配置：nb（散放）、occb（密集遮擋）、stkb（堆疊）。擺放機制逐字沿用舊生成器，只改數量與平衡需求。</p>
+<h3>程式</h3>
+<ul>
+<li><code>srp/scene_gen/gen_nb_balanced.py</code> → nb3–6</li>
+<li><code>srp/scene_gen/gen_relation_balanced.py</code> → occb3–6、stkb3–6</li>
+<li><code>srp/scene_gen/verify_scene_plans.py</code> → 獨立稽核</li>
+</ul>
+<h3>規模</h3>
+<div class="tw"><table>
+<thead><tr><th>組</th><th class="r">場景數</th><th>N=3 / 4 / 5 / 6</th><th class="r">物體實例</th><th class="r">用到的物體種類</th></tr></thead>
+<tbody>
+<tr><td>nb</td><td class="r">1696</td><td>424 / 424 / 424 / 424</td><td class="r">7632</td><td class="r">53</td></tr>
+<tr><td>occb</td><td class="r">1640</td><td>410 / 410 / 410 / 410</td><td class="r">7380</td><td class="r">41</td></tr>
+<tr><td>stkb</td><td class="r">1562</td><td>204 / 403 / 390 / 565</td><td class="r">7564</td><td class="r">59</td></tr>
+<tr><td><b>合計</b></td><td class="r"><b>4898</b></td><td>—</td><td class="r"><b>22576</b></td><td class="r">—</td></tr>
+</tbody></table></div>
+<p>stkb 的堆疊：1 疊 765 場、2 疊 594 場、3 疊 203 場；放置紀錄的 on 對共 <b>2562</b> 對。</p>
+<p class="src">來源：<code>srp/RESULT_END2END.md</code> 步驟 0（由 <code>srp/gen_end2end_result.py</code> 從 scene_plan 重算）。</p>
+</section>
+
+<!-- 1 -->
+<section class="step" id="s1">
+<h2><span class="n">1</span>視角規劃 A-0～A-3 <span class="chip ok">定案</span></h2>
+<p>決定相機從哪 12 個位置拍：選拍攝中心 → 生成候選 → Webots 實際驗證 → 挑分布最廣的 12 個。</p>
+<div class="tw"><table>
+<thead><tr><th>步</th><th>程式</th><th>結果</th></tr></thead>
+<tbody>
+<tr><td>A-0 選拍攝中心</td><td><code>controllers/ycb_viewpoint_validator/scan_x_offset.py</code></td><td>x_offset 0.35 m（通過率 66.7%，最高），半徑 0.65 m</td></tr>
+<tr><td>A-1 生成候選</td><td><code>controllers/ycb_supervisor_capture/generate_candidate_viewpoints_multi.py</code></td><td>39 個候選</td></tr>
+<tr><td>A-2 Webots 驗證</td><td><code>worlds/ycb_viewpoint_validator_multi.wbt</code></td><td>34 個通過（3 個手臂碰撞、2 個逾時）</td></tr>
+<tr><td>A-3 選 12 個</td><td><code>controllers/ycb_viewpoint_validator/select_counts.py</code></td><td>12 個；最近一對視線夾角 7.484°</td></tr>
+</tbody></table></div>
+<p>限制：最低仰角 30°（el=20 沒通過 A-2）；方位角只涵蓋 86°～255°，手臂構不到另一側。</p>
+<p class="src">來源：<code>srp/RESULT_END2END.md</code> 步驟 1。</p>
+</section>
+
+<!-- 2 -->
+<section class="step" id="s2">
+<h2><span class="n">2</span>拍攝 <span class="chip ok">定案</span></h2>
+<p>在 Webots 擺出場景，從 12 個視角各拍一張 RGB，存影像與相機位姿。手臂是無物理的靜態 mesh，依 FK 擺姿態；相機與夾爪掛在手腕上。</p>
+<ul>
+<li>World：<code>worlds/ycb_multicam_capture.wbt</code>；controller：<code>controllers/ycb_multicam_capture/ycb_multicam_capture.py</code></li>
+<li>批次：<code>controllers/ycb_supervisor_four_view_multi_fast/run_capture_balanced.sh</code></li>
+<li>輸出：<code>data/captures_fast/multi_&lt;組&gt;/&lt;場&gt;/</code></li>
+</ul>
+<div class="tw"><table>
+<thead><tr><th>項目</th><th>值</th></tr></thead>
+<tbody>
+<tr><td>場景數</td><td>4898（4898 份 manifest 的 method、視角來源、n_views 全部一致）</td></tr>
+<tr><td>每場視角</td><td>12（<code>selected_viewpoints_multi_n12_x+035.json</code>）</td></tr>
+<tr><td>深度</td><td>沒有（<code>SKIP_DEPTH=1</code>，檔案根本不存在）</td></tr>
+<tr><td>相機</td><td>RealSense D455 規格，1280×720，水平 FOV 1.4746 rad</td></tr>
+<tr><td>相機位置誤差（抽 60 場 × 12 視角）</td><td>中位數 0.926 mm，最大 1.466 mm</td></tr>
+</tbody></table></div>
+<p class="src">來源：<code>srp/RESULT_END2END.md</code> 步驟 2。</p>
+</section>
+
+<!-- 3 -->
+<section class="step" id="s3">
+<h2><span class="n">3</span>class-agnostic 遮罩 <span class="chip ok">定案</span></h2>
+<p>每張 RGB 切出「一塊一塊的東西」，不分類別。用 MobileSAMv2：YOLO 物件框 → efficientvit_l2 編碼 → 框轉遮罩。</p>
+<ul>
+<li>程式：<code>mobilesamv2/mobilesamv2_seg.py</code>（grounded_sam 環境）；入口 <code>srp/run_full_pipeline_balanced.sh</code> 第 4/10 步</li>
+<li>輸出：<code>data/eval/mobilesamv2_fast/&lt;場&gt;/&lt;view&gt;/</code></li>
+<li>背景與地板過濾：<code>srp/io/masks.py</code> 的 <code>kept_object_masks</code>（面積 &gt; 畫面一半＝地板；碰邊且 &gt; 20%＝背景）</li>
+</ul>
+<div class="tw"><table>
+<thead><tr><th>組</th><th class="r">視角數</th><th class="r">每視角遮罩中位數</th><th class="r">遮罩合計</th></tr></thead>
+<tbody>
+<tr><td>nb</td><td class="r">20352</td><td class="r">19</td><td class="r">400,515</td></tr>
+<tr><td>occb</td><td class="r">19680</td><td class="r">18</td><td class="r">356,999</td></tr>
+<tr><td>stkb</td><td class="r">18744</td><td class="r">20</td><td class="r">381,301</td></tr>
+<tr><td><b>全體</b></td><td class="r"><b>58776</b></td><td class="r"><b>19</b></td><td class="r"><b>1,138,815</b></td></tr>
+</tbody></table></div>
+<p>過濾後保留 95.6%（抽 300 視角）。過濾不排除手臂與夾爪，這兩者到步驟 5、6 才處理。</p>
+<p class="note">選 MobileSAMv2 的速度與準確率比較是在舊資料集上做的。平衡資料集上的遮罩層 recall <b>沒有量過</b>。</p>
+<p class="src">來源：<code>srp/RESULT_END2END.md</code> 步驟 3。</p>
+</section>
+
+<!-- 4 -->
+<section class="step" id="s4">
+<h2><span class="n">4</span>FK 手臂剪影 <span class="chip warn">已知缺陷</span></h2>
+<p>用 FK 算出每個視角手臂加夾爪的剪影，讓 hull 的前景扣掉它，否則手臂會被雕成一個物體。</p>
+<ul>
+<li>程式：<code>srp/stage1_hull/arm_silhouette.py</code> → <code>data/eval/srp_arm_masks/&lt;場&gt;/&lt;view&gt;_arm.png</code>，4898 場 × 12 張</li>
+<li>使用處：<code>srp/stage1_hull/run_scene.py</code> 前景扣手臂；語意分群的 <code>DROP_ARM=1</code></li>
+</ul>
+<p class="note">實測剪影只蓋到可見夾爪的 35.0%（3 場 36 張影像）。量下游影響（12 場）：SAM 層 24.41% 的保留遮罩主要是夾爪；hull 體素只變 −0.36%；實例層沒有任何實例超過 20% 落在漏掉區（最高 7.8%）。成因沒查，沒修。</p>
+<p class="src">來源：<code>srp/RESULT_END2END.md</code> 步驟 4；<code>srp/stage4_probe/RESULT_arm_leak.md</code>。</p>
+</section>
+
+<!-- 5 -->
+<section class="step" id="s5">
+<h2><span class="n">5</span>Visual hull <span class="chip ok">定案</span></h2>
+<p>把 12 個視角的前景（遮罩聯集扣手臂）交集成 3D 佔據體素。不分物體，不用深度。</p>
+<ul>
+<li>程式：<code>srp/stage1_hull/carve.py</code>（核心）、<code>srp/stage1_hull/run_scene.py</code>（驅動）；規格 <code>plan/visual_hull_carving_spec.md</code></li>
+<li>輸出 root：<code>data/eval/srp_hull_mv2_v12_am1/&lt;場&gt;/hull.npz</code></li>
+</ul>
+<div class="tw"><table>
+<thead><tr><th>參數（4898 場的 build_meta 只有一種組合）</th><th>值</th></tr></thead>
+<tbody>
+<tr><td>視角數</td><td>12（<code>--num-views 12</code>；預設會吃全部視角）</td></tr>
+<tr><td>allow_miss</td><td>1（12 視角中容忍 1 個沒落在前景）</td></tr>
+<tr><td>體素大小</td><td>5 mm</td></tr>
+<tr><td>工作空間</td><td>[0, −0.35, 0] ～ [0.7, 0.35, 0.35] m</td></tr>
+<tr><td>每場佔據體素中位數</td><td>nb 15338、occb 14680、stkb 21529，全體 16810</td></tr>
+<tr><td>驗收測試 <code>srp/stage1_hull/test_carve.py</code></td><td>12/12 通過（T1–T7、T10）</td></tr>
+</tbody></table></div>
+<p class="note">allow_miss=1 是在舊資料集上掃 0/1/2/3 定的，平衡資料集沒有重掃。</p>
+<p class="src">來源：<code>srp/RESULT_END2END.md</code> 步驟 5。</p>
+</section>
+
+<!-- 6 -->
+<section class="step" id="s6">
+<h2><span class="n">6</span>語意分群 <span class="chip ok">定案</span></h2>
+<p>用 CLIP 外觀特徵把整團 hull 切成「語意群」。這些群是下一步合併的單位，刻意切得偏碎。</p>
+<ul>
+<li>程式：<code>srp/stage2_instances/voxel_sem_cluster_reassign_soliddrop.py</code>；CLIP ViT-B-32（openai）</li>
+<li>流程：表面體素 → z-buffer 可見性 → footprint 對遮罩投票 → CLIP 特徵階層分群 → 3D 連通切開 → reassign</li>
+<li>輸出 root：<code>data/eval/srp_hull_semcluster_reNNfpSd_am1_{stkb,occb,nb}</code></li>
+</ul>
+<p>語意群 45,358 個，GT 物體 22,576 個，約 2.01 倍。</p>
+<p>donut（把被包住的大遮罩挖成環）是過切的主要來源，但拿掉會讓找到率掉很多。下表是未合併時的比較，母體是 stkb 開發集 294 場（1481 物體、567 on 對）：</p>
+<div class="tw"><table>
+<thead><tr><th>未合併狀態</th><th class="r">donut 開</th><th class="r">donut 關</th></tr></thead>
+<tbody>
+<tr><td>過切 / 物體</td><td class="r">0.901</td><td class="r">0.153</td></tr>
+<tr><td>找到率</td><td class="r">98.2%</td><td class="r">79.2%</td></tr>
+<tr><td>沒分開率</td><td class="r">4.6%</td><td class="r">54.3%</td></tr>
+</tbody></table></div>
+<p class="src">來源：<code>srp/RESULT_END2END.md</code> 步驟 6；<code>srp/stage2_instances/RESULT_donut_ab.md</code>。</p>
+</section>
+
+<!-- 7 -->
+<section class="step" id="s7">
+<h2><span class="n">7</span>合併決策：GNN <span class="chip warn">已選定，下游待改讀</span></h2>
+<p>對每一對在 3D 相鄰（26 鄰接）的語意群，判斷是不是同一個物體。機率 &gt; p 的邊由強到弱用 union-find 連起來，連通元件就是最終物體。</p>
+
+<h3>程式與資料</h3>
+<div class="tw"><table>
+<thead><tr><th>用途</th><th>檔案</th></tr></thead>
+<tbody>
+<tr><td>候選邊與標籤</td><td><code>srp/stage2_instances/pair_feats_pooled.csv</code></td></tr>
+<tr><td>邊點雲快取</td><td><code>srp/stage5_gnn/build_edge_dataset.py</code> → <code>data/eval/gnn_edge_cache</code></td></tr>
+<tr><td>模型（修正版）</td><td><code>srp/stage5_gnn/model_v2.py</code>：2 層 NNConv、維度 128、8 個正規化層、2.29M 參數</td></tr>
+<tr><td>訓練</td><td><code>srp/stage5_gnn/train_cv3.py</code>、<code>train_cv4.py</code>（加 precise BN、損失選項）、<code>train_cv5.py</code>（加固定 lr、LayerNorm）</td></tr>
+<tr><td>拆機率／合併</td><td><code>srp/stage2_instances/split_pooled_prob.py</code> → <code>merge_gbm_guard.py</code>（θ=1.01＝純連通，PROB_THR=p）</td></tr>
+<tr><td>實例評估批次</td><td><code>srp/stage5_gnn/run_inst_eval_{cv3ACD,cv4,cv5,pbnlr1e4,pbnlr3e5}.sh</code></td></tr>
+<tr><td>總表與圖</td><td><code>srp/stage5_gnn/summarize_methods_v2.py</code> → <code>RESULT_methods_summary_v2.md</code>；<code>plot_single_var.py</code> → <code>fig_single_var_valbce.png</code></td></tr>
+<tr><td>單場推論（新場景用）</td><td><code>srp/pipeline/gnn_infer_v2.py</code>；檢查 <code>srp/pipeline/check_gnn_infer_v2.py</code>：15/15 場與 OOF 一致，最大差 8.9e-7（不支援 LayerNorm 權重）</td></tr>
+</tbody></table></div>
+
+<h3>母體與切分</h3>
+<p>訓練 4667 場、29074 對（同物體 24626、不同物體 4448），已排除 2 場。GroupKFold(5) 依場景切，每個 fold 的訓練場再抽 10% 當驗證。OOF＝5 個 fold 模型各自預測自己的測試場，拼起來涵蓋全部配對。實例評估涵蓋 4896 場；多出的 229 場沒有候選邊。</p>
+
+<h3>2026-11-17 修的 bug</h3>
+<p>舊 <code>model.py</code> 的邊特徵和 <code>edge_index</code> 排列方式不一致（collate 逐邊交錯、forward 用 <code>cat([e,e])</code> 區塊排列），NNConv 每則訊息配到別條邊、甚至同批別的場景的特徵。單場預測會隨同批有哪些場景而變。<code>model_v2.py</code> 改成 <code>repeat_interleave</code>；修正後單場與批次的 logit 差從 2.59 降到 8.6e-6。</p>
+<p class="src">來源：<code>srp/stage5_gnn/FINDING_edge_feature_pairing_20261117.md</code>。</p>
+
+<h3>14 組訓練方法比較（model_v2，實例 @p=0.9）</h3>
+<p>全部用早停（P=10）權重；每組只有 1 個種子。指標定義：</p>
+<ul>
+<li><b>選點前跳動</b>：驗證 BCE 從第 2 epoch 到早停 epoch 的相鄰差絕對值平均。<b>選點後跳動</b>：早停後最多 30 個 epoch 的同一量。</li>
+<li><b>末段回升</b>：第 81–100 epoch 驗證 BCE 平均減去全程最低。<b>早停＝最佳</b>：早停選點和全程最低同一 epoch 的 fold 數。</li>
+<li>跳動、回升、最低 BCE 是 5 fold 平均；完整範圍在 <code>RESULT_methods_summary_v2.md</code>。AUC 各組都在 0.99 附近，只供參考。</li>
+</ul>
+<div class="tw"><table>
+<thead><tr><th>組</th><th>排程</th><th class="r">起始 lr</th><th>裁剪</th><th>正規化</th><th>損失</th><th class="r">OOF AUC</th><th class="r">stkb 找到 /7564</th><th class="r">stkb 過切群（/物體）</th><th class="r">stkb 沒分開 /2562</th><th class="r">occb 過切群（/物體）</th><th class="r">nb 過切群（/物體）</th><th class="r">選點前跳動</th><th class="r">選點後跳動</th><th class="r">末段回升</th><th class="r">早停＝最佳</th><th>早停 epoch</th><th class="r">最低驗證 BCE</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>cosine</td><td class="r">3e-4</td><td>無</td><td>BN</td><td>BCE</td><td class="r">0.9914</td><td class="r">7439</td><td class="r">723（0.096）</td><td class="r">125（4.9%）</td><td class="r">334（0.045）</td><td class="r">523（0.069）</td><td class="r">.0336</td><td class="r">.0136</td><td class="r">.0390</td><td class="r">3/5</td><td>24, 12, 17, 16, 17</td><td class="r">.0643</td></tr>
+<tr><td>C</td><td>cosine</td><td class="r">1e-4</td><td>1.0</td><td>BN</td><td>BCE</td><td class="r">0.9885</td><td class="r">7434</td><td class="r">738（0.098）</td><td class="r">130（5.1%）</td><td class="r">331（0.045）</td><td class="r">482（0.063）</td><td class="r">.0217</td><td class="r">.0085</td><td class="r">.0495</td><td class="r">5/5</td><td>15, 18, 19, 18, 20</td><td class="r">.0682</td></tr>
+<tr><td>D</td><td>cosine</td><td class="r">3e-4</td><td>1.0</td><td>BN</td><td>BCE</td><td class="r">0.9908</td><td class="r">7429</td><td class="r">708（0.094）</td><td class="r">135（5.3%）</td><td class="r">328（0.044）</td><td class="r">496（0.065）</td><td class="r">.0218</td><td class="r">.0183</td><td class="r">.0613</td><td class="r">4/5</td><td>8, 13, 17, 13, 14</td><td class="r">.0640</td></tr>
+<tr><td>B</td><td>plateau</td><td class="r">3e-4</td><td>無</td><td>BN</td><td>BCE</td><td class="r">0.9915</td><td class="r">7439</td><td class="r">713（0.094）</td><td class="r">125（4.9%）</td><td class="r">352（0.048）</td><td class="r">517（0.068）</td><td class="r">.0293</td><td class="r">.0068</td><td class="r">.0265</td><td class="r">5/5</td><td>16, 15, 19, 13, 24</td><td class="r">.0616</td></tr>
+<tr><td>B_lr1e4</td><td>plateau</td><td class="r">1e-4</td><td>無</td><td>BN</td><td>BCE</td><td class="r">0.9902</td><td class="r">7447</td><td class="r">746（0.099）</td><td class="r">117（4.6%）</td><td class="r">306（0.041）</td><td class="r">484（0.064）</td><td class="r">.0207</td><td class="r">.0045</td><td class="r">.0128</td><td class="r">4/5</td><td>31, 15, 23, 22, 24</td><td class="r">.0639</td></tr>
+<tr><td>B_lr1e3</td><td>plateau</td><td class="r">1e-3</td><td>無</td><td>BN</td><td>BCE</td><td class="r">0.9926</td><td class="r">7435</td><td class="r">746（0.099）</td><td class="r">129（5.0%）</td><td class="r">339（0.046）</td><td class="r">494（0.065）</td><td class="r">.0558</td><td class="r">.0101</td><td class="r">.0352</td><td class="r">5/5</td><td>24, 15, 17, 17, 35</td><td class="r">.0657</td></tr>
+<tr><td>pbn</td><td>plateau</td><td class="r">1e-3</td><td>無</td><td>BN＋precise BN</td><td>BCE</td><td class="r">0.9922</td><td class="r">7444</td><td class="r">848（0.112）</td><td class="r">120（4.7%）</td><td class="r">340（0.046）</td><td class="r">520（0.068）</td><td class="r">.0118</td><td class="r">.0043</td><td class="r">.0335</td><td class="r">4/5</td><td>18, 16, 7, 22, 21</td><td class="r">.0639</td></tr>
+<tr><td>abce</td><td>plateau</td><td class="r">1e-3</td><td>無</td><td>BN＋precise BN</td><td>α 加權 BCE</td><td class="r">0.9920</td><td class="r">7458</td><td class="r">1343（0.178）</td><td class="r">106（4.1%）</td><td class="r">589（0.080）</td><td class="r">828（0.109）</td><td class="r">.0288</td><td class="r">.0077</td><td class="r">.0251</td><td class="r">5/5</td><td>23, 19, 11, 15, 15</td><td class="r">.0751</td></tr>
+<tr><td>focal</td><td>plateau</td><td class="r">1e-3</td><td>無</td><td>BN＋precise BN</td><td>focal</td><td class="r">0.9919</td><td class="r">7459</td><td class="r">1651（0.218）</td><td class="r">105（4.1%）</td><td class="r">751（0.102）</td><td class="r">1059（0.139）</td><td class="r">.0138</td><td class="r">.0029</td><td class="r">.0018</td><td class="r">4/5</td><td>23, 7, 17, 22, 26</td><td class="r">.0622</td></tr>
+<tr class="hl"><td><b>pbn_lr1e4 ★</b></td><td>plateau</td><td class="r">1e-4</td><td>無</td><td>BN＋precise BN</td><td>BCE</td><td class="r">0.9895</td><td class="r">7446</td><td class="r">800（0.106）</td><td class="r">118（4.6%）</td><td class="r">335（0.045）</td><td class="r">514（0.067）</td><td class="r">.0163</td><td class="r">.0020</td><td class="r">.0086</td><td class="r">4/5</td><td>26, 26, 26, 27, 24</td><td class="r">.0660</td></tr>
+<tr><td>pbn_lr3e5</td><td>plateau</td><td class="r">3e-5</td><td>無</td><td>BN＋precise BN</td><td>BCE</td><td class="r">0.9863</td><td class="r">7454</td><td class="r">1024（0.135）</td><td class="r">110（4.3%）</td><td class="r">415（0.056）</td><td class="r">572（0.075）</td><td class="r">.0132</td><td class="r">.0023</td><td class="r">.0047</td><td class="r">4/5</td><td>39, 39, 41, 45, 47</td><td class="r">.0815</td></tr>
+<tr><td>cos_pbn_lr1e4</td><td>cosine</td><td class="r">1e-4</td><td>無</td><td>BN＋precise BN</td><td>BCE</td><td class="r">0.9884</td><td class="r">7447</td><td class="r">856（0.113）</td><td class="r">117（4.6%）</td><td class="r">355（0.048）</td><td class="r">535（0.070）</td><td class="r">.0183</td><td class="r">.0058</td><td class="r">.0215</td><td class="r">4/5</td><td>19, 18, 21, 26, 32</td><td class="r">.0677</td></tr>
+<tr><td>const_pbn_lr1e4</td><td>固定</td><td class="r">1e-4</td><td>無</td><td>BN＋precise BN</td><td>BCE</td><td class="r">0.9893</td><td class="r">7447</td><td class="r">854（0.113）</td><td class="r">117（4.6%）</td><td class="r">341（0.046）</td><td class="r">526（0.069）</td><td class="r">.0209</td><td class="r">.0071</td><td class="r">.0351</td><td class="r">3/5</td><td>16, 13, 16, 23, 39</td><td class="r">.0650</td></tr>
+<tr><td>ln_lr1e4</td><td>plateau</td><td class="r">1e-4</td><td>無</td><td>LayerNorm</td><td>BCE</td><td class="r">0.9860</td><td class="r">7404</td><td class="r">759（0.100）</td><td class="r">160（6.2%）</td><td class="r">333（0.045）</td><td class="r">513（0.067）</td><td class="r">.0273</td><td class="r">.0047</td><td class="r">.0314</td><td class="r">5/5</td><td>19, 25, 16, 19, 28</td><td class="r">.0891</td></tr>
+</tbody></table></div>
+<p class="src">plateau＝ReduceLROnPlateau（N=5，×0.5）；cosine＝T_max 100。場景數 stkb 1562、occb 1640、nb 1694。來源：<code>srp/stage5_gnn/RESULT_methods_summary_v2.md</code>。</p>
+
+<h3>選定設定與單一變因</h3>
+<p>以穩定度為準選定 <b>plateau＋lr 1e-4＋precise BN＋BCE</b>。在實例層級，除了 LayerNorm（stkb 沒分開 160）和 lr 3e-5（stkb 過切群 1024），其他組幾乎打平：沒分開 117–120、過切/物體 0.099–0.113。損失函數不做單一變因比較，理由是正負樣本比例沒有差到很極端。下圖每一列只換一項：</p>
+<ul>
+<li>排程：plateau、cosine、固定</li>
+<li>正規化：BN、BN＋precise BN、LayerNorm</li>
+<li>起始 lr：1e-3、1e-4、3e-5</li>
+</ul>
+<figure>
+<img src="fig_single_var_valbce.png" alt="三列單一變因的驗證 BCE 曲線，每列 5 個 fold，三角形為早停選點" loading="lazy">
+<figcaption>驗證 BCE（線性 0–0.3），三角形＝早停選點。中心設定在三列的選點後跳動都最小（.0020）。來源：<code>srp/stage5_gnn/plot_single_var.py</code>。</figcaption>
+</figure>
+<div class="tw"><table>
+<thead><tr><th>最終權重</th><th>值</th></tr></thead>
+<tbody>
+<tr><td>檔案</td><td><code>srp/stage5_gnn/ckpt_v2cv4_pbn_lr1e4_full_es.pt</code>（全部 4667 場，抽 10% 驗證）</td></tr>
+<tr><td>選到的 epoch／驗證損失</td><td>ep19／0.0647</td></tr>
+<tr><td>5-fold OOF 機率</td><td><code>srp/stage2_instances/pair_score_gnn_v2cv4_pbn_lr1e4_es.csv</code></td></tr>
+</tbody></table></div>
+<p class="note">⚠ 每組只有 1 個種子。過切群 746 和 800 這種差距是否超過換種子的變動，目前無法判斷（待驗證假設）。</p>
+</section>
+
+<!-- 8 -->
+<section class="step" id="s8">
+<h2><span class="n">8</span>實例評估 <span class="chip warn">下游仍讀舊版</span></h2>
+<p>評估程式 <code>srp/stage2_instances/match_eval_v2.py</code>。判定方式照檔首定義：</p>
+<ul>
+<li>每個實例投影回 12 視角，取 z-buffer 可見部分，和各 GT modal 遮罩算 2D IoU。實例 k 對到 IoU 加總最大的 GT 物體 obj(k)，不設下限，也不要求一對一。</li>
+<li>沒有任何實例對到的 GT 物體算<b>沒找到</b>。一個物體對到多群時，體素最多的是代表群，其餘算<b>過切</b>。</li>
+<li>stkb 的 on 對中，任一方沒找到，整對算<b>沒分開</b>。</li>
+</ul>
+<h3>現行下游讀的 GNL390 與新選定的 GNN 比較（p=0.9）</h3>
+<div class="tw"><table>
+<thead><tr><th>版本</th><th>root</th><th class="r">場數</th><th class="r">GT 物體</th><th class="r">找到（率）</th><th class="r">沒找到</th><th class="r">過切群（/物體）</th><th class="r">on 對</th><th class="r">沒分開（率）</th></tr></thead>
+<tbody>
+<tr><td rowspan="4">GNL390：舊 GNN（lr 3e-4 cosine，有配對 bug，含 2 場訓練）</td><td><code>srp_hull_divB_t101_GNL390</code>（stkb 評估集）</td><td class="r">1268</td><td class="r">6083</td><td class="r">5989（98.5%）</td><td class="r">94</td><td class="r">663（0.109）</td><td class="r">1995</td><td class="r">94（4.7%）</td></tr>
+<tr><td><code>srp_hull_divB_t101_GNL390X</code>（stkb 開發集）</td><td class="r">294</td><td class="r">1481</td><td class="r">1446（97.6%）</td><td class="r">35</td><td class="r">135（0.091）</td><td class="r">567</td><td class="r">35（6.2%）</td></tr>
+<tr><td><code>srp_hull_divB_t101_occbGNL390</code></td><td class="r">1640</td><td class="r">7380</td><td class="r">7369（99.9%）</td><td class="r">11</td><td class="r">325（0.044）</td><td class="r">0</td><td class="r">–</td></tr>
+<tr><td><code>srp_hull_divB_t101_nbGNL390</code></td><td class="r">1696</td><td class="r">7632</td><td class="r">7630（100.0%）</td><td class="r">2</td><td class="r">501（0.066）</td><td class="r">0</td><td class="r">–</td></tr>
+<tr class="hl"><td rowspan="3">pbn_lr1e4：新 GNN（model_v2，OOF）</td><td><code>srp_hull_divB_t101_c4pbnlr1e490</code>（stkb 全量）</td><td class="r">1562</td><td class="r">7564</td><td class="r">7446（98.4%）</td><td class="r">118</td><td class="r">800（0.106）</td><td class="r">2562</td><td class="r">118（4.6%）</td></tr>
+<tr class="hl"><td><code>srp_hull_divB_t101_occbc4pbnlr1e490</code></td><td class="r">1640</td><td class="r">7380</td><td class="r">7375（99.9%）</td><td class="r">5</td><td class="r">335（0.045）</td><td class="r">0</td><td class="r">–</td></tr>
+<tr class="hl"><td><code>srp_hull_divB_t101_nbc4pbnlr1e490</code></td><td class="r">1694</td><td class="r">7620</td><td class="r">7619（100.0%）</td><td class="r">1</td><td class="r">514（0.067）</td><td class="r">0</td><td class="r">–</td></tr>
+</tbody></table></div>
+<p class="note">兩版的分母不同：stkb 一版拆成 1268＋294、一版是全量 1562；nb 一版 1696 場、一版排除 2 場後 1694 場。所以不能直接逐列相減。新版的三個實例目錄已經建好，但預測場景圖（步驟 10）和 P 組還是讀 GNL390。</p>
+<p class="src">來源：<code>srp/stage2_instances/RESULT_match_eval_v2_srp_hull_divB_t101_*GNL390*.md</code>；<code>srp/stage5_gnn/logs_inst_eval_pbnlr1e4/eval_*.log</code> 的「| all |」列。<br>
+目視核對（先完全關閉 Webots）：<code>SRP_VIZ_ARGS="stkb3_scene0001 1 srp_hull_divB_t101_c4pbnlr1e490 cubes" webots worlds/hull_viz.wbt</code></p>
+</section>
+
+<!-- 9 -->
+<section class="step" id="s9">
+<h2><span class="n">9</span>GT 場景圖 <span class="chip ok">定案（v2）</span></h2>
+<p>給 LLM 的場景圖只有兩種關係：on（<code>ontop_of</code>／<code>under</code>）和前後左右。不給座標、尺寸、形狀、blocks_access、視角。座標慣例：前方是世界 +x，右邊是 −y。</p>
+<div class="tw"><table>
+<thead><tr><th>目錄（<code>data/eval/</code>）</th><th class="r">場數</th><th>程式</th><th>內容</th><th>用途</th></tr></thead>
+<tbody>
+<tr class="hl"><td><code>llm_label_sg_gt_v2</code></td><td class="r">4898</td><td><code>build_sg_gt_v2.py</code></td><td>on＝放置紀錄；方向＝SceneVerse 式（<code>sg_dir_sv.py</code>）；質心＝實心 mesh 佔據</td><td>給 LLM 的文字、出題、場景圖評估</td></tr>
+<tr><td><code>llm_label_sg_stkb_world</code></td><td class="r">1562</td><td><code>llm_label/build_sg_stkb_world.py</code></td><td>舊版（方向用 3 cm 死區）</td><td>檢查器（stkb）；節點與 on 和 v2 相同</td></tr>
+<tr><td><code>llm_label_sg_formal_world</code></td><td class="r">1672</td><td><code>build_sg_formal.py</code></td><td>同上，nb 515＋occb 1157 場</td><td>檢查器（nb、occb）</td></tr>
+<tr><td><code>llm_label_sg_gt_balanced_world</code></td><td class="r">1093</td><td><code>build_sg_gt_balanced.py</code></td><td>§16.3 的補齊計畫，目錄只有 1093 場</td><td>不用（已由 v2 取代）</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>on</b>：stkb 取 <code>data/scene_plans/stkb_scene_plan.json</code> 的 pairs；nb、occb 的生成器不設計堆疊，所以 on 為空。已核對：stkb 1562 場和 relations.json 的 on 逐條相同（2562＝2562）。</li>
+<li><b>方向</b>：只在桌面層物體之間給（不在任何物體上面的才算桌面層）。每對只給一個方向：|dx|≥|dy| 給前後，否則給左右，沒有公分門檻。出處是 SceneVerse 補充 A.2 的 Algorithm 1 和 <code>proximity.py</code>。</li>
+</ul>
+<p class="src">程式都在 <code>llm_label/experiments/task_design_20261115/</code>。來源：<code>TASK_SPEC.md</code> §3.5、§16.9。</p>
+</section>
+
+<!-- 10 -->
+<section class="step" id="s10">
+<h2><span class="n">10</span>預測場景圖 v6a <span class="chip warn">待重做</span></h2>
+<p>從預測實例建出和 GT 同格式的場景圖，給 P-G、P-P 組使用。</p>
+<ul>
+<li>建置：<code>build_sg_pred_v6a.py</code> → <code>data/eval/llm_label_sg_pred_gnl390_v6a/</code>（4898 場）。輸入是 GNL390 四個目錄。</li>
+<li><b>on 規則 v6a</b>（<code>on_rule_v6.py</code> 的 <code>on_v6a</code>）：實例先填實心。X 在 Y 上，要同時滿足三個條件：(1) X 質心 z 高於 Y；(2) X 質心的 xy 格位落在 Y 的軸對齊外框內；(3) X 有體素的正下方一格是 Y 的體素。沒有公分或比例門檻。條件 (2) 出自 SceneVerse 程式 <code>support.py</code>。</li>
+<li>方向規則和 GT v2 相同；桌面層＝不在任何預測 on 上方的實例。</li>
+<li>評估：<code>eval_sg_pred_v2.py</code>。預測↔GT 對應用 match_eval_v2 的 obj(k)。過切碎片保留成節點，碎片身上的關係算 FP。</li>
+</ul>
+<h3>節點層級（評估 r3，4896 場）</h3>
+<div class="tw"><table>
+<thead><tr><th>組</th><th class="r">場數</th><th class="r">GT 物體</th><th class="r">找到</th><th class="r">沒找到</th><th class="r">過切碎片</th></tr></thead>
+<tbody>
+<tr><td>全體</td><td class="r">4896</td><td class="r">22564</td><td class="r">22423</td><td class="r">141</td><td class="r">1624</td></tr>
+<tr><td>nb</td><td class="r">1694</td><td class="r">7620</td><td class="r">7619</td><td class="r">1</td><td class="r">501</td></tr>
+<tr><td>occb</td><td class="r">1640</td><td class="r">7380</td><td class="r">7369</td><td class="r">11</td><td class="r">325</td></tr>
+<tr><td>stkb（評估集 1268）</td><td class="r">1268</td><td class="r">6083</td><td class="r">5989</td><td class="r">94</td><td class="r">663</td></tr>
+<tr><td>stkb（開發集 294）</td><td class="r">294</td><td class="r">1481</td><td class="r">1446</td><td class="r">35</td><td class="r">135</td></tr>
+</tbody></table></div>
+<h3>關係層級</h3>
+<p>「recall｜兩端都找到」的分母，是兩端 GT 物體都被找到的 GT 三元組。</p>
+<div class="tw"><table>
+<thead><tr><th>組</th><th>關係</th><th class="r">GT</th><th class="r">預測</th><th class="r">TP</th><th class="r">FP 代表群之間</th><th class="r">FP 涉及碎片</th><th class="r">recall</th><th class="r">precision</th><th class="r">recall｜兩端都找到</th></tr></thead>
+<tbody>
+<tr><td rowspan="3">全體</td><td>on</td><td class="r">2562</td><td class="r">3804</td><td class="r">2412</td><td class="r">4</td><td class="r">1388</td><td class="r">0.941</td><td class="r">0.634</td><td class="r">0.991</td></tr>
+<tr><td>前後</td><td class="r">17299</td><td class="r">18834</td><td class="r">16720</td><td class="r">204</td><td class="r">1910</td><td class="r">0.967</td><td class="r">0.888</td><td class="r">0.970</td></tr>
+<tr><td>左右</td><td class="r">17243</td><td class="r">18460</td><td class="r">16613</td><td class="r">189</td><td class="r">1658</td><td class="r">0.963</td><td class="r">0.900</td><td class="r">0.968</td></tr>
+<tr><td rowspan="3">nb</td><td>on</td><td class="r">0</td><td class="r">265</td><td class="r">0</td><td class="r">0</td><td class="r">265</td><td class="r">–</td><td class="r">0.000</td><td class="r">–</td></tr>
+<tr><td>前後</td><td class="r">7202</td><td class="r">7937</td><td class="r">6976</td><td class="r">64</td><td class="r">897</td><td class="r">0.969</td><td class="r">0.879</td><td class="r">0.969</td></tr>
+<tr><td>左右</td><td class="r">7184</td><td class="r">7737</td><td class="r">6940</td><td class="r">65</td><td class="r">732</td><td class="r">0.966</td><td class="r">0.897</td><td class="r">0.966</td></tr>
+<tr><td rowspan="3">occb</td><td>on</td><td class="r">0</td><td class="r">217</td><td class="r">0</td><td class="r">2</td><td class="r">215</td><td class="r">–</td><td class="r">0.000</td><td class="r">–</td></tr>
+<tr><td>前後</td><td class="r">6989</td><td class="r">7335</td><td class="r">6792</td><td class="r">48</td><td class="r">495</td><td class="r">0.972</td><td class="r">0.926</td><td class="r">0.974</td></tr>
+<tr><td>左右</td><td class="r">6951</td><td class="r">7198</td><td class="r">6721</td><td class="r">29</td><td class="r">448</td><td class="r">0.967</td><td class="r">0.934</td><td class="r">0.971</td></tr>
+<tr><td rowspan="3">stkb 評估集 1268</td><td>on</td><td class="r">1995</td><td class="r">2627</td><td class="r">1882</td><td class="r">2</td><td class="r">743</td><td class="r">0.943</td><td class="r">0.716</td><td class="r">0.990</td></tr>
+<tr><td>前後</td><td class="r">2571</td><td class="r">2964</td><td class="r">2448</td><td class="r">83</td><td class="r">433</td><td class="r">0.952</td><td class="r">0.826</td><td class="r">0.966</td></tr>
+<tr><td>左右</td><td class="r">2577</td><td class="r">2918</td><td class="r">2459</td><td class="r">80</td><td class="r">379</td><td class="r">0.954</td><td class="r">0.843</td><td class="r">0.969</td></tr>
+<tr><td rowspan="3">stkb 開發集 294</td><td>on</td><td class="r">567</td><td class="r">695</td><td class="r">530</td><td class="r">0</td><td class="r">165</td><td class="r">0.935</td><td class="r">0.763</td><td class="r">0.996</td></tr>
+<tr><td>前後</td><td class="r">537</td><td class="r">598</td><td class="r">504</td><td class="r">9</td><td class="r">85</td><td class="r">0.939</td><td class="r">0.843</td><td class="r">0.947</td></tr>
+<tr><td>左右</td><td class="r">531</td><td class="r">607</td><td class="r">493</td><td class="r">15</td><td class="r">99</td><td class="r">0.928</td><td class="r">0.812</td><td class="r">0.935</td></tr>
+</tbody></table></div>
+<p>on 的多判大多來自碎片：全量 v6a（4898 場）多判 1392 條，其中同物體碎片互疊 985 條、關係正確但接到碎片 331 條，代表群之間只有 4 條。只算代表群之間，precision 是 2412／2416＝0.998。</p>
+<p class="note red">待重做：這份預測場景圖建在 GNL390 上，而 GNL390 用的是有配對 bug 的舊 GNN。新 GNN 的實例目錄已經有了（步驟 8），要改用它重建預測場景圖，再重新評估。</p>
+<p class="note">CLIP 名稱對齊（§16.6，P 組要把指令裡的名詞對到預測節點）<b>還沒做</b>。</p>
+<p class="src">來源：<code>task_design_20261115/eval_sg_pred_runs/v6a_sv_all_r3_summary.json</code>；<code>TASK_SPEC.md</code> §16.9。</p>
+</section>
+
+<!-- 11 -->
+<section class="step" id="s11">
+<h2><span class="n">11</span>出題與篩題（540 題）<span class="chip ok">定案</span></h2>
+<p>題型是「把 A 放到 B 上，必要時先拿開上面的東西」。題目和篩題只依 GT。</p>
+<h3>物體池與場景池</h3>
+<div class="tw"><table>
+<thead><tr><th>項目</th><th>內容</th></tr></thead>
+<tbody>
+<tr><td>可搬（38 種）</td><td>夾得起來、能 3D 列印貼圖；可當 A，也可當要先拿開的物體</td></tr>
+<tr><td>旁觀物（4 種）</td><td>024_bowl、029_plate、053_mini_soccer_ball、071_nine_hole_peg_test</td></tr>
+<tr><td>排除（17 種）</td><td>形狀不規則 10、夾不了且不規則 6、使用者指定 1（019_pitcher_base）</td></tr>
+<tr><td>B 的選法</td><td>STACK_BASE ∩（可搬 ∪ 旁觀），13 種</td></tr>
+<tr><td>可用場景（全部物體都在池內）</td><td>nb 515／1696、occb 1157／1640、stkb 821／1562</td></tr>
+</tbody></table></div>
+<h3>條件與抽樣</h3>
+<ul>
+<li>條件只看 on：both_clear、A_covered、B_covered、A_under_B、both_covered。nb 和 occb 沒有 on，所以只有 both_clear。</li>
+<li>格子＝組 × 條件 × N，共 27 格（stkb both_covered|N3 沒有候選）。每格依 sha256 排序，篩到 20 題通過就停。</li>
+<li>指令描述每題用 hash 從適用類別抽 1 類（name／support／direction／conj／neg），B 一律用名稱。抽到的描述反解後必須恰好指到 A。</li>
+</ul>
+<h3>程式（<code>llm_label/experiments/task_design_20261115/</code>）</h3>
+<div class="tw"><table>
+<thead><tr><th>步</th><th>程式</th><th>輸出／結果</th></tr></thead>
+<tbody>
+<tr><td>物體池</td><td><code>formal_pool.py</code></td><td>—</td></tr>
+<tr><td>描述</td><td><code>describe_v2.py</code>（方向讀 GT v2）</td><td>—</td></tr>
+<tr><td>候選</td><td><code>candidates_formal_v2.py</code></td><td><code>data/eval/llm_label_tasks_formal_cand_v2/candidates.json</code>：13313 題</td></tr>
+<tr><td>沿用舊篩題</td><td><code>reuse_screen_v2.py</code></td><td>依 (scene, A, B) 沿用；454 題不用重篩</td></tr>
+<tr><td>篩題</td><td><code>screen_formal_v2.py</code>＋<code>llm_label/exec/grasp_oracle_formal.py</code></td><td>新篩 27 題（official 檢查鏈，move_group 參數同 official）</td></tr>
+<tr><td>組題</td><td><code>assemble_formal_v2.py</code></td><td><code>data/eval/llm_label_tasks_formal_k20_v2/tasks.json</code></td></tr>
+<tr><td>場景圖文字</td><td><code>sp_names_formal_v2.py</code>、檢查 <code>check_sg_text_v2.py</code></td><td>4 項檢查全部通過</td></tr>
+</tbody></table></div>
+<h3>題目</h3>
+<div class="tw"><table>
+<thead><tr><th>項目</th><th>值</th></tr></thead>
+<tbody>
+<tr><td>題數</td><td>540（27 格 × 20）：nb 80、occb 80、stkb 380</td></tr>
+<tr><td>場景數</td><td>432</td></tr>
+<tr><td>描述類別</td><td>name 259、support 111、direction 130、conj 20、neg 20</td></tr>
+<tr><td>和舊 540 題</td><td>同 (scene, A, B) 529 題（其中描述文字變了 277 題），換成新題 11 題</td></tr>
+</tbody></table></div>
+<p class="note">限制：參考解只是一種解法，參考解沒通過不代表題目無解。這 540 題是照 <code>TASK_SPEC.md</code> 重新設計的正式題目，取代舊的 358／412 題。</p>
+<p class="src">來源：<code>TASK_SPEC.md</code> §1–§6、§12、§16.9.y；題數與場景數直接讀 <code>tasks.json</code> 清點。</p>
+</section>
+
+<section class="step" id="next">
+<h2><span class="n">→</span>下一步：LLM 規劃</h2>
+<div class="tw"><table>
+<thead><tr><th>組</th><th>場景圖</th><th>夾取／碰撞形狀</th><th>物理模擬</th><th>狀態</th></tr></thead>
+<tbody>
+<tr><td>G-G</td><td>GT v2</td><td>GT 網格</td><td>GT 網格</td><td><span class="chip ok">可以跑</span> <code>plan_formal_gg_v2.py</code>，遠端暫停中</td></tr>
+<tr><td>P-G</td><td>預測</td><td>GT 網格</td><td>GT 網格</td><td><span class="chip bad">未做</span> 要先重建預測場景圖並完成 CLIP 名稱對齊</td></tr>
+<tr><td>P-P</td><td>預測</td><td>預測 hull</td><td>GT 網格</td><td><span class="chip bad">未做</span> 另外要寫 hull 轉網格或方塊的程式</td></tr>
+</tbody></table></div>
+<ul>
+<li>G-G 的檢查器讀舊場景圖，但成功判定只看 on(A,B) 是否成立（<code>sp_names_formal.sp_check</code>，讀程式確認），不用方向。而且程式逐場斷言舊圖和 v2 的節點、on 相同，所以不影響判定。</li>
+<li>LLM 是遠端的 Qwen2.5-14B-Instruct（4bit），只當下游示範，不微調。</li>
+<li>物理模擬每題 5 輪，成功判定照 <code>llm_label/experiments/sayplan_nl_20261111/plan_exec_phys_report.py</code>：做完全部步驟，且 A–B 接觸點重合，且 A 中心高於 B 中心。</li>
+</ul>
+<p class="src">來源：<code>TASK_SPEC.md</code> §7–§9、§15；<code>plan_formal_gg_v2.py</code>。</p>
+</section>
+</main>
+</div>
