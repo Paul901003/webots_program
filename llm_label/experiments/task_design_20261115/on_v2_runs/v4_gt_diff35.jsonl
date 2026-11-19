@@ -1,0 +1,37 @@
+{"build_meta": {"script": "llm_label/experiments/task_design_20261115/on_rule_v4.py", "mode": "gt", "built": "2026-11-17T12:01:57", "n": 35, "min_overlap": 0, "rule": "質心 z 較高 且 xy 投影交集格數 > 0 且 X 有體素正下方一格為 Y 體素（on_rule_v4）", "grid": "srp_hull_mv2_v12_am1"}}
+{"scene": "nb4_scene0328", "n_obj": 4, "old": [], "new": [["044_flat_screwdriver", "038_padlock", 1]], "extra": [["044_flat_screwdriver", "038_padlock"]], "missing": []}
+{"scene": "nb5_scene0037", "n_obj": 5, "old": [], "new": [["035_power_drill", "044_flat_screwdriver", 1]], "extra": [["035_power_drill", "044_flat_screwdriver"]], "missing": []}
+{"scene": "nb5_scene0103", "n_obj": 5, "old": [], "new": [["035_power_drill", "044_flat_screwdriver", 8]], "extra": [["035_power_drill", "044_flat_screwdriver"]], "missing": []}
+{"scene": "nb6_scene0080", "n_obj": 6, "old": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb3_scene0112", "n_obj": 3, "old": [], "new": [["004_sugar_box", "040_large_marker", 17]], "extra": [["004_sugar_box", "040_large_marker"]], "missing": []}
+{"scene": "occb3_scene0139", "n_obj": 3, "old": [], "new": [["057_racquetball", "012_strawberry", 2]], "extra": [["057_racquetball", "012_strawberry"]], "missing": []}
+{"scene": "occb3_scene0207", "n_obj": 3, "old": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb3_scene0376", "n_obj": 3, "old": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb4_scene0131", "n_obj": 4, "old": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb4_scene0233", "n_obj": 4, "old": [], "new": [["004_sugar_box", "005_tomato_soup_can", 1]], "extra": [["004_sugar_box", "005_tomato_soup_can"]], "missing": []}
+{"scene": "occb4_scene0242", "n_obj": 4, "old": [], "new": [["061_foam_brick", "040_large_marker", 2]], "extra": [["061_foam_brick", "040_large_marker"]], "missing": []}
+{"scene": "occb4_scene0274", "n_obj": 4, "old": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb4_scene0333", "n_obj": 4, "old": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb4_scene0336", "n_obj": 4, "old": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb4_scene0345", "n_obj": 4, "old": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb4_scene0376", "n_obj": 4, "old": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb4_scene0381", "n_obj": 4, "old": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb5_scene0059", "n_obj": 5, "old": [], "new": [["014_lemon", "061_foam_brick", 2]], "extra": [["014_lemon", "061_foam_brick"]], "missing": []}
+{"scene": "occb5_scene0157", "n_obj": 5, "old": [], "new": [["013_apple", "012_strawberry", 2]], "extra": [["013_apple", "012_strawberry"]], "missing": []}
+{"scene": "occb5_scene0175", "n_obj": 5, "old": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb5_scene0244", "n_obj": 5, "old": [], "new": [["061_foam_brick", "040_large_marker", 8]], "extra": [["061_foam_brick", "040_large_marker"]], "missing": []}
+{"scene": "occb5_scene0284", "n_obj": 5, "old": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb5_scene0309", "n_obj": 5, "old": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb5_scene0331", "n_obj": 5, "old": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb5_scene0379", "n_obj": 5, "old": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb5_scene0400", "n_obj": 5, "old": [], "new": [["004_sugar_box", "061_foam_brick", 2]], "extra": [["004_sugar_box", "061_foam_brick"]], "missing": []}
+{"scene": "occb6_scene0133", "n_obj": 6, "old": [], "new": [["018_plum", "012_strawberry", 6]], "extra": [["018_plum", "012_strawberry"]], "missing": []}
+{"scene": "occb6_scene0201", "n_obj": 6, "old": [], "new": [["055_baseball", "012_strawberry", 2]], "extra": [["055_baseball", "012_strawberry"]], "missing": []}
+{"scene": "occb6_scene0233", "n_obj": 6, "old": [], "new": [["013_apple", "009_gelatin_box", 2]], "extra": [["013_apple", "009_gelatin_box"]], "missing": []}
+{"scene": "occb6_scene0280", "n_obj": 6, "old": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb6_scene0317", "n_obj": 6, "old": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb6_scene0335", "n_obj": 6, "old": [], "new": [["018_plum", "026_sponge", 2]], "extra": [["018_plum", "026_sponge"]], "missing": []}
+{"scene": "occb6_scene0340", "n_obj": 6, "old": [], "new": [["013_apple", "061_foam_brick", 1]], "extra": [["013_apple", "061_foam_brick"]], "missing": []}
+{"scene": "occb6_scene0366", "n_obj": 6, "old": [], "new": [["058_golf_ball", "040_large_marker", 5]], "extra": [["058_golf_ball", "040_large_marker"]], "missing": []}
+{"scene": "occb6_scene0404", "n_obj": 6, "old": [], "new": [], "extra": [], "missing": []}
+{"done": true, "n": 35}

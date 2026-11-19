@@ -1,0 +1,14 @@
+{"build_meta": {"script": "llm_label/experiments/task_design_20261115/on_rule_v2.py", "mode": "gt", "built": "2026-11-17T01:07:44", "n": 12, "min_overlap": 0, "rule": "質心 z 較高 且 xy 投影交集格數 > MIN_OVERLAP", "grid": "srp_hull_mv2_v12_am1"}}
+{"scene": "nb6_scene0280", "n_obj": 6, "old": [], "new": [], "extra": [], "missing": []}
+{"scene": "nb3_scene0380", "n_obj": 3, "old": [], "new": [], "extra": [], "missing": []}
+{"scene": "nb6_scene0114", "n_obj": 6, "old": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb5_scene0259", "n_obj": 5, "old": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb3_scene0324", "n_obj": 3, "old": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb4_scene0139", "n_obj": 4, "old": [], "new": [], "extra": [], "missing": []}
+{"scene": "stkb4_scene0024", "n_obj": 4, "old": [["065-b_cups", "026_sponge"]], "new": [["065-b_cups", "026_sponge", 141]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0310", "n_obj": 4, "old": [["002_master_chef_can", "008_pudding_box"], ["036_wood_block", "071_nine_hole_peg_test"]], "new": [["036_wood_block", "071_nine_hole_peg_test", 354], ["002_master_chef_can", "008_pudding_box", 353]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0232", "n_obj": 4, "old": [["065-e_cups", "071_nine_hole_peg_test"], ["065-h_cups", "008_pudding_box"]], "new": [["065-e_cups", "071_nine_hole_peg_test", 207], ["065-h_cups", "008_pudding_box", 299]], "extra": [], "missing": []}
+{"scene": "stkb6_scene0402", "n_obj": 6, "old": [["009_gelatin_box", "008_pudding_box"], ["038_padlock", "002_master_chef_can"], ["065-c_cups", "071_nine_hole_peg_test"]], "new": [["009_gelatin_box", "008_pudding_box", 286], ["038_padlock", "002_master_chef_can", 122], ["065-c_cups", "071_nine_hole_peg_test", 159]], "extra": [], "missing": []}
+{"scene": "stkb6_scene0385", "n_obj": 6, "old": [["038_padlock", "009_gelatin_box"], ["065-a_cups", "003_cracker_box"], ["065-d_cups", "071_nine_hole_peg_test"]], "new": [["065-a_cups", "003_cracker_box", 124], ["065-d_cups", "071_nine_hole_peg_test", 186], ["038_padlock", "009_gelatin_box", 118]], "extra": [], "missing": []}
+{"scene": "stkb6_scene0403", "n_obj": 6, "old": [["007_tuna_fish_can", "036_wood_block"], ["040_large_marker", "071_nine_hole_peg_test"], ["065-d_cups", "008_pudding_box"]], "new": [["065-d_cups", "008_pudding_box", 188], ["007_tuna_fish_can", "036_wood_block", 263], ["040_large_marker", "071_nine_hole_peg_test", 115]], "extra": [], "missing": []}
+{"done": true, "n": 12}

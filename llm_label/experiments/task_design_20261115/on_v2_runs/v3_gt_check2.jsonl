@@ -1,0 +1,4 @@
+{"build_meta": {"script": "llm_label/experiments/task_design_20261115/on_rule_v3.py", "mode": "gt", "built": "2026-11-17T01:48:34", "n": 2, "min_overlap": 0, "rule": "質心 z 較高 且 xy 投影交集格數 > 0 且 6 鄰接接觸或重疊（on_rule_v3）", "grid": "srp_hull_mv2_v12_am1"}}
+{"scene": "stkb4_scene0310", "n_obj": 4, "old": [["002_master_chef_can", "008_pudding_box"], ["036_wood_block", "071_nine_hole_peg_test"]], "new": [["036_wood_block", "071_nine_hole_peg_test", 354], ["002_master_chef_can", "008_pudding_box", 353]], "extra": [], "missing": []}
+{"scene": "nb4_scene0328", "n_obj": 4, "old": [], "new": [["044_flat_screwdriver", "038_padlock", 1]], "extra": [["044_flat_screwdriver", "038_padlock"]], "missing": []}
+{"done": true, "n": 2}

@@ -1,0 +1,37 @@
+{"build_meta": {"script": "llm_label/experiments/task_design_20261115/on_rule_v6.py", "flow": "on_flow.py", "mode": "gt", "built": "2026-11-17T14:43:22", "n": 35, "rule": "質心 z 較高 且 X 質心 xy 落在 Y 的軸對齊外框內 且 X 有體素正下方一格為 Y 體素；多個 Y 留質心最高者（on_rule_v6）", "gt": "放置紀錄 stkb_scene_plan.json pairs；nb/occb 空", "grid": "srp_hull_mv2_v12_am1", "pred_prep": "表面標籤填實心：hull 佔據內無標籤體素繼承最近有標籤體素（同 fill_solid.fill）"}}
+{"scene": "nb4_scene0328", "subset": "nb", "n_obj": 4, "gt": [], "new": [], "extra": [], "missing": []}
+{"scene": "nb5_scene0037", "subset": "nb", "n_obj": 5, "gt": [], "new": [], "extra": [], "missing": []}
+{"scene": "nb5_scene0103", "subset": "nb", "n_obj": 5, "gt": [], "new": [], "extra": [], "missing": []}
+{"scene": "nb6_scene0080", "subset": "nb", "n_obj": 6, "gt": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb3_scene0112", "subset": "occb", "n_obj": 3, "gt": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb3_scene0139", "subset": "occb", "n_obj": 3, "gt": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb3_scene0207", "subset": "occb", "n_obj": 3, "gt": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb3_scene0376", "subset": "occb", "n_obj": 3, "gt": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb4_scene0131", "subset": "occb", "n_obj": 4, "gt": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb4_scene0233", "subset": "occb", "n_obj": 4, "gt": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb4_scene0242", "subset": "occb", "n_obj": 4, "gt": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb4_scene0274", "subset": "occb", "n_obj": 4, "gt": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb4_scene0333", "subset": "occb", "n_obj": 4, "gt": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb4_scene0336", "subset": "occb", "n_obj": 4, "gt": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb4_scene0345", "subset": "occb", "n_obj": 4, "gt": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb4_scene0376", "subset": "occb", "n_obj": 4, "gt": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb4_scene0381", "subset": "occb", "n_obj": 4, "gt": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb5_scene0059", "subset": "occb", "n_obj": 5, "gt": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb5_scene0157", "subset": "occb", "n_obj": 5, "gt": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb5_scene0175", "subset": "occb", "n_obj": 5, "gt": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb5_scene0244", "subset": "occb", "n_obj": 5, "gt": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb5_scene0284", "subset": "occb", "n_obj": 5, "gt": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb5_scene0309", "subset": "occb", "n_obj": 5, "gt": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb5_scene0331", "subset": "occb", "n_obj": 5, "gt": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb5_scene0379", "subset": "occb", "n_obj": 5, "gt": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb5_scene0400", "subset": "occb", "n_obj": 5, "gt": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb6_scene0133", "subset": "occb", "n_obj": 6, "gt": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb6_scene0201", "subset": "occb", "n_obj": 6, "gt": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb6_scene0233", "subset": "occb", "n_obj": 6, "gt": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb6_scene0280", "subset": "occb", "n_obj": 6, "gt": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb6_scene0317", "subset": "occb", "n_obj": 6, "gt": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb6_scene0335", "subset": "occb", "n_obj": 6, "gt": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb6_scene0340", "subset": "occb", "n_obj": 6, "gt": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb6_scene0366", "subset": "occb", "n_obj": 6, "gt": [], "new": [], "extra": [], "missing": []}
+{"scene": "occb6_scene0404", "subset": "occb", "n_obj": 6, "gt": [], "new": [], "extra": [], "missing": []}
+{"done": true, "n": 35}

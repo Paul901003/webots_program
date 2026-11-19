@@ -1,0 +1,102 @@
+{"build_meta": {"script": "llm_label/experiments/task_design_20261115/on_rule_v3.py", "mode": "gt", "built": "2026-11-17T03:47:43", "n": 100, "min_overlap": 0, "rule": "質心 z 較高 且 xy 投影交集格數 > 0 且 6 鄰接接觸或重疊（on_rule_v3）", "grid": "srp_hull_mv2_v12_am1"}}
+{"scene": "stkb4_scene0118", "n_obj": 4, "old": [["065-a_cups", "009_gelatin_box"]], "new": [["065-a_cups", "009_gelatin_box", 125]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0119", "n_obj": 4, "old": [["007_tuna_fish_can", "071_nine_hole_peg_test"]], "new": [["007_tuna_fish_can", "071_nine_hole_peg_test", 263]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0120", "n_obj": 4, "old": [["065-a_cups", "036_wood_block"]], "new": [["065-a_cups", "036_wood_block", 125]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0121", "n_obj": 4, "old": [["009_gelatin_box", "008_pudding_box"]], "new": [["009_gelatin_box", "008_pudding_box", 286]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0122", "n_obj": 4, "old": [["010_potted_meat_can", "008_pudding_box"]], "new": [["010_potted_meat_can", "008_pudding_box", 249]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0123", "n_obj": 4, "old": [["061_foam_brick", "071_nine_hole_peg_test"]], "new": [["061_foam_brick", "071_nine_hole_peg_test", 176]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0124", "n_obj": 4, "old": [["065-a_cups", "077_rubiks_cube"]], "new": [["065-a_cups", "077_rubiks_cube", 124]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0125", "n_obj": 4, "old": [["065-a_cups", "077_rubiks_cube"]], "new": [["065-a_cups", "077_rubiks_cube", 126]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0126", "n_obj": 4, "old": [["077_rubiks_cube", "002_master_chef_can"]], "new": [["077_rubiks_cube", "002_master_chef_can", 164]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0127", "n_obj": 4, "old": [["065-e_cups", "009_gelatin_box"]], "new": [["065-e_cups", "009_gelatin_box", 206]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0128", "n_obj": 4, "old": [["006_mustard_bottle", "008_pudding_box"]], "new": [["006_mustard_bottle", "008_pudding_box", 215]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0129", "n_obj": 4, "old": [["005_tomato_soup_can", "071_nine_hole_peg_test"]], "new": [["005_tomato_soup_can", "071_nine_hole_peg_test", 174]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0130", "n_obj": 4, "old": [["065-d_cups", "071_nine_hole_peg_test"]], "new": [["065-d_cups", "071_nine_hole_peg_test", 186]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0131", "n_obj": 4, "old": [["061_foam_brick", "002_master_chef_can"]], "new": [["061_foam_brick", "002_master_chef_can", 187]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0132", "n_obj": 4, "old": [["065-j_cups", "008_pudding_box"]], "new": [["065-j_cups", "008_pudding_box", 352]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0133", "n_obj": 4, "old": [["005_tomato_soup_can", "002_master_chef_can"]], "new": [["005_tomato_soup_can", "002_master_chef_can", 174]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0134", "n_obj": 4, "old": [["065-g_cups", "071_nine_hole_peg_test"]], "new": [["065-g_cups", "071_nine_hole_peg_test", 274]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0135", "n_obj": 4, "old": [["025_mug", "008_pudding_box"]], "new": [["025_mug", "008_pudding_box", 312]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0136", "n_obj": 4, "old": [["038_padlock", "009_gelatin_box"]], "new": [["038_padlock", "009_gelatin_box", 122]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0137", "n_obj": 4, "old": [["065-g_cups", "071_nine_hole_peg_test"]], "new": [["065-g_cups", "071_nine_hole_peg_test", 276]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0138", "n_obj": 4, "old": [["065-d_cups", "002_master_chef_can"]], "new": [["065-d_cups", "002_master_chef_can", 184]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0139", "n_obj": 4, "old": [["002_master_chef_can", "008_pudding_box"]], "new": [["002_master_chef_can", "008_pudding_box", 350]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0140", "n_obj": 4, "old": [["021_bleach_cleanser", "008_pudding_box"]], "new": [["021_bleach_cleanser", "008_pudding_box", 280]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0141", "n_obj": 4, "old": [["065-f_cups", "071_nine_hole_peg_test"]], "new": [["065-f_cups", "071_nine_hole_peg_test", 237]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0142", "n_obj": 4, "old": [["065-b_cups", "036_wood_block"]], "new": [["065-b_cups", "036_wood_block", 140]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0143", "n_obj": 4, "old": [["065-b_cups", "071_nine_hole_peg_test"]], "new": [["065-b_cups", "071_nine_hole_peg_test", 140]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0144", "n_obj": 4, "old": [["050_medium_clamp", "008_pudding_box"]], "new": [["050_medium_clamp", "008_pudding_box", 119]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0145", "n_obj": 4, "old": [["061_foam_brick", "002_master_chef_can"]], "new": [["061_foam_brick", "002_master_chef_can", 178]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0146", "n_obj": 4, "old": [["065-d_cups", "009_gelatin_box"]], "new": [["065-d_cups", "009_gelatin_box", 186]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0147", "n_obj": 4, "old": [["065-c_cups", "002_master_chef_can"]], "new": [["065-c_cups", "002_master_chef_can", 158]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0148", "n_obj": 4, "old": [["010_potted_meat_can", "071_nine_hole_peg_test"]], "new": [["010_potted_meat_can", "071_nine_hole_peg_test", 249]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0149", "n_obj": 4, "old": [["061_foam_brick", "036_wood_block"]], "new": [["061_foam_brick", "036_wood_block", 189]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0150", "n_obj": 4, "old": [["004_sugar_box", "026_sponge"]], "new": [["004_sugar_box", "026_sponge", 197]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0151", "n_obj": 4, "old": [["065-e_cups", "071_nine_hole_peg_test"]], "new": [["065-e_cups", "071_nine_hole_peg_test", 209]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0152", "n_obj": 4, "old": [["009_gelatin_box", "008_pudding_box"]], "new": [["009_gelatin_box", "008_pudding_box", 286]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0153", "n_obj": 4, "old": [["005_tomato_soup_can", "007_tuna_fish_can"]], "new": [["005_tomato_soup_can", "007_tuna_fish_can", 168]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0154", "n_obj": 4, "old": [["007_tuna_fish_can", "071_nine_hole_peg_test"]], "new": [["007_tuna_fish_can", "071_nine_hole_peg_test", 262]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0155", "n_obj": 4, "old": [["077_rubiks_cube", "008_pudding_box"]], "new": [["077_rubiks_cube", "008_pudding_box", 162]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0156", "n_obj": 4, "old": [["038_padlock", "007_tuna_fish_can"]], "new": [["038_padlock", "007_tuna_fish_can", 120]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0157", "n_obj": 4, "old": [["061_foam_brick", "071_nine_hole_peg_test"]], "new": [["061_foam_brick", "071_nine_hole_peg_test", 177]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0158", "n_obj": 4, "old": [["065-c_cups", "026_sponge"]], "new": [["065-c_cups", "026_sponge", 159]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0159", "n_obj": 4, "old": [["065-c_cups", "009_gelatin_box"]], "new": [["065-c_cups", "009_gelatin_box", 160]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0160", "n_obj": 4, "old": [["065-f_cups", "036_wood_block"]], "new": [["065-f_cups", "036_wood_block", 236]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0161", "n_obj": 4, "old": [["007_tuna_fish_can", "008_pudding_box"]], "new": [["007_tuna_fish_can", "008_pudding_box", 262]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0162", "n_obj": 4, "old": [["065-i_cups", "008_pudding_box"]], "new": [["065-i_cups", "008_pudding_box", 330]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0163", "n_obj": 4, "old": [["036_wood_block", "071_nine_hole_peg_test"]], "new": [["036_wood_block", "071_nine_hole_peg_test", 353]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0164", "n_obj": 4, "old": [["005_tomato_soup_can", "036_wood_block"]], "new": [["005_tomato_soup_can", "036_wood_block", 172]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0165", "n_obj": 4, "old": [["007_tuna_fish_can", "008_pudding_box"]], "new": [["007_tuna_fish_can", "008_pudding_box", 264]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0166", "n_obj": 4, "old": [["061_foam_brick", "009_gelatin_box"]], "new": [["061_foam_brick", "009_gelatin_box", 176]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0167", "n_obj": 4, "old": [["026_sponge", "071_nine_hole_peg_test"]], "new": [["026_sponge", "071_nine_hole_peg_test", 360]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0168", "n_obj": 4, "old": [["065-a_cups", "071_nine_hole_peg_test"]], "new": [["065-a_cups", "071_nine_hole_peg_test", 128]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0169", "n_obj": 4, "old": [["007_tuna_fish_can", "002_master_chef_can"]], "new": [["007_tuna_fish_can", "002_master_chef_can", 265]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0170", "n_obj": 4, "old": [["038_padlock", "007_tuna_fish_can"]], "new": [["038_padlock", "007_tuna_fish_can", 121]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0171", "n_obj": 4, "old": [["038_padlock", "008_pudding_box"]], "new": [["038_padlock", "008_pudding_box", 121]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0172", "n_obj": 4, "old": [["077_rubiks_cube", "009_gelatin_box"]], "new": [["077_rubiks_cube", "009_gelatin_box", 163]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0173", "n_obj": 4, "old": [["065-e_cups", "009_gelatin_box"]], "new": [["065-e_cups", "009_gelatin_box", 207]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0174", "n_obj": 4, "old": [["061_foam_brick", "026_sponge"]], "new": [["061_foam_brick", "026_sponge", 176]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0175", "n_obj": 4, "old": [["065-b_cups", "002_master_chef_can"]], "new": [["065-b_cups", "002_master_chef_can", 141]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0176", "n_obj": 4, "old": [["065-d_cups", "008_pudding_box"]], "new": [["065-d_cups", "008_pudding_box", 185]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0177", "n_obj": 4, "old": [["065-b_cups", "036_wood_block"]], "new": [["065-b_cups", "036_wood_block", 139]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0178", "n_obj": 4, "old": [["065-g_cups", "036_wood_block"]], "new": [["065-g_cups", "036_wood_block", 274]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0179", "n_obj": 4, "old": [["004_sugar_box", "008_pudding_box"]], "new": [["004_sugar_box", "008_pudding_box", 205]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0180", "n_obj": 4, "old": [["061_foam_brick", "026_sponge"]], "new": [["061_foam_brick", "026_sponge", 176]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0181", "n_obj": 4, "old": [["065-a_cups", "007_tuna_fish_can"]], "new": [["065-a_cups", "007_tuna_fish_can", 122]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0182", "n_obj": 4, "old": [["065-c_cups", "009_gelatin_box"]], "new": [["065-c_cups", "009_gelatin_box", 164]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0183", "n_obj": 4, "old": [["065-c_cups", "036_wood_block"]], "new": [["065-c_cups", "036_wood_block", 162]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0184", "n_obj": 4, "old": [["050_medium_clamp", "071_nine_hole_peg_test"]], "new": [["050_medium_clamp", "071_nine_hole_peg_test", 121]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0185", "n_obj": 4, "old": [["065-b_cups", "009_gelatin_box"]], "new": [["065-b_cups", "009_gelatin_box", 140]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0186", "n_obj": 4, "old": [["050_medium_clamp", "008_pudding_box"]], "new": [["050_medium_clamp", "008_pudding_box", 124]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0187", "n_obj": 4, "old": [["065-h_cups", "008_pudding_box"]], "new": [["065-h_cups", "008_pudding_box", 296]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0188", "n_obj": 4, "old": [["002_master_chef_can", "008_pudding_box"]], "new": [["002_master_chef_can", "008_pudding_box", 355]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0189", "n_obj": 4, "old": [["077_rubiks_cube", "036_wood_block"]], "new": [["077_rubiks_cube", "036_wood_block", 167]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0190", "n_obj": 4, "old": [["065-c_cups", "007_tuna_fish_can"]], "new": [["065-c_cups", "007_tuna_fish_can", 159]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0191", "n_obj": 4, "old": [["065-c_cups", "002_master_chef_can"]], "new": [["065-c_cups", "002_master_chef_can", 160]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0192", "n_obj": 4, "old": [["065-a_cups", "009_gelatin_box"]], "new": [["065-a_cups", "009_gelatin_box", 126]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0193", "n_obj": 4, "old": [["004_sugar_box", "008_pudding_box"]], "new": [["004_sugar_box", "008_pudding_box", 196]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0194", "n_obj": 4, "old": [["038_padlock", "071_nine_hole_peg_test"]], "new": [["038_padlock", "071_nine_hole_peg_test", 121]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0195", "n_obj": 4, "old": [["065-a_cups", "026_sponge"]], "new": [["065-a_cups", "026_sponge", 127]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0196", "n_obj": 4, "old": [["065-b_cups", "071_nine_hole_peg_test"]], "new": [["065-b_cups", "071_nine_hole_peg_test", 139]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0197", "n_obj": 4, "old": [["065-g_cups", "008_pudding_box"]], "new": [["065-g_cups", "008_pudding_box", 273]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0198", "n_obj": 4, "old": [["061_foam_brick", "036_wood_block"]], "new": [["061_foam_brick", "036_wood_block", 186]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0199", "n_obj": 4, "old": [["065-d_cups", "008_pudding_box"]], "new": [["065-d_cups", "008_pudding_box", 186]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0200", "n_obj": 4, "old": [["010_potted_meat_can", "071_nine_hole_peg_test"], ["036_wood_block", "008_pudding_box"]], "new": [["036_wood_block", "008_pudding_box", 325], ["010_potted_meat_can", "071_nine_hole_peg_test", 255]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0201", "n_obj": 4, "old": [["007_tuna_fish_can", "036_wood_block"], ["010_potted_meat_can", "008_pudding_box"]], "new": [["010_potted_meat_can", "008_pudding_box", 252], ["007_tuna_fish_can", "036_wood_block", 263]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0202", "n_obj": 4, "old": [["002_master_chef_can", "008_pudding_box"], ["065-c_cups", "036_wood_block"]], "new": [["002_master_chef_can", "008_pudding_box", 355], ["065-c_cups", "036_wood_block", 157]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0203", "n_obj": 4, "old": [["065-f_cups", "008_pudding_box"], ["065-g_cups", "071_nine_hole_peg_test"]], "new": [["065-f_cups", "008_pudding_box", 237], ["065-g_cups", "071_nine_hole_peg_test", 278]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0204", "n_obj": 4, "old": [["038_padlock", "009_gelatin_box"], ["065-a_cups", "005_tomato_soup_can"]], "new": [["038_padlock", "009_gelatin_box", 122], ["065-a_cups", "005_tomato_soup_can", 127]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0205", "n_obj": 4, "old": [["065-b_cups", "003_cracker_box"], ["065-c_cups", "026_sponge"]], "new": [["065-c_cups", "026_sponge", 157], ["065-b_cups", "003_cracker_box", 141]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0206", "n_obj": 4, "old": [["004_sugar_box", "026_sponge"], ["065-e_cups", "036_wood_block"]], "new": [["065-e_cups", "036_wood_block", 206], ["004_sugar_box", "026_sponge", 208]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0207", "n_obj": 4, "old": [["010_potted_meat_can", "071_nine_hole_peg_test"], ["065-a_cups", "036_wood_block"]], "new": [["065-a_cups", "036_wood_block", 125], ["010_potted_meat_can", "071_nine_hole_peg_test", 251]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0208", "n_obj": 4, "old": [["061_foam_brick", "036_wood_block"], ["065-f_cups", "071_nine_hole_peg_test"]], "new": [["061_foam_brick", "036_wood_block", 199], ["065-f_cups", "071_nine_hole_peg_test", 236]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0209", "n_obj": 4, "old": [["005_tomato_soup_can", "007_tuna_fish_can"], ["061_foam_brick", "026_sponge"]], "new": [["061_foam_brick", "026_sponge", 186], ["005_tomato_soup_can", "007_tuna_fish_can", 174]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0210", "n_obj": 4, "old": [["061_foam_brick", "036_wood_block"], ["065-a_cups", "008_pudding_box"]], "new": [["065-a_cups", "008_pudding_box", 127], ["061_foam_brick", "036_wood_block", 176]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0211", "n_obj": 4, "old": [["061_foam_brick", "036_wood_block"], ["065-a_cups", "071_nine_hole_peg_test"]], "new": [["065-a_cups", "071_nine_hole_peg_test", 126], ["061_foam_brick", "036_wood_block", 179]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0212", "n_obj": 4, "old": [["004_sugar_box", "026_sponge"], ["005_tomato_soup_can", "036_wood_block"]], "new": [["005_tomato_soup_can", "036_wood_block", 171], ["004_sugar_box", "026_sponge", 198]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0213", "n_obj": 4, "old": [["021_bleach_cleanser", "008_pudding_box"], ["065-b_cups", "009_gelatin_box"]], "new": [["021_bleach_cleanser", "008_pudding_box", 286], ["065-b_cups", "009_gelatin_box", 138]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0214", "n_obj": 4, "old": [["007_tuna_fish_can", "036_wood_block"], ["065-a_cups", "002_master_chef_can"]], "new": [["007_tuna_fish_can", "036_wood_block", 265], ["065-a_cups", "002_master_chef_can", 126]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0215", "n_obj": 4, "old": [["038_padlock", "036_wood_block"], ["065-b_cups", "071_nine_hole_peg_test"]], "new": [["038_padlock", "036_wood_block", 121], ["065-b_cups", "071_nine_hole_peg_test", 141]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0216", "n_obj": 4, "old": [["007_tuna_fish_can", "002_master_chef_can"], ["065-c_cups", "026_sponge"]], "new": [["065-c_cups", "026_sponge", 158], ["007_tuna_fish_can", "002_master_chef_can", 264]], "extra": [], "missing": []}
+{"scene": "stkb4_scene0217", "n_obj": 4, "old": [["065-a_cups", "002_master_chef_can"], ["077_rubiks_cube", "008_pudding_box"]], "new": [["077_rubiks_cube", "008_pudding_box", 166], ["065-a_cups", "002_master_chef_can", 126]], "extra": [], "missing": []}
+{"done": true, "n": 100}

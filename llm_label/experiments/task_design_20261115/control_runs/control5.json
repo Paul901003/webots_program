@@ -1,0 +1,82 @@
+{
+ "build_meta": {
+  "script": "llm_label/experiments/task_design_20261115/control_oracle_formal.py",
+  "old": "llm_label/experiments/sayplan_nl_20261111/recheck_qwen_round_official_full358.json",
+  "oracle": "llm_label/exec/grasp_oracle_formal.py",
+  "n": 5,
+  "complete": true,
+  "move_group_params": {
+   "ompl.ur5e_arm.longest_valid_segment_fraction": "Double value is: 0.00036",
+   "ompl.totg.path_tolerance": "Double value is: 0.01"
+  },
+  "ros_domain_id": "60",
+  "order": "sha256(f\"42|{scene}|{task_index}\") 由小到大"
+ },
+ "rows": [
+  {
+   "scene": "stkb5_scene0247",
+   "task_index": 0,
+   "old": {
+    "correct": true,
+    "fail_kind": null
+   },
+   "new": {
+    "correct": true,
+    "fail_kind": null
+   },
+   "same": true
+  },
+  {
+   "scene": "stkb3_scene0077",
+   "task_index": 1,
+   "old": {
+    "correct": true,
+    "fail_kind": null
+   },
+   "new": {
+    "correct": true,
+    "fail_kind": null
+   },
+   "same": true
+  },
+  {
+   "scene": "stkb5_scene0164",
+   "task_index": 1,
+   "old": {
+    "correct": true,
+    "fail_kind": null
+   },
+   "new": {
+    "correct": true,
+    "fail_kind": null
+   },
+   "same": true
+  },
+  {
+   "scene": "stkb5_scene0020",
+   "task_index": 2,
+   "old": {
+    "correct": true,
+    "fail_kind": null
+   },
+   "new": {
+    "correct": true,
+    "fail_kind": null
+   },
+   "same": true
+  },
+  {
+   "scene": "stkb5_scene0063",
+   "task_index": 2,
+   "old": {
+    "correct": true,
+    "fail_kind": null
+   },
+   "new": {
+    "correct": true,
+    "fail_kind": null
+   },
+   "same": true
+  }
+ ]
+}
