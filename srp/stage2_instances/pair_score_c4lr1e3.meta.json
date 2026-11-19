@@ -1,0 +1,31 @@
+{
+  "script": "split_pooled_prob.py",
+  "when": "2026-11-18T08:30:14",
+  "src": "pair_score_gnn_v2cv3_B_lr1e3_es.csv",
+  "variant": "V0",
+  "src_col": "prob_V0",
+  "n_src_rows": 29074,
+  "groups": {
+    "stkb": {
+      "file": "pair_score_c4lr1e3_stkb.csv",
+      "n_pairs": 12104,
+      "n_scenes": 1560,
+      "n_pos": 7908,
+      "n_neg": 4196
+    },
+    "occb": {
+      "file": "pair_score_c4lr1e3_occb.csv",
+      "n_pairs": 8299,
+      "n_scenes": 1539,
+      "n_pos": 8164,
+      "n_neg": 135
+    },
+    "nb": {
+      "file": "pair_score_c4lr1e3_nb.csv",
+      "n_pairs": 8671,
+      "n_scenes": 1568,
+      "n_pos": 8554,
+      "n_neg": 117
+    }
+  }
+}

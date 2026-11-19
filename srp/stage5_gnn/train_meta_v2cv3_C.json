@@ -1,0 +1,143 @@
+{
+  "script": "srp/stage5_gnn/train_cv3.py",
+  "model": "model_v2.EdgeGNN",
+  "when": "2026-11-18T02:20:56",
+  "device": "cuda",
+  "args": {
+    "mode": "cv",
+    "tag": "v2cv3_C",
+    "lr": 0.0001,
+    "sched": "cosine",
+    "plateau_patience": 5,
+    "clip": 1.0,
+    "es_patience": 10,
+    "epochs": 100,
+    "dim": 128,
+    "layers": 2,
+    "batch_scenes": 16,
+    "seed": 0,
+    "folds": 5,
+    "val_frac": 0.1,
+    "exclude": "nb6_scene0111,nb6_scene0056"
+  },
+  "excluded": [
+    "nb6_scene0056",
+    "nb6_scene0111"
+  ],
+  "n_pairs": 29074,
+  "n_scenes": 4667,
+  "runs": [
+    {
+      "fold": 0,
+      "n_train": 3361,
+      "n_val": 373,
+      "n_test": 933,
+      "es": {
+        "epoch": 15,
+        "val_loss": 0.067518,
+        "val_auc": 0.989489,
+        "triggered": true,
+        "trigger_epoch": 25
+      },
+      "best": {
+        "epoch": 15,
+        "val_loss": 0.067518,
+        "val_auc": 0.989489
+      },
+      "batches_merged_small": 9,
+      "tail_edges_untrained": 9
+    },
+    {
+      "fold": 1,
+      "n_train": 3361,
+      "n_val": 373,
+      "n_test": 933,
+      "es": {
+        "epoch": 18,
+        "val_loss": 0.079576,
+        "val_auc": 0.991221,
+        "triggered": true,
+        "trigger_epoch": 28
+      },
+      "best": {
+        "epoch": 18,
+        "val_loss": 0.079576,
+        "val_auc": 0.991221
+      },
+      "batches_merged_small": 11,
+      "tail_edges_untrained": 11
+    },
+    {
+      "fold": 2,
+      "n_train": 3360,
+      "n_val": 373,
+      "n_test": 934,
+      "es": {
+        "epoch": 19,
+        "val_loss": 0.069498,
+        "val_auc": 0.987679,
+        "triggered": true,
+        "trigger_epoch": 29
+      },
+      "best": {
+        "epoch": 19,
+        "val_loss": 0.069498,
+        "val_auc": 0.987679
+      },
+      "batches_merged_small": 0,
+      "tail_edges_untrained": 0
+    },
+    {
+      "fold": 3,
+      "n_train": 3360,
+      "n_val": 373,
+      "n_test": 934,
+      "es": {
+        "epoch": 18,
+        "val_loss": 0.069839,
+        "val_auc": 0.985547,
+        "triggered": true,
+        "trigger_epoch": 28
+      },
+      "best": {
+        "epoch": 18,
+        "val_loss": 0.069839,
+        "val_auc": 0.985547
+      },
+      "batches_merged_small": 0,
+      "tail_edges_untrained": 0
+    },
+    {
+      "fold": 4,
+      "n_train": 3361,
+      "n_val": 373,
+      "n_test": 933,
+      "es": {
+        "epoch": 20,
+        "val_loss": 0.054373,
+        "val_auc": 0.990163,
+        "triggered": true,
+        "trigger_epoch": 30
+      },
+      "best": {
+        "epoch": 20,
+        "val_loss": 0.054373,
+        "val_auc": 0.990163
+      },
+      "batches_merged_small": 12,
+      "tail_edges_untrained": 12
+    }
+  ],
+  "oof_auc": {
+    "es": 0.988038,
+    "best": 0.988038
+  },
+  "secs": 1775.4,
+  "lr_t_max": 100,
+  "plateau": null,
+  "rules": {
+    "es": "早停 P=10（創新低＝低於最佳 1e-6）",
+    "best": "全程驗證最佳"
+  },
+  "cache": "data/eval/gnn_edge_cache"
+}

@@ -1,0 +1,185 @@
+{
+  "script": "srp/stage5_gnn/train_cv4.py",
+  "model": "model_v2.EdgeGNN",
+  "when": "2026-11-18T05:42:45",
+  "device": "cuda",
+  "args": {
+    "mode": "cv",
+    "tag": "v2cv4_abce",
+    "lr": 0.001,
+    "sched": "plateau",
+    "plateau_patience": 5,
+    "clip": 0.0,
+    "es_patience": 10,
+    "epochs": 100,
+    "dim": 128,
+    "layers": 2,
+    "batch_scenes": 16,
+    "seed": 0,
+    "folds": 5,
+    "val_frac": 0.1,
+    "exclude": "nb6_scene0111,nb6_scene0056",
+    "precise_bn": true,
+    "loss": "abce",
+    "focal_gamma": 2.0,
+    "focal_alpha_neg": 0.25
+  },
+  "excluded": [
+    "nb6_scene0056",
+    "nb6_scene0111"
+  ],
+  "n_pairs": 29074,
+  "n_scenes": 4667,
+  "runs": [
+    {
+      "fold": 0,
+      "n_train": 3361,
+      "n_val": 373,
+      "n_test": 933,
+      "es": {
+        "epoch": 23,
+        "val_loss": 0.029004,
+        "val_auc": 0.994338,
+        "triggered": true,
+        "trigger_epoch": 33
+      },
+      "best": {
+        "epoch": 23,
+        "val_loss": 0.029004,
+        "val_auc": 0.994338
+      },
+      "loss_info": {
+        "loss": "abce",
+        "alpha_pos": 0.15243668457405987,
+        "alpha_neg": 0.8475633154259401,
+        "n_pos": 17670,
+        "n_neg": 3178
+      },
+      "batches_merged_small": 9,
+      "tail_edges_untrained": 9
+    },
+    {
+      "fold": 1,
+      "n_train": 3361,
+      "n_val": 373,
+      "n_test": 933,
+      "es": {
+        "epoch": 19,
+        "val_loss": 0.035081,
+        "val_auc": 0.991135,
+        "triggered": true,
+        "trigger_epoch": 29
+      },
+      "best": {
+        "epoch": 19,
+        "val_loss": 0.035081,
+        "val_auc": 0.991135
+      },
+      "loss_info": {
+        "loss": "abce",
+        "alpha_pos": 0.14702233250620347,
+        "alpha_neg": 0.8529776674937966,
+        "n_pos": 17875,
+        "n_neg": 3081
+      },
+      "batches_merged_small": 11,
+      "tail_edges_untrained": 11
+    },
+    {
+      "fold": 2,
+      "n_train": 3360,
+      "n_val": 373,
+      "n_test": 934,
+      "es": {
+        "epoch": 11,
+        "val_loss": 0.027354,
+        "val_auc": 0.993787,
+        "triggered": true,
+        "trigger_epoch": 21
+      },
+      "best": {
+        "epoch": 11,
+        "val_loss": 0.027354,
+        "val_auc": 0.993787
+      },
+      "loss_info": {
+        "loss": "abce",
+        "alpha_pos": 0.1544121160001911,
+        "alpha_neg": 0.8455878839998089,
+        "n_pos": 17699,
+        "n_neg": 3232
+      },
+      "batches_merged_small": 0,
+      "tail_edges_untrained": 0
+    },
+    {
+      "fold": 3,
+      "n_train": 3360,
+      "n_val": 373,
+      "n_test": 934,
+      "es": {
+        "epoch": 15,
+        "val_loss": 0.035081,
+        "val_auc": 0.988859,
+        "triggered": true,
+        "trigger_epoch": 25
+      },
+      "best": {
+        "epoch": 15,
+        "val_loss": 0.035081,
+        "val_auc": 0.988859
+      },
+      "loss_info": {
+        "loss": "abce",
+        "alpha_pos": 0.15613454248836428,
+        "alpha_neg": 0.8438654575116357,
+        "n_pos": 17587,
+        "n_neg": 3254
+      },
+      "batches_merged_small": 0,
+      "tail_edges_untrained": 0
+    },
+    {
+      "fold": 4,
+      "n_train": 3361,
+      "n_val": 373,
+      "n_test": 933,
+      "es": {
+        "epoch": 15,
+        "val_loss": 0.023753,
+        "val_auc": 0.995221,
+        "triggered": true,
+        "trigger_epoch": 25
+      },
+      "best": {
+        "epoch": 15,
+        "val_loss": 0.023753,
+        "val_auc": 0.995221
+      },
+      "loss_info": {
+        "loss": "abce",
+        "alpha_pos": 0.15382792130836692,
+        "alpha_neg": 0.8461720786916331,
+        "n_pos": 17850,
+        "n_neg": 3245
+      },
+      "batches_merged_small": 12,
+      "tail_edges_untrained": 12
+    }
+  ],
+  "oof_auc": {
+    "es": 0.991515,
+    "best": 0.991515
+  },
+  "secs": 2664.2,
+  "lr_t_max": null,
+  "plateau": "ReduceLROnPlateau(mode=min, factor=0.5, patience=plateau_patience, threshold=1e-4 rel, cooldown=0)",
+  "rules": {
+    "es": "早停 P=10（創新低＝低於最佳 1e-6）",
+    "best": "全程驗證最佳",
+    "val_loss": "該次訓練的損失函數"
+  },
+  "precise_bn": true,
+  "loss": "abce",
+  "cache": "data/eval/gnn_edge_cache"
+}

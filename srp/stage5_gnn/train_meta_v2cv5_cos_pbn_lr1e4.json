@@ -1,0 +1,167 @@
+{
+  "script": "srp/stage5_gnn/train_cv5.py",
+  "model": "model_v2.EdgeGNN",
+  "norm": "bn",
+  "when": "2026-11-18T17:18:28",
+  "device": "cuda",
+  "args": {
+    "mode": "cv",
+    "tag": "v2cv5_cos_pbn_lr1e4",
+    "lr": 0.0001,
+    "sched": "cosine",
+    "plateau_patience": 5,
+    "clip": 0.0,
+    "es_patience": 10,
+    "epochs": 100,
+    "dim": 128,
+    "layers": 2,
+    "batch_scenes": 16,
+    "seed": 0,
+    "folds": 5,
+    "val_frac": 0.1,
+    "exclude": "nb6_scene0111,nb6_scene0056",
+    "precise_bn": true,
+    "loss": "bce",
+    "focal_gamma": 2.0,
+    "focal_alpha_neg": 0.25,
+    "norm": "bn"
+  },
+  "excluded": [
+    "nb6_scene0056",
+    "nb6_scene0111"
+  ],
+  "n_pairs": 29074,
+  "n_scenes": 4667,
+  "runs": [
+    {
+      "fold": 0,
+      "n_train": 3361,
+      "n_val": 373,
+      "n_test": 933,
+      "es": {
+        "epoch": 19,
+        "val_loss": 0.081502,
+        "val_auc": 0.984382,
+        "triggered": true,
+        "trigger_epoch": 29
+      },
+      "best": {
+        "epoch": 37,
+        "val_loss": 0.070002,
+        "val_auc": 0.991735
+      },
+      "loss_info": {
+        "loss": "bce"
+      },
+      "batches_merged_small": 9,
+      "tail_edges_untrained": 9
+    },
+    {
+      "fold": 1,
+      "n_train": 3361,
+      "n_val": 373,
+      "n_test": 933,
+      "es": {
+        "epoch": 18,
+        "val_loss": 0.082112,
+        "val_auc": 0.988502,
+        "triggered": true,
+        "trigger_epoch": 28
+      },
+      "best": {
+        "epoch": 18,
+        "val_loss": 0.082112,
+        "val_auc": 0.988502
+      },
+      "loss_info": {
+        "loss": "bce"
+      },
+      "batches_merged_small": 11,
+      "tail_edges_untrained": 11
+    },
+    {
+      "fold": 2,
+      "n_train": 3360,
+      "n_val": 373,
+      "n_test": 934,
+      "es": {
+        "epoch": 21,
+        "val_loss": 0.063979,
+        "val_auc": 0.990281,
+        "triggered": true,
+        "trigger_epoch": 31
+      },
+      "best": {
+        "epoch": 21,
+        "val_loss": 0.063979,
+        "val_auc": 0.990281
+      },
+      "loss_info": {
+        "loss": "bce"
+      },
+      "batches_merged_small": 0,
+      "tail_edges_untrained": 0
+    },
+    {
+      "fold": 3,
+      "n_train": 3360,
+      "n_val": 373,
+      "n_test": 934,
+      "es": {
+        "epoch": 26,
+        "val_loss": 0.072105,
+        "val_auc": 0.986133,
+        "triggered": true,
+        "trigger_epoch": 36
+      },
+      "best": {
+        "epoch": 26,
+        "val_loss": 0.072105,
+        "val_auc": 0.986133
+      },
+      "loss_info": {
+        "loss": "bce"
+      },
+      "batches_merged_small": 0,
+      "tail_edges_untrained": 0
+    },
+    {
+      "fold": 4,
+      "n_train": 3361,
+      "n_val": 373,
+      "n_test": 933,
+      "es": {
+        "epoch": 32,
+        "val_loss": 0.050473,
+        "val_auc": 0.991531,
+        "triggered": true,
+        "trigger_epoch": 42
+      },
+      "best": {
+        "epoch": 32,
+        "val_loss": 0.050473,
+        "val_auc": 0.991531
+      },
+      "loss_info": {
+        "loss": "bce"
+      },
+      "batches_merged_small": 12,
+      "tail_edges_untrained": 12
+    }
+  ],
+  "oof_auc": {
+    "es": 0.988172,
+    "best": 0.98835
+  },
+  "secs": 2728.1,
+  "lr_t_max": 100,
+  "plateau": null,
+  "rules": {
+    "es": "早停 P=10（創新低＝低於最佳 1e-6）",
+    "best": "全程驗證最佳",
+    "val_loss": "該次訓練的損失函數"
+  },
+  "precise_bn": true,
+  "loss": "bce",
+  "cache": "data/eval/gnn_edge_cache"
+}

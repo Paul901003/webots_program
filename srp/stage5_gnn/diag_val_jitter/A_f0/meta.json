@@ -1,0 +1,16 @@
+{
+  "script": "srp/stage5_gnn/diag_val_jitter.py",
+  "when": "2026-11-18T03:10:22",
+  "args": {
+    "tag": "A_f0",
+    "epochs": 40,
+    "fold": 0,
+    "lr": 0.0003,
+    "seed": 0
+  },
+  "n_val_edges": 2411,
+  "n_val_neg": 380,
+  "n_train_scenes": 3361,
+  "n_val_scenes": 373,
+  "rule": "diag_val_jitter.py — 診斷驗證損失逐 epoch 劇烈跳動的來源（使用者 2026-11-18 同意；只診斷，不產正式結果）。\n設定：同 train_cv3.py A 組（model_v2、cosine lr 3e-4、seed 0、排除 2 場）的 fold 0，只跑 --epochs（預設 40）。\n  訓練迴圈與切分直接呼叫 train_cv3 的同一套程式碼路徑（GroupKFold、rng(seed*1000+fi) 驗證抽樣、rng(seed+fi) 批次順序）——\n  本檔只在每個 epoch 結束後多做量測，不改變訓練（量測用 copy 出來的模型，原模型與優化器不動）。\n每個 epoch 量測：\n  H1（少數邊主導）：驗證集逐邊 BCE；記總損失、前 10 條邊與前 1% 邊的損失佔比；並記每邊 logit（存 npz）。\n  H2（BatchNorm 統計晃動）：複製模型，把所有 BatchNorm 的 running stats 重設、momentum=None（累積平均），\n      用整個訓練集（train mode、no_grad、不交換 x/y）跑一遍重估統計值，再算驗證損失（precise BN）。\n  H3（整體刻度改變）：驗證 logit 的平均與標準差。\n輸出：srp/stage5_gnn/diag_val_jitter/<tag>/{per_epoch.csv, val_logits.npz, meta.json}（已存在 raise）。\n用法：./diag_val_jitter.py --tag A_f0 [--epochs 40]\n"
+}
