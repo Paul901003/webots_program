@@ -1,0 +1,677 @@
+{
+ "task": {
+  "group": "nb",
+  "scene": "nb4_scene0421",
+  "a": 3,
+  "b": 0,
+  "name_a": "077_rubiks_cube",
+  "name_b": "009_gelatin_box",
+  "id_a": "rubiks_cube",
+  "id_b": "gelatin_box",
+  "condition": "both_clear",
+  "n_obj": 4,
+  "applicable_types": [
+   "name",
+   "direction",
+   "neg"
+  ],
+  "type": "name",
+  "desc": {
+   "text": "the rubiks cube"
+  },
+  "instruction": "Put the rubiks cube on the gelatin box.",
+  "ref_plan": [
+   {
+    "action": "pick",
+    "target": "O3"
+   },
+   {
+    "action": "place",
+    "target": "O3",
+    "destination": "O0"
+   },
+   {
+    "action": "done"
+   }
+  ],
+  "key": "05749e226cc01d7368ae32ad06240c86417c76524df7d6a47a6c86f5a653d4d3",
+  "cell": "nb|both_clear|N4",
+  "rank": 4
+ },
+ "home": {
+  "valid": true,
+  "contacts": []
+ },
+ "correct": false,
+ "fail_kind": "geo_place",
+ "feedback": "pick(rubiks_cube)(Success), place(rubiks_cube, gelatin_box)(Failed because no collision-free trajectory is found), done()(Not executed)",
+ "oracle_log": [
+  {
+   "cmd": "grasp",
+   "scene": "nb4_scene0421",
+   "target": 3,
+   "present": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "moved": {},
+   "on": [],
+   "q": [
+    0.0,
+    -90.0,
+    90.0,
+    -90.0,
+    -90.0,
+    0.0
+   ],
+   "graspable": true,
+   "chosen": {
+    "axis": "short",
+    "theta": 90.0,
+    "h_sign": 1,
+    "grasp_point": [
+     0.1081,
+     0.1474,
+     0.059311699906428345
+    ],
+    "prep": [
+     0.1081,
+     0.1474,
+     0.15931169990642835
+    ],
+    "entry": [
+     0.1081,
+     0.1474,
+     0.057937155719999495
+    ],
+    "u": [
+     -2.7763879496591345e-17,
+     5.4576244392165714e-17,
+     -1.0
+    ],
+    "k": [
+     0.8912977101669448,
+     0.45341856143210657,
+     0.0
+    ],
+    "depth": 0.022939,
+    "depth_plan": 0.022939,
+    "depth_limited": false,
+    "limit_f": 0.40326336330046253,
+    "depth_centroid": 0.027937155719999496,
+    "bbox_len_u": 0.057939000000000004,
+    "depth_fk": 0.017937269317112786,
+    "delta": 0.005001844287324463,
+    "sign": 1,
+    "close_finger": 0.4055233967621157,
+    "contact_finger": 0.4055233967621157,
+    "contact_links": [
+     "right_inner_finger_pad"
+    ],
+    "fc_bbox": 0.4046874999999999,
+    "area": 0.0015881146713802668,
+    "area_max": 0.0017381700000000007,
+    "tip_past_centroid": 0.025000000000000022,
+    "q_grasp": [
+     1.5838347558353105,
+     -76.17513434517876,
+     113.7779766895422,
+     -127.60284234436351,
+     -90.0,
+     -115.37939301482061
+    ],
+    "q_end": [
+     1.5838347535399933,
+     -83.3275720038968,
+     105.61572193106592,
+     -112.28814992716913,
+     -90.0,
+     -115.37939301711597
+    ],
+    "moveit_check": [
+     {
+      "finger": 0.0,
+      "valid": true,
+      "contacts": []
+     },
+     {
+      "finger": 0.4035233967621157,
+      "valid": false,
+      "contacts": [
+       [
+        "O3",
+        "right_inner_finger_pad",
+        0.0
+       ]
+      ]
+     }
+    ],
+    "prep_d": 0.1,
+    "prep_by": "min"
+   },
+   "supports": [],
+   "candidates": [
+    {
+     "axis": "short",
+     "theta": 90.0,
+     "h_sign": 1,
+     "sign": 1,
+     "depth": 0.022939,
+     "depth_plan": 0.022939,
+     "depth_limited": false,
+     "limit_f": 0.40326336330046253,
+     "area": 0.0015881146713802668,
+     "delta": 0.005001844287324463,
+     "ok": true,
+     "gate": "ok",
+     "attempts": [
+      {
+       "gate": "ok",
+       "q_prep": [
+        1.5838347535399904,
+        -83.32757252106717,
+        105.61572020407081,
+        -112.28814768300366,
+        -90.0,
+        -115.3793930171159
+       ],
+       "q_grasp": [
+        1.5838347558353105,
+        -76.17513434517876,
+        113.7779766895422,
+        -127.60284234436351,
+        -90.0,
+        -115.37939301482061
+       ],
+       "depth_fk": 0.017937269317112786,
+       "q_end": [
+        1.5838347535399933,
+        -83.3275720038968,
+        105.61572193106592,
+        -112.28814992716913,
+        -90.0,
+        -115.37939301711597
+       ],
+       "moveit_check": [
+        {
+         "finger": 0.0,
+         "valid": true,
+         "contacts": []
+        },
+        {
+         "finger": 0.4035233967621157,
+         "valid": false,
+         "contacts": [
+          [
+           "O3",
+           "right_inner_finger_pad",
+           0.0
+          ]
+         ]
+        }
+       ],
+       "prep_d": 0.1,
+       "prep_by": "min",
+       "t_prep_d": 0.0244
+      }
+     ]
+    },
+    {
+     "axis": "short",
+     "theta": 90.0,
+     "h_sign": 1,
+     "sign": -1,
+     "depth": 0.022939,
+     "depth_plan": 0.022939,
+     "depth_limited": false,
+     "limit_f": 0.40326336356277204,
+     "area": 0.0015881146713802668,
+     "delta": 0.005001844287324463,
+     "ok": false,
+     "gate": "untried",
+     "attempts": []
+    },
+    {
+     "axis": "long",
+     "theta": 90.0,
+     "h_sign": 1,
+     "sign": 1,
+     "depth": 0.022939,
+     "depth_plan": 0.022939,
+     "depth_limited": false,
+     "limit_f": 0.39770305217430274,
+     "area": 0.0015881146713782046,
+     "delta": 0.005001844287393192,
+     "ok": false,
+     "gate": "untried",
+     "attempts": []
+    },
+    {
+     "axis": "long",
+     "theta": 90.0,
+     "h_sign": 1,
+     "sign": -1,
+     "depth": 0.022939,
+     "depth_plan": 0.022939,
+     "depth_limited": false,
+     "limit_f": 0.39770305191205313,
+     "area": 0.0015881146713782046,
+     "delta": 0.005001844287393192,
+     "ok": false,
+     "gate": "untried",
+     "attempts": []
+    },
+    {
+     "axis": "short",
+     "theta": 75.0,
+     "h_sign": 1,
+     "sign": null,
+     "ok": false,
+     "gate": "not_computed",
+     "attempts": []
+    },
+    {
+     "axis": "short",
+     "theta": 75.0,
+     "h_sign": -1,
+     "sign": null,
+     "ok": false,
+     "gate": "not_computed",
+     "attempts": []
+    },
+    {
+     "axis": "short",
+     "theta": 60.0,
+     "h_sign": 1,
+     "sign": null,
+     "ok": false,
+     "gate": "not_computed",
+     "attempts": []
+    },
+    {
+     "axis": "short",
+     "theta": 60.0,
+     "h_sign": -1,
+     "sign": null,
+     "ok": false,
+     "gate": "not_computed",
+     "attempts": []
+    },
+    {
+     "axis": "short",
+     "theta": 45.0,
+     "h_sign": 1,
+     "sign": null,
+     "ok": false,
+     "gate": "not_computed",
+     "attempts": []
+    },
+    {
+     "axis": "short",
+     "theta": 45.0,
+     "h_sign": -1,
+     "sign": null,
+     "ok": false,
+     "gate": "not_computed",
+     "attempts": []
+    },
+    {
+     "axis": "long",
+     "theta": 75.0,
+     "h_sign": 1,
+     "sign": null,
+     "ok": false,
+     "gate": "not_computed",
+     "attempts": []
+    },
+    {
+     "axis": "long",
+     "theta": 75.0,
+     "h_sign": -1,
+     "sign": null,
+     "ok": false,
+     "gate": "not_computed",
+     "attempts": []
+    },
+    {
+     "axis": "long",
+     "theta": 60.0,
+     "h_sign": 1,
+     "sign": null,
+     "ok": false,
+     "gate": "not_computed",
+     "attempts": []
+    },
+    {
+     "axis": "long",
+     "theta": 60.0,
+     "h_sign": -1,
+     "sign": null,
+     "ok": false,
+     "gate": "not_computed",
+     "attempts": []
+    },
+    {
+     "axis": "long",
+     "theta": 45.0,
+     "h_sign": 1,
+     "sign": null,
+     "ok": false,
+     "gate": "not_computed",
+     "attempts": []
+    },
+    {
+     "axis": "long",
+     "theta": 45.0,
+     "h_sign": -1,
+     "sign": null,
+     "ok": false,
+     "gate": "not_computed",
+     "attempts": []
+    }
+   ],
+   "summary": null,
+   "n_checks": 2,
+   "t_plan_joint": [
+    0.184
+   ],
+   "t_cartesian": [
+    0.008,
+    0.002
+   ],
+   "t_pose": [
+    1.363
+   ],
+   "t_total": 1.742,
+   "plan_attempts": [
+    [
+     {
+      "ok": true,
+      "error_code": 1,
+      "planning_time": 0.1308,
+      "wall": 0.1829
+     }
+    ]
+   ]
+  },
+  {
+   "cmd": "place",
+   "scene": "nb4_scene0421",
+   "target": 3,
+   "present": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "moved": {},
+   "on": [],
+   "q": [
+    1.583835,
+    -83.327572,
+    105.615722,
+    -112.28815,
+    -90.0,
+    -115.379393
+   ],
+   "grip": {
+    "close_finger": 0.4055233967621157,
+    "grasp_point": [
+     0.1081,
+     0.1474,
+     0.059311699906428345
+    ],
+    "k": [
+     0.8912977101669448,
+     0.45341856143210657,
+     0.0
+    ],
+    "prep": [
+     0.1081,
+     0.1474,
+     0.15931169990642835
+    ],
+    "q_grasp": [
+     1.5838347558353105,
+     -76.17513434517876,
+     113.7779766895422,
+     -127.60284234436351,
+     -90.0,
+     -115.37939301482061
+    ],
+    "u": [
+     -2.7763879496591345e-17,
+     5.4576244392165714e-17,
+     -1.0
+    ]
+   },
+   "dest": 0,
+   "ok": false,
+   "gate": "failed",
+   "attempts": [
+    {
+     "gate": "no_path",
+     "stage": "cartesian_retreat",
+     "fraction": 0.9,
+     "retreat_diag": {
+      "d": 0.1,
+      "q_low": [
+       -19.23321144473439,
+       -0.5384361360402118,
+       -30.045895853460227,
+       -59.415668571343204,
+       -90.00000501527911,
+       -136.1964536887038
+      ],
+      "fraction": 0.9,
+      "steps": [
+       {
+        "s": 0.0,
+        "ik": true,
+        "q": [
+         -19.23321194131574,
+         -29.349980379553838,
+         30.045834429820648,
+         -90.6958540502668,
+         -90.0,
+         -136.19643971197164
+        ],
+        "valid": true,
+        "contacts": []
+       },
+       {
+        "s": 0.01,
+        "ik": true,
+        "q": [
+         -19.23321194131574,
+         -29.34827857595374,
+         28.581603528685875,
+         -89.23332495273213,
+         -90.0,
+         -136.19643971197164
+        ],
+        "valid": true,
+        "contacts": []
+       },
+       {
+        "s": 0.02,
+        "ik": true,
+        "q": [
+         -19.23321194131574,
+         -29.27083400799169,
+         26.969503075304566,
+         -87.69866906731289,
+         -90.0,
+         -136.19643971197164
+        ],
+        "valid": true,
+        "contacts": []
+       },
+       {
+        "s": 0.03,
+        "ik": true,
+        "q": [
+         -19.23321194131574,
+         -29.104345932597003,
+         25.182185264285696,
+         -86.07783933168868,
+         -90.0,
+         -136.19643971197164
+        ],
+        "valid": true,
+        "contacts": []
+       },
+       {
+        "s": 0.04,
+        "ik": true,
+        "q": [
+         -19.23321194131574,
+         -28.829761656764983,
+         23.180308035301692,
+         -84.3505463785367,
+         -90.0,
+         -136.19643971197164
+        ],
+        "valid": true,
+        "contacts": []
+       },
+       {
+        "s": 0.05,
+        "ik": true,
+        "q": [
+         -19.23321194131574,
+         -28.417999302231003,
+         20.903625858172816,
+         -82.4856265559418,
+         -90.0,
+         -136.19643971197164
+        ],
+        "valid": true,
+        "contacts": []
+       },
+       {
+        "s": 0.06,
+        "ik": true,
+        "q": [
+         -19.23321194131574,
+         -27.82040506537737,
+         18.251111806674746,
+         -80.43070674129737,
+         -90.0,
+         -136.19643971197164
+        ],
+        "valid": true,
+        "contacts": []
+       },
+       {
+        "s": 0.07,
+        "ik": true,
+        "q": [
+         -19.23321194131574,
+         -26.942810981509933,
+         15.026915588162366,
+         -78.08410460665242,
+         -90.0,
+         -136.19643971197164
+        ],
+        "valid": true,
+        "contacts": []
+       },
+       {
+        "s": 0.08,
+        "ik": true,
+        "q": [
+         -19.23321194131574,
+         -25.54460203023806,
+         10.730089666432834,
+         -75.18548763619478,
+         -90.0,
+         -136.19643971197164
+        ],
+        "valid": true,
+        "contacts": []
+       },
+       {
+        "s": 0.09,
+        "ik": true,
+        "q": [
+         -19.23321194131574,
+         -20.539922738688958,
+         -1.068516704378458,
+         -68.39156055693259,
+         -90.0,
+         -136.19643971197164
+        ],
+        "valid": true,
+        "contacts": []
+       },
+       {
+        "s": 0.1,
+        "ik": true,
+        "q": [
+         -19.256952940491736,
+         -21.620645969472523,
+         -0.000107909313754395,
+         -69.5943149272843,
+         -89.86306671857648,
+         -136.21872869598084
+        ],
+        "valid": true,
+        "contacts": []
+       }
+      ],
+      "q_last": {
+       "q": [
+        -19.254571215187255,
+        -16.047507253927137,
+        -10.267961666253168,
+        -64.77809829495784,
+        -89.87680900646791,
+        -136.2166393302125
+       ],
+       "valid": true,
+       "contacts": []
+      }
+     },
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.0511
+    }
+   ],
+   "dd": [
+    0.35,
+    -0.3056,
+    0.030173941140291555
+   ],
+   "t_total": 1.091,
+   "plan_attempts": [
+    [
+     {
+      "ok": true,
+      "error_code": 1,
+      "planning_time": 0.1612,
+      "wall": 0.2537
+     }
+    ]
+   ],
+   "new_moved": [
+    0.35,
+    -0.3056,
+    0.030173941140291555
+   ],
+   "spot_dist": null
+  }
+ ],
+ "build_meta": {
+  "script": "llm_label/experiments/task_design_20261115/diag_retreat_run.py",
+  "built": "2026-11-19T04:47:19",
+  "oracle": "llm_label/exec/grasp_oracle_formal_diagretreat.py",
+  "move_group": "新開（run_with_move_group.sh）",
+  "move_group_params": {
+   "ompl.ur5e_arm.longest_valid_segment_fraction": "Double value is: 0.00036",
+   "ompl.totg.path_tolerance": "Double value is: 0.01"
+  }
+ }
+}

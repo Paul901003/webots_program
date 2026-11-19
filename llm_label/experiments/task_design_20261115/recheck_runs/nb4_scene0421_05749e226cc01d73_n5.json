@@ -1,0 +1,302 @@
+{
+ "task": {
+  "group": "nb",
+  "scene": "nb4_scene0421",
+  "a": 3,
+  "b": 0,
+  "name_a": "077_rubiks_cube",
+  "name_b": "009_gelatin_box",
+  "id_a": "rubiks_cube",
+  "id_b": "gelatin_box",
+  "condition": "both_clear",
+  "n_obj": 4,
+  "applicable_types": [
+   "name",
+   "direction",
+   "neg"
+  ],
+  "type": "name",
+  "desc": {
+   "text": "the rubiks cube"
+  },
+  "instruction": "Put the rubiks cube on the gelatin box.",
+  "ref_plan": [
+   {
+    "action": "pick",
+    "target": "O3"
+   },
+   {
+    "action": "place",
+    "target": "O3",
+    "destination": "O0"
+   },
+   {
+    "action": "done"
+   }
+  ],
+  "key": "05749e226cc01d7368ae32ad06240c86417c76524df7d6a47a6c86f5a653d4d3",
+  "cell": "nb|both_clear|N4",
+  "rank": 4
+ },
+ "screen_record": {
+  "run": "screen_runs/run02_nb_both_clear_N4.json",
+  "correct": true,
+  "plan": [
+   {
+    "action": "pick",
+    "target": "rubiks_cube"
+   },
+   {
+    "action": "place",
+    "target": "rubiks_cube",
+    "destination": "gelatin_box"
+   },
+   {
+    "action": "done"
+   }
+  ]
+ },
+ "runs": [
+  {
+   "path": "screen_ref",
+   "i": 0,
+   "plan": [
+    {
+     "action": "pick",
+     "target": "rubiks_cube"
+    },
+    {
+     "action": "place",
+     "target": "rubiks_cube",
+     "destination": "gelatin_box"
+    },
+    {
+     "action": "done"
+    }
+   ],
+   "correct": false,
+   "executable": false,
+   "fail_kind": "geo_place",
+   "feedback": "pick(rubiks_cube)(Success), place(rubiks_cube, gelatin_box)(Failed because no collision-free trajectory is found), done()(Not executed)",
+   "t": 2.602
+  },
+  {
+   "path": "screen_ref",
+   "i": 1,
+   "plan": [
+    {
+     "action": "pick",
+     "target": "rubiks_cube"
+    },
+    {
+     "action": "place",
+     "target": "rubiks_cube",
+     "destination": "gelatin_box"
+    },
+    {
+     "action": "done"
+    }
+   ],
+   "correct": false,
+   "executable": false,
+   "fail_kind": "geo_place",
+   "feedback": "pick(rubiks_cube)(Success), place(rubiks_cube, gelatin_box)(Failed because no collision-free trajectory is found), done()(Not executed)",
+   "t": 2.588
+  },
+  {
+   "path": "screen_ref",
+   "i": 2,
+   "plan": [
+    {
+     "action": "pick",
+     "target": "rubiks_cube"
+    },
+    {
+     "action": "place",
+     "target": "rubiks_cube",
+     "destination": "gelatin_box"
+    },
+    {
+     "action": "done"
+    }
+   ],
+   "correct": false,
+   "executable": false,
+   "fail_kind": "geo_place",
+   "feedback": "pick(rubiks_cube)(Success), place(rubiks_cube, gelatin_box)(Failed because no collision-free trajectory is found), done()(Not executed)",
+   "t": 2.642
+  },
+  {
+   "path": "screen_ref",
+   "i": 3,
+   "plan": [
+    {
+     "action": "pick",
+     "target": "rubiks_cube"
+    },
+    {
+     "action": "place",
+     "target": "rubiks_cube",
+     "destination": "gelatin_box"
+    },
+    {
+     "action": "done"
+    }
+   ],
+   "correct": false,
+   "executable": false,
+   "fail_kind": "geo_place",
+   "feedback": "pick(rubiks_cube)(Success), place(rubiks_cube, gelatin_box)(Failed because no collision-free trajectory is found), done()(Not executed)",
+   "t": 2.585
+  },
+  {
+   "path": "screen_ref",
+   "i": 4,
+   "plan": [
+    {
+     "action": "pick",
+     "target": "rubiks_cube"
+    },
+    {
+     "action": "place",
+     "target": "rubiks_cube",
+     "destination": "gelatin_box"
+    },
+    {
+     "action": "done"
+    }
+   ],
+   "correct": false,
+   "executable": false,
+   "fail_kind": "geo_place",
+   "feedback": "pick(rubiks_cube)(Success), place(rubiks_cube, gelatin_box)(Failed because no collision-free trajectory is found), done()(Not executed)",
+   "t": 2.411
+  },
+  {
+   "path": "plan_llm_r1",
+   "i": 0,
+   "plan": [
+    {
+     "action": "pick",
+     "target": "rubiks_cube"
+    },
+    {
+     "action": "place",
+     "target": "rubiks_cube",
+     "destination": "gelatin_box"
+    },
+    {
+     "action": "done"
+    }
+   ],
+   "correct": false,
+   "executable": false,
+   "fail_kind": "geo_place",
+   "feedback": "pick(rubiks_cube)(Success), place(rubiks_cube, gelatin_box)(Failed because no collision-free trajectory is found), done()(Not executed)",
+   "t": 2.715
+  },
+  {
+   "path": "plan_llm_r1",
+   "i": 1,
+   "plan": [
+    {
+     "action": "pick",
+     "target": "rubiks_cube"
+    },
+    {
+     "action": "place",
+     "target": "rubiks_cube",
+     "destination": "gelatin_box"
+    },
+    {
+     "action": "done"
+    }
+   ],
+   "correct": false,
+   "executable": false,
+   "fail_kind": "geo_place",
+   "feedback": "pick(rubiks_cube)(Success), place(rubiks_cube, gelatin_box)(Failed because no collision-free trajectory is found), done()(Not executed)",
+   "t": 2.728
+  },
+  {
+   "path": "plan_llm_r1",
+   "i": 2,
+   "plan": [
+    {
+     "action": "pick",
+     "target": "rubiks_cube"
+    },
+    {
+     "action": "place",
+     "target": "rubiks_cube",
+     "destination": "gelatin_box"
+    },
+    {
+     "action": "done"
+    }
+   ],
+   "correct": false,
+   "executable": false,
+   "fail_kind": "geo_place",
+   "feedback": "pick(rubiks_cube)(Success), place(rubiks_cube, gelatin_box)(Failed because no collision-free trajectory is found), done()(Not executed)",
+   "t": 2.747
+  },
+  {
+   "path": "plan_llm_r1",
+   "i": 3,
+   "plan": [
+    {
+     "action": "pick",
+     "target": "rubiks_cube"
+    },
+    {
+     "action": "place",
+     "target": "rubiks_cube",
+     "destination": "gelatin_box"
+    },
+    {
+     "action": "done"
+    }
+   ],
+   "correct": false,
+   "executable": false,
+   "fail_kind": "geo_place",
+   "feedback": "pick(rubiks_cube)(Success), place(rubiks_cube, gelatin_box)(Failed because no collision-free trajectory is found), done()(Not executed)",
+   "t": 2.755
+  },
+  {
+   "path": "plan_llm_r1",
+   "i": 4,
+   "plan": [
+    {
+     "action": "pick",
+     "target": "rubiks_cube"
+    },
+    {
+     "action": "place",
+     "target": "rubiks_cube",
+     "destination": "gelatin_box"
+    },
+    {
+     "action": "done"
+    }
+   ],
+   "correct": false,
+   "executable": false,
+   "fail_kind": "geo_place",
+   "feedback": "pick(rubiks_cube)(Success), place(rubiks_cube, gelatin_box)(Failed because no collision-free trajectory is found), done()(Not executed)",
+   "t": 2.725
+  }
+ ],
+ "build_meta": {
+  "script": "llm_label/experiments/task_design_20261115/recheck_ref_gg_v2.py",
+  "built": "2026-11-19T02:43:11",
+  "n": 5,
+  "oracle": "llm_label/exec/grasp_oracle_formal.py",
+  "move_group_params": {
+   "ompl.ur5e_arm.longest_valid_segment_fraction": "Double value is: 0.00036",
+   "ompl.totg.path_tolerance": "Double value is: 0.01"
+  },
+  "ros_domain_id": "60"
+ }
+}

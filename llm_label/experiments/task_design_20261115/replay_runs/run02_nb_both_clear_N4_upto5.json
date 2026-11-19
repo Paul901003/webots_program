@@ -1,0 +1,93 @@
+{
+ "rows": [
+  {
+   "rank": 0,
+   "scene": "nb4_scene0338",
+   "correct": false,
+   "fail_kind": "geo",
+   "place": [],
+   "orig_correct": false,
+   "orig_fail": "geo",
+   "t": 8.497
+  },
+  {
+   "rank": 1,
+   "scene": "nb4_scene0062",
+   "correct": false,
+   "fail_kind": "geo",
+   "place": [],
+   "orig_correct": false,
+   "orig_fail": "geo",
+   "t": 12.329
+  },
+  {
+   "rank": 2,
+   "scene": "nb4_scene0239",
+   "correct": false,
+   "fail_kind": "geo_place",
+   "place": [
+    {
+     "gate": "no_ik",
+     "ok": false,
+     "attempts": []
+    }
+   ],
+   "orig_correct": false,
+   "orig_fail": "geo_place",
+   "t": 1.649
+  },
+  {
+   "rank": 3,
+   "scene": "nb4_scene0309",
+   "correct": false,
+   "fail_kind": "geo_place",
+   "place": [
+    {
+     "gate": "no_ik",
+     "ok": false,
+     "attempts": []
+    }
+   ],
+   "orig_correct": false,
+   "orig_fail": "geo_place",
+   "t": 2.154
+  },
+  {
+   "rank": 4,
+   "scene": "nb4_scene0421",
+   "correct": false,
+   "fail_kind": "geo_place",
+   "place": [
+    {
+     "gate": "failed",
+     "ok": false,
+     "attempts": [
+      {
+       "gate": "no_path",
+       "stage": "cartesian_retreat",
+       "fraction": 0.9,
+       "error_code": null,
+       "precheck": null
+      }
+     ]
+    }
+   ],
+   "orig_correct": true,
+   "orig_fail": null,
+   "t": 2.767
+  }
+ ],
+ "build_meta": {
+  "script": "llm_label/experiments/task_design_20261115/replay_screen_order.py",
+  "built": "2026-11-19T03:33:57",
+  "run": "run02_nb_both_clear_N4.json",
+  "upto": 5,
+  "n_preload": 43,
+  "oracle": "llm_label/exec/grasp_oracle_formal.py",
+  "move_group_params": {
+   "ompl.ur5e_arm.longest_valid_segment_fraction": "Double value is: 0.00036",
+   "ompl.totg.path_tolerance": "Double value is: 0.01"
+  },
+  "ros_domain_id": "60"
+ }
+}

@@ -1,0 +1,271 @@
+{
+ "build_meta": {
+  "script": "llm_label/experiments/task_design_20261115/phys_formal_report.py",
+  "source": "subset6_r0.json",
+  "base": "plan_exec_phys_report.py",
+  "success_rule": "completed ∧ A–B 接觸點座標重合(1µm) ∧ cenz(A)>cenz(B)",
+  "PEN": 0.015,
+  "GAP": 0.03,
+  "ON_XY": 0.3
+ },
+ "rows": [
+  {
+   "key": "00c38940f3986d4cc6eaa4cef6630dd1a17feea7ca97c49408786da4d9e1f475",
+   "scene": "nb3_scene0141",
+   "group": "nb",
+   "cell": "nb|both_clear|N3",
+   "rank": 0,
+   "type": "name",
+   "n_steps": 2,
+   "plan": [
+    "pick(O1)",
+    "place(O1, O0)"
+   ],
+   "A": "011_banana",
+   "B": "005_tomato_soup_can",
+   "completed": true,
+   "stop": null,
+   "contact_ab": 7,
+   "a_above_b": true,
+   "a_last_contact_t": 37.856,
+   "t_end_sim": 37.856,
+   "goal_on_gtrule": false,
+   "success": true,
+   "grips": [
+    "object"
+   ],
+   "lifts": [
+    {
+     "obj": "011_banana",
+     "lift_dz_cm": 9.38
+    }
+   ],
+   "others_max_cm": 0.02,
+   "others_max_obj": "005_tomato_soup_can",
+   "on_final": [],
+   "on_init": []
+  },
+  {
+   "key": "01f11f8dd3c189bc3ca2fa126bd5d65c9a9f828c8024eb0726846a508c325836",
+   "scene": "nb3_scene0105",
+   "group": "nb",
+   "cell": "nb|both_clear|N3",
+   "rank": 2,
+   "type": "name",
+   "n_steps": 2,
+   "plan": [
+    "pick(O1)",
+    "place(O1, O2)"
+   ],
+   "A": "065-b_cups",
+   "B": "077_rubiks_cube",
+   "completed": true,
+   "stop": null,
+   "contact_ab": 5,
+   "a_above_b": true,
+   "a_last_contact_t": 70.064,
+   "t_end_sim": 70.064,
+   "goal_on_gtrule": true,
+   "success": true,
+   "grips": [
+    "object"
+   ],
+   "lifts": [
+    {
+     "obj": "065-b_cups",
+     "lift_dz_cm": 9.88
+    }
+   ],
+   "others_max_cm": 0.0,
+   "others_max_obj": "036_wood_block",
+   "on_final": [
+    [
+     "065-b_cups",
+     "077_rubiks_cube"
+    ]
+   ],
+   "on_init": []
+  },
+  {
+   "key": "00961e6e8432c73db2a3783b34597e9d3b497e7a025fdb2630da4be4485bf612",
+   "scene": "occb3_scene0405",
+   "group": "occb",
+   "cell": "occb|both_clear|N3",
+   "rank": 1,
+   "type": "name",
+   "n_steps": 2,
+   "plan": [
+    "pick(O1)",
+    "place(O1, O0)"
+   ],
+   "A": "013_apple",
+   "B": "005_tomato_soup_can",
+   "completed": true,
+   "stop": null,
+   "contact_ab": 1,
+   "a_above_b": true,
+   "a_last_contact_t": 111.952,
+   "t_end_sim": 116.16,
+   "goal_on_gtrule": true,
+   "success": true,
+   "grips": [
+    "object"
+   ],
+   "lifts": [
+    {
+     "obj": "013_apple",
+     "lift_dz_cm": 9.82
+    }
+   ],
+   "others_max_cm": 0.0,
+   "others_max_obj": "005_tomato_soup_can",
+   "on_final": [
+    [
+     "013_apple",
+     "005_tomato_soup_can"
+    ]
+   ],
+   "on_init": []
+  },
+  {
+   "key": "014b4c564c85362939dd0d272e00ae0b0eed971cd5af2005dad3f46045d408ca",
+   "scene": "occb3_scene0269",
+   "group": "occb",
+   "cell": "occb|both_clear|N3",
+   "rank": 3,
+   "type": "name",
+   "n_steps": 2,
+   "plan": [
+    "pick(O2)",
+    "place(O2, O1)"
+   ],
+   "A": "065-g_cups",
+   "B": "061_foam_brick",
+   "completed": true,
+   "stop": null,
+   "contact_ab": 8,
+   "a_above_b": true,
+   "a_last_contact_t": 150.208,
+   "t_end_sim": 154.176,
+   "goal_on_gtrule": true,
+   "success": true,
+   "grips": [
+    "object"
+   ],
+   "lifts": [
+    {
+     "obj": "065-g_cups",
+     "lift_dz_cm": 9.78
+    }
+   ],
+   "others_max_cm": 0.0,
+   "others_max_obj": "021_bleach_cleanser",
+   "on_final": [
+    [
+     "065-g_cups",
+     "061_foam_brick"
+    ]
+   ],
+   "on_init": []
+  },
+  {
+   "key": "10d2e1cc7ed0af16b5f24a1270055926eb44da2f5ec6d46e42c8aea94b0397ed",
+   "scene": "stkb3_scene0011",
+   "group": "stkb",
+   "cell": "stkb|both_clear|N3",
+   "rank": 1,
+   "type": "direction",
+   "n_steps": 4,
+   "plan": [
+    "pick(O1)",
+    "place(O1, table)",
+    "pick(O2)",
+    "place(O2, O1)"
+   ],
+   "A": "065-c_cups",
+   "B": "004_sugar_box",
+   "completed": true,
+   "stop": null,
+   "contact_ab": 5,
+   "a_above_b": true,
+   "a_last_contact_t": 249.52,
+   "t_end_sim": 249.52,
+   "goal_on_gtrule": true,
+   "success": true,
+   "grips": [
+    "object",
+    "object"
+   ],
+   "lifts": [
+    {
+     "obj": "004_sugar_box",
+     "lift_dz_cm": 9.87
+    },
+    {
+     "obj": "065-c_cups",
+     "lift_dz_cm": 9.5
+    }
+   ],
+   "others_max_cm": 0.14,
+   "others_max_obj": "026_sponge",
+   "on_final": [
+    [
+     "065-c_cups",
+     "004_sugar_box"
+    ]
+   ],
+   "on_init": [
+    [
+     "004_sugar_box",
+     "026_sponge"
+    ]
+   ]
+  },
+  {
+   "key": "11cd304cdf5be920d250001f45626ad2c2acf2bd2ff49fcedf072f019c449de8",
+   "scene": "stkb3_scene0040",
+   "group": "stkb",
+   "cell": "stkb|both_clear|N3",
+   "rank": 2,
+   "type": "support",
+   "n_steps": 2,
+   "plan": [
+    "pick(O1)",
+    "place(O1, O2)"
+   ],
+   "A": "065-b_cups",
+   "B": "010_potted_meat_can",
+   "completed": true,
+   "stop": null,
+   "contact_ab": 6,
+   "a_above_b": true,
+   "a_last_contact_t": 276.448,
+   "t_end_sim": 279.872,
+   "goal_on_gtrule": true,
+   "success": true,
+   "grips": [
+    "object"
+   ],
+   "lifts": [
+    {
+     "obj": "065-b_cups",
+     "lift_dz_cm": 9.87
+    }
+   ],
+   "others_max_cm": 0.0,
+   "others_max_obj": "077_rubiks_cube",
+   "on_final": [
+    [
+     "065-b_cups",
+     "010_potted_meat_can"
+    ]
+   ],
+   "on_init": [
+    [
+     "065-b_cups",
+     "077_rubiks_cube"
+    ]
+   ]
+  }
+ ]
+}
