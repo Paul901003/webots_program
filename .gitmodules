@@ -1,0 +1,6 @@
+[submodule "controllers/ur5e_controller/my_ur_kinematics"]
+	path = controllers/ur5e_controller/my_ur_kinematics
+	url = https://github.com/Paul901003/my_ur_kinematics.git
+[submodule "ros2_ws/src/ros2_robotiq_gripper"]
+	path = ros2_ws/src/ros2_robotiq_gripper
+	url = https://github.com/PickNikRobotics/ros2_robotiq_gripper.git

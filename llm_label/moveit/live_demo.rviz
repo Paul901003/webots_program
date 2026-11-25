@@ -1,0 +1,47 @@
+# live_demo.rviz — llm_label/exec/live_demo.py 即時展示用（2026-11-04）：PlanningScene 顯示物體、Trajectory 播放 /display_planned_path
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+    - Class: moveit_rviz_plugin/PlanningScene
+      Name: PlanningScene
+      Enabled: true
+      Move Group Namespace: ""
+      Planning Scene Topic: /monitored_planning_scene
+      Robot Description: robot_description
+      Scene Geometry:
+        Scene Alpha: 0.9
+        Show Scene Geometry: true
+      Scene Robot:
+        Show Robot Visual: false
+        Show Robot Collision: false
+    - Class: moveit_rviz_plugin/Trajectory
+      Name: Trajectory
+      Enabled: true
+      Robot Description: robot_description
+      Trajectory Topic: /display_planned_path
+      Loop Animation: false
+      Show Trail: false
+      State Display Time: REALTIME
+      Show Robot Visual: true
+      Show Robot Collision: false
+  Enabled: true
+  Global Options:
+    Fixed Frame: world
+    Background Color: 48; 48; 48
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 1.8
+      Focal Point:
+        X: 0.7
+        Y: 0
+        Z: 0.1
+      Pitch: 0.6
+      Yaw: 3.6
