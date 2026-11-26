@@ -107,6 +107,33 @@ def cubes_obj(mask, grid_min, vs, path):
     return True
 
 
+def box_edges_obj(C, path, r=0.0015):
+    """C: 8 個角點(順序 = itertools.product((lo,hi),repeat=3),index = 4a+2b+d)。
+    12 條邊各畫成截面 2r 的方柱(兩端封口),供 Webots Mesh 顯示框線。2026-11-24 新增。"""
+    E = [(i, j) for i in range(8) for j in range(i + 1, 8) if bin(i ^ j).count("1") == 1]
+    lines, nv = [], 0
+    for i, j in E:
+        a, b = C[i], C[j]; d = b - a; L = np.linalg.norm(d)
+        if L < 1e-9:
+            continue
+        d = d / L
+        t = np.cross(d, [0, 0, 1.0]) if abs(d[2]) < 0.9 else np.cross(d, [1.0, 0, 0])
+        t /= np.linalg.norm(t); u = np.cross(d, t)
+        ring = [r * (sx * t + sy * u) for sx, sy in ((1, 1), (-1, 1), (-1, -1), (1, -1))]
+        for p in (a, b):
+            for q in ring:
+                x, y, z = p + q; lines.append(f"v {x:.5f} {y:.5f} {z:.5f}")
+        for k in range(4):
+            k2 = (k + 1) % 4
+            lines.append(f"f {nv+k+1} {nv+k2+1} {nv+4+k2+1}")
+            lines.append(f"f {nv+k+1} {nv+4+k2+1} {nv+4+k+1}")
+        lines.append(f"f {nv+1} {nv+3} {nv+2}"); lines.append(f"f {nv+1} {nv+4} {nv+3}")
+        lines.append(f"f {nv+5} {nv+6} {nv+7}"); lines.append(f"f {nv+5} {nv+7} {nv+8}")
+        nv += 8
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return True
+
+
 def ycb_mesh_path(name):
     for fn in ("textured.obj", "nontextured.ply", "nontextured.stl"):
         p = ASSETS / name / "google_16k" / fn
@@ -127,8 +154,12 @@ def main():
                     help="改顯示 hull 表面 voxel(cube-per-voxel,讀 srp_hull_v12/<scene>/hull.npz 的 surface),而非 instances")
     ap.add_argument("--cubes", action="store_true",
                     help="每個 instance 用逐-voxel 立方體(cubes_obj)呈現,不做 marching cubes 平滑(看真實離散 voxel)")
+    ap.add_argument("--no-hull", action="store_true", dest="no_hull",
+                    help="只擺真實 YCB GT 物體,完全不畫 hull/instance(預設 off,行為不變)")
     ap.add_argument("--gray-fill", action="store_true", dest="gray_fill",
                     help="灰色定位層:occupancy 中無語意(label 0)的 voxel 用灰色顯示(內部/沒被看到=只定位不上語意)")
+    ap.add_argument("--bbox", action="store_true",
+                    help="畫 build_meta.boxes 的框(gt_bbox_grow_labels.py 產;預設 off,行為不變)")
     args = ap.parse_args()
 
     out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
@@ -138,7 +169,9 @@ def main():
     suf = f"_{args.tag}" if args.tag else ""
     ip = REPO / "data" / "eval" / args.root / args.scene / f"instances{suf}.npz"
     items = []
-    if not ip.is_file():
+    if args.no_hull:
+        print("[gen_viz] --no-hull:只擺真實 YCB GT,不畫 hull")
+    elif not ip.is_file():
         print(f"[gen_viz] 無 {ip} → 只顯示 GT(hull 空,可能是空 hull/未跑 associate)")
     else:
         z = np.load(ip)
@@ -156,11 +189,55 @@ def main():
                 items.append({"file": f, "color": PALETTE[(k - 1) % len(PALETTE)],  # 用 hull 編號 k,和報告一致
                               "transparency": 0.30,  # 半透明(cubes/marching 同),看得到內部結構
                               "name": f"inst_{k:02d}"})
-        if args.gray_fill and "occupancy" in z:      # 灰色定位層:occupancy 無語意(label 0)的 voxel
-            gray = np.asarray(z["occupancy"]) & (labels == 0)
+        if args.gray_fill:      # 灰色定位層:occupancy 無語意(label 0)的 voxel
+            # instances.npz 不一定帶 occupancy(semcluster / divB 的都沒有)。
+            # 2026-10-12:沒有就依 build_meta 的 hull_root 回去讀 hull.npz 的 occupancy。
+            occ = np.asarray(z["occupancy"]) if "occupancy" in z else None
+            if occ is None and "build_meta" in z:
+                # build_meta 可能只記 src(上游 root),要順著 src 往上追才找得到 hull_root
+                hr, cur, hops = None, args.root, 0
+                while cur and hops < 5:
+                    f = REPO / "data" / "eval" / cur / args.scene / f"instances{suf if cur == args.root else ''}.npz"
+                    if not f.is_file():
+                        f = REPO / "data" / "eval" / cur / args.scene / "instances.npz"
+                    if not f.is_file():
+                        break
+                    try:
+                        bm = json.loads(str(np.load(f)["build_meta"]))
+                    except Exception:
+                        break
+                    if bm.get("hull_root"):
+                        hr = bm["hull_root"]; break
+                    cur = bm.get("src") or bm.get("base_root"); hops += 1
+                if hr:
+                    print(f"[gen_viz] gray-fill:沿 build_meta.src 追到 hull_root={hr}")
+                hp = REPO / "data" / "eval" / (hr or "") / args.scene / "hull.npz"
+                if hr and hp.is_file():
+                    hz = np.load(hp)
+                    if hz["occupancy"].shape == labels.shape:
+                        occ = np.asarray(hz["occupancy"])
+                        print(f"[gen_viz] gray-fill 的 occupancy 取自 {hr}/{args.scene}/hull.npz")
+                    else:
+                        print(f"[gen_viz] ⚠ {hr} 的 occupancy 形狀不符,略過 gray-fill")
+            if occ is None:
+                print("[gen_viz] ⚠ 找不到 occupancy(instances.npz 無、build_meta 也查不到)→ 無 gray-fill")
+            gray = (occ & (labels == 0)) if occ is not None else np.zeros_like(labels, bool)
             if gray.any() and cubes_obj(gray, gm, vs, out / "inst_gray.obj"):
                 items.append({"file": "inst_gray.obj", "color": [0.55, 0.55, 0.55],
                               "transparency": 0.15, "name": "location_gray"})
+
+    # ★ 2026-11-24 新增(預設 off,行為不變):--bbox → 讀 instances.npz build_meta 的 boxes
+    #   (gt_bbox_grow_labels.py 產)畫每個框的 12 條邊(細桿),顏色同該 label 的 voxel。
+    if args.bbox:
+        z = np.load(REPO / "data" / "eval" / args.root / args.scene / f"instances{suf}.npz")
+        bm = json.loads(str(z["build_meta"])) if "build_meta" in z.files else {}
+        if not bm.get("boxes"):
+            raise ValueError(f"{args.root}/{args.scene}: build_meta 無 boxes,不能畫框")
+        for b in bm["boxes"]:
+            f = f"inst_box_{b['label']:02d}.obj"
+            box_edges_obj(np.asarray(b["corners_final"], float), out / f)
+            items.append({"file": f, "color": PALETTE[(b["label"] - 1) % len(PALETTE)],
+                          "transparency": 0.0, "name": f"box_{b['label']:02d}_{b['name']}"})
 
     ycb_items = []
     if not args.no_gt:
@@ -172,9 +249,12 @@ def main():
             aa = o.get("rotation_axis_angle", [0, 1, 0, 0])
             R = axis_angle_to_mat(aa[:3], aa[3]) if len(aa) == 4 else np.eye(3)
             tr = (np.asarray(o["position_m"], float) - R @ ycb_center(name)).tolist()
+            tex = ASSETS / name / "google_16k" / "texture_map.png"
             ycb_items.append({"mesh": mesh, "translation": [float(x) for x in tr],
                               "rotation": [float(x) for x in aa],
                               "color": [0.6, 0.6, 0.6], "transparency": 0.55,
+                              # 2026-10-12 新增:貼圖路徑(附加欄位,舊讀取端忽略即可)
+                              "texture": str(tex.resolve()) if tex.is_file() else None,
                               "name": f"gt_{name}"})
 
     mani = {"source": args.scene, "hull": len(items), "gt": 0, "ycb": len(ycb_items),
