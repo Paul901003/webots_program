@@ -16,6 +16,10 @@ import trimesh
 
 REPO = Path(__file__).resolve().parents[2]
 MVS_ROOT = REPO / "data" / "eval" / "colmap_mvs"
+# ★ 2026-11-25 新增(預設不變):環境變數 SRP_PTS_ROOT=<data/eval 下的目錄名> → 改讀該目錄的點雲(例 mvsanywhere)
+import os as _os
+if _os.environ.get("SRP_PTS_ROOT"):
+    MVS_ROOT = REPO / "data" / "eval" / _os.environ["SRP_PTS_ROOT"]
 import sys as _s, pathlib as _pl; _s.path.insert(0, str(_pl.Path(__file__).resolve().parents[2] / "srp" / "io")); from labels import LABELS  # data/labels 分層(類別/數量/場景)
 ASSETS = REPO / "urdfs" / "ycb_assets"
 GEO = json.loads((REPO / "controllers" / "ycb_supervisor" / "ycb_geometries.json").read_text())
