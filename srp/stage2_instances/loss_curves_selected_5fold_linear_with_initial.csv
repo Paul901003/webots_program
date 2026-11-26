@@ -1,0 +1,1116 @@
+model,fold,x,train_loss,val_loss,point_source
+GBM 11 features,0,0,0.42667912836799665,0.43940530533244326,recomputed_initial
+GBM 11 features,0,25,0.161899,0.17238,recorded
+GBM 11 features,0,50,0.127371,0.140574,recorded
+GBM 11 features,0,75,0.115031,0.132184,recorded
+GBM 11 features,0,100,0.106722,0.127859,recorded
+GBM 11 features,0,125,0.100593,0.125026,recorded
+GBM 11 features,0,150,0.095384,0.123157,recorded
+GBM 11 features,0,175,0.090219,0.120962,recorded
+GBM 11 features,0,200,0.086061,0.119729,recorded
+GBM 11 features,0,225,0.08283,0.118616,recorded
+GBM 11 features,0,250,0.079666,0.117612,recorded
+GBM 11 features,0,275,0.076534,0.116943,recorded
+GBM 11 features,0,300,0.073835,0.116388,recorded
+GBM 11 features,0,325,0.071449,0.116469,recorded
+GBM 11 features,0,350,0.069011,0.116004,recorded
+GBM 11 features,0,375,0.066942,0.116295,recorded
+GBM 11 features,0,400,0.06452,0.116176,recorded
+GBM 11 features,0,425,0.062809,0.1158,recorded
+GBM 11 features,0,450,0.061178,0.115782,recorded
+GBM 11 features,0,475,0.059312,0.115709,recorded
+GBM 11 features,0,500,0.057811,0.11589,recorded
+GBM 11 features,0,525,0.055985,0.115514,recorded
+GBM 11 features,0,550,0.054159,0.115637,recorded
+GBM 11 features,0,575,0.05245,0.115436,recorded
+GBM 11 features,0,600,0.051158,0.115208,recorded
+GBM 11 features,0,625,0.049727,0.115404,recorded
+GBM 11 features,0,650,0.048366,0.11576,recorded
+GBM 11 features,0,675,0.047194,0.116337,recorded
+GBM 11 features,0,700,0.045693,0.116466,recorded
+GBM 11 features,0,725,0.044488,0.116945,recorded
+GBM 11 features,0,750,0.043016,0.116836,recorded
+GBM 11 features,0,775,0.0419,0.117206,recorded
+GBM 11 features,0,800,0.040812,0.117359,recorded
+GBM 11 features,0,825,0.039625,0.117806,recorded
+GBM 11 features,0,850,0.038663,0.117981,recorded
+GBM 11 features,0,875,0.037539,0.11794,recorded
+GBM 11 features,0,900,0.036621,0.11826,recorded
+GBM 11 features,0,925,0.035561,0.118535,recorded
+GBM 11 features,0,950,0.034585,0.11885,recorded
+GBM 11 features,0,975,0.033573,0.119186,recorded
+GBM 11 features,0,1000,0.032573,0.119575,recorded
+GBM 11 features,0,1025,0.031493,0.119811,recorded
+GBM 11 features,0,1050,0.030573,0.119659,recorded
+GBM 11 features,0,1075,0.029697,0.120309,recorded
+GBM 11 features,0,1100,0.028942,0.120396,recorded
+GBM 11 features,0,1125,0.027966,0.120978,recorded
+GBM 11 features,0,1150,0.027213,0.121131,recorded
+GBM 11 features,0,1175,0.026532,0.121422,recorded
+GBM 11 features,0,1200,0.025696,0.122484,recorded
+GBM 11 features,0,1225,0.025047,0.122667,recorded
+GBM 11 features,0,1250,0.024411,0.12307,recorded
+GBM 11 features,0,1275,0.023704,0.123393,recorded
+GBM 11 features,0,1300,0.02314,0.124012,recorded
+GBM 11 features,0,1325,0.022574,0.124392,recorded
+GBM 11 features,0,1350,0.021928,0.124688,recorded
+GBM 11 features,0,1375,0.021322,0.124962,recorded
+GBM 11 features,0,1400,0.020738,0.125489,recorded
+GBM 11 features,0,1425,0.020118,0.126071,recorded
+GBM 11 features,0,1450,0.01956,0.126418,recorded
+GBM 11 features,0,1475,0.018977,0.126744,recorded
+GBM 11 features,0,1500,0.01845,0.126709,recorded
+GBM 11 features,1,0,0.4186631354954599,0.43747490428004043,recomputed_initial
+GBM 11 features,1,25,0.159357,0.168791,recorded
+GBM 11 features,1,50,0.126334,0.137802,recorded
+GBM 11 features,1,75,0.113505,0.126793,recorded
+GBM 11 features,1,100,0.105136,0.120587,recorded
+GBM 11 features,1,125,0.09823,0.115711,recorded
+GBM 11 features,1,150,0.093272,0.112762,recorded
+GBM 11 features,1,175,0.08916,0.11015,recorded
+GBM 11 features,1,200,0.085621,0.108765,recorded
+GBM 11 features,1,225,0.082658,0.107844,recorded
+GBM 11 features,1,250,0.079935,0.106897,recorded
+GBM 11 features,1,275,0.076889,0.106645,recorded
+GBM 11 features,1,300,0.0748,0.106223,recorded
+GBM 11 features,1,325,0.072143,0.10534,recorded
+GBM 11 features,1,350,0.069654,0.105016,recorded
+GBM 11 features,1,375,0.067722,0.105044,recorded
+GBM 11 features,1,400,0.065746,0.104427,recorded
+GBM 11 features,1,425,0.0636,0.104022,recorded
+GBM 11 features,1,450,0.061639,0.103548,recorded
+GBM 11 features,1,475,0.059896,0.103887,recorded
+GBM 11 features,1,500,0.05813,0.103813,recorded
+GBM 11 features,1,525,0.056564,0.103646,recorded
+GBM 11 features,1,550,0.054868,0.103883,recorded
+GBM 11 features,1,575,0.052999,0.103432,recorded
+GBM 11 features,1,600,0.051485,0.102594,recorded
+GBM 11 features,1,625,0.050272,0.102276,recorded
+GBM 11 features,1,650,0.048998,0.10198,recorded
+GBM 11 features,1,675,0.047577,0.102295,recorded
+GBM 11 features,1,700,0.046268,0.102592,recorded
+GBM 11 features,1,725,0.044911,0.102784,recorded
+GBM 11 features,1,750,0.043735,0.1034,recorded
+GBM 11 features,1,775,0.042356,0.103801,recorded
+GBM 11 features,1,800,0.040949,0.103687,recorded
+GBM 11 features,1,825,0.039837,0.103797,recorded
+GBM 11 features,1,850,0.038488,0.103958,recorded
+GBM 11 features,1,875,0.037356,0.10412,recorded
+GBM 11 features,1,900,0.03628,0.104851,recorded
+GBM 11 features,1,925,0.035344,0.104927,recorded
+GBM 11 features,1,950,0.034409,0.105179,recorded
+GBM 11 features,1,975,0.033424,0.105936,recorded
+GBM 11 features,1,1000,0.032624,0.106387,recorded
+GBM 11 features,1,1025,0.031745,0.106648,recorded
+GBM 11 features,1,1050,0.030891,0.106778,recorded
+GBM 11 features,1,1075,0.030202,0.106945,recorded
+GBM 11 features,1,1100,0.029409,0.10734,recorded
+GBM 11 features,1,1125,0.028655,0.107563,recorded
+GBM 11 features,1,1150,0.027941,0.107924,recorded
+GBM 11 features,1,1175,0.027208,0.108141,recorded
+GBM 11 features,1,1200,0.026616,0.108549,recorded
+GBM 11 features,1,1225,0.025982,0.108629,recorded
+GBM 11 features,1,1250,0.025298,0.108921,recorded
+GBM 11 features,1,1275,0.02458,0.10914,recorded
+GBM 11 features,1,1300,0.023965,0.109265,recorded
+GBM 11 features,1,1325,0.023201,0.109703,recorded
+GBM 11 features,1,1350,0.022661,0.110149,recorded
+GBM 11 features,1,1375,0.022107,0.11071,recorded
+GBM 11 features,1,1400,0.021501,0.111071,recorded
+GBM 11 features,1,1425,0.021071,0.111383,recorded
+GBM 11 features,1,1450,0.020491,0.111571,recorded
+GBM 11 features,1,1475,0.02,0.111722,recorded
+GBM 11 features,1,1500,0.019497,0.112449,recorded
+GBM 11 features,2,0,0.42351245312368857,0.4229676236132302,recomputed_initial
+GBM 11 features,2,25,0.160981,0.163868,recorded
+GBM 11 features,2,50,0.127166,0.131962,recorded
+GBM 11 features,2,75,0.114194,0.121307,recorded
+GBM 11 features,2,100,0.106152,0.115853,recorded
+GBM 11 features,2,125,0.099695,0.112237,recorded
+GBM 11 features,2,150,0.094795,0.110418,recorded
+GBM 11 features,2,175,0.090916,0.109148,recorded
+GBM 11 features,2,200,0.086989,0.108147,recorded
+GBM 11 features,2,225,0.083968,0.106955,recorded
+GBM 11 features,2,250,0.080539,0.106022,recorded
+GBM 11 features,2,275,0.077561,0.10561,recorded
+GBM 11 features,2,300,0.075178,0.104622,recorded
+GBM 11 features,2,325,0.071935,0.104697,recorded
+GBM 11 features,2,350,0.069756,0.104951,recorded
+GBM 11 features,2,375,0.067281,0.104559,recorded
+GBM 11 features,2,400,0.065209,0.104455,recorded
+GBM 11 features,2,425,0.063119,0.104171,recorded
+GBM 11 features,2,450,0.060691,0.104146,recorded
+GBM 11 features,2,475,0.058609,0.104269,recorded
+GBM 11 features,2,500,0.056745,0.104521,recorded
+GBM 11 features,2,525,0.055099,0.104126,recorded
+GBM 11 features,2,550,0.05374,0.104238,recorded
+GBM 11 features,2,575,0.052375,0.104422,recorded
+GBM 11 features,2,600,0.050754,0.104519,recorded
+GBM 11 features,2,625,0.049306,0.104729,recorded
+GBM 11 features,2,650,0.047708,0.104668,recorded
+GBM 11 features,2,675,0.046545,0.104662,recorded
+GBM 11 features,2,700,0.044957,0.104928,recorded
+GBM 11 features,2,725,0.043629,0.105435,recorded
+GBM 11 features,2,750,0.042627,0.105496,recorded
+GBM 11 features,2,775,0.041215,0.105453,recorded
+GBM 11 features,2,800,0.040248,0.105873,recorded
+GBM 11 features,2,825,0.039074,0.106082,recorded
+GBM 11 features,2,850,0.037914,0.106172,recorded
+GBM 11 features,2,875,0.036706,0.106226,recorded
+GBM 11 features,2,900,0.035722,0.106549,recorded
+GBM 11 features,2,925,0.034705,0.106984,recorded
+GBM 11 features,2,950,0.033727,0.107392,recorded
+GBM 11 features,2,975,0.032847,0.107658,recorded
+GBM 11 features,2,1000,0.032115,0.10774,recorded
+GBM 11 features,2,1025,0.031409,0.107599,recorded
+GBM 11 features,2,1050,0.030425,0.107776,recorded
+GBM 11 features,2,1075,0.029546,0.107929,recorded
+GBM 11 features,2,1100,0.028738,0.108241,recorded
+GBM 11 features,2,1125,0.027881,0.108351,recorded
+GBM 11 features,2,1150,0.027253,0.108747,recorded
+GBM 11 features,2,1175,0.026594,0.109014,recorded
+GBM 11 features,2,1200,0.025743,0.109171,recorded
+GBM 11 features,2,1225,0.025053,0.109941,recorded
+GBM 11 features,2,1250,0.024357,0.110213,recorded
+GBM 11 features,2,1275,0.023711,0.110286,recorded
+GBM 11 features,2,1300,0.023011,0.110536,recorded
+GBM 11 features,2,1325,0.022468,0.111049,recorded
+GBM 11 features,2,1350,0.021975,0.111289,recorded
+GBM 11 features,2,1375,0.021286,0.111551,recorded
+GBM 11 features,2,1400,0.020653,0.112112,recorded
+GBM 11 features,2,1425,0.020043,0.112639,recorded
+GBM 11 features,2,1450,0.019484,0.11293,recorded
+GBM 11 features,2,1475,0.019014,0.11374,recorded
+GBM 11 features,2,1500,0.018531,0.114179,recorded
+GBM 11 features,3,0,0.43359747970762186,0.41384021892524053,recomputed_initial
+GBM 11 features,3,25,0.168199,0.178726,recorded
+GBM 11 features,3,50,0.133339,0.147989,recorded
+GBM 11 features,3,75,0.120266,0.13667,recorded
+GBM 11 features,3,100,0.111076,0.129871,recorded
+GBM 11 features,3,125,0.104402,0.124957,recorded
+GBM 11 features,3,150,0.099431,0.121325,recorded
+GBM 11 features,3,175,0.09505,0.118945,recorded
+GBM 11 features,3,200,0.091341,0.117842,recorded
+GBM 11 features,3,225,0.088055,0.116579,recorded
+GBM 11 features,3,250,0.084269,0.115463,recorded
+GBM 11 features,3,275,0.08128,0.114389,recorded
+GBM 11 features,3,300,0.078347,0.113396,recorded
+GBM 11 features,3,325,0.076053,0.112713,recorded
+GBM 11 features,3,350,0.073516,0.112324,recorded
+GBM 11 features,3,375,0.071149,0.112199,recorded
+GBM 11 features,3,400,0.068685,0.112118,recorded
+GBM 11 features,3,425,0.066362,0.111859,recorded
+GBM 11 features,3,450,0.064844,0.111905,recorded
+GBM 11 features,3,475,0.062775,0.111599,recorded
+GBM 11 features,3,500,0.06082,0.111271,recorded
+GBM 11 features,3,525,0.058964,0.111583,recorded
+GBM 11 features,3,550,0.05705,0.111338,recorded
+GBM 11 features,3,575,0.055139,0.111288,recorded
+GBM 11 features,3,600,0.053559,0.111413,recorded
+GBM 11 features,3,625,0.051915,0.111636,recorded
+GBM 11 features,3,650,0.050413,0.111362,recorded
+GBM 11 features,3,675,0.048946,0.111353,recorded
+GBM 11 features,3,700,0.047419,0.111368,recorded
+GBM 11 features,3,725,0.046136,0.111654,recorded
+GBM 11 features,3,750,0.04472,0.111393,recorded
+GBM 11 features,3,775,0.043742,0.111211,recorded
+GBM 11 features,3,800,0.042554,0.111308,recorded
+GBM 11 features,3,825,0.041231,0.111577,recorded
+GBM 11 features,3,850,0.040198,0.111319,recorded
+GBM 11 features,3,875,0.038992,0.111435,recorded
+GBM 11 features,3,900,0.037852,0.111902,recorded
+GBM 11 features,3,925,0.036789,0.112332,recorded
+GBM 11 features,3,950,0.035696,0.112671,recorded
+GBM 11 features,3,975,0.034659,0.113113,recorded
+GBM 11 features,3,1000,0.033791,0.113408,recorded
+GBM 11 features,3,1025,0.032827,0.113684,recorded
+GBM 11 features,3,1050,0.032097,0.113825,recorded
+GBM 11 features,3,1075,0.031075,0.113839,recorded
+GBM 11 features,3,1100,0.030321,0.114059,recorded
+GBM 11 features,3,1125,0.029599,0.114329,recorded
+GBM 11 features,3,1150,0.028926,0.114726,recorded
+GBM 11 features,3,1175,0.028112,0.11487,recorded
+GBM 11 features,3,1200,0.027252,0.115438,recorded
+GBM 11 features,3,1225,0.026593,0.115849,recorded
+GBM 11 features,3,1250,0.025937,0.116102,recorded
+GBM 11 features,3,1275,0.025291,0.116479,recorded
+GBM 11 features,3,1300,0.024532,0.117042,recorded
+GBM 11 features,3,1325,0.02379,0.117358,recorded
+GBM 11 features,3,1350,0.023204,0.117434,recorded
+GBM 11 features,3,1375,0.022592,0.117637,recorded
+GBM 11 features,3,1400,0.02201,0.118214,recorded
+GBM 11 features,3,1425,0.021488,0.118655,recorded
+GBM 11 features,3,1450,0.020946,0.119106,recorded
+GBM 11 features,3,1475,0.020406,0.11948,recorded
+GBM 11 features,3,1500,0.019844,0.119961,recorded
+GBM 11 features,4,0,0.4359687970749766,0.4237319671804004,recomputed_initial
+GBM 11 features,4,25,0.168996,0.169242,recorded
+GBM 11 features,4,50,0.134181,0.136911,recorded
+GBM 11 features,4,75,0.120828,0.126964,recorded
+GBM 11 features,4,100,0.112831,0.120874,recorded
+GBM 11 features,4,125,0.10705,0.117529,recorded
+GBM 11 features,4,150,0.101562,0.114542,recorded
+GBM 11 features,4,175,0.096753,0.112044,recorded
+GBM 11 features,4,200,0.093425,0.110763,recorded
+GBM 11 features,4,225,0.089912,0.108657,recorded
+GBM 11 features,4,250,0.086739,0.10766,recorded
+GBM 11 features,4,275,0.083615,0.106776,recorded
+GBM 11 features,4,300,0.080912,0.106403,recorded
+GBM 11 features,4,325,0.078378,0.105902,recorded
+GBM 11 features,4,350,0.075645,0.105659,recorded
+GBM 11 features,4,375,0.073021,0.104954,recorded
+GBM 11 features,4,400,0.070861,0.104099,recorded
+GBM 11 features,4,425,0.068848,0.104146,recorded
+GBM 11 features,4,450,0.06685,0.103701,recorded
+GBM 11 features,4,475,0.064896,0.103308,recorded
+GBM 11 features,4,500,0.062901,0.102814,recorded
+GBM 11 features,4,525,0.060822,0.103005,recorded
+GBM 11 features,4,550,0.059052,0.102819,recorded
+GBM 11 features,4,575,0.057507,0.103013,recorded
+GBM 11 features,4,600,0.055949,0.103058,recorded
+GBM 11 features,4,625,0.054388,0.103028,recorded
+GBM 11 features,4,650,0.053037,0.102506,recorded
+GBM 11 features,4,675,0.051885,0.102444,recorded
+GBM 11 features,4,700,0.050401,0.102445,recorded
+GBM 11 features,4,725,0.048902,0.10234,recorded
+GBM 11 features,4,750,0.047611,0.102815,recorded
+GBM 11 features,4,775,0.046502,0.103093,recorded
+GBM 11 features,4,800,0.045179,0.103115,recorded
+GBM 11 features,4,825,0.044027,0.102872,recorded
+GBM 11 features,4,850,0.042741,0.103043,recorded
+GBM 11 features,4,875,0.041466,0.10295,recorded
+GBM 11 features,4,900,0.040292,0.102746,recorded
+GBM 11 features,4,925,0.039159,0.102367,recorded
+GBM 11 features,4,950,0.038317,0.10287,recorded
+GBM 11 features,4,975,0.037462,0.103113,recorded
+GBM 11 features,4,1000,0.036503,0.103643,recorded
+GBM 11 features,4,1025,0.035646,0.103675,recorded
+GBM 11 features,4,1050,0.034618,0.103729,recorded
+GBM 11 features,4,1075,0.033698,0.103592,recorded
+GBM 11 features,4,1100,0.032629,0.104525,recorded
+GBM 11 features,4,1125,0.031736,0.10468,recorded
+GBM 11 features,4,1150,0.030822,0.104845,recorded
+GBM 11 features,4,1175,0.030097,0.105044,recorded
+GBM 11 features,4,1200,0.02936,0.104896,recorded
+GBM 11 features,4,1225,0.028643,0.105177,recorded
+GBM 11 features,4,1250,0.027872,0.10536,recorded
+GBM 11 features,4,1275,0.027115,0.105308,recorded
+GBM 11 features,4,1300,0.026513,0.105186,recorded
+GBM 11 features,4,1325,0.025835,0.105686,recorded
+GBM 11 features,4,1350,0.025248,0.105966,recorded
+GBM 11 features,4,1375,0.024643,0.106287,recorded
+GBM 11 features,4,1400,0.024039,0.106554,recorded
+GBM 11 features,4,1425,0.023552,0.106697,recorded
+GBM 11 features,4,1450,0.023026,0.107018,recorded
+GBM 11 features,4,1475,0.022483,0.107425,recorded
+GBM 11 features,4,1500,0.021878,0.107651,recorded
+GBM 19 features,0,0,0.42667912836799665,0.43940530533244326,recomputed_initial
+GBM 19 features,0,25,0.159658,0.167599,recorded
+GBM 19 features,0,50,0.122226,0.132314,recorded
+GBM 19 features,0,75,0.10648,0.120811,recorded
+GBM 19 features,0,100,0.097155,0.115485,recorded
+GBM 19 features,0,125,0.090438,0.112702,recorded
+GBM 19 features,0,150,0.084945,0.110145,recorded
+GBM 19 features,0,175,0.078858,0.108007,recorded
+GBM 19 features,0,200,0.073965,0.106569,recorded
+GBM 19 features,0,225,0.070049,0.105567,recorded
+GBM 19 features,0,250,0.066306,0.103748,recorded
+GBM 19 features,0,275,0.063369,0.103035,recorded
+GBM 19 features,0,300,0.06046,0.102284,recorded
+GBM 19 features,0,325,0.05863,0.102372,recorded
+GBM 19 features,0,350,0.055873,0.101771,recorded
+GBM 19 features,0,375,0.053746,0.101422,recorded
+GBM 19 features,0,400,0.051443,0.100948,recorded
+GBM 19 features,0,425,0.04949,0.100685,recorded
+GBM 19 features,0,450,0.047719,0.10053,recorded
+GBM 19 features,0,475,0.045838,0.100924,recorded
+GBM 19 features,0,500,0.04379,0.100589,recorded
+GBM 19 features,0,525,0.042291,0.100613,recorded
+GBM 19 features,0,550,0.040235,0.100473,recorded
+GBM 19 features,0,575,0.038797,0.100657,recorded
+GBM 19 features,0,600,0.037285,0.100465,recorded
+GBM 19 features,0,625,0.035783,0.100696,recorded
+GBM 19 features,0,650,0.034503,0.100613,recorded
+GBM 19 features,0,675,0.032636,0.100986,recorded
+GBM 19 features,0,700,0.031189,0.101229,recorded
+GBM 19 features,0,725,0.02996,0.10143,recorded
+GBM 19 features,0,750,0.028759,0.101706,recorded
+GBM 19 features,0,775,0.0276,0.10184,recorded
+GBM 19 features,0,800,0.026583,0.102181,recorded
+GBM 19 features,0,825,0.025619,0.102446,recorded
+GBM 19 features,0,850,0.024585,0.102646,recorded
+GBM 19 features,0,875,0.02364,0.10309,recorded
+GBM 19 features,0,900,0.022873,0.103185,recorded
+GBM 19 features,0,925,0.022018,0.103297,recorded
+GBM 19 features,0,950,0.021255,0.103584,recorded
+GBM 19 features,0,975,0.020545,0.103851,recorded
+GBM 19 features,0,1000,0.019834,0.103729,recorded
+GBM 19 features,0,1025,0.018982,0.103418,recorded
+GBM 19 features,0,1050,0.018508,0.103399,recorded
+GBM 19 features,0,1075,0.017828,0.103642,recorded
+GBM 19 features,0,1100,0.017246,0.103621,recorded
+GBM 19 features,0,1125,0.016498,0.103861,recorded
+GBM 19 features,0,1150,0.015814,0.104455,recorded
+GBM 19 features,0,1175,0.015309,0.10479,recorded
+GBM 19 features,0,1200,0.014801,0.104931,recorded
+GBM 19 features,0,1225,0.01425,0.104941,recorded
+GBM 19 features,0,1250,0.013679,0.105215,recorded
+GBM 19 features,0,1275,0.013129,0.105261,recorded
+GBM 19 features,0,1300,0.012567,0.105245,recorded
+GBM 19 features,0,1325,0.011999,0.105918,recorded
+GBM 19 features,0,1350,0.011529,0.106244,recorded
+GBM 19 features,0,1375,0.011071,0.106416,recorded
+GBM 19 features,0,1400,0.010673,0.106738,recorded
+GBM 19 features,0,1425,0.010286,0.106831,recorded
+GBM 19 features,0,1450,0.009954,0.106951,recorded
+GBM 19 features,0,1475,0.009609,0.107466,recorded
+GBM 19 features,0,1500,0.009276,0.107826,recorded
+GBM 19 features,1,0,0.4186631354954599,0.43747490428004043,recomputed_initial
+GBM 19 features,1,25,0.156372,0.164939,recorded
+GBM 19 features,1,50,0.119709,0.12722,recorded
+GBM 19 features,1,75,0.104184,0.113585,recorded
+GBM 19 features,1,100,0.094311,0.105124,recorded
+GBM 19 features,1,125,0.086926,0.100221,recorded
+GBM 19 features,1,150,0.080318,0.095657,recorded
+GBM 19 features,1,175,0.07574,0.092129,recorded
+GBM 19 features,1,200,0.072376,0.090878,recorded
+GBM 19 features,1,225,0.069303,0.089094,recorded
+GBM 19 features,1,250,0.065936,0.087849,recorded
+GBM 19 features,1,275,0.063191,0.087104,recorded
+GBM 19 features,1,300,0.060545,0.086732,recorded
+GBM 19 features,1,325,0.057508,0.085463,recorded
+GBM 19 features,1,350,0.054934,0.08519,recorded
+GBM 19 features,1,375,0.052411,0.084787,recorded
+GBM 19 features,1,400,0.050239,0.084652,recorded
+GBM 19 features,1,425,0.048168,0.084491,recorded
+GBM 19 features,1,450,0.046115,0.084375,recorded
+GBM 19 features,1,475,0.044193,0.084028,recorded
+GBM 19 features,1,500,0.042399,0.083903,recorded
+GBM 19 features,1,525,0.040732,0.083462,recorded
+GBM 19 features,1,550,0.039218,0.08339,recorded
+GBM 19 features,1,575,0.03752,0.08282,recorded
+GBM 19 features,1,600,0.036145,0.082529,recorded
+GBM 19 features,1,625,0.034878,0.082445,recorded
+GBM 19 features,1,650,0.03348,0.082202,recorded
+GBM 19 features,1,675,0.032082,0.081634,recorded
+GBM 19 features,1,700,0.030779,0.081895,recorded
+GBM 19 features,1,725,0.029696,0.081801,recorded
+GBM 19 features,1,750,0.028458,0.081602,recorded
+GBM 19 features,1,775,0.027579,0.081716,recorded
+GBM 19 features,1,800,0.026322,0.081437,recorded
+GBM 19 features,1,825,0.025338,0.081326,recorded
+GBM 19 features,1,850,0.024304,0.081088,recorded
+GBM 19 features,1,875,0.023419,0.08117,recorded
+GBM 19 features,1,900,0.022524,0.080777,recorded
+GBM 19 features,1,925,0.02156,0.080966,recorded
+GBM 19 features,1,950,0.020659,0.080631,recorded
+GBM 19 features,1,975,0.019991,0.080163,recorded
+GBM 19 features,1,1000,0.01917,0.080427,recorded
+GBM 19 features,1,1025,0.018404,0.080422,recorded
+GBM 19 features,1,1050,0.017695,0.080586,recorded
+GBM 19 features,1,1075,0.017023,0.08089,recorded
+GBM 19 features,1,1100,0.016345,0.080661,recorded
+GBM 19 features,1,1125,0.015779,0.081036,recorded
+GBM 19 features,1,1150,0.015239,0.081351,recorded
+GBM 19 features,1,1175,0.01476,0.081594,recorded
+GBM 19 features,1,1200,0.014314,0.081568,recorded
+GBM 19 features,1,1225,0.013731,0.081717,recorded
+GBM 19 features,1,1250,0.013161,0.082086,recorded
+GBM 19 features,1,1275,0.012712,0.081872,recorded
+GBM 19 features,1,1300,0.012304,0.082202,recorded
+GBM 19 features,1,1325,0.011858,0.082967,recorded
+GBM 19 features,1,1350,0.011395,0.083441,recorded
+GBM 19 features,1,1375,0.010924,0.083731,recorded
+GBM 19 features,1,1400,0.010561,0.08412,recorded
+GBM 19 features,1,1425,0.010245,0.08461,recorded
+GBM 19 features,1,1450,0.009894,0.084985,recorded
+GBM 19 features,1,1475,0.009521,0.085819,recorded
+GBM 19 features,1,1500,0.009182,0.086171,recorded
+GBM 19 features,2,0,0.42351245312368857,0.4229676236132302,recomputed_initial
+GBM 19 features,2,25,0.157866,0.161466,recorded
+GBM 19 features,2,50,0.119792,0.126384,recorded
+GBM 19 features,2,75,0.104416,0.114707,recorded
+GBM 19 features,2,100,0.093705,0.107665,recorded
+GBM 19 features,2,125,0.086526,0.103391,recorded
+GBM 19 features,2,150,0.080972,0.100597,recorded
+GBM 19 features,2,175,0.07614,0.098813,recorded
+GBM 19 features,2,200,0.071974,0.097621,recorded
+GBM 19 features,2,225,0.068079,0.096458,recorded
+GBM 19 features,2,250,0.06454,0.095572,recorded
+GBM 19 features,2,275,0.061606,0.09532,recorded
+GBM 19 features,2,300,0.058813,0.094497,recorded
+GBM 19 features,2,325,0.056088,0.094131,recorded
+GBM 19 features,2,350,0.053655,0.093748,recorded
+GBM 19 features,2,375,0.051676,0.093648,recorded
+GBM 19 features,2,400,0.049678,0.093371,recorded
+GBM 19 features,2,425,0.04746,0.092813,recorded
+GBM 19 features,2,450,0.04565,0.092875,recorded
+GBM 19 features,2,475,0.043744,0.092447,recorded
+GBM 19 features,2,500,0.042068,0.092375,recorded
+GBM 19 features,2,525,0.040395,0.092035,recorded
+GBM 19 features,2,550,0.038911,0.091681,recorded
+GBM 19 features,2,575,0.037273,0.091746,recorded
+GBM 19 features,2,600,0.035875,0.091548,recorded
+GBM 19 features,2,625,0.034406,0.091365,recorded
+GBM 19 features,2,650,0.03279,0.091354,recorded
+GBM 19 features,2,675,0.031479,0.090839,recorded
+GBM 19 features,2,700,0.030414,0.091085,recorded
+GBM 19 features,2,725,0.029387,0.091445,recorded
+GBM 19 features,2,750,0.028356,0.091937,recorded
+GBM 19 features,2,775,0.027252,0.092167,recorded
+GBM 19 features,2,800,0.026183,0.092381,recorded
+GBM 19 features,2,825,0.02527,0.092871,recorded
+GBM 19 features,2,850,0.024261,0.093264,recorded
+GBM 19 features,2,875,0.023278,0.09374,recorded
+GBM 19 features,2,900,0.022362,0.093709,recorded
+GBM 19 features,2,925,0.021561,0.093938,recorded
+GBM 19 features,2,950,0.020768,0.09385,recorded
+GBM 19 features,2,975,0.019999,0.093888,recorded
+GBM 19 features,2,1000,0.019188,0.09389,recorded
+GBM 19 features,2,1025,0.018489,0.093897,recorded
+GBM 19 features,2,1050,0.017734,0.094288,recorded
+GBM 19 features,2,1075,0.017073,0.094613,recorded
+GBM 19 features,2,1100,0.016559,0.095106,recorded
+GBM 19 features,2,1125,0.015917,0.095284,recorded
+GBM 19 features,2,1150,0.015198,0.095641,recorded
+GBM 19 features,2,1175,0.014625,0.096189,recorded
+GBM 19 features,2,1200,0.014193,0.096153,recorded
+GBM 19 features,2,1225,0.0136,0.096235,recorded
+GBM 19 features,2,1250,0.013163,0.096562,recorded
+GBM 19 features,2,1275,0.01266,0.096883,recorded
+GBM 19 features,2,1300,0.012166,0.097627,recorded
+GBM 19 features,2,1325,0.011719,0.09784,recorded
+GBM 19 features,2,1350,0.011313,0.098199,recorded
+GBM 19 features,2,1375,0.010921,0.098507,recorded
+GBM 19 features,2,1400,0.010629,0.098931,recorded
+GBM 19 features,2,1425,0.010216,0.098928,recorded
+GBM 19 features,2,1450,0.009878,0.099465,recorded
+GBM 19 features,2,1475,0.009551,0.099807,recorded
+GBM 19 features,2,1500,0.009164,0.100219,recorded
+GBM 19 features,3,0,0.43359747970762186,0.41384021892524053,recomputed_initial
+GBM 19 features,3,25,0.163927,0.174582,recorded
+GBM 19 features,3,50,0.124884,0.141253,recorded
+GBM 19 features,3,75,0.109794,0.129451,recorded
+GBM 19 features,3,100,0.09916,0.120615,recorded
+GBM 19 features,3,125,0.0913,0.114211,recorded
+GBM 19 features,3,150,0.084957,0.110194,recorded
+GBM 19 features,3,175,0.080313,0.107821,recorded
+GBM 19 features,3,200,0.076257,0.105197,recorded
+GBM 19 features,3,225,0.072866,0.102851,recorded
+GBM 19 features,3,250,0.070118,0.101533,recorded
+GBM 19 features,3,275,0.066407,0.100369,recorded
+GBM 19 features,3,300,0.063755,0.099324,recorded
+GBM 19 features,3,325,0.06119,0.098766,recorded
+GBM 19 features,3,350,0.058516,0.098184,recorded
+GBM 19 features,3,375,0.056245,0.097351,recorded
+GBM 19 features,3,400,0.05367,0.096699,recorded
+GBM 19 features,3,425,0.051432,0.096392,recorded
+GBM 19 features,3,450,0.049075,0.096018,recorded
+GBM 19 features,3,475,0.047503,0.09592,recorded
+GBM 19 features,3,500,0.045574,0.09511,recorded
+GBM 19 features,3,525,0.043575,0.094988,recorded
+GBM 19 features,3,550,0.041847,0.094699,recorded
+GBM 19 features,3,575,0.040484,0.094279,recorded
+GBM 19 features,3,600,0.038731,0.094258,recorded
+GBM 19 features,3,625,0.036873,0.094179,recorded
+GBM 19 features,3,650,0.035829,0.094259,recorded
+GBM 19 features,3,675,0.034392,0.094129,recorded
+GBM 19 features,3,700,0.03317,0.094354,recorded
+GBM 19 features,3,725,0.031691,0.094123,recorded
+GBM 19 features,3,750,0.030643,0.094144,recorded
+GBM 19 features,3,775,0.0295,0.093669,recorded
+GBM 19 features,3,800,0.028457,0.094316,recorded
+GBM 19 features,3,825,0.027359,0.094451,recorded
+GBM 19 features,3,850,0.026375,0.094373,recorded
+GBM 19 features,3,875,0.02528,0.093662,recorded
+GBM 19 features,3,900,0.024339,0.093347,recorded
+GBM 19 features,3,925,0.023681,0.093242,recorded
+GBM 19 features,3,950,0.022873,0.093368,recorded
+GBM 19 features,3,975,0.022111,0.093676,recorded
+GBM 19 features,3,1000,0.021185,0.09376,recorded
+GBM 19 features,3,1025,0.020348,0.094271,recorded
+GBM 19 features,3,1050,0.019495,0.094613,recorded
+GBM 19 features,3,1075,0.018804,0.094958,recorded
+GBM 19 features,3,1100,0.018097,0.094977,recorded
+GBM 19 features,3,1125,0.017379,0.095337,recorded
+GBM 19 features,3,1150,0.01667,0.095803,recorded
+GBM 19 features,3,1175,0.015964,0.096069,recorded
+GBM 19 features,3,1200,0.015233,0.096687,recorded
+GBM 19 features,3,1225,0.01462,0.09717,recorded
+GBM 19 features,3,1250,0.014076,0.097655,recorded
+GBM 19 features,3,1275,0.013536,0.098069,recorded
+GBM 19 features,3,1300,0.013045,0.097864,recorded
+GBM 19 features,3,1325,0.012636,0.098095,recorded
+GBM 19 features,3,1350,0.012133,0.098649,recorded
+GBM 19 features,3,1375,0.011682,0.099363,recorded
+GBM 19 features,3,1400,0.011258,0.100108,recorded
+GBM 19 features,3,1425,0.010811,0.100331,recorded
+GBM 19 features,3,1450,0.010417,0.100744,recorded
+GBM 19 features,3,1475,0.010036,0.100923,recorded
+GBM 19 features,3,1500,0.009631,0.101683,recorded
+GBM 19 features,4,0,0.4359687970749766,0.4237319671804004,recomputed_initial
+GBM 19 features,4,25,0.165647,0.166584,recorded
+GBM 19 features,4,50,0.126319,0.131119,recorded
+GBM 19 features,4,75,0.1098,0.117774,recorded
+GBM 19 features,4,100,0.099293,0.109584,recorded
+GBM 19 features,4,125,0.092046,0.10584,recorded
+GBM 19 features,4,150,0.0864,0.103034,recorded
+GBM 19 features,4,175,0.081937,0.100771,recorded
+GBM 19 features,4,200,0.077327,0.098648,recorded
+GBM 19 features,4,225,0.073798,0.09792,recorded
+GBM 19 features,4,250,0.070173,0.096588,recorded
+GBM 19 features,4,275,0.066918,0.095989,recorded
+GBM 19 features,4,300,0.064244,0.095833,recorded
+GBM 19 features,4,325,0.061434,0.095633,recorded
+GBM 19 features,4,350,0.059218,0.095177,recorded
+GBM 19 features,4,375,0.05657,0.094626,recorded
+GBM 19 features,4,400,0.054031,0.094794,recorded
+GBM 19 features,4,425,0.051731,0.09443,recorded
+GBM 19 features,4,450,0.049593,0.094501,recorded
+GBM 19 features,4,475,0.047715,0.094061,recorded
+GBM 19 features,4,500,0.045832,0.093687,recorded
+GBM 19 features,4,525,0.04399,0.093521,recorded
+GBM 19 features,4,550,0.042402,0.093258,recorded
+GBM 19 features,4,575,0.040838,0.092938,recorded
+GBM 19 features,4,600,0.039368,0.09253,recorded
+GBM 19 features,4,625,0.037788,0.092435,recorded
+GBM 19 features,4,650,0.036148,0.092256,recorded
+GBM 19 features,4,675,0.034895,0.092002,recorded
+GBM 19 features,4,700,0.033611,0.092138,recorded
+GBM 19 features,4,725,0.032397,0.092039,recorded
+GBM 19 features,4,750,0.031024,0.092081,recorded
+GBM 19 features,4,775,0.029792,0.092382,recorded
+GBM 19 features,4,800,0.028611,0.092498,recorded
+GBM 19 features,4,825,0.027371,0.092364,recorded
+GBM 19 features,4,850,0.026305,0.092506,recorded
+GBM 19 features,4,875,0.025345,0.092871,recorded
+GBM 19 features,4,900,0.024216,0.092921,recorded
+GBM 19 features,4,925,0.023334,0.092663,recorded
+GBM 19 features,4,950,0.022442,0.092766,recorded
+GBM 19 features,4,975,0.021518,0.092958,recorded
+GBM 19 features,4,1000,0.020822,0.093415,recorded
+GBM 19 features,4,1025,0.02005,0.093845,recorded
+GBM 19 features,4,1050,0.019204,0.094557,recorded
+GBM 19 features,4,1075,0.018476,0.095226,recorded
+GBM 19 features,4,1100,0.017786,0.095295,recorded
+GBM 19 features,4,1125,0.017093,0.095514,recorded
+GBM 19 features,4,1150,0.016502,0.095364,recorded
+GBM 19 features,4,1175,0.015954,0.095922,recorded
+GBM 19 features,4,1200,0.015284,0.096294,recorded
+GBM 19 features,4,1225,0.014774,0.096361,recorded
+GBM 19 features,4,1250,0.014217,0.096325,recorded
+GBM 19 features,4,1275,0.013657,0.096372,recorded
+GBM 19 features,4,1300,0.013248,0.096671,recorded
+GBM 19 features,4,1325,0.012744,0.096892,recorded
+GBM 19 features,4,1350,0.012254,0.096983,recorded
+GBM 19 features,4,1375,0.011808,0.097344,recorded
+GBM 19 features,4,1400,0.011347,0.097479,recorded
+GBM 19 features,4,1425,0.010937,0.097861,recorded
+GBM 19 features,4,1450,0.010508,0.098671,recorded
+GBM 19 features,4,1475,0.010087,0.099072,recorded
+GBM 19 features,4,1500,0.009737,0.099093,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,0,0.6821372109877003,0.6826130300227451,recomputed_initial
+GNN lr=3e-4 (selected 5-fold CV),0,1,0.339487,0.205341,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,2,0.164144,0.182087,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,3,0.12563,0.13793,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,4,0.103928,0.101404,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,5,0.090977,0.142883,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,6,0.093445,0.092896,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,7,0.079478,0.105175,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,8,0.077491,0.302586,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,9,0.073433,0.078784,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,10,0.066078,0.109964,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,11,0.064628,0.102703,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,12,0.061939,0.074051,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,13,0.056192,0.145294,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,14,0.056969,0.076202,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,15,0.045682,0.095405,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,16,0.045079,0.106264,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,17,0.077953,0.108686,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,18,0.053971,0.080809,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,19,0.050431,0.083391,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,20,0.055295,0.081828,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,21,0.044126,0.082044,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,22,0.035335,0.081978,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,23,0.035151,0.095935,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,24,0.039043,0.079195,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,25,0.031911,0.075541,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,26,0.032296,0.084802,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,27,0.039755,0.075383,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,28,0.03754,0.073763,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,29,0.03074,0.080138,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,30,0.033158,0.095785,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,31,0.029662,0.07435,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,32,0.021767,0.084096,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,33,0.021177,0.074157,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,34,0.018665,0.082184,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,35,0.019141,0.090386,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,36,0.022342,0.085403,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,37,0.034854,0.221094,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,38,0.048966,0.088799,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,39,0.026733,0.081887,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,40,0.020382,0.090596,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,41,0.017502,0.077761,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,42,0.016389,0.107591,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,43,0.020462,0.106047,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,44,0.020615,0.079755,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,45,0.014167,0.087544,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,46,0.011582,0.095379,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,47,0.014477,0.083837,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,48,0.012281,0.090336,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,49,0.026306,0.156073,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,50,0.025247,0.090137,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,51,0.013273,0.076407,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,52,0.012522,0.094777,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,53,0.01201,0.080063,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,54,0.009674,0.091434,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,55,0.009084,0.076345,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,56,0.008477,0.086108,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,57,0.009112,0.07894,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,58,0.009041,0.089895,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,59,0.008613,0.088906,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,60,0.006452,0.096573,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,61,0.007625,0.088117,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,62,0.011287,0.086598,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,63,0.005951,0.092336,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,64,0.00545,0.088251,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,65,0.00624,0.096381,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,66,0.007419,0.087807,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,67,0.009674,0.101503,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,68,0.007034,0.090735,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,69,0.004282,0.093444,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,70,0.004494,0.091986,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,71,0.004684,0.097964,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,72,0.00521,0.109776,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,73,0.006429,0.096992,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,74,0.007021,0.085105,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,75,0.005053,0.096449,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,76,0.003783,0.091781,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,77,0.00309,0.093144,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,78,0.025724,0.097594,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,79,0.006609,0.095546,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,80,0.004562,0.096524,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,81,0.00273,0.096622,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,82,0.002514,0.097358,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,83,0.002851,0.093965,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,84,0.0052,0.0973,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,85,0.00269,0.092936,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,86,0.002739,0.093563,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,87,0.002289,0.097508,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,88,0.001849,0.09267,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,89,0.002144,0.093816,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,90,0.001845,0.097824,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,91,0.002361,0.097321,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,92,0.002016,0.096241,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,93,0.0022,0.099583,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,94,0.001803,0.094968,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,95,0.002646,0.094891,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,96,0.001678,0.093364,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,97,0.005608,0.098866,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,98,0.002312,0.096488,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,99,0.002141,0.094894,recorded
+GNN lr=3e-4 (selected 5-fold CV),0,100,0.002016,0.095173,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,0,0.6185353608690727,0.6225748666425412,recomputed_initial
+GNN lr=3e-4 (selected 5-fold CV),1,1,0.334088,0.19796,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,2,0.170533,0.141383,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,3,0.13412,0.148686,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,4,0.109201,0.102201,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,5,0.097801,0.073219,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,6,0.096265,0.08428,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,7,0.085524,0.07533,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,8,0.077595,0.060094,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,9,0.06974,0.070498,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,10,0.065302,0.104525,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,11,0.067371,0.065094,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,12,0.055595,0.108603,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,13,0.056151,0.051857,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,14,0.054737,0.065111,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,15,0.052727,0.07417,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,16,0.043935,0.064844,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,17,0.041813,0.065395,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,18,0.045887,0.048575,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,19,0.045917,0.048866,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,20,0.03791,0.052206,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,21,0.03264,0.067806,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,22,0.035104,0.051783,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,23,0.03152,0.042064,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,24,0.027193,0.051869,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,25,0.029138,0.055468,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,26,0.032046,0.046165,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,27,0.02242,0.05407,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,28,0.023289,0.058844,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,29,0.023703,0.049577,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,30,0.019248,0.0717,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,31,0.01858,0.062741,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,32,0.022277,0.049509,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,33,0.017671,0.058746,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,34,0.016647,0.047052,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,35,0.026925,0.04919,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,36,0.016773,0.070203,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,37,0.042468,0.054435,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,38,0.018774,0.04435,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,39,0.015824,0.042908,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,40,0.022085,0.047501,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,41,0.021335,0.0473,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,42,0.013953,0.045324,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,43,0.01024,0.045385,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,44,0.008855,0.048217,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,45,0.008924,0.051227,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,46,0.006036,0.053744,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,47,0.007941,0.0509,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,48,0.008145,0.062361,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,49,0.007126,0.04888,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,50,0.006761,0.05219,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,51,0.00592,0.071067,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,52,0.005728,0.051693,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,53,0.007094,0.047462,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,54,0.010769,0.056323,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,55,0.01414,0.053541,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,56,0.007641,0.090628,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,57,0.010629,0.046268,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,58,0.004806,0.044469,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,59,0.005039,0.048435,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,60,0.004218,0.049377,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,61,0.003251,0.051825,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,62,0.00527,0.049397,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,63,0.003568,0.06327,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,64,0.011749,0.050205,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,65,0.005407,0.055937,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,66,0.007066,0.051815,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,67,0.004634,0.053103,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,68,0.003947,0.052005,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,69,0.003483,0.056021,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,70,0.002538,0.0511,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,71,0.002525,0.056063,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,72,0.002159,0.050062,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,73,0.002155,0.050645,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,74,0.004003,0.051328,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,75,0.003541,0.054111,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,76,0.002471,0.050433,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,77,0.002275,0.050091,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,78,0.00232,0.049587,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,79,0.00167,0.047575,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,80,0.00166,0.047992,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,81,0.001867,0.050123,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,82,0.001345,0.046279,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,83,0.001045,0.047644,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,84,0.003796,0.048366,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,85,0.001349,0.049801,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,86,0.001194,0.051392,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,87,0.001055,0.048796,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,88,0.001195,0.050284,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,89,0.000904,0.048019,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,90,0.000861,0.050453,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,91,0.001071,0.049299,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,92,0.001154,0.050219,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,93,0.001041,0.050091,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,94,0.00099,0.048982,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,95,0.002674,0.048298,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,96,0.000961,0.047278,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,97,0.001427,0.049792,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,98,0.0008,0.049277,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,99,0.000831,0.053674,recorded
+GNN lr=3e-4 (selected 5-fold CV),1,100,0.000864,0.050822,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,0,0.6343928065363575,0.6337454906933767,recomputed_initial
+GNN lr=3e-4 (selected 5-fold CV),2,1,0.326924,0.188772,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,2,0.165668,0.21621,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,3,0.126548,0.10186,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,4,0.107937,0.115848,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,5,0.116709,0.088093,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,6,0.091976,0.088472,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,7,0.083875,0.080336,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,8,0.08284,0.093192,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,9,0.074963,0.08154,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,10,0.080914,0.07891,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,11,0.069204,0.089318,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,12,0.065087,0.090448,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,13,0.059461,0.070084,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,14,0.057917,0.064535,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,15,0.054502,0.080871,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,16,0.054256,0.068054,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,17,0.045367,0.091002,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,18,0.044119,0.084662,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,19,0.046618,0.10561,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,20,0.042058,0.075622,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,21,0.04438,0.071973,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,22,0.038164,0.060425,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,23,0.038123,0.060382,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,24,0.032822,0.069488,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,25,0.029268,0.071134,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,26,0.0288,0.12774,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,27,0.032807,0.103306,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,28,0.036189,0.163498,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,29,0.041431,0.063916,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,30,0.023363,0.062066,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,31,0.0229,0.070891,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,32,0.026525,0.104068,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,33,0.046914,0.071384,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,34,0.025723,0.059585,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,35,0.022868,0.076599,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,36,0.033419,0.061031,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,37,0.023413,0.050656,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,38,0.021167,0.056912,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,39,0.018131,0.108936,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,40,0.024776,0.059957,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,41,0.017131,0.056997,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,42,0.013572,0.062062,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,43,0.014118,0.073343,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,44,0.025508,0.065904,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,45,0.013155,0.058297,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,46,0.013039,0.06505,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,47,0.011582,0.07322,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,48,0.011698,0.086072,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,49,0.008705,0.069106,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,50,0.008739,0.063423,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,51,0.013949,0.089586,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,52,0.008786,0.075374,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,53,0.008889,0.065013,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,54,0.010369,0.069377,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,55,0.008282,0.065382,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,56,0.006438,0.072973,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,57,0.008128,0.067981,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,58,0.012179,0.0654,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,59,0.01231,0.09135,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,60,0.008914,0.089451,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,61,0.02175,0.073809,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,62,0.007298,0.071985,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,63,0.007227,0.074686,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,64,0.005987,0.073631,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,65,0.006357,0.071405,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,66,0.005593,0.06935,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,67,0.011527,0.068012,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,68,0.009998,0.078402,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,69,0.007447,0.079641,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,70,0.007775,0.072219,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,71,0.016667,0.072705,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,72,0.008249,0.071582,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,73,0.004765,0.071986,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,74,0.004695,0.077471,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,75,0.003776,0.073367,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,76,0.00387,0.06612,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,77,0.003428,0.0725,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,78,0.003396,0.069491,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,79,0.004607,0.074551,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,80,0.004535,0.080626,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,81,0.019863,0.081507,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,82,0.004016,0.075514,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,83,0.013606,0.074232,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,84,0.003417,0.079102,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,85,0.003032,0.081467,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,86,0.00414,0.074604,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,87,0.002652,0.075219,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,88,0.002843,0.075086,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,89,0.002708,0.076179,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,90,0.013807,0.084028,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,91,0.003068,0.075045,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,92,0.003336,0.074211,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,93,0.002402,0.070722,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,94,0.003022,0.073829,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,95,0.002511,0.075333,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,96,0.002824,0.074542,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,97,0.004993,0.073904,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,98,0.002326,0.070362,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,99,0.002432,0.073041,recorded
+GNN lr=3e-4 (selected 5-fold CV),2,100,0.002579,0.070804,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,0,0.5785441283333386,0.5697066326575781,recomputed_initial
+GNN lr=3e-4 (selected 5-fold CV),3,1,0.358626,0.289112,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,2,0.178239,0.147341,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,3,0.138713,0.116025,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,4,0.117366,0.096374,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,5,0.100141,0.114155,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,6,0.089485,0.080847,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,7,0.079854,0.08336,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,8,0.076076,0.090307,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,9,0.068258,0.078043,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,10,0.068544,0.104564,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,11,0.072886,0.081532,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,12,0.061589,0.119102,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,13,0.066963,0.074875,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,14,0.06304,0.070041,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,15,0.055466,0.082511,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,16,0.046784,0.097352,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,17,0.044822,0.084508,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,18,0.043687,0.072378,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,19,0.040239,0.078262,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,20,0.042158,0.075943,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,21,0.039797,0.110521,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,22,0.047092,0.066316,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,23,0.050795,0.06546,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,24,0.053416,0.066264,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,25,0.044941,0.100987,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,26,0.036735,0.076335,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,27,0.035437,0.070353,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,28,0.027559,0.069452,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,29,0.030347,0.077032,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,30,0.023548,0.08844,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,31,0.023165,0.116994,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,32,0.023536,0.071616,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,33,0.025131,0.085636,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,34,0.031753,0.071191,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,35,0.019859,0.074931,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,36,0.026994,0.10282,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,37,0.038314,0.099078,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,38,0.025071,0.075565,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,39,0.033352,0.062418,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,40,0.023611,0.068026,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,41,0.02045,0.082043,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,42,0.017384,0.063772,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,43,0.013576,0.071292,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,44,0.01325,0.063995,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,45,0.012339,0.071867,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,46,0.01362,0.098888,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,47,0.011746,0.075434,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,48,0.01071,0.075744,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,49,0.009036,0.090434,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,50,0.008312,0.083915,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,51,0.009477,0.089568,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,52,0.012169,0.080045,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,53,0.014797,0.120969,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,54,0.01787,0.075791,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,55,0.009643,0.074497,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,56,0.007265,0.080873,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,57,0.007561,0.092965,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,58,0.009887,0.074321,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,59,0.006468,0.076294,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,60,0.006841,0.113203,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,61,0.009105,0.07724,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,62,0.005564,0.07608,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,63,0.004396,0.083998,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,64,0.004743,0.094282,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,65,0.005322,0.090034,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,66,0.004113,0.092545,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,67,0.004197,0.08462,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,68,0.005415,0.08668,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,69,0.004774,0.093875,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,70,0.005744,0.086504,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,71,0.003873,0.097696,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,72,0.00417,0.092961,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,73,0.003305,0.091279,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,74,0.003722,0.08935,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,75,0.003244,0.096947,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,76,0.002907,0.096856,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,77,0.002901,0.090458,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,78,0.003487,0.094286,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,79,0.003182,0.09873,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,80,0.002104,0.090505,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,81,0.002203,0.090532,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,82,0.002243,0.093656,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,83,0.002969,0.112518,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,84,0.002243,0.096819,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,85,0.001998,0.094841,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,86,0.003203,0.095947,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,87,0.001999,0.097317,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,88,0.001686,0.091964,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,89,0.001717,0.095697,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,90,0.001882,0.093748,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,91,0.001275,0.095195,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,92,0.001606,0.098159,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,93,0.03398,0.105939,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,94,0.002034,0.096441,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,95,0.001578,0.096923,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,96,0.001816,0.097956,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,97,0.001494,0.096388,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,98,0.002748,0.096296,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,99,0.001426,0.095977,recorded
+GNN lr=3e-4 (selected 5-fold CV),3,100,0.001311,0.094285,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,0,0.7910668912233018,0.7964645013251596,recomputed_initial
+GNN lr=3e-4 (selected 5-fold CV),4,1,0.479508,0.299849,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,2,0.216101,0.161781,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,3,0.149034,0.191053,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,4,0.124595,0.095289,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,5,0.11282,0.141723,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,6,0.097748,0.081581,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,7,0.081788,0.102754,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,8,0.086739,0.120776,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,9,0.07272,0.100314,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,10,0.069574,0.081344,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,11,0.066492,0.083704,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,12,0.060334,0.080711,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,13,0.055382,0.211797,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,14,0.082689,0.076986,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,15,0.058406,0.077837,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,16,0.054012,0.162701,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,17,0.066944,0.064056,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,18,0.059493,0.069152,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,19,0.043286,0.07013,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,20,0.044314,0.079947,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,21,0.045182,0.101902,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,22,0.040021,0.057948,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,23,0.039101,0.101825,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,24,0.037471,0.071974,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,25,0.043032,0.110464,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,26,0.035214,0.059624,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,27,0.031084,0.142529,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,28,0.039152,0.160132,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,29,0.033929,0.083157,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,30,0.026072,0.083478,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,31,0.028098,0.09962,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,32,0.024615,0.07684,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,33,0.02425,0.074111,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,34,0.024279,0.161975,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,35,0.025488,0.08029,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,36,0.045507,0.076925,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,37,0.023907,0.08257,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,38,0.01863,0.065797,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,39,0.016234,0.071069,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,40,0.018108,0.088629,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,41,0.029643,0.068983,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,42,0.028253,0.085466,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,43,0.024915,0.075217,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,44,0.014331,0.074386,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,45,0.016077,0.073537,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,46,0.013243,0.084083,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,47,0.012138,0.080639,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,48,0.034003,0.09371,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,49,0.028696,0.092836,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,50,0.016413,0.070777,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,51,0.018889,0.078034,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,52,0.01523,0.08939,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,53,0.010858,0.069935,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,54,0.012467,0.08815,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,55,0.009595,0.088368,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,56,0.011489,0.077647,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,57,0.009014,0.077686,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,58,0.008769,0.106849,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,59,0.010196,0.08144,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,60,0.009549,0.093121,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,61,0.019182,0.089431,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,62,0.017909,0.084753,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,63,0.014325,0.081174,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,64,0.011066,0.077109,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,65,0.008736,0.084634,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,66,0.009486,0.089758,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,67,0.006465,0.092391,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,68,0.006027,0.087489,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,69,0.005283,0.080614,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,70,0.007,0.090172,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,71,0.005786,0.088397,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,72,0.006729,0.08751,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,73,0.008703,0.090985,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,74,0.005186,0.085649,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,75,0.005576,0.087019,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,76,0.004783,0.084665,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,77,0.00412,0.083584,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,78,0.004264,0.090668,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,79,0.006071,0.084993,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,80,0.005508,0.088668,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,81,0.003493,0.089569,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,82,0.005122,0.085921,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,83,0.003656,0.092927,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,84,0.003436,0.086796,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,85,0.004158,0.090695,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,86,0.0041,0.085482,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,87,0.00309,0.088328,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,88,0.003226,0.088875,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,89,0.002599,0.086842,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,90,0.002695,0.090345,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,91,0.004042,0.09051,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,92,0.002659,0.087139,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,93,0.002763,0.08595,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,94,0.002805,0.085845,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,95,0.00759,0.091897,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,96,0.005473,0.087383,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,97,0.003432,0.092088,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,98,0.007033,0.089687,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,99,0.002586,0.088701,recorded
+GNN lr=3e-4 (selected 5-fold CV),4,100,0.002744,0.089231,recorded

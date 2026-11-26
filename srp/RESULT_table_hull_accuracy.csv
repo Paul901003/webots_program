@@ -1,0 +1,7 @@
+method,n_scene,sum_gt,sum_pred,sum_found,phantom,recall_at_3diou_0.5,recall_sum_ratio,precision,mean_iou,basis,source
+semcluster(語意分群),364,1273,1418,1196,222,0.94,0.940,0.843,0.852,舊資料集364場(無n1);12視角;semcluster未經GNN/GBM合併;3D IoU Hungarian;未排除GLOBAL_EXCLUDE,data/eval/mv2_eval_summary_iou0.5.csv
+semvote(語意投票),364,1273,1426,1191,235,0.936,0.936,0.835,0.852,舊資料集364場(無n1);12視角;semcluster未經GNN/GBM合併;3D IoU Hungarian;未排除GLOBAL_EXCLUDE,data/eval/mv2_eval_summary_iou0.5.csv
+sempaper(論文法),364,1273,1817,1153,664,0.906,0.906,0.635,0.817,舊資料集364場(無n1);12視角;semcluster未經GNN/GBM合併;3D IoU Hungarian;未排除GLOBAL_EXCLUDE,data/eval/mv2_eval_summary_iou0.5.csv
+cg(ConceptGraphs 逐視角),364,1273,2175,1102,1073,0.866,0.866,0.507,0.79,舊資料集364場(無n1);12視角;semcluster未經GNN/GBM合併;3D IoU Hungarian;未排除GLOBAL_EXCLUDE,data/eval/mv2_eval_summary_iou0.5.csv
+base(3D 連通元件 baseline),364,1273,1103,1074,29,0.844,0.844,0.974,0.857,舊資料集364場(無n1);12視角;semcluster未經GNN/GBM合併;3D IoU Hungarian;未排除GLOBAL_EXCLUDE,data/eval/mv2_eval_summary_iou0.5.csv
+cgbatch(ConceptGraphs 全域批次),364,1273,3692,755,2937,0.593,0.593,0.204,0.737,舊資料集364場(無n1);12視角;semcluster未經GNN/GBM合併;3D IoU Hungarian;未排除GLOBAL_EXCLUDE,data/eval/mv2_eval_summary_iou0.5.csv

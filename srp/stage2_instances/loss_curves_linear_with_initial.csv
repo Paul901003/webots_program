@@ -1,0 +1,1526 @@
+model,fold,x,train_loss,val_loss,point_source
+GBM 11 features,0,0,0.42667912836799665,0.43940530533244326,recomputed_initial
+GBM 11 features,0,25,0.161899,0.17238,recorded
+GBM 11 features,0,50,0.127371,0.140574,recorded
+GBM 11 features,0,75,0.115031,0.132184,recorded
+GBM 11 features,0,100,0.106722,0.127859,recorded
+GBM 11 features,0,125,0.100593,0.125026,recorded
+GBM 11 features,0,150,0.095384,0.123157,recorded
+GBM 11 features,0,175,0.090219,0.120962,recorded
+GBM 11 features,0,200,0.086061,0.119729,recorded
+GBM 11 features,0,225,0.08283,0.118616,recorded
+GBM 11 features,0,250,0.079666,0.117612,recorded
+GBM 11 features,0,275,0.076534,0.116943,recorded
+GBM 11 features,0,300,0.073835,0.116388,recorded
+GBM 11 features,0,325,0.071449,0.116469,recorded
+GBM 11 features,0,350,0.069011,0.116004,recorded
+GBM 11 features,0,375,0.066942,0.116295,recorded
+GBM 11 features,0,400,0.06452,0.116176,recorded
+GBM 11 features,0,425,0.062809,0.1158,recorded
+GBM 11 features,0,450,0.061178,0.115782,recorded
+GBM 11 features,0,475,0.059312,0.115709,recorded
+GBM 11 features,0,500,0.057811,0.11589,recorded
+GBM 11 features,0,525,0.055985,0.115514,recorded
+GBM 11 features,0,550,0.054159,0.115637,recorded
+GBM 11 features,0,575,0.05245,0.115436,recorded
+GBM 11 features,0,600,0.051158,0.115208,recorded
+GBM 11 features,0,625,0.049727,0.115404,recorded
+GBM 11 features,0,650,0.048366,0.11576,recorded
+GBM 11 features,0,675,0.047194,0.116337,recorded
+GBM 11 features,0,700,0.045693,0.116466,recorded
+GBM 11 features,0,725,0.044488,0.116945,recorded
+GBM 11 features,0,750,0.043016,0.116836,recorded
+GBM 11 features,0,775,0.0419,0.117206,recorded
+GBM 11 features,0,800,0.040812,0.117359,recorded
+GBM 11 features,0,825,0.039625,0.117806,recorded
+GBM 11 features,0,850,0.038663,0.117981,recorded
+GBM 11 features,0,875,0.037539,0.11794,recorded
+GBM 11 features,0,900,0.036621,0.11826,recorded
+GBM 11 features,0,925,0.035561,0.118535,recorded
+GBM 11 features,0,950,0.034585,0.11885,recorded
+GBM 11 features,0,975,0.033573,0.119186,recorded
+GBM 11 features,0,1000,0.032573,0.119575,recorded
+GBM 11 features,0,1025,0.031493,0.119811,recorded
+GBM 11 features,0,1050,0.030573,0.119659,recorded
+GBM 11 features,0,1075,0.029697,0.120309,recorded
+GBM 11 features,0,1100,0.028942,0.120396,recorded
+GBM 11 features,0,1125,0.027966,0.120978,recorded
+GBM 11 features,0,1150,0.027213,0.121131,recorded
+GBM 11 features,0,1175,0.026532,0.121422,recorded
+GBM 11 features,0,1200,0.025696,0.122484,recorded
+GBM 11 features,0,1225,0.025047,0.122667,recorded
+GBM 11 features,0,1250,0.024411,0.12307,recorded
+GBM 11 features,0,1275,0.023704,0.123393,recorded
+GBM 11 features,0,1300,0.02314,0.124012,recorded
+GBM 11 features,0,1325,0.022574,0.124392,recorded
+GBM 11 features,0,1350,0.021928,0.124688,recorded
+GBM 11 features,0,1375,0.021322,0.124962,recorded
+GBM 11 features,0,1400,0.020738,0.125489,recorded
+GBM 11 features,0,1425,0.020118,0.126071,recorded
+GBM 11 features,0,1450,0.01956,0.126418,recorded
+GBM 11 features,0,1475,0.018977,0.126744,recorded
+GBM 11 features,0,1500,0.01845,0.126709,recorded
+GBM 11 features,1,0,0.4186631354954599,0.43747490428004043,recomputed_initial
+GBM 11 features,1,25,0.159357,0.168791,recorded
+GBM 11 features,1,50,0.126334,0.137802,recorded
+GBM 11 features,1,75,0.113505,0.126793,recorded
+GBM 11 features,1,100,0.105136,0.120587,recorded
+GBM 11 features,1,125,0.09823,0.115711,recorded
+GBM 11 features,1,150,0.093272,0.112762,recorded
+GBM 11 features,1,175,0.08916,0.11015,recorded
+GBM 11 features,1,200,0.085621,0.108765,recorded
+GBM 11 features,1,225,0.082658,0.107844,recorded
+GBM 11 features,1,250,0.079935,0.106897,recorded
+GBM 11 features,1,275,0.076889,0.106645,recorded
+GBM 11 features,1,300,0.0748,0.106223,recorded
+GBM 11 features,1,325,0.072143,0.10534,recorded
+GBM 11 features,1,350,0.069654,0.105016,recorded
+GBM 11 features,1,375,0.067722,0.105044,recorded
+GBM 11 features,1,400,0.065746,0.104427,recorded
+GBM 11 features,1,425,0.0636,0.104022,recorded
+GBM 11 features,1,450,0.061639,0.103548,recorded
+GBM 11 features,1,475,0.059896,0.103887,recorded
+GBM 11 features,1,500,0.05813,0.103813,recorded
+GBM 11 features,1,525,0.056564,0.103646,recorded
+GBM 11 features,1,550,0.054868,0.103883,recorded
+GBM 11 features,1,575,0.052999,0.103432,recorded
+GBM 11 features,1,600,0.051485,0.102594,recorded
+GBM 11 features,1,625,0.050272,0.102276,recorded
+GBM 11 features,1,650,0.048998,0.10198,recorded
+GBM 11 features,1,675,0.047577,0.102295,recorded
+GBM 11 features,1,700,0.046268,0.102592,recorded
+GBM 11 features,1,725,0.044911,0.102784,recorded
+GBM 11 features,1,750,0.043735,0.1034,recorded
+GBM 11 features,1,775,0.042356,0.103801,recorded
+GBM 11 features,1,800,0.040949,0.103687,recorded
+GBM 11 features,1,825,0.039837,0.103797,recorded
+GBM 11 features,1,850,0.038488,0.103958,recorded
+GBM 11 features,1,875,0.037356,0.10412,recorded
+GBM 11 features,1,900,0.03628,0.104851,recorded
+GBM 11 features,1,925,0.035344,0.104927,recorded
+GBM 11 features,1,950,0.034409,0.105179,recorded
+GBM 11 features,1,975,0.033424,0.105936,recorded
+GBM 11 features,1,1000,0.032624,0.106387,recorded
+GBM 11 features,1,1025,0.031745,0.106648,recorded
+GBM 11 features,1,1050,0.030891,0.106778,recorded
+GBM 11 features,1,1075,0.030202,0.106945,recorded
+GBM 11 features,1,1100,0.029409,0.10734,recorded
+GBM 11 features,1,1125,0.028655,0.107563,recorded
+GBM 11 features,1,1150,0.027941,0.107924,recorded
+GBM 11 features,1,1175,0.027208,0.108141,recorded
+GBM 11 features,1,1200,0.026616,0.108549,recorded
+GBM 11 features,1,1225,0.025982,0.108629,recorded
+GBM 11 features,1,1250,0.025298,0.108921,recorded
+GBM 11 features,1,1275,0.02458,0.10914,recorded
+GBM 11 features,1,1300,0.023965,0.109265,recorded
+GBM 11 features,1,1325,0.023201,0.109703,recorded
+GBM 11 features,1,1350,0.022661,0.110149,recorded
+GBM 11 features,1,1375,0.022107,0.11071,recorded
+GBM 11 features,1,1400,0.021501,0.111071,recorded
+GBM 11 features,1,1425,0.021071,0.111383,recorded
+GBM 11 features,1,1450,0.020491,0.111571,recorded
+GBM 11 features,1,1475,0.02,0.111722,recorded
+GBM 11 features,1,1500,0.019497,0.112449,recorded
+GBM 11 features,2,0,0.42351245312368857,0.4229676236132302,recomputed_initial
+GBM 11 features,2,25,0.160981,0.163868,recorded
+GBM 11 features,2,50,0.127166,0.131962,recorded
+GBM 11 features,2,75,0.114194,0.121307,recorded
+GBM 11 features,2,100,0.106152,0.115853,recorded
+GBM 11 features,2,125,0.099695,0.112237,recorded
+GBM 11 features,2,150,0.094795,0.110418,recorded
+GBM 11 features,2,175,0.090916,0.109148,recorded
+GBM 11 features,2,200,0.086989,0.108147,recorded
+GBM 11 features,2,225,0.083968,0.106955,recorded
+GBM 11 features,2,250,0.080539,0.106022,recorded
+GBM 11 features,2,275,0.077561,0.10561,recorded
+GBM 11 features,2,300,0.075178,0.104622,recorded
+GBM 11 features,2,325,0.071935,0.104697,recorded
+GBM 11 features,2,350,0.069756,0.104951,recorded
+GBM 11 features,2,375,0.067281,0.104559,recorded
+GBM 11 features,2,400,0.065209,0.104455,recorded
+GBM 11 features,2,425,0.063119,0.104171,recorded
+GBM 11 features,2,450,0.060691,0.104146,recorded
+GBM 11 features,2,475,0.058609,0.104269,recorded
+GBM 11 features,2,500,0.056745,0.104521,recorded
+GBM 11 features,2,525,0.055099,0.104126,recorded
+GBM 11 features,2,550,0.05374,0.104238,recorded
+GBM 11 features,2,575,0.052375,0.104422,recorded
+GBM 11 features,2,600,0.050754,0.104519,recorded
+GBM 11 features,2,625,0.049306,0.104729,recorded
+GBM 11 features,2,650,0.047708,0.104668,recorded
+GBM 11 features,2,675,0.046545,0.104662,recorded
+GBM 11 features,2,700,0.044957,0.104928,recorded
+GBM 11 features,2,725,0.043629,0.105435,recorded
+GBM 11 features,2,750,0.042627,0.105496,recorded
+GBM 11 features,2,775,0.041215,0.105453,recorded
+GBM 11 features,2,800,0.040248,0.105873,recorded
+GBM 11 features,2,825,0.039074,0.106082,recorded
+GBM 11 features,2,850,0.037914,0.106172,recorded
+GBM 11 features,2,875,0.036706,0.106226,recorded
+GBM 11 features,2,900,0.035722,0.106549,recorded
+GBM 11 features,2,925,0.034705,0.106984,recorded
+GBM 11 features,2,950,0.033727,0.107392,recorded
+GBM 11 features,2,975,0.032847,0.107658,recorded
+GBM 11 features,2,1000,0.032115,0.10774,recorded
+GBM 11 features,2,1025,0.031409,0.107599,recorded
+GBM 11 features,2,1050,0.030425,0.107776,recorded
+GBM 11 features,2,1075,0.029546,0.107929,recorded
+GBM 11 features,2,1100,0.028738,0.108241,recorded
+GBM 11 features,2,1125,0.027881,0.108351,recorded
+GBM 11 features,2,1150,0.027253,0.108747,recorded
+GBM 11 features,2,1175,0.026594,0.109014,recorded
+GBM 11 features,2,1200,0.025743,0.109171,recorded
+GBM 11 features,2,1225,0.025053,0.109941,recorded
+GBM 11 features,2,1250,0.024357,0.110213,recorded
+GBM 11 features,2,1275,0.023711,0.110286,recorded
+GBM 11 features,2,1300,0.023011,0.110536,recorded
+GBM 11 features,2,1325,0.022468,0.111049,recorded
+GBM 11 features,2,1350,0.021975,0.111289,recorded
+GBM 11 features,2,1375,0.021286,0.111551,recorded
+GBM 11 features,2,1400,0.020653,0.112112,recorded
+GBM 11 features,2,1425,0.020043,0.112639,recorded
+GBM 11 features,2,1450,0.019484,0.11293,recorded
+GBM 11 features,2,1475,0.019014,0.11374,recorded
+GBM 11 features,2,1500,0.018531,0.114179,recorded
+GBM 11 features,3,0,0.43359747970762186,0.41384021892524053,recomputed_initial
+GBM 11 features,3,25,0.168199,0.178726,recorded
+GBM 11 features,3,50,0.133339,0.147989,recorded
+GBM 11 features,3,75,0.120266,0.13667,recorded
+GBM 11 features,3,100,0.111076,0.129871,recorded
+GBM 11 features,3,125,0.104402,0.124957,recorded
+GBM 11 features,3,150,0.099431,0.121325,recorded
+GBM 11 features,3,175,0.09505,0.118945,recorded
+GBM 11 features,3,200,0.091341,0.117842,recorded
+GBM 11 features,3,225,0.088055,0.116579,recorded
+GBM 11 features,3,250,0.084269,0.115463,recorded
+GBM 11 features,3,275,0.08128,0.114389,recorded
+GBM 11 features,3,300,0.078347,0.113396,recorded
+GBM 11 features,3,325,0.076053,0.112713,recorded
+GBM 11 features,3,350,0.073516,0.112324,recorded
+GBM 11 features,3,375,0.071149,0.112199,recorded
+GBM 11 features,3,400,0.068685,0.112118,recorded
+GBM 11 features,3,425,0.066362,0.111859,recorded
+GBM 11 features,3,450,0.064844,0.111905,recorded
+GBM 11 features,3,475,0.062775,0.111599,recorded
+GBM 11 features,3,500,0.06082,0.111271,recorded
+GBM 11 features,3,525,0.058964,0.111583,recorded
+GBM 11 features,3,550,0.05705,0.111338,recorded
+GBM 11 features,3,575,0.055139,0.111288,recorded
+GBM 11 features,3,600,0.053559,0.111413,recorded
+GBM 11 features,3,625,0.051915,0.111636,recorded
+GBM 11 features,3,650,0.050413,0.111362,recorded
+GBM 11 features,3,675,0.048946,0.111353,recorded
+GBM 11 features,3,700,0.047419,0.111368,recorded
+GBM 11 features,3,725,0.046136,0.111654,recorded
+GBM 11 features,3,750,0.04472,0.111393,recorded
+GBM 11 features,3,775,0.043742,0.111211,recorded
+GBM 11 features,3,800,0.042554,0.111308,recorded
+GBM 11 features,3,825,0.041231,0.111577,recorded
+GBM 11 features,3,850,0.040198,0.111319,recorded
+GBM 11 features,3,875,0.038992,0.111435,recorded
+GBM 11 features,3,900,0.037852,0.111902,recorded
+GBM 11 features,3,925,0.036789,0.112332,recorded
+GBM 11 features,3,950,0.035696,0.112671,recorded
+GBM 11 features,3,975,0.034659,0.113113,recorded
+GBM 11 features,3,1000,0.033791,0.113408,recorded
+GBM 11 features,3,1025,0.032827,0.113684,recorded
+GBM 11 features,3,1050,0.032097,0.113825,recorded
+GBM 11 features,3,1075,0.031075,0.113839,recorded
+GBM 11 features,3,1100,0.030321,0.114059,recorded
+GBM 11 features,3,1125,0.029599,0.114329,recorded
+GBM 11 features,3,1150,0.028926,0.114726,recorded
+GBM 11 features,3,1175,0.028112,0.11487,recorded
+GBM 11 features,3,1200,0.027252,0.115438,recorded
+GBM 11 features,3,1225,0.026593,0.115849,recorded
+GBM 11 features,3,1250,0.025937,0.116102,recorded
+GBM 11 features,3,1275,0.025291,0.116479,recorded
+GBM 11 features,3,1300,0.024532,0.117042,recorded
+GBM 11 features,3,1325,0.02379,0.117358,recorded
+GBM 11 features,3,1350,0.023204,0.117434,recorded
+GBM 11 features,3,1375,0.022592,0.117637,recorded
+GBM 11 features,3,1400,0.02201,0.118214,recorded
+GBM 11 features,3,1425,0.021488,0.118655,recorded
+GBM 11 features,3,1450,0.020946,0.119106,recorded
+GBM 11 features,3,1475,0.020406,0.11948,recorded
+GBM 11 features,3,1500,0.019844,0.119961,recorded
+GBM 11 features,4,0,0.4359687970749766,0.4237319671804004,recomputed_initial
+GBM 11 features,4,25,0.168996,0.169242,recorded
+GBM 11 features,4,50,0.134181,0.136911,recorded
+GBM 11 features,4,75,0.120828,0.126964,recorded
+GBM 11 features,4,100,0.112831,0.120874,recorded
+GBM 11 features,4,125,0.10705,0.117529,recorded
+GBM 11 features,4,150,0.101562,0.114542,recorded
+GBM 11 features,4,175,0.096753,0.112044,recorded
+GBM 11 features,4,200,0.093425,0.110763,recorded
+GBM 11 features,4,225,0.089912,0.108657,recorded
+GBM 11 features,4,250,0.086739,0.10766,recorded
+GBM 11 features,4,275,0.083615,0.106776,recorded
+GBM 11 features,4,300,0.080912,0.106403,recorded
+GBM 11 features,4,325,0.078378,0.105902,recorded
+GBM 11 features,4,350,0.075645,0.105659,recorded
+GBM 11 features,4,375,0.073021,0.104954,recorded
+GBM 11 features,4,400,0.070861,0.104099,recorded
+GBM 11 features,4,425,0.068848,0.104146,recorded
+GBM 11 features,4,450,0.06685,0.103701,recorded
+GBM 11 features,4,475,0.064896,0.103308,recorded
+GBM 11 features,4,500,0.062901,0.102814,recorded
+GBM 11 features,4,525,0.060822,0.103005,recorded
+GBM 11 features,4,550,0.059052,0.102819,recorded
+GBM 11 features,4,575,0.057507,0.103013,recorded
+GBM 11 features,4,600,0.055949,0.103058,recorded
+GBM 11 features,4,625,0.054388,0.103028,recorded
+GBM 11 features,4,650,0.053037,0.102506,recorded
+GBM 11 features,4,675,0.051885,0.102444,recorded
+GBM 11 features,4,700,0.050401,0.102445,recorded
+GBM 11 features,4,725,0.048902,0.10234,recorded
+GBM 11 features,4,750,0.047611,0.102815,recorded
+GBM 11 features,4,775,0.046502,0.103093,recorded
+GBM 11 features,4,800,0.045179,0.103115,recorded
+GBM 11 features,4,825,0.044027,0.102872,recorded
+GBM 11 features,4,850,0.042741,0.103043,recorded
+GBM 11 features,4,875,0.041466,0.10295,recorded
+GBM 11 features,4,900,0.040292,0.102746,recorded
+GBM 11 features,4,925,0.039159,0.102367,recorded
+GBM 11 features,4,950,0.038317,0.10287,recorded
+GBM 11 features,4,975,0.037462,0.103113,recorded
+GBM 11 features,4,1000,0.036503,0.103643,recorded
+GBM 11 features,4,1025,0.035646,0.103675,recorded
+GBM 11 features,4,1050,0.034618,0.103729,recorded
+GBM 11 features,4,1075,0.033698,0.103592,recorded
+GBM 11 features,4,1100,0.032629,0.104525,recorded
+GBM 11 features,4,1125,0.031736,0.10468,recorded
+GBM 11 features,4,1150,0.030822,0.104845,recorded
+GBM 11 features,4,1175,0.030097,0.105044,recorded
+GBM 11 features,4,1200,0.02936,0.104896,recorded
+GBM 11 features,4,1225,0.028643,0.105177,recorded
+GBM 11 features,4,1250,0.027872,0.10536,recorded
+GBM 11 features,4,1275,0.027115,0.105308,recorded
+GBM 11 features,4,1300,0.026513,0.105186,recorded
+GBM 11 features,4,1325,0.025835,0.105686,recorded
+GBM 11 features,4,1350,0.025248,0.105966,recorded
+GBM 11 features,4,1375,0.024643,0.106287,recorded
+GBM 11 features,4,1400,0.024039,0.106554,recorded
+GBM 11 features,4,1425,0.023552,0.106697,recorded
+GBM 11 features,4,1450,0.023026,0.107018,recorded
+GBM 11 features,4,1475,0.022483,0.107425,recorded
+GBM 11 features,4,1500,0.021878,0.107651,recorded
+GBM 19 features,0,0,0.42667912836799665,0.43940530533244326,recomputed_initial
+GBM 19 features,0,25,0.159658,0.167599,recorded
+GBM 19 features,0,50,0.122226,0.132314,recorded
+GBM 19 features,0,75,0.10648,0.120811,recorded
+GBM 19 features,0,100,0.097155,0.115485,recorded
+GBM 19 features,0,125,0.090438,0.112702,recorded
+GBM 19 features,0,150,0.084945,0.110145,recorded
+GBM 19 features,0,175,0.078858,0.108007,recorded
+GBM 19 features,0,200,0.073965,0.106569,recorded
+GBM 19 features,0,225,0.070049,0.105567,recorded
+GBM 19 features,0,250,0.066306,0.103748,recorded
+GBM 19 features,0,275,0.063369,0.103035,recorded
+GBM 19 features,0,300,0.06046,0.102284,recorded
+GBM 19 features,0,325,0.05863,0.102372,recorded
+GBM 19 features,0,350,0.055873,0.101771,recorded
+GBM 19 features,0,375,0.053746,0.101422,recorded
+GBM 19 features,0,400,0.051443,0.100948,recorded
+GBM 19 features,0,425,0.04949,0.100685,recorded
+GBM 19 features,0,450,0.047719,0.10053,recorded
+GBM 19 features,0,475,0.045838,0.100924,recorded
+GBM 19 features,0,500,0.04379,0.100589,recorded
+GBM 19 features,0,525,0.042291,0.100613,recorded
+GBM 19 features,0,550,0.040235,0.100473,recorded
+GBM 19 features,0,575,0.038797,0.100657,recorded
+GBM 19 features,0,600,0.037285,0.100465,recorded
+GBM 19 features,0,625,0.035783,0.100696,recorded
+GBM 19 features,0,650,0.034503,0.100613,recorded
+GBM 19 features,0,675,0.032636,0.100986,recorded
+GBM 19 features,0,700,0.031189,0.101229,recorded
+GBM 19 features,0,725,0.02996,0.10143,recorded
+GBM 19 features,0,750,0.028759,0.101706,recorded
+GBM 19 features,0,775,0.0276,0.10184,recorded
+GBM 19 features,0,800,0.026583,0.102181,recorded
+GBM 19 features,0,825,0.025619,0.102446,recorded
+GBM 19 features,0,850,0.024585,0.102646,recorded
+GBM 19 features,0,875,0.02364,0.10309,recorded
+GBM 19 features,0,900,0.022873,0.103185,recorded
+GBM 19 features,0,925,0.022018,0.103297,recorded
+GBM 19 features,0,950,0.021255,0.103584,recorded
+GBM 19 features,0,975,0.020545,0.103851,recorded
+GBM 19 features,0,1000,0.019834,0.103729,recorded
+GBM 19 features,0,1025,0.018982,0.103418,recorded
+GBM 19 features,0,1050,0.018508,0.103399,recorded
+GBM 19 features,0,1075,0.017828,0.103642,recorded
+GBM 19 features,0,1100,0.017246,0.103621,recorded
+GBM 19 features,0,1125,0.016498,0.103861,recorded
+GBM 19 features,0,1150,0.015814,0.104455,recorded
+GBM 19 features,0,1175,0.015309,0.10479,recorded
+GBM 19 features,0,1200,0.014801,0.104931,recorded
+GBM 19 features,0,1225,0.01425,0.104941,recorded
+GBM 19 features,0,1250,0.013679,0.105215,recorded
+GBM 19 features,0,1275,0.013129,0.105261,recorded
+GBM 19 features,0,1300,0.012567,0.105245,recorded
+GBM 19 features,0,1325,0.011999,0.105918,recorded
+GBM 19 features,0,1350,0.011529,0.106244,recorded
+GBM 19 features,0,1375,0.011071,0.106416,recorded
+GBM 19 features,0,1400,0.010673,0.106738,recorded
+GBM 19 features,0,1425,0.010286,0.106831,recorded
+GBM 19 features,0,1450,0.009954,0.106951,recorded
+GBM 19 features,0,1475,0.009609,0.107466,recorded
+GBM 19 features,0,1500,0.009276,0.107826,recorded
+GBM 19 features,1,0,0.4186631354954599,0.43747490428004043,recomputed_initial
+GBM 19 features,1,25,0.156372,0.164939,recorded
+GBM 19 features,1,50,0.119709,0.12722,recorded
+GBM 19 features,1,75,0.104184,0.113585,recorded
+GBM 19 features,1,100,0.094311,0.105124,recorded
+GBM 19 features,1,125,0.086926,0.100221,recorded
+GBM 19 features,1,150,0.080318,0.095657,recorded
+GBM 19 features,1,175,0.07574,0.092129,recorded
+GBM 19 features,1,200,0.072376,0.090878,recorded
+GBM 19 features,1,225,0.069303,0.089094,recorded
+GBM 19 features,1,250,0.065936,0.087849,recorded
+GBM 19 features,1,275,0.063191,0.087104,recorded
+GBM 19 features,1,300,0.060545,0.086732,recorded
+GBM 19 features,1,325,0.057508,0.085463,recorded
+GBM 19 features,1,350,0.054934,0.08519,recorded
+GBM 19 features,1,375,0.052411,0.084787,recorded
+GBM 19 features,1,400,0.050239,0.084652,recorded
+GBM 19 features,1,425,0.048168,0.084491,recorded
+GBM 19 features,1,450,0.046115,0.084375,recorded
+GBM 19 features,1,475,0.044193,0.084028,recorded
+GBM 19 features,1,500,0.042399,0.083903,recorded
+GBM 19 features,1,525,0.040732,0.083462,recorded
+GBM 19 features,1,550,0.039218,0.08339,recorded
+GBM 19 features,1,575,0.03752,0.08282,recorded
+GBM 19 features,1,600,0.036145,0.082529,recorded
+GBM 19 features,1,625,0.034878,0.082445,recorded
+GBM 19 features,1,650,0.03348,0.082202,recorded
+GBM 19 features,1,675,0.032082,0.081634,recorded
+GBM 19 features,1,700,0.030779,0.081895,recorded
+GBM 19 features,1,725,0.029696,0.081801,recorded
+GBM 19 features,1,750,0.028458,0.081602,recorded
+GBM 19 features,1,775,0.027579,0.081716,recorded
+GBM 19 features,1,800,0.026322,0.081437,recorded
+GBM 19 features,1,825,0.025338,0.081326,recorded
+GBM 19 features,1,850,0.024304,0.081088,recorded
+GBM 19 features,1,875,0.023419,0.08117,recorded
+GBM 19 features,1,900,0.022524,0.080777,recorded
+GBM 19 features,1,925,0.02156,0.080966,recorded
+GBM 19 features,1,950,0.020659,0.080631,recorded
+GBM 19 features,1,975,0.019991,0.080163,recorded
+GBM 19 features,1,1000,0.01917,0.080427,recorded
+GBM 19 features,1,1025,0.018404,0.080422,recorded
+GBM 19 features,1,1050,0.017695,0.080586,recorded
+GBM 19 features,1,1075,0.017023,0.08089,recorded
+GBM 19 features,1,1100,0.016345,0.080661,recorded
+GBM 19 features,1,1125,0.015779,0.081036,recorded
+GBM 19 features,1,1150,0.015239,0.081351,recorded
+GBM 19 features,1,1175,0.01476,0.081594,recorded
+GBM 19 features,1,1200,0.014314,0.081568,recorded
+GBM 19 features,1,1225,0.013731,0.081717,recorded
+GBM 19 features,1,1250,0.013161,0.082086,recorded
+GBM 19 features,1,1275,0.012712,0.081872,recorded
+GBM 19 features,1,1300,0.012304,0.082202,recorded
+GBM 19 features,1,1325,0.011858,0.082967,recorded
+GBM 19 features,1,1350,0.011395,0.083441,recorded
+GBM 19 features,1,1375,0.010924,0.083731,recorded
+GBM 19 features,1,1400,0.010561,0.08412,recorded
+GBM 19 features,1,1425,0.010245,0.08461,recorded
+GBM 19 features,1,1450,0.009894,0.084985,recorded
+GBM 19 features,1,1475,0.009521,0.085819,recorded
+GBM 19 features,1,1500,0.009182,0.086171,recorded
+GBM 19 features,2,0,0.42351245312368857,0.4229676236132302,recomputed_initial
+GBM 19 features,2,25,0.157866,0.161466,recorded
+GBM 19 features,2,50,0.119792,0.126384,recorded
+GBM 19 features,2,75,0.104416,0.114707,recorded
+GBM 19 features,2,100,0.093705,0.107665,recorded
+GBM 19 features,2,125,0.086526,0.103391,recorded
+GBM 19 features,2,150,0.080972,0.100597,recorded
+GBM 19 features,2,175,0.07614,0.098813,recorded
+GBM 19 features,2,200,0.071974,0.097621,recorded
+GBM 19 features,2,225,0.068079,0.096458,recorded
+GBM 19 features,2,250,0.06454,0.095572,recorded
+GBM 19 features,2,275,0.061606,0.09532,recorded
+GBM 19 features,2,300,0.058813,0.094497,recorded
+GBM 19 features,2,325,0.056088,0.094131,recorded
+GBM 19 features,2,350,0.053655,0.093748,recorded
+GBM 19 features,2,375,0.051676,0.093648,recorded
+GBM 19 features,2,400,0.049678,0.093371,recorded
+GBM 19 features,2,425,0.04746,0.092813,recorded
+GBM 19 features,2,450,0.04565,0.092875,recorded
+GBM 19 features,2,475,0.043744,0.092447,recorded
+GBM 19 features,2,500,0.042068,0.092375,recorded
+GBM 19 features,2,525,0.040395,0.092035,recorded
+GBM 19 features,2,550,0.038911,0.091681,recorded
+GBM 19 features,2,575,0.037273,0.091746,recorded
+GBM 19 features,2,600,0.035875,0.091548,recorded
+GBM 19 features,2,625,0.034406,0.091365,recorded
+GBM 19 features,2,650,0.03279,0.091354,recorded
+GBM 19 features,2,675,0.031479,0.090839,recorded
+GBM 19 features,2,700,0.030414,0.091085,recorded
+GBM 19 features,2,725,0.029387,0.091445,recorded
+GBM 19 features,2,750,0.028356,0.091937,recorded
+GBM 19 features,2,775,0.027252,0.092167,recorded
+GBM 19 features,2,800,0.026183,0.092381,recorded
+GBM 19 features,2,825,0.02527,0.092871,recorded
+GBM 19 features,2,850,0.024261,0.093264,recorded
+GBM 19 features,2,875,0.023278,0.09374,recorded
+GBM 19 features,2,900,0.022362,0.093709,recorded
+GBM 19 features,2,925,0.021561,0.093938,recorded
+GBM 19 features,2,950,0.020768,0.09385,recorded
+GBM 19 features,2,975,0.019999,0.093888,recorded
+GBM 19 features,2,1000,0.019188,0.09389,recorded
+GBM 19 features,2,1025,0.018489,0.093897,recorded
+GBM 19 features,2,1050,0.017734,0.094288,recorded
+GBM 19 features,2,1075,0.017073,0.094613,recorded
+GBM 19 features,2,1100,0.016559,0.095106,recorded
+GBM 19 features,2,1125,0.015917,0.095284,recorded
+GBM 19 features,2,1150,0.015198,0.095641,recorded
+GBM 19 features,2,1175,0.014625,0.096189,recorded
+GBM 19 features,2,1200,0.014193,0.096153,recorded
+GBM 19 features,2,1225,0.0136,0.096235,recorded
+GBM 19 features,2,1250,0.013163,0.096562,recorded
+GBM 19 features,2,1275,0.01266,0.096883,recorded
+GBM 19 features,2,1300,0.012166,0.097627,recorded
+GBM 19 features,2,1325,0.011719,0.09784,recorded
+GBM 19 features,2,1350,0.011313,0.098199,recorded
+GBM 19 features,2,1375,0.010921,0.098507,recorded
+GBM 19 features,2,1400,0.010629,0.098931,recorded
+GBM 19 features,2,1425,0.010216,0.098928,recorded
+GBM 19 features,2,1450,0.009878,0.099465,recorded
+GBM 19 features,2,1475,0.009551,0.099807,recorded
+GBM 19 features,2,1500,0.009164,0.100219,recorded
+GBM 19 features,3,0,0.43359747970762186,0.41384021892524053,recomputed_initial
+GBM 19 features,3,25,0.163927,0.174582,recorded
+GBM 19 features,3,50,0.124884,0.141253,recorded
+GBM 19 features,3,75,0.109794,0.129451,recorded
+GBM 19 features,3,100,0.09916,0.120615,recorded
+GBM 19 features,3,125,0.0913,0.114211,recorded
+GBM 19 features,3,150,0.084957,0.110194,recorded
+GBM 19 features,3,175,0.080313,0.107821,recorded
+GBM 19 features,3,200,0.076257,0.105197,recorded
+GBM 19 features,3,225,0.072866,0.102851,recorded
+GBM 19 features,3,250,0.070118,0.101533,recorded
+GBM 19 features,3,275,0.066407,0.100369,recorded
+GBM 19 features,3,300,0.063755,0.099324,recorded
+GBM 19 features,3,325,0.06119,0.098766,recorded
+GBM 19 features,3,350,0.058516,0.098184,recorded
+GBM 19 features,3,375,0.056245,0.097351,recorded
+GBM 19 features,3,400,0.05367,0.096699,recorded
+GBM 19 features,3,425,0.051432,0.096392,recorded
+GBM 19 features,3,450,0.049075,0.096018,recorded
+GBM 19 features,3,475,0.047503,0.09592,recorded
+GBM 19 features,3,500,0.045574,0.09511,recorded
+GBM 19 features,3,525,0.043575,0.094988,recorded
+GBM 19 features,3,550,0.041847,0.094699,recorded
+GBM 19 features,3,575,0.040484,0.094279,recorded
+GBM 19 features,3,600,0.038731,0.094258,recorded
+GBM 19 features,3,625,0.036873,0.094179,recorded
+GBM 19 features,3,650,0.035829,0.094259,recorded
+GBM 19 features,3,675,0.034392,0.094129,recorded
+GBM 19 features,3,700,0.03317,0.094354,recorded
+GBM 19 features,3,725,0.031691,0.094123,recorded
+GBM 19 features,3,750,0.030643,0.094144,recorded
+GBM 19 features,3,775,0.0295,0.093669,recorded
+GBM 19 features,3,800,0.028457,0.094316,recorded
+GBM 19 features,3,825,0.027359,0.094451,recorded
+GBM 19 features,3,850,0.026375,0.094373,recorded
+GBM 19 features,3,875,0.02528,0.093662,recorded
+GBM 19 features,3,900,0.024339,0.093347,recorded
+GBM 19 features,3,925,0.023681,0.093242,recorded
+GBM 19 features,3,950,0.022873,0.093368,recorded
+GBM 19 features,3,975,0.022111,0.093676,recorded
+GBM 19 features,3,1000,0.021185,0.09376,recorded
+GBM 19 features,3,1025,0.020348,0.094271,recorded
+GBM 19 features,3,1050,0.019495,0.094613,recorded
+GBM 19 features,3,1075,0.018804,0.094958,recorded
+GBM 19 features,3,1100,0.018097,0.094977,recorded
+GBM 19 features,3,1125,0.017379,0.095337,recorded
+GBM 19 features,3,1150,0.01667,0.095803,recorded
+GBM 19 features,3,1175,0.015964,0.096069,recorded
+GBM 19 features,3,1200,0.015233,0.096687,recorded
+GBM 19 features,3,1225,0.01462,0.09717,recorded
+GBM 19 features,3,1250,0.014076,0.097655,recorded
+GBM 19 features,3,1275,0.013536,0.098069,recorded
+GBM 19 features,3,1300,0.013045,0.097864,recorded
+GBM 19 features,3,1325,0.012636,0.098095,recorded
+GBM 19 features,3,1350,0.012133,0.098649,recorded
+GBM 19 features,3,1375,0.011682,0.099363,recorded
+GBM 19 features,3,1400,0.011258,0.100108,recorded
+GBM 19 features,3,1425,0.010811,0.100331,recorded
+GBM 19 features,3,1450,0.010417,0.100744,recorded
+GBM 19 features,3,1475,0.010036,0.100923,recorded
+GBM 19 features,3,1500,0.009631,0.101683,recorded
+GBM 19 features,4,0,0.4359687970749766,0.4237319671804004,recomputed_initial
+GBM 19 features,4,25,0.165647,0.166584,recorded
+GBM 19 features,4,50,0.126319,0.131119,recorded
+GBM 19 features,4,75,0.1098,0.117774,recorded
+GBM 19 features,4,100,0.099293,0.109584,recorded
+GBM 19 features,4,125,0.092046,0.10584,recorded
+GBM 19 features,4,150,0.0864,0.103034,recorded
+GBM 19 features,4,175,0.081937,0.100771,recorded
+GBM 19 features,4,200,0.077327,0.098648,recorded
+GBM 19 features,4,225,0.073798,0.09792,recorded
+GBM 19 features,4,250,0.070173,0.096588,recorded
+GBM 19 features,4,275,0.066918,0.095989,recorded
+GBM 19 features,4,300,0.064244,0.095833,recorded
+GBM 19 features,4,325,0.061434,0.095633,recorded
+GBM 19 features,4,350,0.059218,0.095177,recorded
+GBM 19 features,4,375,0.05657,0.094626,recorded
+GBM 19 features,4,400,0.054031,0.094794,recorded
+GBM 19 features,4,425,0.051731,0.09443,recorded
+GBM 19 features,4,450,0.049593,0.094501,recorded
+GBM 19 features,4,475,0.047715,0.094061,recorded
+GBM 19 features,4,500,0.045832,0.093687,recorded
+GBM 19 features,4,525,0.04399,0.093521,recorded
+GBM 19 features,4,550,0.042402,0.093258,recorded
+GBM 19 features,4,575,0.040838,0.092938,recorded
+GBM 19 features,4,600,0.039368,0.09253,recorded
+GBM 19 features,4,625,0.037788,0.092435,recorded
+GBM 19 features,4,650,0.036148,0.092256,recorded
+GBM 19 features,4,675,0.034895,0.092002,recorded
+GBM 19 features,4,700,0.033611,0.092138,recorded
+GBM 19 features,4,725,0.032397,0.092039,recorded
+GBM 19 features,4,750,0.031024,0.092081,recorded
+GBM 19 features,4,775,0.029792,0.092382,recorded
+GBM 19 features,4,800,0.028611,0.092498,recorded
+GBM 19 features,4,825,0.027371,0.092364,recorded
+GBM 19 features,4,850,0.026305,0.092506,recorded
+GBM 19 features,4,875,0.025345,0.092871,recorded
+GBM 19 features,4,900,0.024216,0.092921,recorded
+GBM 19 features,4,925,0.023334,0.092663,recorded
+GBM 19 features,4,950,0.022442,0.092766,recorded
+GBM 19 features,4,975,0.021518,0.092958,recorded
+GBM 19 features,4,1000,0.020822,0.093415,recorded
+GBM 19 features,4,1025,0.02005,0.093845,recorded
+GBM 19 features,4,1050,0.019204,0.094557,recorded
+GBM 19 features,4,1075,0.018476,0.095226,recorded
+GBM 19 features,4,1100,0.017786,0.095295,recorded
+GBM 19 features,4,1125,0.017093,0.095514,recorded
+GBM 19 features,4,1150,0.016502,0.095364,recorded
+GBM 19 features,4,1175,0.015954,0.095922,recorded
+GBM 19 features,4,1200,0.015284,0.096294,recorded
+GBM 19 features,4,1225,0.014774,0.096361,recorded
+GBM 19 features,4,1250,0.014217,0.096325,recorded
+GBM 19 features,4,1275,0.013657,0.096372,recorded
+GBM 19 features,4,1300,0.013248,0.096671,recorded
+GBM 19 features,4,1325,0.012744,0.096892,recorded
+GBM 19 features,4,1350,0.012254,0.096983,recorded
+GBM 19 features,4,1375,0.011808,0.097344,recorded
+GBM 19 features,4,1400,0.011347,0.097479,recorded
+GBM 19 features,4,1425,0.010937,0.097861,recorded
+GBM 19 features,4,1450,0.010508,0.098671,recorded
+GBM 19 features,4,1475,0.010087,0.099072,recorded
+GBM 19 features,4,1500,0.009737,0.099093,recorded
+GNN cosine,0,0,0.6821372119095549,0.6826130318461688,recomputed_initial
+GNN cosine,0,1,0.238347,0.151339,recorded
+GNN cosine,0,2,0.127743,0.14724,recorded
+GNN cosine,0,3,0.114301,0.113049,recorded
+GNN cosine,0,4,0.098081,0.114841,recorded
+GNN cosine,0,5,0.089028,0.143282,recorded
+GNN cosine,0,6,0.102624,0.172744,recorded
+GNN cosine,0,7,0.080367,0.146723,recorded
+GNN cosine,0,8,0.081243,0.386089,recorded
+GNN cosine,0,9,0.077381,0.099541,recorded
+GNN cosine,0,10,0.070957,0.105054,recorded
+GNN cosine,0,11,0.068007,0.084273,recorded
+GNN cosine,0,12,0.059444,0.084448,recorded
+GNN cosine,0,13,0.057285,0.241473,recorded
+GNN cosine,0,14,0.05939,0.08643,recorded
+GNN cosine,0,15,0.050854,0.142376,recorded
+GNN cosine,0,16,0.053216,0.100325,recorded
+GNN cosine,0,17,0.043486,0.147215,recorded
+GNN cosine,0,18,0.039209,0.094294,recorded
+GNN cosine,0,19,0.041329,0.154425,recorded
+GNN cosine,0,20,0.0485,0.086978,recorded
+GNN cosine,0,21,0.039598,0.105558,recorded
+GNN cosine,0,22,0.031205,0.120799,recorded
+GNN cosine,0,23,0.03384,0.106097,recorded
+GNN cosine,0,24,0.036143,0.115365,recorded
+GNN cosine,0,25,0.027692,0.08362,recorded
+GNN cosine,0,26,0.025309,0.117675,recorded
+GNN cosine,0,27,0.030242,0.126128,recorded
+GNN cosine,0,28,0.046258,0.098692,recorded
+GNN cosine,0,29,0.023901,0.137251,recorded
+GNN cosine,0,30,0.023652,0.260082,recorded
+GNN cosine,0,31,0.027655,0.085851,recorded
+GNN cosine,0,32,0.018513,0.104669,recorded
+GNN cosine,0,33,0.016286,0.094667,recorded
+GNN cosine,0,34,0.013771,0.108879,recorded
+GNN cosine,0,35,0.014622,0.102653,recorded
+GNN cosine,0,36,0.018355,0.106104,recorded
+GNN cosine,0,37,0.042226,0.118773,recorded
+GNN cosine,0,38,0.027596,0.094406,recorded
+GNN cosine,0,39,0.014723,0.093486,recorded
+GNN cosine,0,40,0.011025,0.109884,recorded
+GNN cosine,0,41,0.009481,0.094001,recorded
+GNN cosine,0,42,0.00959,0.094343,recorded
+GNN cosine,0,43,0.010301,0.095211,recorded
+GNN cosine,0,44,0.008167,0.089776,recorded
+GNN cosine,0,45,0.007905,0.099703,recorded
+GNN cosine,0,46,0.006648,0.104518,recorded
+GNN cosine,0,47,0.006898,0.098056,recorded
+GNN cosine,0,48,0.005523,0.106596,recorded
+GNN cosine,0,49,0.014597,0.104591,recorded
+GNN cosine,0,50,0.008888,0.104096,recorded
+GNN cosine,0,51,0.006718,0.100208,recorded
+GNN cosine,0,52,0.005378,0.106604,recorded
+GNN cosine,0,53,0.006762,0.101851,recorded
+GNN cosine,0,54,0.006326,0.101826,recorded
+GNN cosine,0,55,0.004919,0.101362,recorded
+GNN cosine,0,56,0.004622,0.096879,recorded
+GNN cosine,0,57,0.004894,0.10272,recorded
+GNN cosine,0,58,0.005454,0.101676,recorded
+GNN cosine,0,59,0.012425,0.102149,recorded
+GNN cosine,0,60,0.004511,0.102418,recorded
+GNN cosine,1,0,0.6185353611836464,0.6225748627593293,recomputed_initial
+GNN cosine,1,1,0.234775,0.120812,recorded
+GNN cosine,1,2,0.128822,0.39653,recorded
+GNN cosine,1,3,0.115679,0.137122,recorded
+GNN cosine,1,4,0.102271,0.077869,recorded
+GNN cosine,1,5,0.089695,0.082453,recorded
+GNN cosine,1,6,0.083814,0.071395,recorded
+GNN cosine,1,7,0.092422,0.116441,recorded
+GNN cosine,1,8,0.080403,0.063331,recorded
+GNN cosine,1,9,0.06759,0.06206,recorded
+GNN cosine,1,10,0.063517,0.07196,recorded
+GNN cosine,1,11,0.064411,0.090946,recorded
+GNN cosine,1,12,0.058055,0.098724,recorded
+GNN cosine,1,13,0.055903,0.067509,recorded
+GNN cosine,1,14,0.058263,0.077497,recorded
+GNN cosine,1,15,0.058958,0.058365,recorded
+GNN cosine,1,16,0.045891,0.049182,recorded
+GNN cosine,1,17,0.043433,0.064404,recorded
+GNN cosine,1,18,0.046292,0.071855,recorded
+GNN cosine,1,19,0.053243,0.048344,recorded
+GNN cosine,1,20,0.038928,0.050676,recorded
+GNN cosine,1,21,0.035752,0.054575,recorded
+GNN cosine,1,22,0.03865,0.052623,recorded
+GNN cosine,1,23,0.032646,0.053833,recorded
+GNN cosine,1,24,0.03235,0.095417,recorded
+GNN cosine,1,25,0.027661,0.080108,recorded
+GNN cosine,1,26,0.02384,0.080981,recorded
+GNN cosine,1,27,0.025966,0.076709,recorded
+GNN cosine,1,28,0.022942,0.048219,recorded
+GNN cosine,1,29,0.021945,0.060154,recorded
+GNN cosine,1,30,0.019617,0.052193,recorded
+GNN cosine,1,31,0.01748,0.047222,recorded
+GNN cosine,1,32,0.018143,0.072027,recorded
+GNN cosine,1,33,0.026439,0.053757,recorded
+GNN cosine,1,34,0.017327,0.04711,recorded
+GNN cosine,1,35,0.014557,0.04141,recorded
+GNN cosine,1,36,0.01118,0.047182,recorded
+GNN cosine,1,37,0.018431,0.060145,recorded
+GNN cosine,1,38,0.01646,0.043215,recorded
+GNN cosine,1,39,0.009076,0.042669,recorded
+GNN cosine,1,40,0.013286,0.049239,recorded
+GNN cosine,1,41,0.012647,0.046518,recorded
+GNN cosine,1,42,0.008421,0.044715,recorded
+GNN cosine,1,43,0.00624,0.042776,recorded
+GNN cosine,1,44,0.005778,0.049254,recorded
+GNN cosine,1,45,0.005598,0.045695,recorded
+GNN cosine,1,46,0.004325,0.044704,recorded
+GNN cosine,1,47,0.00509,0.04683,recorded
+GNN cosine,1,48,0.004092,0.046147,recorded
+GNN cosine,1,49,0.004365,0.048362,recorded
+GNN cosine,1,50,0.003979,0.04738,recorded
+GNN cosine,1,51,0.003511,0.047734,recorded
+GNN cosine,1,52,0.003121,0.049798,recorded
+GNN cosine,1,53,0.003443,0.048592,recorded
+GNN cosine,1,54,0.003343,0.050319,recorded
+GNN cosine,1,55,0.003123,0.051121,recorded
+GNN cosine,1,56,0.003413,0.051134,recorded
+GNN cosine,1,57,0.002857,0.051986,recorded
+GNN cosine,1,58,0.003103,0.049683,recorded
+GNN cosine,1,59,0.003367,0.049791,recorded
+GNN cosine,1,60,0.002538,0.052029,recorded
+GNN cosine,2,0,0.6343928058782621,0.633745491783551,recomputed_initial
+GNN cosine,2,1,0.232732,0.13292,recorded
+GNN cosine,2,2,0.132816,0.244944,recorded
+GNN cosine,2,3,0.11486,0.239463,recorded
+GNN cosine,2,4,0.107735,0.08871,recorded
+GNN cosine,2,5,0.088381,0.090045,recorded
+GNN cosine,2,6,0.083761,0.083216,recorded
+GNN cosine,2,7,0.082194,0.107609,recorded
+GNN cosine,2,8,0.089756,0.167516,recorded
+GNN cosine,2,9,0.073922,0.124273,recorded
+GNN cosine,2,10,0.070549,0.079222,recorded
+GNN cosine,2,11,0.062089,0.162409,recorded
+GNN cosine,2,12,0.068079,0.098727,recorded
+GNN cosine,2,13,0.054274,0.083918,recorded
+GNN cosine,2,14,0.056193,0.062476,recorded
+GNN cosine,2,15,0.050261,0.087815,recorded
+GNN cosine,2,16,0.050537,0.073036,recorded
+GNN cosine,2,17,0.044821,0.207426,recorded
+GNN cosine,2,18,0.044162,0.088557,recorded
+GNN cosine,2,19,0.045049,0.072464,recorded
+GNN cosine,2,20,0.041914,0.1276,recorded
+GNN cosine,2,21,0.042358,0.083276,recorded
+GNN cosine,2,22,0.042352,0.066191,recorded
+GNN cosine,2,23,0.031677,0.060793,recorded
+GNN cosine,2,24,0.030941,0.114909,recorded
+GNN cosine,2,25,0.034854,0.075594,recorded
+GNN cosine,2,26,0.027324,0.154716,recorded
+GNN cosine,2,27,0.025778,0.077699,recorded
+GNN cosine,2,28,0.030708,0.109296,recorded
+GNN cosine,2,29,0.029107,0.062054,recorded
+GNN cosine,2,30,0.018581,0.070796,recorded
+GNN cosine,2,31,0.017834,0.067056,recorded
+GNN cosine,2,32,0.015613,0.064446,recorded
+GNN cosine,2,33,0.0154,0.06663,recorded
+GNN cosine,2,34,0.013765,0.056423,recorded
+GNN cosine,2,35,0.014602,0.075329,recorded
+GNN cosine,2,36,0.013636,0.066402,recorded
+GNN cosine,2,37,0.015038,0.068007,recorded
+GNN cosine,2,38,0.016247,0.104686,recorded
+GNN cosine,2,39,0.018424,0.114444,recorded
+GNN cosine,2,40,0.014216,0.06123,recorded
+GNN cosine,2,41,0.008904,0.067849,recorded
+GNN cosine,2,42,0.006379,0.067481,recorded
+GNN cosine,2,43,0.006909,0.062819,recorded
+GNN cosine,2,44,0.006691,0.06408,recorded
+GNN cosine,2,45,0.005831,0.067664,recorded
+GNN cosine,2,46,0.005041,0.069602,recorded
+GNN cosine,2,47,0.004545,0.065646,recorded
+GNN cosine,2,48,0.004104,0.070983,recorded
+GNN cosine,2,49,0.003789,0.073452,recorded
+GNN cosine,2,50,0.005279,0.071683,recorded
+GNN cosine,2,51,0.008416,0.070256,recorded
+GNN cosine,2,52,0.00368,0.068402,recorded
+GNN cosine,2,53,0.00443,0.069271,recorded
+GNN cosine,2,54,0.002947,0.068681,recorded
+GNN cosine,2,55,0.003203,0.067158,recorded
+GNN cosine,2,56,0.00325,0.070525,recorded
+GNN cosine,2,57,0.003302,0.068642,recorded
+GNN cosine,2,58,0.018691,0.068502,recorded
+GNN cosine,2,59,0.003836,0.074196,recorded
+GNN cosine,2,60,0.002989,0.069214,recorded
+GNN cosine,3,0,0.5785441291766261,0.5697066326575781,recomputed_initial
+GNN cosine,3,1,0.247801,0.517156,recorded
+GNN cosine,3,2,0.134236,0.34153,recorded
+GNN cosine,3,3,0.129914,0.137886,recorded
+GNN cosine,3,4,0.106408,0.131523,recorded
+GNN cosine,3,5,0.102999,0.098852,recorded
+GNN cosine,3,6,0.086101,0.080558,recorded
+GNN cosine,3,7,0.076816,0.109026,recorded
+GNN cosine,3,8,0.078466,0.315129,recorded
+GNN cosine,3,9,0.069806,0.079772,recorded
+GNN cosine,3,10,0.067057,0.193213,recorded
+GNN cosine,3,11,0.067447,0.112133,recorded
+GNN cosine,3,12,0.060464,0.167637,recorded
+GNN cosine,3,13,0.057894,0.097734,recorded
+GNN cosine,3,14,0.074589,0.084935,recorded
+GNN cosine,3,15,0.065477,0.090155,recorded
+GNN cosine,3,16,0.047992,0.104709,recorded
+GNN cosine,3,17,0.047666,0.072392,recorded
+GNN cosine,3,18,0.04677,0.085987,recorded
+GNN cosine,3,19,0.043169,0.09512,recorded
+GNN cosine,3,20,0.043103,0.085502,recorded
+GNN cosine,3,21,0.039121,0.09322,recorded
+GNN cosine,3,22,0.038368,0.087865,recorded
+GNN cosine,3,23,0.062768,0.205124,recorded
+GNN cosine,3,24,0.068432,0.070163,recorded
+GNN cosine,3,25,0.046216,0.111785,recorded
+GNN cosine,3,26,0.038021,0.073718,recorded
+GNN cosine,3,27,0.028433,0.06684,recorded
+GNN cosine,3,28,0.02635,0.068335,recorded
+GNN cosine,3,29,0.025519,0.091195,recorded
+GNN cosine,3,30,0.022954,0.09857,recorded
+GNN cosine,3,31,0.023412,0.099501,recorded
+GNN cosine,3,32,0.023708,0.121541,recorded
+GNN cosine,3,33,0.024439,0.09204,recorded
+GNN cosine,3,34,0.020607,0.091698,recorded
+GNN cosine,3,35,0.026316,0.067449,recorded
+GNN cosine,3,36,0.02696,0.172694,recorded
+GNN cosine,3,37,0.035387,0.068221,recorded
+GNN cosine,3,38,0.027564,0.076232,recorded
+GNN cosine,3,39,0.023962,0.067926,recorded
+GNN cosine,3,40,0.018472,0.074135,recorded
+GNN cosine,3,41,0.01521,0.069443,recorded
+GNN cosine,3,42,0.014577,0.070802,recorded
+GNN cosine,3,43,0.011437,0.077423,recorded
+GNN cosine,3,44,0.011497,0.072147,recorded
+GNN cosine,3,45,0.010356,0.076907,recorded
+GNN cosine,3,46,0.010106,0.081556,recorded
+GNN cosine,3,47,0.009812,0.070522,recorded
+GNN cosine,3,48,0.008282,0.082069,recorded
+GNN cosine,3,49,0.007378,0.075854,recorded
+GNN cosine,3,50,0.007989,0.07913,recorded
+GNN cosine,3,51,0.00769,0.090724,recorded
+GNN cosine,3,52,0.007827,0.071964,recorded
+GNN cosine,3,53,0.007575,0.078366,recorded
+GNN cosine,3,54,0.006888,0.075834,recorded
+GNN cosine,3,55,0.006374,0.081094,recorded
+GNN cosine,3,56,0.006261,0.077214,recorded
+GNN cosine,3,57,0.006704,0.080219,recorded
+GNN cosine,3,58,0.005792,0.076319,recorded
+GNN cosine,3,59,0.006075,0.079233,recorded
+GNN cosine,3,60,0.005513,0.07552,recorded
+GNN cosine,4,0,0.791066892247681,0.7964645013251596,recomputed_initial
+GNN cosine,4,1,0.305163,0.274601,recorded
+GNN cosine,4,2,0.144804,0.128705,recorded
+GNN cosine,4,3,0.119255,0.235646,recorded
+GNN cosine,4,4,0.10759,0.09445,recorded
+GNN cosine,4,5,0.095345,0.183153,recorded
+GNN cosine,4,6,0.093096,0.108784,recorded
+GNN cosine,4,7,0.080391,0.076991,recorded
+GNN cosine,4,8,0.073621,0.113664,recorded
+GNN cosine,4,9,0.070427,0.306922,recorded
+GNN cosine,4,10,0.072048,0.125515,recorded
+GNN cosine,4,11,0.07323,0.072488,recorded
+GNN cosine,4,12,0.059563,0.176009,recorded
+GNN cosine,4,13,0.057329,0.099769,recorded
+GNN cosine,4,14,0.057158,0.082142,recorded
+GNN cosine,4,15,0.052345,0.07584,recorded
+GNN cosine,4,16,0.053056,0.094663,recorded
+GNN cosine,4,17,0.100995,0.172096,recorded
+GNN cosine,4,18,0.078673,0.066219,recorded
+GNN cosine,4,19,0.050857,0.067366,recorded
+GNN cosine,4,20,0.044244,0.07647,recorded
+GNN cosine,4,21,0.043038,0.07539,recorded
+GNN cosine,4,22,0.040647,0.081645,recorded
+GNN cosine,4,23,0.041871,0.080734,recorded
+GNN cosine,4,24,0.038173,0.071612,recorded
+GNN cosine,4,25,0.043671,0.088138,recorded
+GNN cosine,4,26,0.032052,0.062478,recorded
+GNN cosine,4,27,0.029007,0.127759,recorded
+GNN cosine,4,28,0.04271,0.097381,recorded
+GNN cosine,4,29,0.036637,0.07585,recorded
+GNN cosine,4,30,0.025742,0.068848,recorded
+GNN cosine,4,31,0.025677,0.106102,recorded
+GNN cosine,4,32,0.021293,0.074665,recorded
+GNN cosine,4,33,0.020733,0.103641,recorded
+GNN cosine,4,34,0.022592,0.076211,recorded
+GNN cosine,4,35,0.024874,0.108074,recorded
+GNN cosine,4,36,0.01891,0.071407,recorded
+GNN cosine,4,37,0.013787,0.065723,recorded
+GNN cosine,4,38,0.014519,0.077336,recorded
+GNN cosine,4,39,0.029316,0.070792,recorded
+GNN cosine,4,40,0.016862,0.072695,recorded
+GNN cosine,4,41,0.015361,0.068322,recorded
+GNN cosine,4,42,0.019267,0.076396,recorded
+GNN cosine,4,43,0.013825,0.070741,recorded
+GNN cosine,4,44,0.011482,0.079804,recorded
+GNN cosine,4,45,0.016486,0.069764,recorded
+GNN cosine,4,46,0.015469,0.076469,recorded
+GNN cosine,4,47,0.009231,0.073106,recorded
+GNN cosine,4,48,0.032672,0.074583,recorded
+GNN cosine,4,49,0.010084,0.074585,recorded
+GNN cosine,4,50,0.01092,0.072533,recorded
+GNN cosine,4,51,0.010305,0.071989,recorded
+GNN cosine,4,52,0.00972,0.080131,recorded
+GNN cosine,4,53,0.007779,0.079904,recorded
+GNN cosine,4,54,0.008114,0.070375,recorded
+GNN cosine,4,55,0.007935,0.071132,recorded
+GNN cosine,4,56,0.007215,0.071424,recorded
+GNN cosine,4,57,0.0069,0.071989,recorded
+GNN cosine,4,58,0.009252,0.073489,recorded
+GNN cosine,4,59,0.007145,0.06874,recorded
+GNN cosine,4,60,0.01158,0.072631,recorded
+GNN plateau,0,0,0.6821372119095549,0.6826130318461688,recomputed_initial
+GNN plateau,0,1,0.236283,0.164612,recorded
+GNN plateau,0,2,0.128948,0.267547,recorded
+GNN plateau,0,3,0.112281,0.130723,recorded
+GNN plateau,0,4,0.096563,0.176859,recorded
+GNN plateau,0,5,0.088109,0.123191,recorded
+GNN plateau,0,6,0.093113,0.179246,recorded
+GNN plateau,0,7,0.078561,0.154429,recorded
+GNN plateau,0,8,0.080525,0.342369,recorded
+GNN plateau,0,9,0.081576,0.097474,recorded
+GNN plateau,0,10,0.066713,0.098076,recorded
+GNN plateau,0,11,0.068631,0.107687,recorded
+GNN plateau,0,12,0.061389,0.090644,recorded
+GNN plateau,0,13,0.065137,0.208154,recorded
+GNN plateau,0,14,0.067288,0.089661,recorded
+GNN plateau,0,15,0.054449,0.202074,recorded
+GNN plateau,0,16,0.050926,0.088536,recorded
+GNN plateau,0,17,0.046793,0.113095,recorded
+GNN plateau,0,18,0.047613,0.083064,recorded
+GNN plateau,0,19,0.051486,0.119062,recorded
+GNN plateau,0,20,0.047573,0.132677,recorded
+GNN plateau,0,21,0.045074,0.089739,recorded
+GNN plateau,0,22,0.037862,0.094293,recorded
+GNN plateau,0,23,0.037633,0.121539,recorded
+GNN plateau,0,24,0.044803,0.107662,recorded
+GNN plateau,0,25,0.035859,0.08144,recorded
+GNN plateau,0,26,0.037459,0.102156,recorded
+GNN plateau,0,27,0.051342,0.101737,recorded
+GNN plateau,0,28,0.059457,0.081841,recorded
+GNN plateau,0,29,0.03412,0.104364,recorded
+GNN plateau,0,30,0.03389,0.103683,recorded
+GNN plateau,0,31,0.037924,0.085028,recorded
+GNN plateau,0,32,0.02843,0.113307,recorded
+GNN plateau,0,33,0.026914,0.099898,recorded
+GNN plateau,0,34,0.022996,0.135469,recorded
+GNN plateau,0,35,0.02612,0.124813,recorded
+GNN plateau,0,36,0.029835,0.108816,recorded
+GNN plateau,0,37,0.056054,0.087781,recorded
+GNN plateau,0,38,0.03908,0.095451,recorded
+GNN plateau,0,39,0.018851,0.090639,recorded
+GNN plateau,0,40,0.015135,0.099147,recorded
+GNN plateau,0,41,0.01476,0.09633,recorded
+GNN plateau,0,42,0.014556,0.104009,recorded
+GNN plateau,0,43,0.026653,0.098965,recorded
+GNN plateau,0,44,0.01281,0.096741,recorded
+GNN plateau,0,45,0.011779,0.103914,recorded
+GNN plateau,0,46,0.010704,0.116464,recorded
+GNN plateau,0,47,0.01027,0.103717,recorded
+GNN plateau,0,48,0.008837,0.1022,recorded
+GNN plateau,0,49,0.015989,0.107432,recorded
+GNN plateau,0,50,0.012452,0.109716,recorded
+GNN plateau,0,51,0.008019,0.105465,recorded
+GNN plateau,0,52,0.006426,0.122574,recorded
+GNN plateau,0,53,0.00698,0.116962,recorded
+GNN plateau,0,54,0.009058,0.120635,recorded
+GNN plateau,0,55,0.005934,0.110023,recorded
+GNN plateau,0,56,0.005729,0.118858,recorded
+GNN plateau,0,57,0.005638,0.112377,recorded
+GNN plateau,0,58,0.006555,0.12422,recorded
+GNN plateau,0,59,0.004867,0.122535,recorded
+GNN plateau,0,60,0.003822,0.116613,recorded
+GNN plateau,1,0,0.6185353611836464,0.6225748627593293,recomputed_initial
+GNN plateau,1,1,0.234303,0.135909,recorded
+GNN plateau,1,2,0.127438,0.149526,recorded
+GNN plateau,1,3,0.115933,0.252736,recorded
+GNN plateau,1,4,0.099116,0.186061,recorded
+GNN plateau,1,5,0.090004,0.095166,recorded
+GNN plateau,1,6,0.087921,0.109461,recorded
+GNN plateau,1,7,0.094646,0.099366,recorded
+GNN plateau,1,8,0.083609,0.070387,recorded
+GNN plateau,1,9,0.068469,0.063575,recorded
+GNN plateau,1,10,0.065495,0.059247,recorded
+GNN plateau,1,11,0.064379,0.073772,recorded
+GNN plateau,1,12,0.05707,0.133197,recorded
+GNN plateau,1,13,0.059004,0.05892,recorded
+GNN plateau,1,14,0.057306,0.141252,recorded
+GNN plateau,1,15,0.054679,0.092229,recorded
+GNN plateau,1,16,0.049838,0.060324,recorded
+GNN plateau,1,17,0.046956,0.146272,recorded
+GNN plateau,1,18,0.052046,0.071866,recorded
+GNN plateau,1,19,0.055866,0.090714,recorded
+GNN plateau,1,20,0.044473,0.054716,recorded
+GNN plateau,1,21,0.041397,0.093518,recorded
+GNN plateau,1,22,0.044043,0.052067,recorded
+GNN plateau,1,23,0.039987,0.062036,recorded
+GNN plateau,1,24,0.035965,0.061944,recorded
+GNN plateau,1,25,0.031876,0.059545,recorded
+GNN plateau,1,26,0.044456,0.047666,recorded
+GNN plateau,1,27,0.033977,0.054179,recorded
+GNN plateau,1,28,0.030136,0.045434,recorded
+GNN plateau,1,29,0.029833,0.070613,recorded
+GNN plateau,1,30,0.028341,0.081458,recorded
+GNN plateau,1,31,0.032025,0.056926,recorded
+GNN plateau,1,32,0.030694,0.159142,recorded
+GNN plateau,1,33,0.051079,0.091123,recorded
+GNN plateau,1,34,0.032308,0.044434,recorded
+GNN plateau,1,35,0.021491,0.048868,recorded
+GNN plateau,1,36,0.022991,0.085964,recorded
+GNN plateau,1,37,0.048275,0.07517,recorded
+GNN plateau,1,38,0.02442,0.063937,recorded
+GNN plateau,1,39,0.022482,0.04623,recorded
+GNN plateau,1,40,0.027208,0.059935,recorded
+GNN plateau,1,41,0.044006,0.036201,recorded
+GNN plateau,1,42,0.022381,0.05129,recorded
+GNN plateau,1,43,0.018357,0.043046,recorded
+GNN plateau,1,44,0.019653,0.046986,recorded
+GNN plateau,1,45,0.018973,0.041332,recorded
+GNN plateau,1,46,0.01301,0.061011,recorded
+GNN plateau,1,47,0.018483,0.05601,recorded
+GNN plateau,1,48,0.019784,0.048799,recorded
+GNN plateau,1,49,0.017813,0.104101,recorded
+GNN plateau,1,50,0.023964,0.074173,recorded
+GNN plateau,1,51,0.016853,0.049023,recorded
+GNN plateau,1,52,0.014481,0.050208,recorded
+GNN plateau,1,53,0.012881,0.07638,recorded
+GNN plateau,1,54,0.014581,0.040756,recorded
+GNN plateau,1,55,0.006487,0.041133,recorded
+GNN plateau,1,56,0.006253,0.046437,recorded
+GNN plateau,1,57,0.00967,0.044233,recorded
+GNN plateau,1,58,0.007792,0.051055,recorded
+GNN plateau,1,59,0.006808,0.048308,recorded
+GNN plateau,1,60,0.007609,0.047814,recorded
+GNN plateau,2,0,0.6343928058782621,0.633745491783551,recomputed_initial
+GNN plateau,2,1,0.232534,0.143703,recorded
+GNN plateau,2,2,0.133742,0.364713,recorded
+GNN plateau,2,3,0.116923,0.471042,recorded
+GNN plateau,2,4,0.108279,0.102107,recorded
+GNN plateau,2,5,0.087069,0.098025,recorded
+GNN plateau,2,6,0.083891,0.092718,recorded
+GNN plateau,2,7,0.081122,0.104303,recorded
+GNN plateau,2,8,0.08212,0.11869,recorded
+GNN plateau,2,9,0.078727,0.29006,recorded
+GNN plateau,2,10,0.112488,0.087029,recorded
+GNN plateau,2,11,0.076081,0.262592,recorded
+GNN plateau,2,12,0.072466,0.081847,recorded
+GNN plateau,2,13,0.065081,0.067788,recorded
+GNN plateau,2,14,0.065418,0.075937,recorded
+GNN plateau,2,15,0.057201,0.104495,recorded
+GNN plateau,2,16,0.052173,0.080695,recorded
+GNN plateau,2,17,0.050236,0.407469,recorded
+GNN plateau,2,18,0.050134,0.061461,recorded
+GNN plateau,2,19,0.048641,0.066203,recorded
+GNN plateau,2,20,0.047633,0.104608,recorded
+GNN plateau,2,21,0.046139,0.10337,recorded
+GNN plateau,2,22,0.047297,0.14244,recorded
+GNN plateau,2,23,0.04058,0.057918,recorded
+GNN plateau,2,24,0.039067,0.08349,recorded
+GNN plateau,2,25,0.037553,0.058749,recorded
+GNN plateau,2,26,0.036903,0.070514,recorded
+GNN plateau,2,27,0.038683,0.193537,recorded
+GNN plateau,2,28,0.038018,0.074721,recorded
+GNN plateau,2,29,0.034438,0.055752,recorded
+GNN plateau,2,30,0.028665,0.083189,recorded
+GNN plateau,2,31,0.029714,0.082886,recorded
+GNN plateau,2,32,0.032131,0.076395,recorded
+GNN plateau,2,33,0.035273,0.059281,recorded
+GNN plateau,2,34,0.028058,0.121607,recorded
+GNN plateau,2,35,0.032517,0.060936,recorded
+GNN plateau,2,36,0.024854,0.073732,recorded
+GNN plateau,2,37,0.026449,0.065465,recorded
+GNN plateau,2,38,0.030787,0.098519,recorded
+GNN plateau,2,39,0.025131,0.097271,recorded
+GNN plateau,2,40,0.035278,0.065441,recorded
+GNN plateau,2,41,0.015806,0.045061,recorded
+GNN plateau,2,42,0.010789,0.061304,recorded
+GNN plateau,2,43,0.01122,0.06128,recorded
+GNN plateau,2,44,0.024513,0.052837,recorded
+GNN plateau,2,45,0.012356,0.067212,recorded
+GNN plateau,2,46,0.010522,0.05601,recorded
+GNN plateau,2,47,0.009659,0.05258,recorded
+GNN plateau,2,48,0.010733,0.0794,recorded
+GNN plateau,2,49,0.008012,0.055644,recorded
+GNN plateau,2,50,0.010053,0.070208,recorded
+GNN plateau,2,51,0.019615,0.060252,recorded
+GNN plateau,2,52,0.008908,0.059016,recorded
+GNN plateau,2,53,0.007111,0.05481,recorded
+GNN plateau,2,54,0.009076,0.069386,recorded
+GNN plateau,2,55,0.009596,0.054477,recorded
+GNN plateau,2,56,0.005162,0.060233,recorded
+GNN plateau,2,57,0.004698,0.056579,recorded
+GNN plateau,2,58,0.005251,0.055449,recorded
+GNN plateau,2,59,0.004008,0.058083,recorded
+GNN plateau,2,60,0.00505,0.064386,recorded
+GNN plateau,3,0,0.5785441291766261,0.5697066326575781,recomputed_initial
+GNN plateau,3,1,0.250466,0.62517,recorded
+GNN plateau,3,2,0.135307,0.18282,recorded
+GNN plateau,3,3,0.116868,0.111709,recorded
+GNN plateau,3,4,0.101364,0.162035,recorded
+GNN plateau,3,5,0.095836,0.11779,recorded
+GNN plateau,3,6,0.084931,0.093415,recorded
+GNN plateau,3,7,0.076213,0.079846,recorded
+GNN plateau,3,8,0.078562,0.14708,recorded
+GNN plateau,3,9,0.069139,0.078657,recorded
+GNN plateau,3,10,0.07109,0.161853,recorded
+GNN plateau,3,11,0.09391,0.107778,recorded
+GNN plateau,3,12,0.067934,0.128873,recorded
+GNN plateau,3,13,0.064343,0.084969,recorded
+GNN plateau,3,14,0.069495,0.070555,recorded
+GNN plateau,3,15,0.055915,0.104637,recorded
+GNN plateau,3,16,0.051679,0.077923,recorded
+GNN plateau,3,17,0.05046,0.071029,recorded
+GNN plateau,3,18,0.051267,0.070028,recorded
+GNN plateau,3,19,0.058513,0.10727,recorded
+GNN plateau,3,20,0.047117,0.079293,recorded
+GNN plateau,3,21,0.041601,0.084242,recorded
+GNN plateau,3,22,0.041117,0.077355,recorded
+GNN plateau,3,23,0.059549,0.079022,recorded
+GNN plateau,3,24,0.07896,0.130728,recorded
+GNN plateau,3,25,0.050499,0.107328,recorded
+GNN plateau,3,26,0.047371,0.096951,recorded
+GNN plateau,3,27,0.037073,0.068138,recorded
+GNN plateau,3,28,0.032936,0.07683,recorded
+GNN plateau,3,29,0.031019,0.094742,recorded
+GNN plateau,3,30,0.031145,0.136263,recorded
+GNN plateau,3,31,0.03076,0.084658,recorded
+GNN plateau,3,32,0.035163,0.139728,recorded
+GNN plateau,3,33,0.038705,0.09633,recorded
+GNN plateau,3,34,0.026835,0.08424,recorded
+GNN plateau,3,35,0.033583,0.073638,recorded
+GNN plateau,3,36,0.03035,0.253397,recorded
+GNN plateau,3,37,0.041757,0.112482,recorded
+GNN plateau,3,38,0.034532,0.11668,recorded
+GNN plateau,3,39,0.032072,0.084939,recorded
+GNN plateau,3,40,0.021924,0.083349,recorded
+GNN plateau,3,41,0.015156,0.083267,recorded
+GNN plateau,3,42,0.014511,0.097691,recorded
+GNN plateau,3,43,0.01301,0.102183,recorded
+GNN plateau,3,44,0.014413,0.101006,recorded
+GNN plateau,3,45,0.011574,0.097797,recorded
+GNN plateau,3,46,0.013405,0.113194,recorded
+GNN plateau,3,47,0.01356,0.104948,recorded
+GNN plateau,3,48,0.00986,0.123317,recorded
+GNN plateau,3,49,0.011022,0.100505,recorded
+GNN plateau,3,50,0.007939,0.099476,recorded
+GNN plateau,3,51,0.007535,0.113653,recorded
+GNN plateau,3,52,0.007848,0.101512,recorded
+GNN plateau,3,53,0.008126,0.108459,recorded
+GNN plateau,3,54,0.012866,0.105632,recorded
+GNN plateau,3,55,0.007854,0.1102,recorded
+GNN plateau,3,56,0.006676,0.105048,recorded
+GNN plateau,3,57,0.005745,0.111427,recorded
+GNN plateau,3,58,0.004807,0.10824,recorded
+GNN plateau,3,59,0.00514,0.117466,recorded
+GNN plateau,3,60,0.005339,0.110105,recorded
+GNN plateau,4,0,0.791066892247681,0.7964645013251596,recomputed_initial
+GNN plateau,4,1,0.303912,0.15906,recorded
+GNN plateau,4,2,0.151518,0.173565,recorded
+GNN plateau,4,3,0.118369,0.240945,recorded
+GNN plateau,4,4,0.105709,0.105744,recorded
+GNN plateau,4,5,0.094602,0.121762,recorded
+GNN plateau,4,6,0.089508,0.11325,recorded
+GNN plateau,4,7,0.079232,0.073761,recorded
+GNN plateau,4,8,0.075177,0.111056,recorded
+GNN plateau,4,9,0.069901,0.207692,recorded
+GNN plateau,4,10,0.071963,0.346635,recorded
+GNN plateau,4,11,0.085866,0.088038,recorded
+GNN plateau,4,12,0.061524,0.216624,recorded
+GNN plateau,4,13,0.060885,0.10969,recorded
+GNN plateau,4,14,0.056652,0.063401,recorded
+GNN plateau,4,15,0.054682,0.210644,recorded
+GNN plateau,4,16,0.136014,0.121786,recorded
+GNN plateau,4,17,0.096659,0.095774,recorded
+GNN plateau,4,18,0.078461,0.072565,recorded
+GNN plateau,4,19,0.061139,0.103117,recorded
+GNN plateau,4,20,0.0561,0.084686,recorded
+GNN plateau,4,21,0.051907,0.117772,recorded
+GNN plateau,4,22,0.048657,0.063417,recorded
+GNN plateau,4,23,0.050053,0.125491,recorded
+GNN plateau,4,24,0.04797,0.068141,recorded
+GNN plateau,4,25,0.056187,0.366027,recorded
+GNN plateau,4,26,0.056913,0.065669,recorded
+GNN plateau,4,27,0.038912,0.087285,recorded
+GNN plateau,4,28,0.039682,0.076314,recorded
+GNN plateau,4,29,0.035695,0.067818,recorded
+GNN plateau,4,30,0.031735,0.070656,recorded
+GNN plateau,4,31,0.032497,0.064756,recorded
+GNN plateau,4,32,0.030285,0.07549,recorded
+GNN plateau,4,33,0.028762,0.071359,recorded
+GNN plateau,4,34,0.030735,0.108539,recorded
+GNN plateau,4,35,0.02467,0.077086,recorded
+GNN plateau,4,36,0.028518,0.083435,recorded
+GNN plateau,4,37,0.019214,0.071751,recorded
+GNN plateau,4,38,0.017552,0.078151,recorded
+GNN plateau,4,39,0.015992,0.073059,recorded
+GNN plateau,4,40,0.016316,0.075508,recorded
+GNN plateau,4,41,0.019034,0.0787,recorded
+GNN plateau,4,42,0.030388,0.080417,recorded
+GNN plateau,4,43,0.019265,0.087423,recorded
+GNN plateau,4,44,0.016919,0.078274,recorded
+GNN plateau,4,45,0.017826,0.073654,recorded
+GNN plateau,4,46,0.018875,0.085536,recorded
+GNN plateau,4,47,0.012927,0.079244,recorded
+GNN plateau,4,48,0.045464,0.079614,recorded
+GNN plateau,4,49,0.015037,0.087023,recorded
+GNN plateau,4,50,0.012656,0.080862,recorded
+GNN plateau,4,51,0.014866,0.077583,recorded
+GNN plateau,4,52,0.012855,0.08725,recorded
+GNN plateau,4,53,0.010573,0.083583,recorded
+GNN plateau,4,54,0.010054,0.077357,recorded
+GNN plateau,4,55,0.009284,0.080887,recorded
+GNN plateau,4,56,0.009119,0.079147,recorded
+GNN plateau,4,57,0.008957,0.080693,recorded
+GNN plateau,4,58,0.009694,0.089022,recorded
+GNN plateau,4,59,0.008187,0.079802,recorded
+GNN plateau,4,60,0.012352,0.082542,recorded
+GNN constant LR,0,0,0.6821372119095549,0.6826130318461688,recomputed_initial
+GNN constant LR,0,1,0.238325,0.1492,recorded
+GNN constant LR,0,2,0.126755,0.182085,recorded
+GNN constant LR,0,3,0.108404,0.12029,recorded
+GNN constant LR,0,4,0.094746,0.122124,recorded
+GNN constant LR,0,5,0.096809,0.110546,recorded
+GNN constant LR,0,6,0.096685,0.113552,recorded
+GNN constant LR,0,7,0.076064,0.097961,recorded
+GNN constant LR,0,8,0.078626,0.512398,recorded
+GNN constant LR,0,9,0.081308,0.094917,recorded
+GNN constant LR,0,10,0.061835,0.086968,recorded
+GNN constant LR,0,11,0.066124,0.17191,recorded
+GNN constant LR,0,12,0.061092,0.125474,recorded
+GNN constant LR,0,13,0.07066,0.233136,recorded
+GNN constant LR,0,14,0.069662,0.086569,recorded
+GNN constant LR,0,15,0.055328,0.080169,recorded
+GNN constant LR,0,16,0.055459,0.091889,recorded
+GNN constant LR,0,17,0.044252,0.094591,recorded
+GNN constant LR,0,18,0.044918,0.09289,recorded
+GNN constant LR,0,19,0.05004,0.108656,recorded
+GNN constant LR,0,20,0.066102,0.11139,recorded
+GNN constant LR,0,21,0.046752,0.079273,recorded
+GNN constant LR,0,22,0.038522,0.082771,recorded
+GNN constant LR,0,23,0.038274,0.11719,recorded
+GNN constant LR,0,24,0.042301,0.106421,recorded
+GNN constant LR,0,25,0.037411,0.085838,recorded
+GNN constant LR,0,26,0.035157,0.138704,recorded
+GNN constant LR,0,27,0.056445,0.102595,recorded
+GNN constant LR,0,28,0.054378,0.100049,recorded
+GNN constant LR,0,29,0.033451,0.125936,recorded
+GNN constant LR,0,30,0.059284,0.230613,recorded
+GNN constant LR,0,31,0.04992,0.076438,recorded
+GNN constant LR,0,32,0.03234,0.105727,recorded
+GNN constant LR,0,33,0.038518,0.084579,recorded
+GNN constant LR,0,34,0.026395,0.098596,recorded
+GNN constant LR,0,35,0.025358,0.132766,recorded
+GNN constant LR,0,36,0.030978,0.095867,recorded
+GNN constant LR,0,37,0.057744,0.140321,recorded
+GNN constant LR,0,38,0.065631,0.096197,recorded
+GNN constant LR,0,39,0.040123,0.081112,recorded
+GNN constant LR,0,40,0.030552,0.088264,recorded
+GNN constant LR,0,41,0.026709,0.119243,recorded
+GNN constant LR,0,42,0.024231,0.089213,recorded
+GNN constant LR,0,43,0.034715,0.082161,recorded
+GNN constant LR,0,44,0.026848,0.079257,recorded
+GNN constant LR,0,45,0.020957,0.095974,recorded
+GNN constant LR,0,46,0.020113,0.113057,recorded
+GNN constant LR,0,47,0.023375,0.109655,recorded
+GNN constant LR,0,48,0.01985,0.160157,recorded
+GNN constant LR,0,49,0.031857,0.764765,recorded
+GNN constant LR,0,50,0.051032,0.109635,recorded
+GNN constant LR,0,51,0.045674,0.085301,recorded
+GNN constant LR,0,52,0.026433,0.10627,recorded
+GNN constant LR,0,53,0.030169,0.077968,recorded
+GNN constant LR,0,54,0.017294,0.093353,recorded
+GNN constant LR,0,55,0.017248,0.080643,recorded
+GNN constant LR,0,56,0.013881,0.079816,recorded
+GNN constant LR,0,57,0.032305,0.086348,recorded
+GNN constant LR,0,58,0.018314,0.090587,recorded
+GNN constant LR,0,59,0.014402,0.111329,recorded
+GNN constant LR,0,60,0.014944,0.097753,recorded
+GNN constant LR,1,0,0.6185353611836464,0.6225748627593293,recomputed_initial
+GNN constant LR,1,1,0.233663,0.197632,recorded
+GNN constant LR,1,2,0.126629,0.513085,recorded
+GNN constant LR,1,3,0.114845,0.227952,recorded
+GNN constant LR,1,4,0.10005,0.145462,recorded
+GNN constant LR,1,5,0.093968,0.067456,recorded
+GNN constant LR,1,6,0.086722,0.074606,recorded
+GNN constant LR,1,7,0.089915,0.107464,recorded
+GNN constant LR,1,8,0.0782,0.059607,recorded
+GNN constant LR,1,9,0.065846,0.060524,recorded
+GNN constant LR,1,10,0.066041,0.111758,recorded
+GNN constant LR,1,11,0.073457,0.061396,recorded
+GNN constant LR,1,12,0.058182,0.341518,recorded
+GNN constant LR,1,13,0.061371,0.049762,recorded
+GNN constant LR,1,14,0.054396,0.063516,recorded
+GNN constant LR,1,15,0.061879,0.054471,recorded
+GNN constant LR,1,16,0.047648,0.045346,recorded
+GNN constant LR,1,17,0.046959,0.047657,recorded
+GNN constant LR,1,18,0.051377,0.100416,recorded
+GNN constant LR,1,19,0.061473,0.044744,recorded
+GNN constant LR,1,20,0.043732,0.049285,recorded
+GNN constant LR,1,21,0.040907,0.06756,recorded
+GNN constant LR,1,22,0.040728,0.068763,recorded
+GNN constant LR,1,23,0.042306,0.041347,recorded
+GNN constant LR,1,24,0.037659,0.09297,recorded
+GNN constant LR,1,25,0.032874,0.045435,recorded
+GNN constant LR,1,26,0.02973,0.048745,recorded
+GNN constant LR,1,27,0.032913,0.049083,recorded
+GNN constant LR,1,28,0.031409,0.129857,recorded
+GNN constant LR,1,29,0.058065,0.088497,recorded
+GNN constant LR,1,30,0.031682,0.055946,recorded
+GNN constant LR,1,31,0.029114,0.0535,recorded
+GNN constant LR,1,32,0.029789,0.069638,recorded
+GNN constant LR,1,33,0.045323,0.045991,recorded
+GNN constant LR,1,34,0.031246,0.048068,recorded
+GNN constant LR,1,35,0.029359,0.046898,recorded
+GNN constant LR,1,36,0.025662,0.054274,recorded
+GNN constant LR,1,37,0.05336,0.043153,recorded
+GNN constant LR,1,38,0.026671,0.050425,recorded
+GNN constant LR,1,39,0.021187,0.037885,recorded
+GNN constant LR,1,40,0.023649,0.052567,recorded
+GNN constant LR,1,41,0.027519,0.046424,recorded
+GNN constant LR,1,42,0.022324,0.068519,recorded
+GNN constant LR,1,43,0.018214,0.056619,recorded
+GNN constant LR,1,44,0.018441,0.044116,recorded
+GNN constant LR,1,45,0.019278,0.0472,recorded
+GNN constant LR,1,46,0.013834,0.054781,recorded
+GNN constant LR,1,47,0.021306,0.086608,recorded
+GNN constant LR,1,48,0.02163,0.0511,recorded
+GNN constant LR,1,49,0.019509,0.065689,recorded
+GNN constant LR,1,50,0.01707,0.084564,recorded
+GNN constant LR,1,51,0.017752,0.050826,recorded
+GNN constant LR,1,52,0.01603,0.062099,recorded
+GNN constant LR,1,53,0.019674,0.080717,recorded
+GNN constant LR,1,54,0.021356,0.059328,recorded
+GNN constant LR,1,55,0.01325,0.062004,recorded
+GNN constant LR,1,56,0.0167,0.079597,recorded
+GNN constant LR,1,57,0.014666,0.057221,recorded
+GNN constant LR,1,58,0.015535,0.045751,recorded
+GNN constant LR,1,59,0.023799,0.170069,recorded
+GNN constant LR,1,60,0.01418,0.055302,recorded
+GNN constant LR,2,0,0.6343928058782621,0.633745491783551,recomputed_initial
+GNN constant LR,2,1,0.234061,0.144737,recorded
+GNN constant LR,2,2,0.136121,0.474355,recorded
+GNN constant LR,2,3,0.116013,0.269178,recorded
+GNN constant LR,2,4,0.107876,0.098244,recorded
+GNN constant LR,2,5,0.088401,0.08528,recorded
+GNN constant LR,2,6,0.085028,0.127532,recorded
+GNN constant LR,2,7,0.084213,0.145246,recorded
+GNN constant LR,2,8,0.091213,0.143418,recorded
+GNN constant LR,2,9,0.071442,0.070275,recorded
+GNN constant LR,2,10,0.078901,0.066931,recorded
+GNN constant LR,2,11,0.063701,0.374713,recorded
+GNN constant LR,2,12,0.064425,0.097094,recorded
+GNN constant LR,2,13,0.055102,0.087718,recorded
+GNN constant LR,2,14,0.058377,0.054869,recorded
+GNN constant LR,2,15,0.054712,0.077455,recorded
+GNN constant LR,2,16,0.051344,0.057111,recorded
+GNN constant LR,2,17,0.048004,0.122143,recorded
+GNN constant LR,2,18,0.045509,0.165059,recorded
+GNN constant LR,2,19,0.046622,0.069573,recorded
+GNN constant LR,2,20,0.044213,0.08553,recorded
+GNN constant LR,2,21,0.046337,0.058929,recorded
+GNN constant LR,2,22,0.043498,0.066254,recorded
+GNN constant LR,2,23,0.039144,0.060597,recorded
+GNN constant LR,2,24,0.040997,0.116484,recorded
+GNN constant LR,2,25,0.052321,0.071673,recorded
+GNN constant LR,2,26,0.038717,0.197082,recorded
+GNN constant LR,2,27,0.035044,0.051997,recorded
+GNN constant LR,2,28,0.037631,0.102474,recorded
+GNN constant LR,2,29,0.034804,0.060311,recorded
+GNN constant LR,2,30,0.027548,0.092639,recorded
+GNN constant LR,2,31,0.028919,0.074546,recorded
+GNN constant LR,2,32,0.02939,0.09647,recorded
+GNN constant LR,2,33,0.027581,0.062133,recorded
+GNN constant LR,2,34,0.02946,0.098818,recorded
+GNN constant LR,2,35,0.028441,0.075072,recorded
+GNN constant LR,2,36,0.02575,0.078597,recorded
+GNN constant LR,2,37,0.020441,0.060415,recorded
+GNN constant LR,2,38,0.023323,0.347469,recorded
+GNN constant LR,2,39,0.037545,0.367116,recorded
+GNN constant LR,2,40,0.057091,0.063676,recorded
+GNN constant LR,2,41,0.027267,0.062901,recorded
+GNN constant LR,2,42,0.018527,0.055794,recorded
+GNN constant LR,2,43,0.019872,0.080779,recorded
+GNN constant LR,2,44,0.038654,0.054146,recorded
+GNN constant LR,2,45,0.023239,0.093771,recorded
+GNN constant LR,2,46,0.018266,0.061792,recorded
+GNN constant LR,2,47,0.017934,0.19488,recorded
+GNN constant LR,2,48,0.017404,0.079176,recorded
+GNN constant LR,2,49,0.015251,0.063718,recorded
+GNN constant LR,2,50,0.017155,0.067871,recorded
+GNN constant LR,2,51,0.031852,0.06903,recorded
+GNN constant LR,2,52,0.016805,0.06232,recorded
+GNN constant LR,2,53,0.014945,0.061659,recorded
+GNN constant LR,2,54,0.019937,0.066891,recorded
+GNN constant LR,2,55,0.018979,0.066868,recorded
+GNN constant LR,2,56,0.014903,0.098988,recorded
+GNN constant LR,2,57,0.013867,0.077682,recorded
+GNN constant LR,2,58,0.024411,0.143556,recorded
+GNN constant LR,2,59,0.024324,0.1024,recorded
+GNN constant LR,2,60,0.015236,0.073719,recorded
+GNN constant LR,3,0,0.5785441291766261,0.5697066326575781,recomputed_initial
+GNN constant LR,3,1,0.251139,0.285017,recorded
+GNN constant LR,3,2,0.132922,0.174476,recorded
+GNN constant LR,3,3,0.111883,0.119167,recorded
+GNN constant LR,3,4,0.100441,0.504408,recorded
+GNN constant LR,3,5,0.091866,0.097747,recorded
+GNN constant LR,3,6,0.085072,0.075762,recorded
+GNN constant LR,3,7,0.076552,0.104824,recorded
+GNN constant LR,3,8,0.074762,0.109817,recorded
+GNN constant LR,3,9,0.065552,0.139884,recorded
+GNN constant LR,3,10,0.068686,0.156136,recorded
+GNN constant LR,3,11,0.090934,0.110095,recorded
+GNN constant LR,3,12,0.066421,0.085461,recorded
+GNN constant LR,3,13,0.059735,0.070173,recorded
+GNN constant LR,3,14,0.070232,0.081167,recorded
+GNN constant LR,3,15,0.063384,0.061688,recorded
+GNN constant LR,3,16,0.050062,0.127639,recorded
+GNN constant LR,3,17,0.051386,0.076991,recorded
+GNN constant LR,3,18,0.047869,0.065361,recorded
+GNN constant LR,3,19,0.045317,0.068673,recorded
+GNN constant LR,3,20,0.045743,0.053843,recorded
+GNN constant LR,3,21,0.043259,0.095645,recorded
+GNN constant LR,3,22,0.044167,0.081548,recorded
+GNN constant LR,3,23,0.054371,0.084359,recorded
+GNN constant LR,3,24,0.087094,0.096144,recorded
+GNN constant LR,3,25,0.052308,0.079933,recorded
+GNN constant LR,3,26,0.046161,0.098783,recorded
+GNN constant LR,3,27,0.048535,0.067849,recorded
+GNN constant LR,3,28,0.036745,0.072056,recorded
+GNN constant LR,3,29,0.035728,0.088456,recorded
+GNN constant LR,3,30,0.031397,0.135861,recorded
+GNN constant LR,3,31,0.035276,0.074197,recorded
+GNN constant LR,3,32,0.051121,0.109298,recorded
+GNN constant LR,3,33,0.042885,0.080007,recorded
+GNN constant LR,3,34,0.030072,0.058191,recorded
+GNN constant LR,3,35,0.028901,0.065074,recorded
+GNN constant LR,3,36,0.036438,0.856851,recorded
+GNN constant LR,3,37,0.065388,0.097287,recorded
+GNN constant LR,3,38,0.047951,0.075602,recorded
+GNN constant LR,3,39,0.048154,0.064088,recorded
+GNN constant LR,3,40,0.039598,0.073623,recorded
+GNN constant LR,3,41,0.025652,0.080311,recorded
+GNN constant LR,3,42,0.028058,0.069362,recorded
+GNN constant LR,3,43,0.021349,0.102935,recorded
+GNN constant LR,3,44,0.023835,0.075676,recorded
+GNN constant LR,3,45,0.020571,0.078144,recorded
+GNN constant LR,3,46,0.022467,0.128482,recorded
+GNN constant LR,3,47,0.022185,0.086352,recorded
+GNN constant LR,3,48,0.02285,0.093908,recorded
+GNN constant LR,3,49,0.049274,0.082311,recorded
+GNN constant LR,3,50,0.023996,0.104594,recorded
+GNN constant LR,3,51,0.02293,0.095081,recorded
+GNN constant LR,3,52,0.027349,0.213221,recorded
+GNN constant LR,3,53,0.022105,0.108219,recorded
+GNN constant LR,3,54,0.046153,0.070124,recorded
+GNN constant LR,3,55,0.033869,0.079192,recorded
+GNN constant LR,3,56,0.022585,0.095568,recorded
+GNN constant LR,3,57,0.01932,0.105463,recorded
+GNN constant LR,3,58,0.017339,0.075371,recorded
+GNN constant LR,3,59,0.014414,0.121513,recorded
+GNN constant LR,3,60,0.018773,0.096531,recorded
+GNN constant LR,4,0,0.791066892247681,0.7964645013251596,recomputed_initial
+GNN constant LR,4,1,0.303887,0.236052,recorded
+GNN constant LR,4,2,0.140748,0.182841,recorded
+GNN constant LR,4,3,0.116753,0.181678,recorded
+GNN constant LR,4,4,0.10562,0.080197,recorded
+GNN constant LR,4,5,0.101035,0.164204,recorded
+GNN constant LR,4,6,0.091842,0.080841,recorded
+GNN constant LR,4,7,0.081719,0.083772,recorded
+GNN constant LR,4,8,0.074886,0.203455,recorded
+GNN constant LR,4,9,0.072409,0.160831,recorded
+GNN constant LR,4,10,0.072964,0.1518,recorded
+GNN constant LR,4,11,0.07094,0.086304,recorded
+GNN constant LR,4,12,0.060035,0.168319,recorded
+GNN constant LR,4,13,0.057358,0.184077,recorded
+GNN constant LR,4,14,0.060235,0.085609,recorded
+GNN constant LR,4,15,0.057183,0.097382,recorded
+GNN constant LR,4,16,0.053486,0.376628,recorded
+GNN constant LR,4,17,0.073557,0.099558,recorded
+GNN constant LR,4,18,0.088182,0.101061,recorded
+GNN constant LR,4,19,0.053851,0.083256,recorded
+GNN constant LR,4,20,0.049777,0.083424,recorded
+GNN constant LR,4,21,0.056805,0.169304,recorded
+GNN constant LR,4,22,0.045072,0.087873,recorded
+GNN constant LR,4,23,0.051747,0.121821,recorded
+GNN constant LR,4,24,0.044042,0.137338,recorded
+GNN constant LR,4,25,0.063869,0.102717,recorded
+GNN constant LR,4,26,0.04074,0.06845,recorded
+GNN constant LR,4,27,0.035641,0.268695,recorded
+GNN constant LR,4,28,0.043594,0.1851,recorded
+GNN constant LR,4,29,0.04493,0.079231,recorded
+GNN constant LR,4,30,0.034902,0.099984,recorded
+GNN constant LR,4,31,0.041455,0.074399,recorded
+GNN constant LR,4,32,0.029484,0.073669,recorded
+GNN constant LR,4,33,0.033804,0.102037,recorded
+GNN constant LR,4,34,0.054054,0.184768,recorded
+GNN constant LR,4,35,0.034339,0.102215,recorded
+GNN constant LR,4,36,0.063772,0.090197,recorded
+GNN constant LR,4,37,0.040357,0.10193,recorded
+GNN constant LR,4,38,0.032569,0.077747,recorded
+GNN constant LR,4,39,0.028381,0.076445,recorded
+GNN constant LR,4,40,0.029844,0.130351,recorded
+GNN constant LR,4,41,0.02465,0.07709,recorded
+GNN constant LR,4,42,0.030572,0.193114,recorded
+GNN constant LR,4,43,0.066373,0.081691,recorded
+GNN constant LR,4,44,0.039599,0.105451,recorded
+GNN constant LR,4,45,0.035023,0.089796,recorded
+GNN constant LR,4,46,0.031103,0.080949,recorded
+GNN constant LR,4,47,0.024197,0.070672,recorded
+GNN constant LR,4,48,0.055231,0.10154,recorded
+GNN constant LR,4,49,0.06108,0.067978,recorded
+GNN constant LR,4,50,0.037523,0.115651,recorded
+GNN constant LR,4,51,0.037105,0.105535,recorded
+GNN constant LR,4,52,0.030024,0.101651,recorded
+GNN constant LR,4,53,0.021801,0.073115,recorded
+GNN constant LR,4,54,0.019699,0.074304,recorded
+GNN constant LR,4,55,0.019178,0.084618,recorded
+GNN constant LR,4,56,0.01642,0.130551,recorded
+GNN constant LR,4,57,0.016745,0.096496,recorded
+GNN constant LR,4,58,0.02046,0.080612,recorded
+GNN constant LR,4,59,0.01786,0.077489,recorded
+GNN constant LR,4,60,0.021873,0.092676,recorded
