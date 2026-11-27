@@ -1,0 +1,1675 @@
+{
+ "rows": [
+  {
+   "group": "lift_fail",
+   "scene": "occb6_scene0362",
+   "key": "00683c68cd",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_occb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "014_lemon",
+    "new_label": 4,
+    "extra": []
+   },
+   "supports": [],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_occbc4pbnlr1e490",
+    "target_label": 5
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb3_scene0036",
+   "key": "0789a4ecaa",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "010_potted_meat_can",
+    "new_label": 3,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "071_nine_hole_peg_test",
+     "new_label": 1,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 1
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb3_scene0040",
+   "key": "11cd304cdf",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "065-b_cups",
+    "new_label": 1,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "077_rubiks_cube",
+     "new_label": 2,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 1
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb3_scene0040",
+   "key": "c571a0a7b0",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "065-b_cups",
+    "new_label": 1,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "077_rubiks_cube",
+     "new_label": 2,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 1
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb3_scene0040",
+   "key": "321a920d3b",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "065-b_cups",
+    "new_label": 1,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "077_rubiks_cube",
+     "new_label": 2,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 1
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb3_scene0043",
+   "key": "8504d33ea1",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "002_master_chef_can",
+    "new_label": 2,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "008_pudding_box",
+     "new_label": 3,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 2
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb3_scene0060",
+   "key": "3573dcb80b",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "077_rubiks_cube",
+    "new_label": 1,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "071_nine_hole_peg_test",
+     "new_label": 3,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 1
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb3_scene0106",
+   "key": "89e06e8fd7",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "065-c_cups",
+    "new_label": 1,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "009_gelatin_box",
+     "new_label": 3,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 1
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb3_scene0111",
+   "key": "6219c2df15",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "065-a_cups",
+    "new_label": 1,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "009_gelatin_box",
+     "new_label": 3,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 1
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb3_scene0111",
+   "key": "ac4653504e",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "065-a_cups",
+    "new_label": 1,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "009_gelatin_box",
+     "new_label": 3,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 1
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb3_scene0135",
+   "key": "a07dba23ae",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "005_tomato_soup_can",
+    "new_label": 1,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "009_gelatin_box",
+     "new_label": 2,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 1
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb3_scene0161",
+   "key": "c7e0608afc",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "061_foam_brick",
+    "new_label": 2,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "009_gelatin_box",
+     "new_label": 3,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 2
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb3_scene0161",
+   "key": "62c27fd87d",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "061_foam_brick",
+    "new_label": 2,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "009_gelatin_box",
+     "new_label": 3,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 2
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb3_scene0171",
+   "key": "0727059c07",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "005_tomato_soup_can",
+    "new_label": 3,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "002_master_chef_can",
+     "new_label": 1,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 3
+   }
+  },
+  {
+   "group": "lift_fail",
+   "scene": "stkb3_scene0175",
+   "key": "4e55141e9c",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "010_potted_meat_can",
+    "new_label": 2,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "008_pudding_box",
+     "new_label": 3,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 2
+   }
+  },
+  {
+   "group": "lift_fail",
+   "scene": "stkb3_scene0175",
+   "key": "672a1afc60",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "010_potted_meat_can",
+    "new_label": 2,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "008_pudding_box",
+     "new_label": 3,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 2
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb3_scene0176",
+   "key": "00d340247d",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "065-e_cups",
+    "new_label": 2,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "009_gelatin_box",
+     "new_label": 3,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 2
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb3_scene0198",
+   "key": "84348c50f1",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "010_potted_meat_can",
+    "new_label": 1,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "008_pudding_box",
+     "new_label": 3,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 1
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb3_scene0198",
+   "key": "8bf0b0526c",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "010_potted_meat_can",
+    "new_label": 1,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "008_pudding_box",
+     "new_label": 3,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 1
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb3_scene0198",
+   "key": "02d18d9188",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "010_potted_meat_can",
+    "new_label": 1,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "008_pudding_box",
+     "new_label": 3,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 1
+   }
+  },
+  {
+   "group": "lift_fail",
+   "scene": "stkb3_scene0204",
+   "key": "23c743857c",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "021_bleach_cleanser",
+    "new_label": 1,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "071_nine_hole_peg_test",
+     "new_label": 2,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 1
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb4_scene0037",
+   "key": "0b0b7590d4",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "065-b_cups",
+    "new_label": 2,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "026_sponge",
+     "new_label": 3,
+     "extra": [
+      5
+     ]
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 2
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb4_scene0091",
+   "key": "273201bb3e",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "065-a_cups",
+    "new_label": 1,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "005_tomato_soup_can",
+     "new_label": 2,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 1
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb4_scene0122",
+   "key": "1869371c3d",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "010_potted_meat_can",
+    "new_label": 3,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "008_pudding_box",
+     "new_label": 4,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 3
+   }
+  },
+  {
+   "group": "lift_fail",
+   "scene": "stkb4_scene0169",
+   "key": "0ce2f0cf64",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "007_tuna_fish_can",
+    "new_label": 4,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "002_master_chef_can",
+     "new_label": 1,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 4
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb4_scene0205",
+   "key": "07e8e91d51",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "065-c_cups",
+    "new_label": 3,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "026_sponge",
+     "new_label": 4,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 3
+   }
+  },
+  {
+   "group": "lift_fail",
+   "scene": "stkb4_scene0216",
+   "key": "11e8934f5e",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "065-c_cups",
+    "new_label": 2,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "026_sponge",
+     "new_label": 4,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 2
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb4_scene0236",
+   "key": "05edc1bf3b",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "002_master_chef_can",
+    "new_label": 1,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "008_pudding_box",
+     "new_label": 4,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 1
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb4_scene0249",
+   "key": "1598f9402a",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "065-i_cups",
+    "new_label": 1,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "008_pudding_box",
+     "new_label": 3,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 1
+   }
+  },
+  {
+   "group": "lift_fail",
+   "scene": "stkb4_scene0258",
+   "key": "14388d0f52",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "007_tuna_fish_can",
+    "new_label": 3,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "008_pudding_box",
+     "new_label": 5,
+     "extra": [
+      4
+     ]
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 3
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb4_scene0283",
+   "key": "0727bcaff9",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "065-b_cups",
+    "new_label": 1,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "009_gelatin_box",
+     "new_label": 3,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 1
+   }
+  },
+  {
+   "group": "lift_fail",
+   "scene": "stkb4_scene0299",
+   "key": "0d337fadee",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "007_tuna_fish_can",
+    "new_label": 1,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "002_master_chef_can",
+     "new_label": 2,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 1
+   }
+  },
+  {
+   "group": "lift_fail",
+   "scene": "stkb4_scene0333",
+   "key": "0757a1fce9",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "009_gelatin_box",
+    "new_label": 2,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "071_nine_hole_peg_test",
+     "new_label": 3,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 4
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb4_scene0376",
+   "key": "1ab6d7aca5",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "005_tomato_soup_can",
+    "new_label": 1,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "009_gelatin_box",
+     "new_label": 3,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 1
+   }
+  },
+  {
+   "group": "lift_fail",
+   "scene": "stkb5_scene0029",
+   "key": "0a6774ee46",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "061_foam_brick",
+    "new_label": 3,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "026_sponge",
+     "new_label": 5,
+     "extra": [
+      6
+     ]
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 3
+   }
+  },
+  {
+   "group": "lift_fail",
+   "scene": "stkb5_scene0045",
+   "key": "07dd34d65d",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "065-a_cups",
+    "new_label": null,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "002_master_chef_can",
+     "new_label": 1,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 1
+   }
+  },
+  {
+   "group": "lift_fail",
+   "scene": "stkb5_scene0166",
+   "key": "1e88170bb5",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "025_mug",
+    "new_label": 1,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "008_pudding_box",
+     "new_label": 2,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 1
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb5_scene0194",
+   "key": "0a54422065",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "065-a_cups",
+    "new_label": 1,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "026_sponge",
+     "new_label": 4,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 1
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb5_scene0195",
+   "key": "08a3708b77",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "005_tomato_soup_can",
+    "new_label": 3,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "009_gelatin_box",
+     "new_label": 5,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 3
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb5_scene0260",
+   "key": "0cf6a10655",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "065-j_cups",
+    "new_label": 2,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "071_nine_hole_peg_test",
+     "new_label": 3,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 1
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb5_scene0266",
+   "key": "00d2d84e9f",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "065-h_cups",
+    "new_label": 2,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "008_pudding_box",
+     "new_label": 5,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 2
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb5_scene0275",
+   "key": "023e351482",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "065-b_cups",
+    "new_label": 1,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "026_sponge",
+     "new_label": 5,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 1
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb5_scene0276",
+   "key": "20787f331e",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "061_foam_brick",
+    "new_label": 2,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "026_sponge",
+     "new_label": 4,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 2
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb5_scene0282",
+   "key": "1ff87f1e2e",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "005_tomato_soup_can",
+    "new_label": 2,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "007_tuna_fish_can",
+     "new_label": null,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 3
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb5_scene0311",
+   "key": "0fa4245028",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "002_master_chef_can",
+    "new_label": 1,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "071_nine_hole_peg_test",
+     "new_label": null,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 1
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb5_scene0311",
+   "key": "5302778b83",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "005_tomato_soup_can",
+    "new_label": 4,
+    "extra": [
+     10
+    ]
+   },
+   "supports": [
+    {
+     "gt_name": "007_tuna_fish_can",
+     "new_label": 2,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 5
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb5_scene0312",
+   "key": "07923fd1f1",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "065-d_cups",
+    "new_label": 1,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "008_pudding_box",
+     "new_label": 5,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 1
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb5_scene0316",
+   "key": "373b555ab0",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "061_foam_brick",
+    "new_label": 3,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "009_gelatin_box",
+     "new_label": 4,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 3
+   }
+  },
+  {
+   "group": "lift_fail",
+   "scene": "stkb5_scene0327",
+   "key": "0fd0efff39",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "065-a_cups",
+    "new_label": 1,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "007_tuna_fish_can",
+     "new_label": 3,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 3
+   }
+  },
+  {
+   "group": "lift_fail",
+   "scene": "stkb5_scene0353",
+   "key": "0554de5a0a",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "065-c_cups",
+    "new_label": 4,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "026_sponge",
+     "new_label": 5,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 4
+   }
+  },
+  {
+   "group": "lift_fail",
+   "scene": "stkb5_scene0360",
+   "key": "42d2e2ffc7",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "065-b_cups",
+    "new_label": 3,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "077_rubiks_cube",
+     "new_label": 4,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 3
+   }
+  },
+  {
+   "group": "lift_fail",
+   "scene": "stkb5_scene0378",
+   "key": "3ecab86de5",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "007_tuna_fish_can",
+    "new_label": 4,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "008_pudding_box",
+     "new_label": 3,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 5
+   }
+  },
+  {
+   "group": "lift_fail",
+   "scene": "stkb5_scene0382",
+   "key": "4479390612",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "061_foam_brick",
+    "new_label": 2,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "008_pudding_box",
+     "new_label": 5,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 2
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb6_scene0131",
+   "key": "15feac9a67",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "065-e_cups",
+    "new_label": 3,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "008_pudding_box",
+     "new_label": 5,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 5
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb6_scene0140",
+   "key": "00fc46a4ea",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "065-a_cups",
+    "new_label": 5,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "009_gelatin_box",
+     "new_label": 6,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 5
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb6_scene0207",
+   "key": "072e5d81b2",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "065-g_cups",
+    "new_label": 2,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "071_nine_hole_peg_test",
+     "new_label": 4,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 1
+   }
+  },
+  {
+   "group": "lift_fail",
+   "scene": "stkb6_scene0207",
+   "key": "0072ec2598",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "065-c_cups",
+    "new_label": 1,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "026_sponge",
+     "new_label": 6,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 2
+   }
+  },
+  {
+   "group": "lift_fail",
+   "scene": "stkb6_scene0249",
+   "key": "079c0773cd",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "065-f_cups",
+    "new_label": 4,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "071_nine_hole_peg_test",
+     "new_label": 5,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 4
+   }
+  },
+  {
+   "group": "lift_fail",
+   "scene": "stkb6_scene0263",
+   "key": "0006195a82",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "025_mug",
+    "new_label": 1,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "008_pudding_box",
+     "new_label": 6,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 1
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb6_scene0277",
+   "key": "0299f85864",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "065-e_cups",
+    "new_label": 1,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "036_wood_block",
+     "new_label": 4,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 1
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb6_scene0277",
+   "key": "144b27eb5d",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "061_foam_brick",
+    "new_label": 3,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "002_master_chef_can",
+     "new_label": 2,
+     "extra": [
+      8
+     ]
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 3
+   }
+  },
+  {
+   "group": "lift_fail",
+   "scene": "stkb6_scene0361",
+   "key": "102f943ca1",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "061_foam_brick",
+    "new_label": 4,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "009_gelatin_box",
+     "new_label": 2,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 4
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb6_scene0410",
+   "key": "0d6eb1fc52",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "061_foam_brick",
+    "new_label": 1,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "002_master_chef_can",
+     "new_label": 6,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 2
+   }
+  },
+  {
+   "group": "lift_fail",
+   "scene": "stkb6_scene0441",
+   "key": "0d62be0166",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "061_foam_brick",
+    "new_label": 1,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "036_wood_block",
+     "new_label": 2,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 1
+   }
+  },
+  {
+   "group": "lift_fail",
+   "scene": "stkb6_scene0441",
+   "key": "13896fa332",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "061_foam_brick",
+    "new_label": 1,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "036_wood_block",
+     "new_label": 2,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 1
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb6_scene0462",
+   "key": "109a4c9120",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "065-j_cups",
+    "new_label": 2,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "008_pudding_box",
+     "new_label": 6,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 2
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb6_scene0462",
+   "key": "15a448d3d7",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "065-e_cups",
+    "new_label": 1,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "036_wood_block",
+     "new_label": 3,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 1
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb6_scene0486",
+   "key": "0b6847afeb",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "065-i_cups",
+    "new_label": 3,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "008_pudding_box",
+     "new_label": 6,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 6
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb6_scene0497",
+   "key": "034bbb897d",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "002_master_chef_can",
+    "new_label": 2,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "071_nine_hole_peg_test",
+     "new_label": 6,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 2
+   }
+  },
+  {
+   "group": "success_support_backoff",
+   "scene": "stkb6_scene0510",
+   "key": "07f086e2f6",
+   "inst_root": "srp_hull_predbboxgrow_v3p9_stkb",
+   "hull_root": "srp_hull_mv2_v12_am1",
+   "target": {
+    "gt_name": "061_foam_brick",
+    "new_label": 4,
+    "extra": []
+   },
+   "supports": [
+    {
+     "gt_name": "026_sponge",
+     "new_label": 3,
+     "extra": []
+    }
+   ],
+   "c4": {
+    "inst_root": "srp_hull_divB_t101_c4pbnlr1e490",
+    "target_label": 6
+   }
+  }
+ ],
+ "dropped_excluded_scenes": [
+  {
+   "scene": "stkb3_scene0002",
+   "key": "7289bab438",
+   "group": "success_support_backoff"
+  },
+  {
+   "scene": "stkb3_scene0017",
+   "key": "04eedc3a40",
+   "group": "lift_fail"
+  },
+  {
+   "scene": "stkb3_scene0195",
+   "key": "6d491d7271",
+   "group": "success_support_backoff"
+  },
+  {
+   "scene": "stkb3_scene0195",
+   "key": "ddb56d63bf",
+   "group": "success_support_backoff"
+  },
+  {
+   "scene": "stkb4_scene0226",
+   "key": "12a49b7eb8",
+   "group": "lift_fail"
+  },
+  {
+   "scene": "stkb5_scene0220",
+   "key": "039144840f",
+   "group": "lift_fail"
+  },
+  {
+   "scene": "stkb5_scene0226",
+   "key": "09538bca64",
+   "group": "lift_fail"
+  },
+  {
+   "scene": "stkb5_scene0314",
+   "key": "0163d093a5",
+   "group": "success_support_backoff"
+  },
+  {
+   "scene": "stkb6_scene0185",
+   "key": "02e15efc82",
+   "group": "success_support_backoff"
+  },
+  {
+   "scene": "stkb6_scene0558",
+   "key": "0ecbcfaf49",
+   "group": "success_support_backoff"
+  }
+ ],
+ "build_meta": {
+  "script": "srp/stage5_gnn/eval_mk/export_lift_cases_v3bbox.py",
+  "src": "/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/closedform/lift_cases_for_gnn.json",
+  "grasp_rule": "夾走 i → labels==i 的 voxel + overlap_members 含 i 且 inst_zc 最高者的 voxel"
+ }
+}
