@@ -37,6 +37,7 @@
 import argparse
 import csv
 import glob
+import os
 import json
 import sys
 from collections import defaultdict
@@ -192,9 +193,11 @@ def main():
                "| min | p5 | p10 | p25 | 中位 | <0.1 的比例 | <0.05 的比例 |", "|---|---|---|---|---|---|---|",
                f"| {q[0]:.3f} | {q[1]:.3f} | {q[2]:.3f} | {q[3]:.3f} | {q[4]:.3f} | "
                f"{np.mean(np.array(allrep)<0.1)*100:.2f}% | {np.mean(np.array(allrep)<0.05)*100:.2f}% |"]
-    out = HERE / f"RESULT_match_eval_v2_{a.inst_root}.md"
+    OD = Path(os.environ["MATCH_EVAL_OUT_DIR"]) if os.environ.get("MATCH_EVAL_OUT_DIR") else HERE   # opt-in(2026-11-26):重算對照組時不覆寫既有結果檔
+    OD.mkdir(parents=True, exist_ok=True)
+    out = OD / f"RESULT_match_eval_v2_{a.inst_root}.md"
     out.write_text("\n".join(md), encoding="utf-8")
-    with open(HERE / f"match_eval_v2_{a.inst_root}_perscene.csv", "w", newline="") as fh:
+    with open(OD / f"match_eval_v2_{a.inst_root}_perscene.csv", "w", newline="") as fh:
         w = csv.writer(fh); w.writerow(["scene", "n_obj", "n_found", "n_miss", "n_extra",
                                         "n_inst", "rep_iou", "n_pair", "n_pair_gt", "n_nosep", "miss"])
         for sc, r in rows:

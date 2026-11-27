@@ -1,0 +1,18 @@
+{
+ "script": "build_pairs_gtbbox.py",
+ "when": "2026-11-26T19:21:48",
+ "inst_prefix": "srp_hull_semclusterMKks_r640f16_am1",
+ "hull_root": "srp_hull_mv2_v12_am1",
+ "gt_root": "srp_hull_gtbboxgrow_am1",
+ "scenes_file": "/home/cho/.claude/jobs/106f4592/tmp/pairs_mk/chunks/c39",
+ "n_scenes": 100,
+ "n_c3": 3716,
+ "n_rows": 3716,
+ "n_pos": 3487,
+ "skipped": {
+  "no_object": 0,
+  "gex": 0
+ },
+ "candidate": "eval_merge_rules.signals conn3d(與現行相同)",
+ "label": "3D GT-bbox 長框多數決(1..N)"
+}

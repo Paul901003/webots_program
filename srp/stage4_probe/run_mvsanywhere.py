@@ -60,7 +60,7 @@ def load_model():
     return model
 
 
-def process_scene(model, sc, ress, depth_range_mode, write_fused):
+def process_scene(model, sc, ress, depth_range_mode, write_fused, save_f16=False):
     t_scene0 = time.time()
     sdir = REPO / "data" / "captures_fast" / f"multi_{sc.split('_')[0]}" / sc
     views = sorted(VP.selected_view_names(12))
@@ -99,7 +99,12 @@ def process_scene(model, sc, ress, depth_range_mode, write_fused):
             torch.cuda.synchronize(); dt = time.time() - t0
             mem = torch.cuda.max_memory_allocated() / 2**20
             d = o["depth"].float().cpu().numpy().reshape(o["depth"].shape[-2:]); h, w = d.shape   # preprocess_and_run 回傳已去掉批次維度 (H,W)
-            ts = time.time(); np.save(out / f"depth_{v}.npy", d); t_save += time.time() - ts
+            ts = time.time()
+            if save_f16:                       # opt-in(2026-11-26):float16 壓縮 npz,省空間(實測每場約 1.2 MB、最大誤差 <0.5 mm)
+                np.savez_compressed(out / f"depth_{v}.npz", depth=d.astype(np.float16))
+            else:
+                np.save(out / f"depth_{v}.npy", d)
+            t_save += time.time() - ts
             ok = np.isfinite(d) & (d > 0)
             if write_fused:
                 K = cam.intrinsics(W0, H0); K[0] *= w / W0; K[1] *= h / H0     # 輸出解析度的內參
@@ -119,6 +124,7 @@ def process_scene(model, sc, ress, depth_range_mode, write_fused):
                     target_image_size=RES[rk], input_hw=[H0, W0], views=views, mvsanywhere_commit="5bd49bb",
                     weights="mvsanywhere_hero.ckpt", num_refinement_steps=1, depth_range=depth_range_mode,
                     sources="其餘 11 視角", n_points=n_pts, fused_written=write_fused, per_view=per,
+                    depth_format=("npz_float16" if save_f16 else "npy_float32"),
                     total_sec=round(sum(p["sec"] for p in per), 2), prep_sec=round(t_prep, 3), save_sec=round(t_save, 3),
                     note="未過濾、未去重;不讀 captures depth.npy;total_sec = 12 視角推論合計(不含載入模型)")
         (out / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -132,11 +138,12 @@ def main():
     ap.add_argument("--depth-range", choices=["auto", "hullbbox"], default="auto",
                     help="hullbbox:每視角深度範圍 = 相機到 srp_hull_mv2_v12_am1 佔據 bbox 8 角點的最近/最遠距離 ±0.05 m(只用輪廓 hull,不用深度相機);輸出目錄加 _dr")
     ap.add_argument("--no-ply", action="store_true", help="只存逐視角深度,不寫 fused.ply(1280 一場約 430 MB)")
+    ap.add_argument("--save-f16", action="store_true", help="opt-in:深度存 depth_<視角>.npz(float16 壓縮,鍵 depth),不存 .npy")
     a = ap.parse_args()
     t0 = time.time(); model = load_model(); t_load = time.time() - t0
     print("模型載入秒數", round(t_load, 2), flush=True)
     for sc in a.scenes:
-        process_scene(model, sc, a.res, a.depth_range, not a.no_ply)
+        process_scene(model, sc, a.res, a.depth_range, not a.no_ply, a.save_f16)
 
 
 if __name__ == "__main__":

@@ -18,6 +18,7 @@
 用法:./mvs_confirm_hull.py [--neigh 0|26] [--mvsa r1280_dr|r640_dr] <場> [...](--mvsa 需在 --neigh 之後)
 """
 import json
+import os
 import sys
 import time
 from datetime import datetime
@@ -56,7 +57,12 @@ def run(sc):
     sdir = REPO / "data" / "captures_fast" / f"multi_{sc.split('_')[0]}" / sc
     support = np.zeros(occ.shape, np.uint8)
     for v in meta["views"]:
-        d = np.load(mdir / f"depth_{v}.npy"); H, W = d.shape
+        fmt = os.environ.get("MVSA_DEPTH_FMT", "auto")     # opt-in(2026-11-26):auto=有 .npy 讀 .npy,否則讀 float16 .npz;npz=強制讀 .npz(比對用)
+        if fmt == "npz" or (fmt == "auto" and not (mdir / f"depth_{v}.npy").is_file()):
+            d = np.load(mdir / f"depth_{v}.npz")["depth"].astype(np.float32)
+        else:
+            d = np.load(mdir / f"depth_{v}.npy")
+        H, W = d.shape
         fg = np.zeros((H0, W0), bool)
         for b, _ in MK.kept_object_masks(EVAL / "mobilesamv2_fast" / sc / v):
             fg |= b
@@ -87,7 +93,7 @@ def run(sc):
     bm = dict(script="mvs_confirm_hull.py", when=datetime.now().isoformat(timespec="seconds"), hull_root=HULL,
               mvsanywhere=f"mvsanywhere/<場>/{MVSA_DIR}", min_views=MIN_VIEWS, neighborhood=("26 鄰(1 voxel 內)" if NEIGH == 26 else "只落點 voxel"),
               fg_rule="kept_object_masks 聯集 − 手臂剪影", label="1 = 確認表面;0 = 其餘佔據(含內部)", stats=st)
-    out = EVAL / OUT / sc; out.mkdir(parents=True, exist_ok=True)
+    out = EVAL / os.environ.get("MVSC_OUT", OUT) / sc; out.mkdir(parents=True, exist_ok=True)   # MVSC_OUT:opt-in 改輸出 root(比對用)
     np.savez_compressed(out / "instances.npz", labels=labels, occupancy=hz["occupancy"], grid_min=hz["grid_min"],
                         voxel_size=hz["voxel_size"], support_views=support, build_meta=json.dumps(bm, ensure_ascii=False))
     return st
@@ -121,6 +127,8 @@ def main():
                  f"{r['conf_true']/max(r['surf_true'],1):.3f} | {r['conf_ghost']/max(r['surf_ghost'],1):.3f} | {r['sec']} |")
     L.append(f"\nWebots(方塊、不平滑;確認=彩色,其餘佔據=灰):`SRP_VIZ_ARGS=\"<場> 1 {OUT} cubes grayfill\"`,先完全關閉 Webots,"
              "`cd /home/cho/webots_program && SRP_VIZ_ARGS=... webots /home/cho/webots_program/worlds/hull_viz.wbt`。")
+    if os.environ.get("MVSC_NO_RESULT") == "1":        # opt-in:全量加跑時不覆寫既有 RESULT 檔
+        return
     (HERE / ("RESULT_mvs_confirm_hull.md" if NEIGH == 26 else ("RESULT_mvs_confirm_hull_neigh0.md" if MVSA_DIR == "r1280_dr" else f"RESULT_mvs_confirm_hull_neigh0_{MVSA_DIR}.md"))).write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L[4:]))
 

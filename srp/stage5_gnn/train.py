@@ -63,6 +63,7 @@
 import argparse
 import csv
 import json
+import os
 import time
 from collections import defaultdict
 from datetime import datetime
@@ -76,8 +77,8 @@ from sklearn.model_selection import GroupKFold
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-CACHE = REPO / "data" / "eval" / "gnn_edge_cache"
-PAIRS = REPO / "srp" / "stage2_instances" / "pair_feats_pooled.csv"
+CACHE = REPO / "data" / "eval" / os.environ.get("GNN_CACHE", "gnn_edge_cache")            # opt-in env(2026-11-26),不設=原本
+PAIRS = Path(os.environ["GNN_PAIRS"]) if os.environ.get("GNN_PAIRS") else REPO / "srp" / "stage2_instances" / "pair_feats_pooled.csv"
 OUT = REPO / "srp" / "stage2_instances" / "pair_score_gnn.csv"
 import sys
 sys.path.insert(0, str(HERE))

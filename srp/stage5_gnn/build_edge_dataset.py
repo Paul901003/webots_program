@@ -57,6 +57,7 @@ env :無(路徑寫在檔內常數,改路徑請改這裡並記在 build_meta)
 import argparse
 import csv
 import json
+import os
 import time
 from collections import defaultdict
 from datetime import datetime
@@ -73,6 +74,12 @@ BASE = {"stkb": "srp_hull_semcluster_reNNfpSd_am1_stkb",
         "occb": "srp_hull_semcluster_reNNfpSd_am1_occb",
         "nb": "srp_hull_semcluster_reNNfpSd_am1_nb"}
 OUT = EVAL / "gnn_edge_cache"
+# opt-in(2026-11-26,SPEC_train_gnn_mk_20261126.md §5):不設時與原本完全相同
+if os.environ.get("GNN_BASE_PREFIX"):
+    BASE = {g: f"{os.environ['GNN_BASE_PREFIX']}_{g}" for g in ("stkb", "occb", "nb")}
+if os.environ.get("GNN_CACHE"):
+    OUT = EVAL / os.environ["GNN_CACHE"]
+PAIRS_CSV = Path(os.environ["GNN_PAIRS"]) if os.environ.get("GNN_PAIRS") else REPO / "srp/stage2_instances/pair_feats_pooled.csv"
 ST26 = ndimage.generate_binary_structure(3, 3)
 ST6 = ndimage.generate_binary_structure(3, 1)
 
@@ -156,7 +163,7 @@ def main():
     ap.add_argument("--max-node-pts", type=int, default=0, help="0 = 不設上限(預設)")
     a = ap.parse_args()
 
-    R = list(csv.DictReader(open(REPO / "srp/stage2_instances/pair_feats_pooled.csv")))
+    R = list(csv.DictReader(open(PAIRS_CSV)))
     bys = defaultdict(list)
     grp = {}
     for r in R:
@@ -190,7 +197,7 @@ def main():
     q = np.percentile(nraw_all, [0, 25, 50, 75, 95, 100]).astype(int).tolist()
     meta = dict(script="build_edge_dataset.py",
                 when=datetime.now().isoformat(timespec="seconds"),
-                hull_root=HULL, base_root=BASE, radius=a.radius,
+                hull_root=HULL, base_root=BASE, pairs_csv=str(PAIRS_CSV), radius=a.radius,
                 max_edge_pts=a.max_edge_pts, max_node_pts=a.max_node_pts,
                 n_scenes=len(scenes), n_edges=tot_e, n_nodes=tot_n,
                 n_edges_subsampled=tot_sub,
