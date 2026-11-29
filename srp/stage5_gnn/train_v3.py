@@ -12,7 +12,7 @@
   loss_curve_<tag>.csv、train_meta_<tag>.json。
 用法:./train_v3.py --tag v3_pbn_lr1e4 --lr 1e-4 --precise-bn [--scenes srp/stage5_gnn/scenes_mk_4350.txt] [--epochs 100]
 """
-import argparse, copy, csv, json, sys, time
+import argparse, copy, csv, json, os, sys, time
 from datetime import datetime
 from pathlib import Path
 import numpy as np
@@ -25,7 +25,10 @@ HERE = Path(__file__).resolve().parent; REPO = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 import model as M0                 # noqa: E402
 from model_v3 import MergeGNN3     # noqa: E402
-G = REPO / "data" / "eval" / "gnn_graph_v3"
+from model_v4 import MergeGNN4     # noqa: E402
+MODELS = {"v3": MergeGNN3, "v4": MergeGNN4}   # opt-in --model(2026-11-27),預設 v3 = 原行為
+ARCH = MergeGNN3
+G = REPO / "data" / "eval" / os.environ.get("GNN_GRAPH_DIR", "gnn_graph_v3")   # opt-in(2026-11-28):預設不變
 DEV = "cuda" if torch.cuda.is_available() else "cpu"
 
 
@@ -85,7 +88,7 @@ def precise_bn(net, D, s_tr, bs, nrm):
 
 def train_one(a, D, s_tr, s_va, fi):
     nrm = norm_stats(D, s_tr)
-    net = MergeGNN3(dim=a.dim, layers=a.layers).to(DEV)
+    net = ARCH(dim=a.dim, layers=a.layers).to(DEV)
     opt = torch.optim.AdamW(net.parameters(), lr=a.lr)
     sch = torch.optim.lr_scheduler.ReduceLROnPlateau(opt, mode="min", factor=0.5, patience=a.plateau_patience)
     rng = np.random.default_rng(a.seed + fi)
@@ -130,7 +133,7 @@ def train_one(a, D, s_tr, s_va, fi):
 
 
 def predict(a, sd, D, scenes, nrm):
-    net = MergeGNN3(dim=a.dim, layers=a.layers).to(DEV); net.load_state_dict(sd); net.eval(); out = {}
+    net = ARCH(dim=a.dim, layers=a.layers).to(DEV); net.load_state_dict(sd); net.eval(); out = {}
     with torch.no_grad():
         for i0 in range(0, len(scenes), a.batch_scenes):
             ss = scenes[i0:i0 + a.batch_scenes]; d = collate([D[s] for s in ss], nrm)
@@ -152,7 +155,12 @@ def main():
     ap.add_argument("--batch-scenes", type=int, default=16); ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--folds", type=int, default=5); ap.add_argument("--val-frac", type=float, default=0.1)
     ap.add_argument("--precise-bn", action="store_true")
+    ap.add_argument("--model", choices=list(MODELS), default="v3")
+    ap.add_argument("--norm", choices=["bn", "ln"], default="bn")   # opt-in(2026-11-28):ln = LayerNorm;預設 bn = 原行為
     a = ap.parse_args()
+    M0.NORM = a.norm
+    global ARCH
+    ARCH = MODELS[a.model]
     outs = [HERE / f"loss_curve_{a.tag}.csv", HERE / f"train_meta_{a.tag}.json"] + \
            [HERE / f"ckpt_{a.tag}_fold{i}_{r}.pt" for i in range(a.folds) for r in ("es", "best")] + \
            [REPO / "srp/stage2_instances" / f"pair_score_gnn_{a.tag}_{r}.csv" for r in ("es", "best")]
@@ -178,7 +186,7 @@ def main():
             raise SystemExit("[FAIL] 訓練/驗證/測試場有交集")
         es_sd, es_i, b_sd, b_i, curve, nrm = train_one(a, D, s_tr, s_va, fi)
         for r, sd, info in (("es", es_sd, es_i), ("best", b_sd, b_i)):
-            torch.save(dict(state_dict=sd, fold=fi, rule=r, model="model_v3.MergeGNN3", dim=a.dim, layers=a.layers, norm=nrm, tag=a.tag, info=info),
+            torch.save(dict(state_dict=sd, fold=fi, rule=r, model=f"{ARCH.__module__}.{ARCH.__name__}", dim=a.dim, layers=a.layers, norm=nrm, tag=a.tag, info=info),
                        HERE / f"ckpt_{a.tag}_fold{fi}_{r}.pt")
             p = predict(a, sd, D, s_te, nrm)
             if set(p) & set(prob[r]):
@@ -202,7 +210,7 @@ def main():
         w = csv.writer(fh); w.writerow(["fold", "epoch", "train_loss", "val_loss", "val_auc", "lr"])
         for c in curves:
             w.writerow([c[0], c[1], f"{c[2]:.6f}", f"{c[3]:.6f}", f"{c[4]:.6f}", f"{c[5]:.3e}"])
-    outs[1].write_text(json.dumps(dict(script="srp/stage5_gnn/train_v3.py", model="model_v3.MergeGNN3", when=datetime.now().isoformat(timespec="seconds"),
+    outs[1].write_text(json.dumps(dict(script="srp/stage5_gnn/train_v3.py", model=f"{ARCH.__module__}.{ARCH.__name__}", when=datetime.now().isoformat(timespec="seconds"),
                                        device=DEV, args=vars(a), graph_dir=str(G.relative_to(REPO)), n_scenes=len(scenes), n_edges=ne, n_edges_in_loss=nl,
                                        runs=runs, oof_auc=oof, secs=round(time.time() - t0, 1), norm_bn=M0.NORM), ensure_ascii=False, indent=2), encoding="utf-8")
 

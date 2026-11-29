@@ -1,4 +1,4 @@
-# 預測長框 vs 長框前(full4350)
+# 預測長框 vs 長框前(full4350) ⚠ 作廢(2026-11-27):此版長框把網路原預測 voxel 也改成重疊,已修正;新結果見 RESULT_pred_bbox_full4350_keeporig.md
 
 - 產生:`srp/stage5_gnn/eval_mk/eval_pred_bbox.py`,2026-11-27T10:19:12;4350 場。
 - 真值 srp_hull_gtbboxgrow_am1;指標 stack_leak_nosep.label_stats;GEX 不計;預測框的重疊/邊界當沒群號。

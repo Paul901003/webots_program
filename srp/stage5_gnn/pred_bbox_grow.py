@@ -19,7 +19,10 @@ from scipy import ndimage
 REPO = Path(__file__).resolve().parents[2]; EVAL = REPO / "data" / "eval"
 HULL_ROOT = "srp_hull_mv2_v12_am1"
 IN_ROOT = os.environ.get("IN_ROOT", "srp_hull_divB_t101_v3p9")
-OUT_ROOT = "srp_hull_predbboxgrow_v3p9"
+OUT_ROOT = os.environ.get("OUT_ROOT", "srp_hull_predbboxgrow_v3p9")   # opt-in(2026-11-28):預設不變
+_MAP = json.loads(os.environ["IN_ROOT_MAP"]) if os.environ.get("IN_ROOT_MAP") else None   # opt-in:{"stkb": 完整root名,...}(c4 的 root 命名不同)
+def in_root(g):
+    return _MAP[g] if _MAP is not None else f"{IN_ROOT}_{g}"
 
 
 def corners(lo, hi, R, pos):
@@ -49,11 +52,12 @@ def run(sc):
     hz = np.load(EVAL / HULL_ROOT / sc / "hull.npz")
     occ = hz["occupancy"].astype(bool); surf = hz["surface"].astype(bool) & occ
     gm = np.asarray(hz["grid_min"], float); vs = float(hz["voxel_size"])
-    plab = np.load(EVAL / f"{IN_ROOT}_{g}" / sc / "instances.npz")["labels"]
+    plab = np.load(EVAL / in_root(g) / sc / "instances.npz")["labels"]
     ids = [int(k) for k in np.unique(plab[plab > 0])]
     if not ids:
         raise ValueError(f"{sc}: 沒有預測實例")
     names = [f"inst_{k}" for k in ids]
+    inst_ids = list(ids)        # ★ 下方逐字複製的長框迴圈會重用變數名 ids(連通塊),另存實例號
     N = len(ids)
     allidx = np.indices(occ.shape).reshape(3, -1).T
     Cw = gm + (allidx + 0.5) * vs
@@ -134,15 +138,24 @@ def run(sc):
     lab[cnt >= 2] = N + 1
     lab[boundary] = N + 2
     lab[~occf] = 0
+    # ★ 2026-11-27 使用者:網路原本預測給實例的 voxel 維持原實例(「本來就是這樣阿」)。長框只決定【新增】voxel(原本沒群號)的歸屬;
+    #   原預測 voxel 不受框重疊/邊界影響。(GT 版沒有「原本預測給誰」,所以只看框;預測版不可照搬。)
+    pf = plab.reshape(-1)
+    orig = pf > 0
+    id2i = {k: i for i, k in enumerate(inst_ids)}
+    lab[orig] = np.array([id2i[int(k)] + 1 for k in pf[orig]], np.int32)
+    cnt = np.where(orig, 1, cnt)            # 原預測 voxel 不再算重疊
+    boundary = boundary & ~orig
     # ★ 2026-11-27 使用者:「夾取時重疊的 voxel 給上層夾走,不是直接歸給上層」→ 標籤照 GT 規則保留「重疊 N+1」;
     #   另存 overlap_members(每個 voxel 落在哪些最終框,bit i = 第 i+1 個實例)與 inst_zc(各實例 voxel 平均高度),
     #   供夾取時判斷:夾走實例 i → 帶走 labels==i+1 的 voxel,以及 overlap 中含 i 且 i 為成員中 inst_zc 最高者的 voxel。
-    if N > 63:
-        raise ValueError(f"{sc}: 實例數 {N} > 63,overlap_members 位元不夠")
-    mem = np.zeros(len(Cw), np.uint64)
+    # 2026-11-28:實例數 ≤ 63 時格式不變(每 voxel 一個 uint64,bit i = 第 i+1 個實例);> 63 時改存 (X,Y,Z,W) uint64,
+    #   W = ceil(N/64),第 w 字的 bit b = 第 64w+b+1 個實例(build_meta.overlap_members_words 註明)。
+    W = 1 if N <= 63 else (N + 63) // 64
+    mem = np.zeros((len(Cw), W), np.uint64)
     for i in range(N):
-        mem[cur[i] & occf & (cnt >= 2)] |= np.uint64(1) << np.uint64(i)
-    overlap_members = mem.reshape(occ.shape)
+        mem[cur[i] & occf & (cnt >= 2), i // 64] |= np.uint64(1) << np.uint64(i % 64)
+    overlap_members = mem[:, 0].reshape(occ.shape) if W == 1 else mem.reshape(*occ.shape, W)
     inst_zc = np.array([POS[i][2] for i in range(N)], np.float64)
     labels = lab.reshape(occ.shape)
     interior = occ & ~surf
@@ -163,10 +176,10 @@ def run(sc):
                   grow_steps=[steps[(i, ax, s)] for ax in range(3) for s in (0, 1)],
                   stop_reason=[why[(i, ax, s)] for ax in range(3) for s in (0, 1)])
              for i in range(N)]
-    meta = dict(script="pred_bbox_grow.py", when=datetime.now().isoformat(timespec="seconds"), hull_root=HULL_ROOT, in_root=f"{IN_ROOT}_{g}",
-                rule="初始框 = 預測實例 voxel(z 朝上、水平主成分方向)min/max ± 半 voxel;長框規則逐字同 gt_bbox_grow_labels.py;重疊 voxel 標 N+1(同 GT);overlap_members 記所屬框、inst_zc 記實例高度,夾取時重疊由上層帶走",
+    meta = dict(script="pred_bbox_grow.py", when=datetime.now().isoformat(timespec="seconds"), hull_root=HULL_ROOT, in_root=in_root(g),
+                rule="初始框 = 預測實例 voxel(z 朝上、水平主成分方向)min/max ± 半 voxel;長框規則逐字同 gt_bbox_grow_labels.py;網路原本預測的 voxel 維持原實例,長框只決定新增 voxel;新增 voxel 的重疊標 N+1;overlap_members 記所屬框、inst_zc 記實例高度,夾取時重疊由上層帶走",
                 labelmap={str(i + 1): n for i, n in enumerate(names)},
-                overlap_label=N + 1, boundary_label=N + 2, uncovered_label=0, iterations=it,
+                overlap_label=N + 1, boundary_label=N + 2, uncovered_label=0, iterations=it, overlap_members_words=W,
                 n_components_26=int(ncomp), own_components={names[i]: own_comps[i] for i in range(N)},
                 all=t_all, surface=t_surf, interior=t_int, boxes=boxes)
     out = EVAL / f"{OUT_ROOT}_{g}" / sc; out.mkdir(parents=True, exist_ok=True)

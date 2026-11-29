@@ -1,0 +1,125 @@
+{
+  "script": "srp/stage5_gnn/train_v3.py",
+  "model": "model_v4.MergeGNN4",
+  "when": "2026-11-28T00:52:08",
+  "device": "cuda",
+  "args": {
+    "tag": "v4LN_lr1e4",
+    "lr": 0.0001,
+    "scenes": "/home/cho/webots_program/srp/stage5_gnn/scenes_mk_4350.txt",
+    "epochs": 100,
+    "plateau_patience": 5,
+    "es_patience": 10,
+    "dim": 128,
+    "layers": 2,
+    "batch_scenes": 16,
+    "seed": 0,
+    "folds": 5,
+    "val_frac": 0.1,
+    "precise_bn": false,
+    "model": "v4",
+    "norm": "ln"
+  },
+  "graph_dir": "data/eval/gnn_graph_v3",
+  "n_scenes": 4350,
+  "n_edges": 492025,
+  "n_edges_in_loss": 491209,
+  "runs": [
+    {
+      "fold": 0,
+      "n_train": 3132,
+      "n_val": 348,
+      "n_test": 870,
+      "es": {
+        "epoch": 14,
+        "val_loss": 0.062549,
+        "val_auc": 0.985883,
+        "triggered": true,
+        "trigger_epoch": 24
+      },
+      "best": {
+        "epoch": 14,
+        "val_loss": 0.062549,
+        "val_auc": 0.985883
+      }
+    },
+    {
+      "fold": 1,
+      "n_train": 3132,
+      "n_val": 348,
+      "n_test": 870,
+      "es": {
+        "epoch": 13,
+        "val_loss": 0.060255,
+        "val_auc": 0.986019,
+        "triggered": true,
+        "trigger_epoch": 23
+      },
+      "best": {
+        "epoch": 13,
+        "val_loss": 0.060255,
+        "val_auc": 0.986019
+      }
+    },
+    {
+      "fold": 2,
+      "n_train": 3132,
+      "n_val": 348,
+      "n_test": 870,
+      "es": {
+        "epoch": 16,
+        "val_loss": 0.059634,
+        "val_auc": 0.988713,
+        "triggered": true,
+        "trigger_epoch": 26
+      },
+      "best": {
+        "epoch": 16,
+        "val_loss": 0.059634,
+        "val_auc": 0.988713
+      }
+    },
+    {
+      "fold": 3,
+      "n_train": 3132,
+      "n_val": 348,
+      "n_test": 870,
+      "es": {
+        "epoch": 17,
+        "val_loss": 0.064125,
+        "val_auc": 0.987536,
+        "triggered": true,
+        "trigger_epoch": 27
+      },
+      "best": {
+        "epoch": 17,
+        "val_loss": 0.064125,
+        "val_auc": 0.987536
+      }
+    },
+    {
+      "fold": 4,
+      "n_train": 3132,
+      "n_val": 348,
+      "n_test": 870,
+      "es": {
+        "epoch": 14,
+        "val_loss": 0.055492,
+        "val_auc": 0.986597,
+        "triggered": true,
+        "trigger_epoch": 24
+      },
+      "best": {
+        "epoch": 14,
+        "val_loss": 0.055492,
+        "val_auc": 0.986597
+      }
+    }
+  ],
+  "oof_auc": {
+    "es": 0.983746,
+    "best": 0.983746
+  },
+  "secs": 1295.4,
+  "norm_bn": "ln"
+}
