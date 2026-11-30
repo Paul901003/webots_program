@@ -64,6 +64,10 @@
 - 11-29 使用者:「先跑一次看有沒有問題」→ 建圖改沿 hull 實心 occupancy(`build_graph_mvssurf_occ.py` → `gnn_graph_mvssurf_occ`),先 100 場檢查、再 seed 0。
 - 11-29 使用者:「先把訓練的 loss 改成物體層級的吧」+ 同意 MALIS 規格(所有節點對、每對權重 1)→ `train_v3_malis.py`,BCE + MALIS(λ=1)。
 - 11-29 使用者「可以」:seed 1、2 與長框 → **現行交給 arm 的是 `srp_hull_predbboxgrow_occmalisBCE{,s1,s2}p9_{g}`**(seed 0/1/2),取代 `mvssL5s*`。
+- 11-29 使用者:「小於 50 的實例重框」→ `drop_small_regrow.py`,交給 arm 的改為 `…p9_drop50_{g}`。
+- 11-30 正規化試驗(seed 0):MLP dropout 0.1 變差(stkb 合併後沒找到 122,超出 3 seed 範圍 70–92);weight decay 0.05 無差;
+  **訊息傳遞層 dropout 0.05(`GNN_DROPOUT_MP=0.05`)**:驗證損失最低點 4/5 fold 降 0.005–0.009,最低點後回升約減半(`eval_mk/fig_loss_mpdp005_vs_s0.png`),物體層級在 seed 範圍內。
+  **使用者 11-30 決定納入**:正式設定 = BCE+MALIS(λ=1)+ 訊息傳遞層 dropout 0.05,其餘不變(MLP 無 dropout、AdamW wd 0.01)。目前只有 seed 0(`occmalisBCEmpdp005`)。
 
 ## 7. 報告
 

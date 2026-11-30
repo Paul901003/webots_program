@@ -40,6 +40,9 @@ DEV = "cuda" if torch.cuda.is_available() else "cpu"
 
 
 LAMBDA = float(os.environ.get("MALIS_LAMBDA", "1")); W_BCE = float(os.environ.get("MALIS_W_BCE", "1"))
+WD = float(os.environ.get("GNN_WD", "0.01"))   # 2026-11-30 opt-in:AdamW weight_decay,預設 0.01 = PyTorch 預設(原行為)
+M0.DROPOUT = float(os.environ.get("GNN_DROPOUT", "0"))   # 2026-11-30 opt-in:預設 0 = 原行為
+M0.DROPOUT_MP = float(os.environ.get("GNN_DROPOUT_MP", "0"))   # 2026-11-30 opt-in:訊息傳遞層後 dropout,預設 0 = 原行為
 NODEOBJ = REPO / "data" / "eval" / (G.name + "_nodeobj")
 
 
@@ -138,7 +141,7 @@ def precise_bn(net, D, s_tr, bs, nrm):
 def train_one(a, D, s_tr, s_va, fi):
     nrm = norm_stats(D, s_tr)
     net = ARCH(dim=a.dim, layers=a.layers).to(DEV)
-    opt = torch.optim.AdamW(net.parameters(), lr=a.lr)
+    opt = torch.optim.AdamW(net.parameters(), lr=a.lr, weight_decay=WD)
     sch = torch.optim.lr_scheduler.ReduceLROnPlateau(opt, mode="min", factor=0.5, patience=a.plateau_patience)
     rng = np.random.default_rng(a.seed + fi)
     best = dict(vl=float("inf"), ep=-1); best_sd = None
@@ -260,7 +263,7 @@ def main():
         w = csv.writer(fh); w.writerow(["fold", "epoch", "train_loss", "val_loss", "val_auc", "lr"])
         for c in curves:
             w.writerow([c[0], c[1], f"{c[2]:.6f}", f"{c[3]:.6f}", f"{c[4]:.6f}", f"{c[5]:.3e}"])
-    outs[1].write_text(json.dumps(dict(script="srp/stage5_gnn/train_v3_malis.py", malis_lambda=LAMBDA, malis_w_bce=W_BCE, malis_pairs="all", malis_pair_weight=1, model=f"{ARCH.__module__}.{ARCH.__name__}", when=datetime.now().isoformat(timespec="seconds"),
+    outs[1].write_text(json.dumps(dict(script="srp/stage5_gnn/train_v3_malis.py", malis_lambda=LAMBDA, weight_decay=WD, dropout=M0.DROPOUT, dropout_mp=M0.DROPOUT_MP, malis_w_bce=W_BCE, malis_pairs="all", malis_pair_weight=1, model=f"{ARCH.__module__}.{ARCH.__name__}", when=datetime.now().isoformat(timespec="seconds"),
                                        device=DEV, args=vars(a), graph_dir=str(G.relative_to(REPO)), n_scenes=len(scenes), n_edges=ne, n_edges_in_loss=nl,
                                        runs=runs, oof_auc=oof, secs=round(time.time() - t0, 1), norm_bn=M0.NORM), ensure_ascii=False, indent=2), encoding="utf-8")
 

@@ -24,8 +24,12 @@ class MergeGNN4(nn.Module):
             self.convs.append(NNConv(dim, dim, nn=nn.Sequential(nn.Linear(EDGE_F, 64), nn.ReLU(), nn.Linear(64, dim * dim)), aggr="mean"))
             self.bns.append(_norm(dim))
         self.enc_e = mlp([EDGE_F, 64, 64])
-        self.head = nn.Sequential(nn.Linear(2 * dim + 64, dim), _norm(dim), nn.ReLU(),
-                                  nn.Linear(dim, dim // 2), _norm(dim // 2), nn.ReLU(), nn.Linear(dim // 2, 1))
+        import model as _M
+        self.mp_drop = nn.Dropout(getattr(_M, "DROPOUT_MP", 0.0)) if getattr(_M, "DROPOUT_MP", 0.0) > 0 else None   # 2026-11-30 opt-in,預設無
+        import model as _M                     # 2026-11-30 opt-in:model.DROPOUT > 0 時輸出頭兩個隱藏層後加 dropout;預設 0 = 原結構
+        _dp = [nn.Dropout(_M.DROPOUT)] if _M.DROPOUT > 0 else []
+        self.head = nn.Sequential(nn.Linear(2 * dim + 64, dim), _norm(dim), nn.ReLU(), *_dp,
+                                  nn.Linear(dim, dim // 2), _norm(dim // 2), nn.ReLU(), *_dp, nn.Linear(dim // 2, 1))
 
     def forward(self, d):
         hp = self.enc_pts(d["n_x"], d["n_batch"], d["n_nodes"])
@@ -33,5 +37,6 @@ class MergeGNN4(nn.Module):
         ea = d["e_feat"].repeat_interleave(2, 0)
         for cv, bn in zip(self.convs, self.bns):
             h = torch.relu(bn(cv(h, d["edge_index"], ea)))
+            if self.mp_drop is not None: h = self.mp_drop(h)          # 2026-11-30 opt-in:訊息傳遞層後 dropout(model.DROPOUT_MP)
         hu, hv = h[d["e_src"]], h[d["e_dst"]]
         return self.head(torch.cat([hu + hv, (hu - hv).abs(), self.enc_e(d["e_feat"])], 1)).squeeze(1)
