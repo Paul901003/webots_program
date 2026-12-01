@@ -1,15 +1,15 @@
 {
-  "source": "stack3_scene0001",
-  "n_points": 5907,
+  "source": "stkb3_scene0001",
+  "n_points": 20000,
   "pointcloud": "colmap_points.ply",
   "ycb": 3,
   "ycb_items": [
     {
-      "mesh": "/home/cho/webots_program/urdfs/ycb_assets/026_sponge/google_16k/textured.obj",
+      "mesh": "/home/cho/webots_program/urdfs/ycb_assets/008_pudding_box/google_16k/textured.obj",
       "translation": [
-        0.3575445,
-        -0.0607445,
-        -0.00011680493702704783
+        0.479495,
+        -0.031122999999999998,
+        0.0004832463820987065
       ],
       "rotation": [
         0.0,
@@ -23,14 +23,14 @@
         0.6
       ],
       "transparency": 0.55,
-      "name": "gt_026_sponge"
+      "name": "gt_008_pudding_box"
     },
     {
-      "mesh": "/home/cho/webots_program/urdfs/ycb_assets/070-b_colored_wood_blocks/google_16k/textured.obj",
+      "mesh": "/home/cho/webots_program/urdfs/ycb_assets/004_sugar_box/google_16k/textured.obj",
       "translation": [
-        0.3609405,
-        -0.038109000000000004,
-        0.01923797923748661
+        0.487467,
+        0.004711999999999987,
+        0.03883416170363645
       ],
       "rotation": [
         0.0,
@@ -44,14 +44,14 @@
         0.6
       ],
       "transparency": 0.55,
-      "name": "gt_070-b_colored_wood_blocks"
+      "name": "gt_004_sugar_box"
     },
     {
-      "mesh": "/home/cho/webots_program/urdfs/ycb_assets/065-f_cups/google_16k/textured.obj",
+      "mesh": "/home/cho/webots_program/urdfs/ycb_assets/065-a_cups/google_16k/textured.obj",
       "translation": [
-        0.408953,
-        0.07401200000000001,
-        0.00047874442578459825
+        0.425491,
+        -0.15500150000000001,
+        0.0007528724699995028
       ],
       "rotation": [
         0.0,
@@ -65,7 +65,7 @@
         0.6
       ],
       "transparency": 0.55,
-      "name": "gt_065-f_cups"
+      "name": "gt_065-a_cups"
     }
   ]
 }

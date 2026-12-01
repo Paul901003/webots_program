@@ -1,0 +1,50 @@
+有,而且是一個很成熟的方法家族 —— 「在過切結果上訓練一個成對合併分類器,再用圖演算法合併」這個機制本身不是新的,在連接體學(connectomics)已經做了十幾年,在點雲實例分割是現在的主流做法之一。
+
+逐組件對照
+
+我們這套的組件: 過切 → 學習式成對合併分類器 → 圖合併
+有人做過嗎: 有,最成熟的先例
+代表工作: GALA(Nunez-Iglesias et al., Frontiers in Neuroinformatics 2014;另 arXiv 1303.6163):用 random
+forest 學「兩個 superpixel 之間該不該併」,特徵算在 supervoxel 與它們之間的邊界上,再做階層聚合 +
+主動學習。和我們的 GBM 幾乎是同一個設計
+────────────────────────────────────────
+我們這套的組件: 同上,3D EM 體積資料
+有人做過嗎: 有
+代表工作: 3D Affinity Learning and Agglomeration、Supervoxel Merge-Forests with CNN Hypothesis Selection
+────────────────────────────────────────
+我們這套的組件: 用圖割最佳化取代貪婪 union-find(我們現在用的)
+有人做過嗎: 有
+代表工作: Multicut / Lifted Multicut(Beier & Andres:Cut, Glue & Cut, CVPR 2014、Efficient Decomposition
+by Lifted Multicuts),邊權可用 structured learning 學
+────────────────────────────────────────
+我們這套的組件: 點雲上的 supervoxel/superpoint 圖
+有人做過嗎: 有
+代表工作: Superpoint Graph(Landrieu & Simonovsky, CVPR 2018);SupeRGB-D(zero-shot instance seg on
+supervoxels)
+────────────────────────────────────────
+我們這套的組件: SAM 多視角遮罩 → 成對 affinity → 合併成 3D 實例
+有人做過嗎: 有,而且就是現在的熱點
+代表工作: SAI3D:把 3D 點雲過切成 superpoints,「construct a scene graph that quantifies the pairwise
+affinity scores of super points」,再「progressive region growing」合併 ——
+結構和我們完全一樣;MV3DIS(CVPR 2026):superpoint 過切 + SAM 多視角遮罩 + 3D-guided mask
+matching;SAM-V;Online Segment Any 3D Thing
+
+所以我們這套跟它們差在哪
+
+差在輸入限制,不在機制。 上面每一個工作都有明確的 3D 幾何輸入:點雲、mesh 或 RGB-D(SAI3D/MV3DIS/SupeRGB-D 都是在 ScanNet 這類有重建幾何的資料上做)。我們是完全不用深度(專案硬性規則),只有 RGB + 相機位姿 → SAM 遮罩 → visual hull,所以:
+
+- 我們的「supervoxel」是 visual hull 表面 voxel,不是點雲 —— hull 本身就帶著凹面無法雕出、相觸物沾黏的系統性誤差
+- 我們 11 個特徵裡有 4 個是多視角遮罩特徵(span_frac 共視視角中有單一遮罩同時蓋住兩群的比例、nest_or/nest_dir 遮罩包含關係、cont_med 遮罩重疊),這類特徵在有點雲的方法裡不需要
+- 其餘是 hull 幾何(div 法向完整度、bnd_njump_deg 邊界法向跳變、voxel 數)
+
+誠實標註
+
+【待驗證】 我查到的工作都用深度或點雲,但我還沒驗證「免深度 visual hull + 學習式成對合併做實例分離」有沒有人做過。上面的搜尋沒有專門針對這個組合下關鍵字。要我再查一輪(visual hull / silhouette-based instance segmentation / depth-free)嗎?
+
+這對寫論文的影響
+
+「用訓練的分類器取代手工合併規則」不能當賣點 —— GALA 2014 就是這樣做的。可能的貢獻點要往別處找:
+
+1. 免深度這個約束本身,以及在這約束下哪些訊號還有效(例如先前量到的「非重疊區前表面深度 AUC 0.859」、「相觸物分離有 65–72% 幾何天花板」這類負面/界限結果)
+2. 跨場景類型的泛化失效:stkb 訓練的模型在 occb 上 AUC 0.8297 輸給單一特徵 0.8366 —— 這是「合併決策只在堆疊場是真問題」的證據
+3. 需要先確認 ①②③ 在既有文獻裡是否已有人報告過

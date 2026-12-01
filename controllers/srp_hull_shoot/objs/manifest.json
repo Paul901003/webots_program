@@ -1,0 +1,49 @@
+{
+  "source": "stkb3_scene0153",
+  "hull": 4,
+  "gt": 0,
+  "ycb": 0,
+  "items": [
+    {
+      "file": "inst_01.obj",
+      "color": [
+        0.902,
+        0.235,
+        0.235
+      ],
+      "transparency": 0.3,
+      "name": "inst_01"
+    },
+    {
+      "file": "inst_02.obj",
+      "color": [
+        0.235,
+        0.627,
+        0.902
+      ],
+      "transparency": 0.3,
+      "name": "inst_02"
+    },
+    {
+      "file": "inst_03.obj",
+      "color": [
+        0.235,
+        0.784,
+        0.353
+      ],
+      "transparency": 0.3,
+      "name": "inst_03"
+    },
+    {
+      "file": "inst_gray.obj",
+      "color": [
+        0.55,
+        0.55,
+        0.55
+      ],
+      "transparency": 0.15,
+      "name": "location_gray"
+    }
+  ],
+  "ycb_items": []
+}

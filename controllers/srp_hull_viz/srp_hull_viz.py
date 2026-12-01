@@ -34,15 +34,16 @@ def parse_args():
     nohull = "nohull" in a                    # 加 "nohull" token → 只擺真實 YCB GT,不畫 hull
     textured = "textured" in a                # 加 "textured" token → YCB 用貼圖且不透明(同拍攝端外觀)
     bbox = "bbox" in a                        # 2026-11-24 加 "bbox" token → 畫 build_meta.boxes 的框(預設 off)
-    a = [x for x in a if x not in ("surface", "cubes", "grayfill", "nohull", "textured", "bbox")]
+    bboxlab = "bboxlab" in a                  # 2026-12-01 加 "bboxlab" token → 長框結果的重疊(N+1)深灰、邊界(N+2)黑,不當實例(預設 off)
+    a = [x for x in a if x not in ("surface", "cubes", "grayfill", "nohull", "textured", "bbox", "bboxlab")]
     scene = a[0] if len(a) >= 1 and a[0] else "n3_scene0030"
     show_gt = (a[1] != "0") if len(a) >= 2 else True
     root = a[2] if len(a) >= 3 and a[2] else "srp_hull"
     tag = a[3] if len(a) >= 4 and a[3] else ""
-    return scene, show_gt, root, tag, surface, cubes, grayfill, nohull, textured, bbox
+    return scene, show_gt, root, tag, surface, cubes, grayfill, nohull, textured, bbox, bboxlab
 
 
-def generate(scene, show_gt, root, tag, surface, cubes, grayfill, nohull=False, bbox=False):
+def generate(scene, show_gt, root, tag, surface, cubes, grayfill, nohull=False, bbox=False, bboxlab=False):
     OBJ_DIR.mkdir(parents=True, exist_ok=True)
     cmd = [PYTHON, str(GEN_PY), scene, "--out", str(OBJ_DIR), "--root", root]
     if tag:
@@ -59,6 +60,8 @@ def generate(scene, show_gt, root, tag, surface, cubes, grayfill, nohull=False, 
         cmd.append("--gray-fill")
     if bbox:
         cmd.append("--bbox")
+    if bboxlab:
+        cmd.append("--bbox-labels")
     print("[srp_viz] 產生 obj:", " ".join(cmd))
     r = subprocess.run(cmd, capture_output=True, text=True)
     print(r.stdout.strip())
@@ -142,9 +145,9 @@ def set_viewpoint(sv, scene, view):
 
 def main():
     sv = Supervisor()
-    scene, show_gt, root, tag, surface, cubes, grayfill, nohull, textured, bbox = parse_args()
+    scene, show_gt, root, tag, surface, cubes, grayfill, nohull, textured, bbox, bboxlab = parse_args()
     print(f"[srp_viz] scene={scene} show_gt={show_gt} root={root} tag={tag} surface={surface} cubes={cubes} grayfill={grayfill} nohull={nohull} textured={textured}")
-    mani = generate(scene, show_gt, root, tag, surface, cubes, grayfill, nohull, bbox)
+    mani = generate(scene, show_gt, root, tag, surface, cubes, grayfill, nohull, bbox, bboxlab)
     if mani:
         children = sv.getRoot().getField("children")
         for it in mani.get("items", []):

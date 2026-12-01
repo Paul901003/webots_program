@@ -158,12 +158,14 @@ def main():
                     help="只擺真實 YCB GT 物體,完全不畫 hull/instance(預設 off,行為不變)")
     ap.add_argument("--gray-fill", action="store_true", dest="gray_fill",
                     help="灰色定位層:occupancy 中無語意(label 0)的 voxel 用灰色顯示(內部/沒被看到=只定位不上語意)")
+    ap.add_argument("--bbox-labels", action="store_true", dest="bbox_labels",
+                    help="2026-12-01 opt-in:長框結果(pred_bbox_grow)的 labels N+1=重疊畫深灰、N+2=邊界畫黑,不當實例上色(N = build_meta.labelmap 長度;預設 off)")
     ap.add_argument("--bbox", action="store_true",
                     help="畫 build_meta.boxes 的框(gt_bbox_grow_labels.py 產;預設 off,行為不變)")
     args = ap.parse_args()
 
     out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
-    for old in list(out.glob("inst_*.obj")) + list(out.glob("surface.obj")):
+    for old in list(out.glob("inst_*.obj")) + list(out.glob("surface.obj")):   # inst_overlap/inst_boundary 也在內
         old.unlink()
 
     suf = f"_{args.tag}" if args.tag else ""
@@ -177,6 +179,12 @@ def main():
         z = np.load(ip)
         labels = z["labels"]; gm = z["grid_min"]; vs = float(z["voxel_size"])
         k_ids = [k for k in range(1, int(labels.max()) + 1) if (labels == k).any()]
+        if args.bbox_labels:             # 2026-12-01 opt-in:重疊/邊界不當實例
+            _N = len(json.loads(str(z["build_meta"]))["labelmap"])
+            k_ids = [k for k in k_ids if k <= _N]
+            for _lab, _nm, _col in ((_N + 1, "overlap", [0.25, 0.25, 0.25]), (_N + 2, "boundary", [0.0, 0.0, 0.0])):
+                if (labels == _lab).any() and cubes_obj(labels == _lab, gm, vs, out / f"inst_{_nm}.obj"):
+                    items.append({"file": f"inst_{_nm}.obj", "color": _col, "transparency": 0.5, "name": _nm})
         if not k_ids:
             print(f"[gen_viz] {args.scene}: instances 為空(空 hull)→ 只顯示 GT")
         for idx, k in enumerate(k_ids):
