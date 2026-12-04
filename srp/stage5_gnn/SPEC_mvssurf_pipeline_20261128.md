@@ -68,6 +68,10 @@
 - 11-30 正規化試驗(seed 0):MLP dropout 0.1 變差(stkb 合併後沒找到 122,超出 3 seed 範圍 70–92);weight decay 0.05 無差;
   **訊息傳遞層 dropout 0.05(`GNN_DROPOUT_MP=0.05`)**:驗證損失最低點 4/5 fold 降 0.005–0.009,最低點後回升約減半(`eval_mk/fig_loss_mpdp005_vs_s0.png`),物體層級在 seed 範圍內。
   **使用者 11-30 決定納入**:正式設定 = BCE+MALIS(λ=1)+ 訊息傳遞層 dropout 0.05,其餘不變(MLP 無 dropout、AdamW wd 0.01)。目前只有 seed 0(`occmalisBCEmpdp005`)。
+- 12-04 正式模型的完整流程搬進 repo:`srp/stage5_gnn/run_formal_pipeline.sh occmalisBCEmpdp005`(訓練→拆分 `split_pair_score.py`→合併→長框→drop50→重長框,與三段逐段記錄),
+  原本在暫存區 run9.sh / run10.sh,參數原樣。驗證:23 場(每組依名稱排序前 7 場 + stkb6_scene0409、stkb6_scene0533)用既有分數重跑拆分之後所有步驟,
+  拆分檔 3/3 逐位元組相同;合併、第一次長框、drop50、重長框各 23/23 場所有陣列相同(build_meta 去掉時間與 root 名後也相同);三段記錄的物體列與群列全部相同。
+  訓練步驟沒有重跑(約 1.5 小時),只核對指令參數與 `train_meta_occmalisBCEmpdp005_pbn_lr1e4.json` 記錄的參數一致。驗證用的輸出已刪除。
 
 ## 7. 報告
 
