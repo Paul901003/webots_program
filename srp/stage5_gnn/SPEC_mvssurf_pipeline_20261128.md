@@ -72,6 +72,7 @@
   原本在暫存區 run9.sh / run10.sh,參數原樣。驗證:23 場(每組依名稱排序前 7 場 + stkb6_scene0409、stkb6_scene0533)用既有分數重跑拆分之後所有步驟,
   拆分檔 3/3 逐位元組相同;合併、第一次長框、drop50、重長框各 23/23 場所有陣列相同(build_meta 去掉時間與 root 名後也相同);三段記錄的物體列與群列全部相同。
   訓練步驟沒有重跑(約 1.5 小時),只核對指令參數與 `train_meta_occmalisBCEmpdp005_pbn_lr1e4.json` 記錄的參數一致。驗證用的輸出已刪除。
+- 12-06 使用者同意:正式設定補跑 seed 1、2(`occmalisBCEmpdp005s1`、`…s2`,run_formal_pipeline.sh 全流程,4,350 場各段 0 錯誤);三 seed 比較在 `eval_mk/RESULT_formal_model_occmalisBCEmpdp005.md` §5。下游仍只用 seed 0。
 
 ## 7. 報告
 

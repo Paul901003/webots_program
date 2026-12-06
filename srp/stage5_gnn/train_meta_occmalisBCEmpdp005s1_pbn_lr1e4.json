@@ -1,0 +1,132 @@
+{
+  "script": "srp/stage5_gnn/train_v3_malis.py",
+  "malis_lambda": 1.0,
+  "weight_decay": 0.01,
+  "dropout": 0.0,
+  "dropout_mp": 0.05,
+  "malis_w_bce": 1.0,
+  "malis_pairs": "all",
+  "malis_pair_weight": 1,
+  "model": "model_v4.MergeGNN4",
+  "when": "2026-12-06T18:36:26",
+  "device": "cuda",
+  "args": {
+    "tag": "occmalisBCEmpdp005s1_pbn_lr1e4",
+    "lr": 0.0001,
+    "scenes": "/home/cho/webots_program/srp/stage5_gnn/scenes_mk_4350.txt",
+    "epochs": 100,
+    "plateau_patience": 5,
+    "es_patience": 10,
+    "dim": 128,
+    "layers": 5,
+    "batch_scenes": 16,
+    "seed": 1,
+    "folds": 5,
+    "val_frac": 0.1,
+    "precise_bn": true,
+    "model": "v4",
+    "norm": "bn"
+  },
+  "graph_dir": "data/eval/gnn_graph_mvssurf_occ",
+  "n_scenes": 4350,
+  "n_edges": 764353,
+  "n_edges_in_loss": 763814,
+  "runs": [
+    {
+      "fold": 0,
+      "n_train": 3132,
+      "n_val": 348,
+      "n_test": 870,
+      "es": {
+        "epoch": 54,
+        "val_loss": 0.045038,
+        "val_auc": 0.996398,
+        "triggered": true,
+        "trigger_epoch": 64
+      },
+      "best": {
+        "epoch": 54,
+        "val_loss": 0.045038,
+        "val_auc": 0.996398
+      }
+    },
+    {
+      "fold": 1,
+      "n_train": 3132,
+      "n_val": 348,
+      "n_test": 870,
+      "es": {
+        "epoch": 52,
+        "val_loss": 0.052863,
+        "val_auc": 0.992175,
+        "triggered": true,
+        "trigger_epoch": 62
+      },
+      "best": {
+        "epoch": 52,
+        "val_loss": 0.052863,
+        "val_auc": 0.992175
+      }
+    },
+    {
+      "fold": 2,
+      "n_train": 3132,
+      "n_val": 348,
+      "n_test": 870,
+      "es": {
+        "epoch": 36,
+        "val_loss": 0.051115,
+        "val_auc": 0.99098,
+        "triggered": true,
+        "trigger_epoch": 46
+      },
+      "best": {
+        "epoch": 36,
+        "val_loss": 0.051115,
+        "val_auc": 0.99098
+      }
+    },
+    {
+      "fold": 3,
+      "n_train": 3132,
+      "n_val": 348,
+      "n_test": 870,
+      "es": {
+        "epoch": 40,
+        "val_loss": 0.075383,
+        "val_auc": 0.987616,
+        "triggered": true,
+        "trigger_epoch": 50
+      },
+      "best": {
+        "epoch": 40,
+        "val_loss": 0.075383,
+        "val_auc": 0.987616
+      }
+    },
+    {
+      "fold": 4,
+      "n_train": 3132,
+      "n_val": 348,
+      "n_test": 870,
+      "es": {
+        "epoch": 34,
+        "val_loss": 0.066144,
+        "val_auc": 0.993232,
+        "triggered": true,
+        "trigger_epoch": 44
+      },
+      "best": {
+        "epoch": 34,
+        "val_loss": 0.066144,
+        "val_auc": 0.993232
+      }
+    }
+  ],
+  "oof_auc": {
+    "es": 0.990042,
+    "best": 0.990042
+  },
+  "secs": 6089.7,
+  "norm_bn": "bn"
+}

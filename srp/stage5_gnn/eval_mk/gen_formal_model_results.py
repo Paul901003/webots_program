@@ -1,7 +1,7 @@
 #!/home/cho/.pyenv/versions/webots_visual_hull/bin/python3
 """gen_formal_model_results.py — 正式模型(occmalisBCEmpdp005,seed 0)的結果彙整:交叉驗證、損失、物體層級三段、voxel 由誰給標籤。
 
-★ 新檔(2026-12-04,使用者:「補上」正式模型架構與結果文件)。唯讀;寫本目錄 RESULT_formal_model_occmalisBCEmpdp005.md。
+★ 新檔(2026-12-04,使用者:「補上」正式模型架構與結果文件)。2026-12-06 加 §5 三個 seed 比較(使用者同意補跑 seed 1、2)。唯讀;寫本目錄 RESULT_formal_model_occmalisBCEmpdp005.md。
   架構說明另見 srp/stage5_gnn/DESIGN_formal_model_occmalisBCEmpdp005_20261204.md(手寫,引用本檔數字)。
 拿什麼:
   train_meta / loss_curve:srp/stage5_gnn/{train_meta,loss_curve}_occmalisBCEmpdp005_pbn_lr1e4.*
@@ -75,4 +75,22 @@ for g in GR:
     for pn in ("修正殼上、有群號(進網路)", "修正殼上、無群號(內縮後沒投票)", "不在修正殼(內部/鬼影/沒有 MVS 點)"):
         c = C[(g, pn)]; f = FIN[(g, pn)]; t = c["鬼影"] + c["物體"] + c["接觸"]
         L.append(f"| {g} | {pn} | {t} | {c['物體']} | {c['鬼影']} | {c['接觸']} | {c['鬼影']/max(t,1):.1%} | {f['實例']} | {f['重疊']} | {f['邊界']} | {f['未涵蓋']} |")
+# 5. 三個 seed(2026-12-06 加;同設定只換 SEED,測試場景相同:GroupKFold 無隨機性,seed 只影響驗證場抽樣、初始化、批次順序、dropout)
+SEEDS = [("s0", TAG), ("s1", TAG + "s1"), ("s2", TAG + "s2")]
+L += ["\n## 5. 三個 seed 比較(seed 雜訊範圍)\n",
+      "- 指令:`SEED=<k> srp/stage5_gnn/run_formal_pipeline.sh occmalisBCEmpdp005s<k>`(k = 1、2;seed 0 = 無後綴)。三份 train_meta 的參數除 seed/tag 外完全相同。",
+      "- ⚠ 驗證損失不可跨 seed 比較(各 seed 抽的驗證場不同);跨 seed 只比測試場(OOF)的結果。\n",
+      "| seed | OOF AUC | 各 fold 早停 epoch | 訓練分鐘 |", "|---|---|---|---|"]
+for sn, t in SEEDS:
+    m = json.loads((G5 / f"train_meta_{t}_pbn_lr1e4.json").read_text())
+    if m["args"]["seed"] != int(sn[1]): raise AssertionError(f"{t}: seed 不符")
+    L.append(f"| {sn} | {m['oof_auc']['es']:.6f} | {', '.join(str(r['es']['epoch']) for r in m['runs'])} | {m['secs']/60:.1f} |")
+for stn, pre in (("網路合併後", "B_merge_"), ("清掉 <50 後重長框(最終)", "C2_bbox_drop50_")):
+    L += [f"\n### {stn}\n", "| seed | 組 | 物體 | 群/實例 | 沒被找到 | 洩漏 >5% | 洩漏 >20% | 洩漏 >50% | 只有 1 塊的物體 | 碎片節點 | 全鬼影群/實例 |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for g in GR:
+        for sn, t in SEEDS:
+            O = [r for r in csv.DictReader(open(D / f"{pre}{t}.csv")) if r["group"] == g]; Q = [r for r in csv.DictReader(open(D / f"{pre}{t}_groups.csv")) if r["group"] == g]
+            lk = np.array([float(r["leak_pct"]) for r in O]); npt = np.array([int(r["n_parts"]) for r in O])
+            L.append(f"| {sn} | {g} | {len(O)} | {len(Q)} | {sum(r['found']=='0' for r in O)} | {int((lk>0.05).sum())} | {int((lk>0.2).sum())} | {int((lk>0.5).sum())} | "
+                     f"{int((npt==1).sum())} | {int((npt-1).clip(0).sum())} | {sum(int(r['n_real'])==0 and int(r['n_contact'])==0 for r in Q)} |")
 (H / f"RESULT_formal_model_{TAG}.md").write_text("\n".join(L) + "\n", encoding="utf-8"); print("\n".join(L))

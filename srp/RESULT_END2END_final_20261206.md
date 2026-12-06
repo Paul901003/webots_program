@@ -63,7 +63,8 @@
 - 結果:`srp/stage5_gnn/eval_mk/RESULT_formal_model_occmalisBCEmpdp005.md`(`gen_formal_model_results.py` 產):5-fold 交叉驗證、損失曲線最低點、物體層級四段(分群 → 合併 → 長框 → 最終)、每個 voxel 的標籤由誰決定。
 - 與其他方法比較:`srp/stage5_gnn/eval_mk/RESULT_error_scenes_3methods.md`(c4 / BCE+MALIS / 正式模型,最終實例逐場錯誤,附 Webots 指令)。
 - 決策紀錄:`SPEC_mvssurf_pipeline_20261128.md` §6.1(建圖改 occupancy、加 MALIS、drop50、正規化試驗與納入 dropout)。
-- 限制:只有 seed 0;零樣本(沒見過的物體)只在實機測,不做物體留出交叉驗證(使用者決定)。
+- seed:正式設定已跑 seed 0、1、2(`SEED=<k> run_formal_pipeline.sh occmalisBCEmpdp005s<k>`;測試場相同);三個 seed 的比較(seed 雜訊範圍)見 `RESULT_formal_model_occmalisBCEmpdp005.md` §5。下游(場景圖、P-P)只用 seed 0。
+- 限制:零樣本(沒見過的物體)只在實機測,不做物體留出交叉驗證(使用者決定)。
 
 ## 10. 場景圖(下游,arm 端)
 
@@ -75,11 +76,12 @@
 1. MobileSAMv2 在平衡資料集上的二維準確率未量(只有舊 367 場)。
 2. 修正殼對 GT 的評估只有 100 場抽樣版(`RESULT_mvs_surface_hull_n100.md`);全量只有 `RESULT_formal_model…` §4 的組成表,沒有連通塊/新增 voxel 等指標。
 3. 修正殼鬼影的成因(MVS 誤差 vs 離散化)未驗證。
-4. 正式模型只有 seed 0;場景圖結果未成文;下游 P-P 未完成。
+4. 下游只用 seed 0(seed 1、2 只到最終實例);場景圖結果未成文;下游 P-P 未完成。
 
 ## 變更紀錄
 
 | 日期 | 步驟 | 改了什麼 | commit |
 |---|---|---|---|
 | 2026-12-06 | 全部 | 建檔 | ca6bb69 |
-| 2026-12-06 | — | 加維護規則與本變更紀錄 | (本次) |
+| 2026-12-06 | — | 加維護規則與本變更紀錄 | 6fb013f |
+| 2026-12-06 | 9 | 補跑正式設定 seed 1、2(含長框、重長框、逐段記錄);RESULT_formal §5 加三 seed 比較;缺口 4 改寫 | (本次) |
