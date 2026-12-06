@@ -6,7 +6,8 @@
 #   正式模型 = TAG occmalisBCEmpdp005、seed 0(使用者 11-30 決定;見 SPEC_mvssurf_pipeline_20261128.md §6.1)。
 #
 # 用法:srp/stage5_gnn/run_formal_pipeline.sh <TAG> [步驟...]
-#   步驟(預設全部,依序):train split merge recB bbox recC drop regrow recC2
+#   步驟(預設全部,依序):train full split merge recB bbox recC drop regrow recC2
+#     full(2026-12-06 加)= 最終權重:全部場景抽 10% 驗證、同早停,輸出 ckpt_<TAG>_pbn_lr1e4_full_{es,best}.pt(部署/新場景用;評估用交叉驗證)
 #   env:SCENES   場景清單檔(預設 srp/stage5_gnn/scenes_mk_4350.txt)
 #        SCORE_TAG 拆分時讀哪個訓練結果的分數(預設 = TAG;驗證用:不重訓、讀既有分數寫到新 TAG)
 #        SEED(預設 0)、JOBS 平行數(預設 6)、LOG 日誌目錄(預設 data/eval/srp_formal_logs/<TAG>)
@@ -19,7 +20,7 @@
 set -euo pipefail
 REPO=$(cd "$(dirname "$0")/../.." && pwd); cd "$REPO"
 PY=/home/cho/.pyenv/versions/webots_visual_hull/bin/python3
-TAG=$1; shift; STEPS=${*:-train split merge recB bbox recC drop regrow recC2}
+TAG=$1; shift; STEPS=${*:-train full split merge recB bbox recC drop regrow recC2}
 SCENES=$(realpath "${SCENES:-srp/stage5_gnn/scenes_mk_4350.txt}"); SCORE_TAG=${SCORE_TAG:-$TAG}; SEED=${SEED:-0}; JOBS=${JOBS:-6}
 LOG=${LOG:-data/eval/srp_formal_logs/$TAG}; mkdir -p "$LOG"
 T=${TAG}_pbn_lr1e4; MG=srp_hull_divB_t101_${TAG}p9; BB=srp_hull_predbboxgrow_${TAG}p9
@@ -35,6 +36,11 @@ if has train; then
   GNN_GRAPH_DIR=gnn_graph_mvssurf_occ MALIS_LAMBDA=1 MALIS_W_BCE=1 GNN_DROPOUT=0 GNN_WD=0.01 GNN_DROPOUT_MP=0.05 \
     $PY srp/stage5_gnn/train_v3_malis.py --tag "$T" --lr 1e-4 --precise-bn --model v4 --layers 5 --seed "$SEED" --scenes "$SCENES" > "$LOG/train.log" 2>&1
   grep -v Warn "$LOG/train.log" | tail -7
+fi
+if has full; then
+  GNN_GRAPH_DIR=gnn_graph_mvssurf_occ MALIS_LAMBDA=1 MALIS_W_BCE=1 GNN_DROPOUT=0 GNN_WD=0.01 GNN_DROPOUT_MP=0.05 \
+    $PY srp/stage5_gnn/train_v3_malis.py --mode full --tag "$T" --lr 1e-4 --precise-bn --model v4 --layers 5 --seed "$SEED" --scenes "$SCENES" > "$LOG/train_full.log" 2>&1
+  grep -v Warn "$LOG/train_full.log" | tail -3
 fi
 if has split; then $PY srp/stage5_gnn/split_pair_score.py "${SCORE_TAG}_pbn_lr1e4" "$T"; fi
 if has merge; then

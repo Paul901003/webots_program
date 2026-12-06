@@ -63,6 +63,11 @@
 - 結果:`srp/stage5_gnn/eval_mk/RESULT_formal_model_occmalisBCEmpdp005.md`(`gen_formal_model_results.py` 產):5-fold 交叉驗證、損失曲線最低點、物體層級四段(分群 → 合併 → 長框 → 最終)、每個 voxel 的標籤由誰決定。
 - 與其他方法比較:`srp/stage5_gnn/eval_mk/RESULT_error_scenes_3methods.md`(c4 / BCE+MALIS / 正式模型,最終實例逐場錯誤,附 Webots 指令)。
 - 決策紀錄:`SPEC_mvssurf_pipeline_20261128.md` §6.1(建圖改 occupancy、加 MALIS、drop50、正規化試驗與納入 dropout)。
+- **最終權重(部署/新場景用,2026-12-06)**:`srp/stage5_gnn/ckpt_occmalisBCEmpdp005_pbn_lr1e4_full_{es,best}.pt`(`train_v3_malis.py --mode full`,`run_formal_pipeline.sh` 的 `full` 步驟)。
+  全部 4,350 場以 rng(seed*1000) 抽 10% 當驗證(435 場)、其餘 3,915 場訓練;設定與交叉驗證相同(train_meta 只差 mode);seed 0;早停選 ep28(驗證損失 0.0607,ep38 觸發)。
+  驗證比例 10% 的理由(使用者 12-06):無法事先確定 epoch 要停在哪裡,留 10% 驗證以早停決定。
+  用途分工:交叉驗證 = 選設定與評估(每場由沒看過它的 fold 預測);最終權重 = 部署與新場景。最終權重沒有測試集,新場景即其測試。
+  紀錄:`train_meta_…_full.json`、`loss_curve_…_full.csv`、圖 `eval_mk/fig_loss_occmalisBCEmpdp005_full.png`。
 - seed:正式設定已跑 seed 0、1、2(`SEED=<k> run_formal_pipeline.sh occmalisBCEmpdp005s<k>`;測試場相同);三個 seed 的比較(seed 雜訊範圍)見 `RESULT_formal_model_occmalisBCEmpdp005.md` §5。下游(場景圖、P-P)只用 seed 0。
 - 限制:零樣本(沒見過的物體)只在實機測,不做物體留出交叉驗證(使用者決定)。
 
@@ -77,6 +82,7 @@
 2. 修正殼對 GT 的評估只有 100 場抽樣版(`RESULT_mvs_surface_hull_n100.md`);全量只有 `RESULT_formal_model…` §4 的組成表,沒有連通塊/新增 voxel 等指標。
 3. 修正殼鬼影的成因(MVS 誤差 vs 離散化)未驗證。
 4. 下游只用 seed 0(seed 1、2 只到最終實例);場景圖結果未成文;下游 P-P 未完成。
+5. 現有下游(場景圖、P-P)用的是交叉驗證輸出、題目從全部場景出;下游改為「最終權重 + 新生成場景(可含訓練沒出現的物品)」的規格尚未寫(使用者 12-06 同意方向)。新場景的邊打分程式(讀最終權重)尚未寫。
 
 ## 變更紀錄
 
@@ -84,4 +90,5 @@
 |---|---|---|---|
 | 2026-12-06 | 全部 | 建檔 | ca6bb69 |
 | 2026-12-06 | — | 加維護規則與本變更紀錄 | 6fb013f |
-| 2026-12-06 | 9 | 補跑正式設定 seed 1、2(含長框、重長框、逐段記錄);RESULT_formal §5 加三 seed 比較;缺口 4 改寫 | (本次) |
+| 2026-12-06 | 9 | 補跑正式設定 seed 1、2(含長框、重長框、逐段記錄);RESULT_formal §5 加三 seed 比較;缺口 4 改寫 | 126cc8c |
+| 2026-12-06 | 9 | 補訓練最終權重(--mode full,10% 驗證);run_formal_pipeline.sh 加 full 步驟;缺口 5 | (本次) |

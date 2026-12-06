@@ -17,6 +17,7 @@ train_v3.py — 合併 GNN v3 訓練(DESIGN_merge_gnn_v3_20261127.md §9 步驟 
   - 邊與邊特徵已對稱,不做 x/y 交換增強,推論不取兩向平均。
 輸出(任一已存在則 raise):ckpt_<tag>_fold{i}_{es,best}.pt、srp/stage2_instances/pair_score_gnn_<tag>_{es,best}.csv(scene,group,gid_x,gid_y,same_obj,prob_V0;含 −1/−2 邊)、
   loss_curve_<tag>.csv、train_meta_<tag>.json。
+2026-12-06 加 opt-in --mode full(最終權重,見 main_full);預設 cv 行為不變。
 用法:./train_v3.py --tag v3_pbn_lr1e4 --lr 1e-4 --precise-bn [--scenes srp/stage5_gnn/scenes_mk_4350.txt] [--epochs 100]
 """
 import argparse, copy, csv, json, os, sys, time
@@ -210,7 +211,10 @@ def main():
     ap.add_argument("--precise-bn", action="store_true")
     ap.add_argument("--model", choices=list(MODELS), default="v3")
     ap.add_argument("--norm", choices=["bn", "ln"], default="bn")   # opt-in(2026-11-28):ln = LayerNorm;預設 bn = 原行為
+    ap.add_argument("--mode", choices=["cv", "full"], default="cv")   # opt-in(2026-12-06):full = 最終權重(照 train_cv4.py --mode full);預設 cv = 原行為
     a = ap.parse_args()
+    if a.mode == "full":
+        return main_full(a)
     M0.NORM = a.norm
     global ARCH
     ARCH = MODELS[a.model]
@@ -266,6 +270,46 @@ def main():
     outs[1].write_text(json.dumps(dict(script="srp/stage5_gnn/train_v3_malis.py", malis_lambda=LAMBDA, weight_decay=WD, dropout=M0.DROPOUT, dropout_mp=M0.DROPOUT_MP, malis_w_bce=W_BCE, malis_pairs="all", malis_pair_weight=1, model=f"{ARCH.__module__}.{ARCH.__name__}", when=datetime.now().isoformat(timespec="seconds"),
                                        device=DEV, args=vars(a), graph_dir=str(G.relative_to(REPO)), n_scenes=len(scenes), n_edges=ne, n_edges_in_loss=nl,
                                        runs=runs, oof_auc=oof, secs=round(time.time() - t0, 1), norm_bn=M0.NORM), ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def main_full(a):
+    """2026-12-06 opt-in(使用者:「訓練」最終權重):照 train_cv4.py --mode full——全部場景以 rng(seed*1000) 抽 val-frac 當驗證,
+    其餘訓練,早停/選權重規則與 cv 完全相同(train_one,fi=0)。輸出 ckpt_<tag>_full_{es,best}.pt、loss_curve_<tag>_full.csv、train_meta_<tag>_full.json;
+    不產 pair_score(全部場景都在訓練或驗證內,沒有 OOF)。"""
+    M0.NORM = a.norm
+    global ARCH
+    ARCH = MODELS[a.model]
+    outs = [HERE / f"loss_curve_{a.tag}_full.csv", HERE / f"train_meta_{a.tag}_full.json"] + [HERE / f"ckpt_{a.tag}_full_{r}.pt" for r in ("es", "best")]
+    for f_ in outs:
+        if f_.exists():
+            raise SystemExit(f"[FAIL] {f_} 已存在")
+    torch.manual_seed(a.seed); np.random.seed(a.seed)
+    scenes = sorted(Path(a.scenes).read_text().split())
+    miss = [s for s in scenes if not (G / f"{s}.npz").is_file()]
+    if miss:
+        raise SystemExit(f"[FAIL] {len(miss)} 場沒有圖,如 {miss[:3]}")
+    D = {s: load(s) for s in scenes}
+    ne = sum(len(D[s]["e_y"]) for s in scenes); nl = sum(int((D[s]["e_y"] >= 0).sum()) for s in scenes)
+    rv = np.random.default_rng(a.seed * 1000); nv = max(1, int(round(len(scenes) * a.val_frac)))
+    pick = set(rv.choice(len(scenes), nv, replace=False).tolist())
+    s_va = [scenes[i] for i in sorted(pick)]; s_tr = [scenes[i] for i in range(len(scenes)) if i not in pick]
+    if set(s_va) & set(s_tr) or len(s_va) + len(s_tr) != len(scenes):
+        raise SystemExit("[FAIL] 訓練/驗證切分不符")
+    print(f"full {a.tag}: {len(scenes)} 場(訓練 {len(s_tr)}、驗證 {len(s_va)})/ 邊 {ne}(進損失 {nl})lr {a.lr} preciseBN {a.precise_bn}", flush=True)
+    t0 = time.time()
+    es_sd, es_i, b_sd, b_i, curve, nrm = train_one(a, D, s_tr, s_va, 0)
+    for r, sd, info in (("es", es_sd, es_i), ("best", b_sd, b_i)):
+        torch.save(dict(state_dict=sd, fold="full", rule=r, model=f"{ARCH.__module__}.{ARCH.__name__}", dim=a.dim, layers=a.layers, norm=nrm, tag=a.tag, info=info),
+                   HERE / f"ckpt_{a.tag}_full_{r}.pt")
+    print(f"full: es ep{es_i['epoch']}(val {es_i['val_loss']:.4f},觸發 {es_i['trigger_epoch']}) best ep{b_i['epoch']}(val {b_i['val_loss']:.4f}) {(time.time()-t0)/60:.1f} 分", flush=True)
+    with open(outs[0], "w", newline="") as fh:
+        w = csv.writer(fh); w.writerow(["fold", "epoch", "train_loss", "val_loss", "val_auc", "lr"])
+        for c in curve:
+            w.writerow(["full", c[0], f"{c[1]:.6f}", f"{c[2]:.6f}", f"{c[3]:.6f}", f"{c[4]:.3e}"])
+    outs[1].write_text(json.dumps(dict(script="srp/stage5_gnn/train_v3_malis.py", mode="full", malis_lambda=LAMBDA, weight_decay=WD, dropout=M0.DROPOUT, dropout_mp=M0.DROPOUT_MP, malis_w_bce=W_BCE, malis_pairs="all", malis_pair_weight=1,
+                                       model=f"{ARCH.__module__}.{ARCH.__name__}", when=datetime.now().isoformat(timespec="seconds"), device=DEV, args=vars(a), graph_dir=str(G.relative_to(REPO)),
+                                       n_scenes=len(scenes), n_edges=ne, n_edges_in_loss=nl, runs=[dict(fold="full", n_train=len(s_tr), n_val=len(s_va), val_scenes=s_va, es=es_i, best=b_i)],
+                                       secs=round(time.time() - t0, 1), norm_bn=M0.NORM), ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 if __name__ == "__main__":

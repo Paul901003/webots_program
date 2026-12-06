@@ -73,6 +73,7 @@
   拆分檔 3/3 逐位元組相同;合併、第一次長框、drop50、重長框各 23/23 場所有陣列相同(build_meta 去掉時間與 root 名後也相同);三段記錄的物體列與群列全部相同。
   訓練步驟沒有重跑(約 1.5 小時),只核對指令參數與 `train_meta_occmalisBCEmpdp005_pbn_lr1e4.json` 記錄的參數一致。驗證用的輸出已刪除。
 - 12-06 使用者同意:正式設定補跑 seed 1、2(`occmalisBCEmpdp005s1`、`…s2`,run_formal_pipeline.sh 全流程,4,350 場各段 0 錯誤);三 seed 比較在 `eval_mk/RESULT_formal_model_occmalisBCEmpdp005.md` §5。下游仍只用 seed 0。
+- 12-06 使用者「訓練」:補最終權重(11-27 換 train_v3 時漏掉 full 模式)。`train_v3_malis.py --mode full`(opt-in,cv 路徑未改),全部 4,350 場抽 10% 驗證;早停 ep28(val 0.0607)。驗證 10% 理由(使用者):無法事先確定 epoch 要停在哪裡。下游方向(使用者 12-06 同意):最終權重 + 新生成場景,規格待寫。
 
 ## 7. 報告
 

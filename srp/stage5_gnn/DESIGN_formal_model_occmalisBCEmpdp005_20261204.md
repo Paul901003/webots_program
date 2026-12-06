@@ -64,6 +64,7 @@ for l in 1..5:   h^l = Dropout_0.05( ReLU( BN( NNConv_l(h^{l-1}, 邊特徵) ) ) 
 - 驗證損失(早停與選權重)用同一組合。
 - 5-fold GroupKFold(依場景);每 fold 訓練場抽 10% 當驗證;AdamW lr 1e-4、weight decay 0.01;ReduceLROnPlateau(factor 0.5、patience 5);每批 16 場;最多 100 epoch、早停 patience 10;precise-BN(驗證前用整個訓練集重估 BN 統計);seed 0。
 - 推論:每個 fold 的早停權重只對自己的測試場打分 → 4,350 場每條邊都是 out-of-fold 分數。
+- **最終權重**(2026-12-06):`--mode full`,全部 4,350 場抽 10% 驗證(435)、3,915 訓練,同早停 → `ckpt_occmalisBCEmpdp005_pbn_lr1e4_full_{es,best}.pt`。交叉驗證用於選設定與評估;最終權重用於部署與新場景。10% 的理由:無法事先確定 epoch 要停在哪裡(使用者 12-06)。
 
 ## 5. 合併(`merge_gbm_guard.py`,PROB_THR 0.9、θ 1.01)
 
