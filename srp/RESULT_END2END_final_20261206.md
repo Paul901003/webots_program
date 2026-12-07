@@ -82,7 +82,7 @@
 2. 修正殼對 GT 的評估只有 100 場抽樣版(`RESULT_mvs_surface_hull_n100.md`);全量只有 `RESULT_formal_model…` §4 的組成表,沒有連通塊/新增 voxel 等指標。
 3. 修正殼鬼影的成因(MVS 誤差 vs 離散化)未驗證。
 4. 下游只用 seed 0(seed 1、2 只到最終實例);場景圖結果未成文;下游 P-P 未完成。
-5. 現有下游(場景圖、P-P)用的是交叉驗證輸出、題目從全部場景出;下游改為「最終權重 + 新生成場景(可含訓練沒出現的物品)」的規格尚未寫(使用者 12-06 同意方向)。新場景的邊打分程式(讀最終權重)尚未寫。未見物品候選:GSO 1,033 個模型外框尺寸表 `srp/scene_gen/gso/gso_size_table.csv`(`srp/scene_gen/gso_size_table.py`;對照 38 個可搬 YCB `ycb_movable_size.csv`),挑選條件待定。
+5. 現有下游(場景圖、P-P)用的是交叉驗證輸出、題目從全部場景出;下游改為「最終權重 + 新生成場景(可含訓練沒出現的物品)」的規格尚未寫(使用者 12-06 同意方向)。新場景的邊打分程式(讀最終權重)尚未寫。未見物品候選:GSO 1,033 個模型外框尺寸表 `srp/scene_gen/gso/gso_size_table.csv`(`srp/scene_gen/gso_size_table.py`;對照 38 個可搬 YCB `ycb_movable_size.csv`),尺寸合格(三邊落在 38 個可搬 YCB 範圍內)427 個,依名稱分組 `gso_candidates_grouped.csv`(`gso_group_candidates.py`,關鍵字分組為 Claude 判斷);排除哪些組待使用者決定。
 
 ## 變更紀錄
 
@@ -92,4 +92,5 @@
 | 2026-12-06 | — | 加維護規則與本變更紀錄 | 6fb013f |
 | 2026-12-06 | 9 | 補跑正式設定 seed 1、2(含長框、重長框、逐段記錄);RESULT_formal §5 加三 seed 比較;缺口 4 改寫 | 126cc8c |
 | 2026-12-06 | 9 | 補訓練最終權重(--mode full,10% 驗證);run_formal_pipeline.sh 加 full 步驟;缺口 5 | 2d4eef8 |
-| 2026-12-07 | 缺口 5 | 新增 GSO 尺寸表(未見物品候選的前置) | (本次) |
+| 2026-12-07 | 缺口 5 | 新增 GSO 尺寸表(未見物品候選的前置) | 071676f |
+| 2026-12-07 | 缺口 5 | GSO 尺寸合格 427 個依名稱分組 | (本次) |
