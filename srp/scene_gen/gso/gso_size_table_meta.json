@@ -1,0 +1,10 @@
+{
+  "script": "srp/scene_gen/gso_size_table.py",
+  "when": "2026-12-07T10:10:01",
+  "source_api": "https://fuel.gazebosim.org/1.0/GoogleResearch/models",
+  "n_listed": 1033,
+  "n_ok": 1033,
+  "failed": [],
+  "ycb_mesh": "urdfs/ycb_assets/<名>/google_16k/textured.obj",
+  "bbox": "模型座標系軸對齊外框,三邊由小到大;單位照 OBJ(抽查為公尺,是否實際尺寸待驗證)"
+}
