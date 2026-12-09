@@ -1,0 +1,2369 @@
+{
+ "script": "/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/stats_blocker_feedback_b1.py",
+ "spec": "SPEC_blocker_feedback_stats.md §2-B（只讀部分）",
+ "n_tasks": 244,
+ "grasp_fail_records": 61,
+ "grasp_fail_tasks": 33,
+ "candidate_classes": {
+  "no_ik(無其他物體)": 74,
+  "no_ik(被其他物體抬高)": 10,
+  "no_contact_angle(其他物體)": 24,
+  "no_contact_angle(目標/支撐/桌)": 32,
+  "prep_no_ik(prep_by=min)": 36,
+  "prep_no_ik(其他物體)": 6,
+  "no_path:cartesian_lift(未知)": 22,
+  "too_wide": 20
+ },
+ "record_classes": {
+  "無其他物體": 42,
+  "部分候選有其他物體參與": 10,
+  "全部候選都有其他物體參與": 5,
+  "無其他物體（含未知）": 4
+ },
+ "tasks_any_other": 8,
+ "tasks_all_other": 5,
+ "blocker_named_in_feedback_grasp": 0,
+ "place_fail_records": 34,
+ "place_attempt_classes": {
+  "prep_no_ik(prep_by=min)": 42,
+  "no_ik(無 attempts)": 7,
+  "collision(其他物體)": 1
+ },
+ "grasp_records": [
+  {
+   "key": "8504d33ea1",
+   "scene": "stkb3_scene0043",
+   "target": "O0",
+   "supports": [],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "8504d33ea1",
+   "scene": "stkb3_scene0043",
+   "target": "O0",
+   "supports": [],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "8504d33ea1",
+   "scene": "stkb3_scene0043",
+   "target": "O0",
+   "supports": [],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "3262ea05ac",
+   "scene": "stkb3_scene0159",
+   "target": "O0",
+   "supports": [
+    1
+   ],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "3262ea05ac",
+   "scene": "stkb3_scene0159",
+   "target": "O0",
+   "supports": [
+    1
+   ],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "0d6eb1fc52",
+   "scene": "stkb6_scene0410",
+   "target": "O1",
+   "supports": [
+    3
+   ],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(被其他物體抬高)",
+     "objs": [
+      "O6"
+     ]
+    },
+    {
+     "cls": "no_ik(被其他物體抬高)",
+     "objs": [
+      "O6"
+     ]
+    }
+   ],
+   "blockers": [
+    "O6"
+   ],
+   "record_class": "部分候選有其他物體參與",
+   "n_unknown": 0
+  },
+  {
+   "key": "0d6eb1fc52",
+   "scene": "stkb6_scene0410",
+   "target": "O6",
+   "supports": [
+    3
+   ],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "no_contact_angle(其他物體)",
+     "objs": [
+      "O1"
+     ]
+    },
+    {
+     "cls": "no_contact_angle(其他物體)",
+     "objs": [
+      "O1"
+     ]
+    },
+    {
+     "cls": "no_contact_angle(其他物體)",
+     "objs": [
+      "O1"
+     ]
+    },
+    {
+     "cls": "no_contact_angle(其他物體)",
+     "objs": [
+      "O1"
+     ]
+    }
+   ],
+   "blockers": [
+    "O1"
+   ],
+   "record_class": "全部候選都有其他物體參與",
+   "n_unknown": 0
+  },
+  {
+   "key": "0b38fc8dd0",
+   "scene": "stkb6_scene0423",
+   "target": "O5",
+   "supports": [
+    0
+   ],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "no_contact_angle(目標/支撐/桌)",
+     "objs": []
+    },
+    {
+     "cls": "no_contact_angle(目標/支撐/桌)",
+     "objs": []
+    },
+    {
+     "cls": "no_contact_angle(目標/支撐/桌)",
+     "objs": []
+    },
+    {
+     "cls": "no_contact_angle(目標/支撐/桌)",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "0291a2dcf8",
+   "scene": "occb6_scene0256",
+   "target": "O5",
+   "supports": [],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "no_ik(被其他物體抬高)",
+     "objs": [
+      "O3"
+     ]
+    },
+    {
+     "cls": "no_ik(被其他物體抬高)",
+     "objs": [
+      "O3"
+     ]
+    },
+    {
+     "cls": "prep_no_ik(prep_by=min)",
+     "objs": []
+    },
+    {
+     "cls": "prep_no_ik(prep_by=min)",
+     "objs": []
+    }
+   ],
+   "blockers": [
+    "O3"
+   ],
+   "record_class": "部分候選有其他物體參與",
+   "n_unknown": 0
+  },
+  {
+   "key": "0291a2dcf8",
+   "scene": "occb6_scene0256",
+   "target": "O4",
+   "supports": [],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "prep_no_ik(prep_by=min)",
+     "objs": []
+    },
+    {
+     "cls": "prep_no_ik(prep_by=min)",
+     "objs": []
+    },
+    {
+     "cls": "prep_no_ik(prep_by=min)",
+     "objs": []
+    },
+    {
+     "cls": "prep_no_ik(prep_by=min)",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "33ee9c7b50",
+   "scene": "stkb5_scene0336",
+   "target": "O5",
+   "supports": [
+    2
+   ],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "no_contact_angle(目標/支撐/桌)",
+     "objs": []
+    },
+    {
+     "cls": "no_contact_angle(目標/支撐/桌)",
+     "objs": []
+    },
+    {
+     "cls": "no_contact_angle(目標/支撐/桌)",
+     "objs": []
+    },
+    {
+     "cls": "no_contact_angle(目標/支撐/桌)",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "003afa90d3",
+   "scene": "occb6_scene0355",
+   "target": "O0",
+   "supports": [],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "no_ik(被其他物體抬高)",
+     "objs": [
+      "O4"
+     ]
+    },
+    {
+     "cls": "no_ik(被其他物體抬高)",
+     "objs": [
+      "O4"
+     ]
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    }
+   ],
+   "blockers": [
+    "O4"
+   ],
+   "record_class": "部分候選有其他物體參與",
+   "n_unknown": 0
+  },
+  {
+   "key": "003afa90d3",
+   "scene": "occb6_scene0355",
+   "target": "O2",
+   "supports": [],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "no_ik(被其他物體抬高)",
+     "objs": [
+      "O1"
+     ]
+    },
+    {
+     "cls": "no_ik(被其他物體抬高)",
+     "objs": [
+      "O1"
+     ]
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    }
+   ],
+   "blockers": [
+    "O1"
+   ],
+   "record_class": "部分候選有其他物體參與",
+   "n_unknown": 0
+  },
+  {
+   "key": "003afa90d3",
+   "scene": "occb6_scene0355",
+   "target": "O4",
+   "supports": [],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "no_contact_angle(其他物體)",
+     "objs": [
+      "O0"
+     ]
+    },
+    {
+     "cls": "no_contact_angle(其他物體)",
+     "objs": [
+      "O0"
+     ]
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    }
+   ],
+   "blockers": [
+    "O0"
+   ],
+   "record_class": "部分候選有其他物體參與",
+   "n_unknown": 0
+  },
+  {
+   "key": "003afa90d3",
+   "scene": "occb6_scene0355",
+   "target": "O0",
+   "supports": [],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "no_ik(被其他物體抬高)",
+     "objs": [
+      "O4"
+     ]
+    },
+    {
+     "cls": "no_ik(被其他物體抬高)",
+     "objs": [
+      "O4"
+     ]
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    }
+   ],
+   "blockers": [
+    "O4"
+   ],
+   "record_class": "部分候選有其他物體參與",
+   "n_unknown": 0
+  },
+  {
+   "key": "0ae78ce955",
+   "scene": "stkb4_scene0300",
+   "target": "O1",
+   "supports": [
+    0
+   ],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "prep_no_ik(prep_by=min)",
+     "objs": []
+    },
+    {
+     "cls": "prep_no_ik(prep_by=min)",
+     "objs": []
+    },
+    {
+     "cls": "prep_no_ik(prep_by=min)",
+     "objs": []
+    },
+    {
+     "cls": "prep_no_ik(prep_by=min)",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "0ae78ce955",
+   "scene": "stkb4_scene0300",
+   "target": "O1",
+   "supports": [
+    0
+   ],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "prep_no_ik(prep_by=min)",
+     "objs": []
+    },
+    {
+     "cls": "prep_no_ik(prep_by=min)",
+     "objs": []
+    },
+    {
+     "cls": "prep_no_ik(prep_by=min)",
+     "objs": []
+    },
+    {
+     "cls": "prep_no_ik(prep_by=min)",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "08a3708b77",
+   "scene": "stkb5_scene0195",
+   "target": "O0",
+   "supports": [
+    1
+   ],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "prep_no_ik(prep_by=min)",
+     "objs": []
+    },
+    {
+     "cls": "prep_no_ik(prep_by=min)",
+     "objs": []
+    },
+    {
+     "cls": "prep_no_ik(prep_by=min)",
+     "objs": []
+    },
+    {
+     "cls": "prep_no_ik(prep_by=min)",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "08a3708b77",
+   "scene": "stkb5_scene0195",
+   "target": "O0",
+   "supports": [
+    1
+   ],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "prep_no_ik(prep_by=min)",
+     "objs": []
+    },
+    {
+     "cls": "prep_no_ik(prep_by=min)",
+     "objs": []
+    },
+    {
+     "cls": "prep_no_ik(prep_by=min)",
+     "objs": []
+    },
+    {
+     "cls": "prep_no_ik(prep_by=min)",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "08a3708b77",
+   "scene": "stkb5_scene0195",
+   "target": "O5",
+   "supports": [
+    1
+   ],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "no_contact_angle(其他物體)",
+     "objs": [
+      "O0"
+     ]
+    },
+    {
+     "cls": "no_contact_angle(其他物體)",
+     "objs": [
+      "O0"
+     ]
+    },
+    {
+     "cls": "no_contact_angle(其他物體)",
+     "objs": [
+      "O0"
+     ]
+    },
+    {
+     "cls": "no_contact_angle(其他物體)",
+     "objs": [
+      "O0"
+     ]
+    }
+   ],
+   "blockers": [
+    "O0"
+   ],
+   "record_class": "全部候選都有其他物體參與",
+   "n_unknown": 0
+  },
+  {
+   "key": "5b5926f1fd",
+   "scene": "stkb3_scene0009",
+   "target": "O3",
+   "supports": [],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "no_contact_angle(其他物體)",
+     "objs": [
+      "O0"
+     ]
+    },
+    {
+     "cls": "no_contact_angle(其他物體)",
+     "objs": [
+      "O0"
+     ]
+    },
+    {
+     "cls": "no_contact_angle(其他物體)",
+     "objs": [
+      "O0"
+     ]
+    },
+    {
+     "cls": "no_contact_angle(其他物體)",
+     "objs": [
+      "O0"
+     ]
+    }
+   ],
+   "blockers": [
+    "O0"
+   ],
+   "record_class": "全部候選都有其他物體參與",
+   "n_unknown": 0
+  },
+  {
+   "key": "13e61d24c4",
+   "scene": "stkb3_scene0114",
+   "target": "O3",
+   "supports": [
+    1
+   ],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "no_contact_angle(目標/支撐/桌)",
+     "objs": []
+    },
+    {
+     "cls": "no_contact_angle(目標/支撐/桌)",
+     "objs": []
+    },
+    {
+     "cls": "no_contact_angle(目標/支撐/桌)",
+     "objs": []
+    },
+    {
+     "cls": "no_contact_angle(目標/支撐/桌)",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "024afd454f",
+   "scene": "occb6_scene0291",
+   "target": "O1",
+   "supports": [],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "prep_no_ik(其他物體)",
+     "objs": [
+      "O0"
+     ]
+    },
+    {
+     "cls": "prep_no_ik(其他物體)",
+     "objs": [
+      "O0"
+     ]
+    },
+    {
+     "cls": "no_path:cartesian_lift(未知)",
+     "objs": []
+    },
+    {
+     "cls": "no_path:cartesian_lift(未知)",
+     "objs": []
+    }
+   ],
+   "blockers": [
+    "O0"
+   ],
+   "record_class": "部分候選有其他物體參與",
+   "n_unknown": 2
+  },
+  {
+   "key": "024afd454f",
+   "scene": "occb6_scene0291",
+   "target": "O1",
+   "supports": [],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "prep_no_ik(其他物體)",
+     "objs": [
+      "O0"
+     ]
+    },
+    {
+     "cls": "prep_no_ik(其他物體)",
+     "objs": [
+      "O0"
+     ]
+    },
+    {
+     "cls": "no_path:cartesian_lift(未知)",
+     "objs": []
+    },
+    {
+     "cls": "no_path:cartesian_lift(未知)",
+     "objs": []
+    }
+   ],
+   "blockers": [
+    "O0"
+   ],
+   "record_class": "部分候選有其他物體參與",
+   "n_unknown": 2
+  },
+  {
+   "key": "024afd454f",
+   "scene": "occb6_scene0291",
+   "target": "O1",
+   "supports": [],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "prep_no_ik(其他物體)",
+     "objs": [
+      "O0"
+     ]
+    },
+    {
+     "cls": "prep_no_ik(其他物體)",
+     "objs": [
+      "O0"
+     ]
+    },
+    {
+     "cls": "no_path:cartesian_lift(未知)",
+     "objs": []
+    },
+    {
+     "cls": "no_path:cartesian_lift(未知)",
+     "objs": []
+    }
+   ],
+   "blockers": [
+    "O0"
+   ],
+   "record_class": "部分候選有其他物體參與",
+   "n_unknown": 2
+  },
+  {
+   "key": "029d3e7cbc",
+   "scene": "stkb4_scene0101",
+   "target": "O0",
+   "supports": [],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "029d3e7cbc",
+   "scene": "stkb4_scene0101",
+   "target": "O0",
+   "supports": [],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "029d3e7cbc",
+   "scene": "stkb4_scene0101",
+   "target": "O0",
+   "supports": [],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "52427ef01d",
+   "scene": "stkb5_scene0282",
+   "target": "O3",
+   "supports": [
+    0
+   ],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "no_path:cartesian_lift(未知)",
+     "objs": []
+    },
+    {
+     "cls": "no_path:cartesian_lift(未知)",
+     "objs": []
+    },
+    {
+     "cls": "no_path:cartesian_lift(未知)",
+     "objs": []
+    },
+    {
+     "cls": "no_path:cartesian_lift(未知)",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體（含未知）",
+   "n_unknown": 4
+  },
+  {
+   "key": "52427ef01d",
+   "scene": "stkb5_scene0282",
+   "target": "O3",
+   "supports": [
+    0
+   ],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "no_path:cartesian_lift(未知)",
+     "objs": []
+    },
+    {
+     "cls": "no_path:cartesian_lift(未知)",
+     "objs": []
+    },
+    {
+     "cls": "no_path:cartesian_lift(未知)",
+     "objs": []
+    },
+    {
+     "cls": "no_path:cartesian_lift(未知)",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體（含未知）",
+   "n_unknown": 4
+  },
+  {
+   "key": "2b46222a1d",
+   "scene": "stkb5_scene0375",
+   "target": "O0",
+   "supports": [
+    3
+   ],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "023537a286",
+   "scene": "stkb4_scene0389",
+   "target": "O0",
+   "supports": [
+    1
+   ],
+   "n_cand": 2,
+   "cands": [
+    {
+     "cls": "too_wide",
+     "objs": []
+    },
+    {
+     "cls": "too_wide",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "023537a286",
+   "scene": "stkb4_scene0389",
+   "target": "O0",
+   "supports": [
+    1
+   ],
+   "n_cand": 2,
+   "cands": [
+    {
+     "cls": "too_wide",
+     "objs": []
+    },
+    {
+     "cls": "too_wide",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "0d3ff8fa98",
+   "scene": "stkb4_scene0297",
+   "target": "O3",
+   "supports": [
+    4
+   ],
+   "n_cand": 2,
+   "cands": [
+    {
+     "cls": "too_wide",
+     "objs": []
+    },
+    {
+     "cls": "too_wide",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "1ff87f1e2e",
+   "scene": "stkb5_scene0282",
+   "target": "O3",
+   "supports": [
+    0
+   ],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "no_path:cartesian_lift(未知)",
+     "objs": []
+    },
+    {
+     "cls": "no_path:cartesian_lift(未知)",
+     "objs": []
+    },
+    {
+     "cls": "no_path:cartesian_lift(未知)",
+     "objs": []
+    },
+    {
+     "cls": "no_path:cartesian_lift(未知)",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體（含未知）",
+   "n_unknown": 4
+  },
+  {
+   "key": "0ce2f0cf64",
+   "scene": "stkb4_scene0169",
+   "target": "O0",
+   "supports": [],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "prep_no_ik(prep_by=min)",
+     "objs": []
+    },
+    {
+     "cls": "prep_no_ik(prep_by=min)",
+     "objs": []
+    },
+    {
+     "cls": "prep_no_ik(prep_by=min)",
+     "objs": []
+    },
+    {
+     "cls": "prep_no_ik(prep_by=min)",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "0ce2f0cf64",
+   "scene": "stkb4_scene0169",
+   "target": "O0",
+   "supports": [],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "prep_no_ik(prep_by=min)",
+     "objs": []
+    },
+    {
+     "cls": "prep_no_ik(prep_by=min)",
+     "objs": []
+    },
+    {
+     "cls": "prep_no_ik(prep_by=min)",
+     "objs": []
+    },
+    {
+     "cls": "prep_no_ik(prep_by=min)",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "0ce2f0cf64",
+   "scene": "stkb4_scene0169",
+   "target": "O0",
+   "supports": [],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "prep_no_ik(prep_by=min)",
+     "objs": []
+    },
+    {
+     "cls": "prep_no_ik(prep_by=min)",
+     "objs": []
+    },
+    {
+     "cls": "prep_no_ik(prep_by=min)",
+     "objs": []
+    },
+    {
+     "cls": "prep_no_ik(prep_by=min)",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "05cc8ea5b7",
+   "scene": "occb5_scene0265",
+   "target": "O2",
+   "supports": [],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "0655566259",
+   "scene": "nb6_scene0146",
+   "target": "O4",
+   "supports": [],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "030bcec83a",
+   "scene": "stkb5_scene0102",
+   "target": "O5",
+   "supports": [
+    2
+   ],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "no_contact_angle(目標/支撐/桌)",
+     "objs": []
+    },
+    {
+     "cls": "no_contact_angle(目標/支撐/桌)",
+     "objs": []
+    },
+    {
+     "cls": "no_contact_angle(目標/支撐/桌)",
+     "objs": []
+    },
+    {
+     "cls": "no_contact_angle(目標/支撐/桌)",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "15feac9a67",
+   "scene": "stkb6_scene0131",
+   "target": "O0",
+   "supports": [],
+   "n_cand": 2,
+   "cands": [
+    {
+     "cls": "too_wide",
+     "objs": []
+    },
+    {
+     "cls": "too_wide",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "07dd34d65d",
+   "scene": "stkb5_scene0045",
+   "target": "O4",
+   "supports": [
+    5
+   ],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "no_contact_angle(目標/支撐/桌)",
+     "objs": []
+    },
+    {
+     "cls": "no_contact_angle(目標/支撐/桌)",
+     "objs": []
+    },
+    {
+     "cls": "no_contact_angle(目標/支撐/桌)",
+     "objs": []
+    },
+    {
+     "cls": "no_contact_angle(目標/支撐/桌)",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "4479390612",
+   "scene": "stkb5_scene0382",
+   "target": "O2",
+   "supports": [
+    3
+   ],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "no_contact_angle(目標/支撐/桌)",
+     "objs": []
+    },
+    {
+     "cls": "no_contact_angle(目標/支撐/桌)",
+     "objs": []
+    },
+    {
+     "cls": "no_contact_angle(目標/支撐/桌)",
+     "objs": []
+    },
+    {
+     "cls": "no_contact_angle(目標/支撐/桌)",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "0dc52a7ef8",
+   "scene": "stkb3_scene0015",
+   "target": "O0",
+   "supports": [],
+   "n_cand": 2,
+   "cands": [
+    {
+     "cls": "too_wide",
+     "objs": []
+    },
+    {
+     "cls": "too_wide",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "0dc52a7ef8",
+   "scene": "stkb3_scene0015",
+   "target": "O0",
+   "supports": [],
+   "n_cand": 2,
+   "cands": [
+    {
+     "cls": "too_wide",
+     "objs": []
+    },
+    {
+     "cls": "too_wide",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "8bf0b0526c",
+   "scene": "stkb3_scene0198",
+   "target": "O3",
+   "supports": [],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "no_contact_angle(其他物體)",
+     "objs": [
+      "O0"
+     ]
+    },
+    {
+     "cls": "no_contact_angle(其他物體)",
+     "objs": [
+      "O0"
+     ]
+    },
+    {
+     "cls": "no_contact_angle(其他物體)",
+     "objs": [
+      "O0"
+     ]
+    },
+    {
+     "cls": "no_contact_angle(其他物體)",
+     "objs": [
+      "O0"
+     ]
+    }
+   ],
+   "blockers": [
+    "O0"
+   ],
+   "record_class": "全部候選都有其他物體參與",
+   "n_unknown": 0
+  },
+  {
+   "key": "8bf0b0526c",
+   "scene": "stkb3_scene0198",
+   "target": "O3",
+   "supports": [],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "prep_no_ik(prep_by=min)",
+     "objs": []
+    },
+    {
+     "cls": "prep_no_ik(prep_by=min)",
+     "objs": []
+    },
+    {
+     "cls": "no_contact_angle(其他物體)",
+     "objs": [
+      "O2"
+     ]
+    },
+    {
+     "cls": "no_contact_angle(其他物體)",
+     "objs": [
+      "O2"
+     ]
+    }
+   ],
+   "blockers": [
+    "O2"
+   ],
+   "record_class": "部分候選有其他物體參與",
+   "n_unknown": 0
+  },
+  {
+   "key": "0349419bda",
+   "scene": "stkb6_scene0445",
+   "target": "O3",
+   "supports": [],
+   "n_cand": 2,
+   "cands": [
+    {
+     "cls": "too_wide",
+     "objs": []
+    },
+    {
+     "cls": "too_wide",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "0349419bda",
+   "scene": "stkb6_scene0445",
+   "target": "O3",
+   "supports": [],
+   "n_cand": 2,
+   "cands": [
+    {
+     "cls": "too_wide",
+     "objs": []
+    },
+    {
+     "cls": "too_wide",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "25fff418ce",
+   "scene": "stkb5_scene0370",
+   "target": "O3",
+   "supports": [],
+   "n_cand": 2,
+   "cands": [
+    {
+     "cls": "too_wide",
+     "objs": []
+    },
+    {
+     "cls": "too_wide",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "0648d15d14",
+   "scene": "stkb6_scene0366",
+   "target": "O0",
+   "supports": [],
+   "n_cand": 2,
+   "cands": [
+    {
+     "cls": "too_wide",
+     "objs": []
+    },
+    {
+     "cls": "too_wide",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "0648d15d14",
+   "scene": "stkb6_scene0366",
+   "target": "O5",
+   "supports": [
+    3
+   ],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "no_contact_angle(目標/支撐/桌)",
+     "objs": []
+    },
+    {
+     "cls": "no_contact_angle(目標/支撐/桌)",
+     "objs": []
+    },
+    {
+     "cls": "no_contact_angle(目標/支撐/桌)",
+     "objs": []
+    },
+    {
+     "cls": "no_contact_angle(目標/支撐/桌)",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "0648d15d14",
+   "scene": "stkb6_scene0366",
+   "target": "O5",
+   "supports": [
+    3
+   ],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "no_contact_angle(目標/支撐/桌)",
+     "objs": []
+    },
+    {
+     "cls": "no_contact_angle(目標/支撐/桌)",
+     "objs": []
+    },
+    {
+     "cls": "no_contact_angle(目標/支撐/桌)",
+     "objs": []
+    },
+    {
+     "cls": "no_contact_angle(目標/支撐/桌)",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "0757a1fce9",
+   "scene": "stkb4_scene0333",
+   "target": "O2",
+   "supports": [
+    1,
+    3
+   ],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "no_contact_angle(其他物體)",
+     "objs": [
+      "O0"
+     ]
+    },
+    {
+     "cls": "no_contact_angle(其他物體)",
+     "objs": [
+      "O0"
+     ]
+    },
+    {
+     "cls": "no_contact_angle(其他物體)",
+     "objs": [
+      "O0"
+     ]
+    },
+    {
+     "cls": "no_contact_angle(其他物體)",
+     "objs": [
+      "O0"
+     ]
+    }
+   ],
+   "blockers": [
+    "O0"
+   ],
+   "record_class": "全部候選都有其他物體參與",
+   "n_unknown": 0
+  },
+  {
+   "key": "0757a1fce9",
+   "scene": "stkb4_scene0333",
+   "target": "O0",
+   "supports": [
+    1,
+    3
+   ],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "no_path:cartesian_lift(未知)",
+     "objs": []
+    },
+    {
+     "cls": "no_path:cartesian_lift(未知)",
+     "objs": []
+    },
+    {
+     "cls": "no_path:cartesian_lift(未知)",
+     "objs": []
+    },
+    {
+     "cls": "no_path:cartesian_lift(未知)",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體（含未知）",
+   "n_unknown": 4
+  },
+  {
+   "key": "0023c58ab2",
+   "scene": "occb4_scene0254",
+   "target": "O0",
+   "supports": [],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "0023c58ab2",
+   "scene": "occb4_scene0254",
+   "target": "O0",
+   "supports": [],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "0023c58ab2",
+   "scene": "occb4_scene0254",
+   "target": "O0",
+   "supports": [],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "0b6847afeb",
+   "scene": "stkb6_scene0486",
+   "target": "O0",
+   "supports": [
+    3
+   ],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  },
+  {
+   "key": "0b6847afeb",
+   "scene": "stkb6_scene0486",
+   "target": "O0",
+   "supports": [
+    3
+   ],
+   "n_cand": 4,
+   "cands": [
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    },
+    {
+     "cls": "no_ik(無其他物體)",
+     "objs": []
+    }
+   ],
+   "blockers": [],
+   "record_class": "無其他物體",
+   "n_unknown": 0
+  }
+ ],
+ "place_records": [
+  {
+   "key": "0471c8d049",
+   "scene": "occb5_scene0300",
+   "gate": "failed",
+   "attempts": [
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.0414
+    },
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.0414
+    }
+   ]
+  },
+  {
+   "key": "84348c50f1",
+   "scene": "stkb3_scene0198",
+   "gate": "no_ik",
+   "attempts": []
+  },
+  {
+   "key": "84348c50f1",
+   "scene": "stkb3_scene0198",
+   "gate": "failed",
+   "attempts": [
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.0478
+    },
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.0478
+    }
+   ]
+  },
+  {
+   "key": "02d18d9188",
+   "scene": "stkb3_scene0198",
+   "gate": "failed",
+   "attempts": [
+    {
+     "gate": "collision",
+     "objs": [
+      "O0",
+      "O2"
+     ],
+     "held_contact": true,
+     "finger": 0.2464418987787704,
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.0434
+    }
+   ]
+  },
+  {
+   "key": "02d18d9188",
+   "scene": "stkb3_scene0198",
+   "gate": "failed",
+   "attempts": [
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.0437
+    }
+   ]
+  },
+  {
+   "key": "00ce5291e7",
+   "scene": "nb6_scene0071",
+   "gate": "no_ik",
+   "attempts": []
+  },
+  {
+   "key": "00ce5291e7",
+   "scene": "nb6_scene0071",
+   "gate": "no_ik",
+   "attempts": []
+  },
+  {
+   "key": "032aa79dcc",
+   "scene": "stkb6_scene0012",
+   "gate": "no_ik",
+   "attempts": []
+  },
+  {
+   "key": "032aa79dcc",
+   "scene": "stkb6_scene0012",
+   "gate": "no_ik",
+   "attempts": []
+  },
+  {
+   "key": "032aa79dcc",
+   "scene": "stkb6_scene0012",
+   "gate": "no_ik",
+   "attempts": []
+  },
+  {
+   "key": "032aa79dcc",
+   "scene": "stkb6_scene0012",
+   "gate": "no_ik",
+   "attempts": []
+  },
+  {
+   "key": "05c57d0fa9",
+   "scene": "stkb4_scene0246",
+   "gate": "failed",
+   "attempts": [
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.0523
+    }
+   ]
+  },
+  {
+   "key": "060a086b81",
+   "scene": "occb3_scene0209",
+   "gate": "failed",
+   "attempts": [
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.061
+    },
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.061
+    }
+   ]
+  },
+  {
+   "key": "060a086b81",
+   "scene": "occb3_scene0209",
+   "gate": "failed",
+   "attempts": [
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.0607
+    },
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.0607
+    }
+   ]
+  },
+  {
+   "key": "000168a58c",
+   "scene": "nb6_scene0146",
+   "gate": "failed",
+   "attempts": [
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.0588
+    },
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.0588
+    }
+   ]
+  },
+  {
+   "key": "000168a58c",
+   "scene": "nb6_scene0146",
+   "gate": "failed",
+   "attempts": [
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.0583
+    },
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.0583
+    }
+   ]
+  },
+  {
+   "key": "2649e1b918",
+   "scene": "stkb3_scene0199",
+   "gate": "failed",
+   "attempts": [
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.0522
+    },
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.0522
+    }
+   ]
+  },
+  {
+   "key": "2649e1b918",
+   "scene": "stkb3_scene0199",
+   "gate": "failed",
+   "attempts": [
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.0514
+    },
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.0514
+    }
+   ]
+  },
+  {
+   "key": "0fd0efff39",
+   "scene": "stkb5_scene0327",
+   "gate": "failed",
+   "attempts": [
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.0536
+    },
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.0536
+    }
+   ]
+  },
+  {
+   "key": "23b779ee67",
+   "scene": "stkb5_scene0273",
+   "gate": "failed",
+   "attempts": [
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.0557
+    }
+   ]
+  },
+  {
+   "key": "052103f4aa",
+   "scene": "occb4_scene0385",
+   "gate": "failed",
+   "attempts": [
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.0407
+    },
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.0407
+    }
+   ]
+  },
+  {
+   "key": "076de161ed",
+   "scene": "nb6_scene0423",
+   "gate": "failed",
+   "attempts": [
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.0651
+    }
+   ]
+  },
+  {
+   "key": "076de161ed",
+   "scene": "nb6_scene0423",
+   "gate": "failed",
+   "attempts": [
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.0669
+    }
+   ]
+  },
+  {
+   "key": "076de161ed",
+   "scene": "nb6_scene0423",
+   "gate": "failed",
+   "attempts": [
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.0651
+    }
+   ]
+  },
+  {
+   "key": "076de161ed",
+   "scene": "nb6_scene0423",
+   "gate": "failed",
+   "attempts": [
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.0652
+    }
+   ]
+  },
+  {
+   "key": "076de161ed",
+   "scene": "nb6_scene0423",
+   "gate": "failed",
+   "attempts": [
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.0653
+    }
+   ]
+  },
+  {
+   "key": "0655566259",
+   "scene": "nb6_scene0146",
+   "gate": "failed",
+   "attempts": [
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.0584
+    },
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.0584
+    }
+   ]
+  },
+  {
+   "key": "0655566259",
+   "scene": "nb6_scene0146",
+   "gate": "failed",
+   "attempts": [
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.0591
+    },
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.0591
+    }
+   ]
+  },
+  {
+   "key": "0655566259",
+   "scene": "nb6_scene0146",
+   "gate": "failed",
+   "attempts": [
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.0639
+    },
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.0639
+    }
+   ]
+  },
+  {
+   "key": "197b1eebde",
+   "scene": "stkb4_scene0294",
+   "gate": "failed",
+   "attempts": [
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.0581
+    },
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.0581
+    }
+   ]
+  },
+  {
+   "key": "0672f48f16",
+   "scene": "occb3_scene0125",
+   "gate": "failed",
+   "attempts": [
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.0498
+    }
+   ]
+  },
+  {
+   "key": "0672f48f16",
+   "scene": "occb3_scene0125",
+   "gate": "failed",
+   "attempts": [
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.0496
+    }
+   ]
+  },
+  {
+   "key": "0281d5b72b",
+   "scene": "occb4_scene0045",
+   "gate": "failed",
+   "attempts": [
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.0338
+    },
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.0338
+    }
+   ]
+  },
+  {
+   "key": "0281d5b72b",
+   "scene": "occb4_scene0045",
+   "gate": "failed",
+   "attempts": [
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.035
+    },
+    {
+     "gate": "no_path",
+     "stage": "prep_no_ik",
+     "prep_d": 0.1,
+     "prep_by": "min",
+     "t_prep_d": 0.035
+    }
+   ]
+  }
+ ]
+}

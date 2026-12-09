@@ -1,0 +1,129 @@
+{
+ "script": "/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/stats_blocker_feedback.py",
+ "spec": "SPEC_blocker_feedback_stats.md §2-A",
+ "n_tasks": 244,
+ "n_rounds": 593,
+ "geo_rounds": {
+  "geo": 117,
+  "geo_place": 69
+ },
+ "reasons": [
+  {
+   "kind": "geo_place",
+   "reason": "no collision-free trajectory is found",
+   "rounds": 56,
+   "tasks": 15
+  },
+  {
+   "kind": "geo",
+   "reason": "no IK solution exists for the grasping pose",
+   "rounds": 36,
+   "tasks": 10
+  },
+  {
+   "kind": "geo",
+   "reason": "(Failed)",
+   "rounds": 35,
+   "tasks": 12
+  },
+  {
+   "kind": "geo",
+   "reason": "no collision-free trajectory is found",
+   "rounds": 27,
+   "tasks": 9
+  },
+  {
+   "kind": "geo",
+   "reason": "the object is wider than the gripper opening",
+   "rounds": 18,
+   "tasks": 7
+  },
+  {
+   "kind": "geo_place",
+   "reason": "no IK solution exists for the placing pose",
+   "rounds": 12,
+   "tasks": 3
+  },
+  {
+   "kind": "geo",
+   "reason": "no IK solution exists for the grasping pose; no collision-free trajectory is found",
+   "rounds": 1,
+   "tasks": 1
+  },
+  {
+   "kind": "geo_place",
+   "reason": "the placing pose is in collision with object O0, O2",
+   "rounds": 1,
+   "tasks": 1
+  }
+ ],
+ "last_round_fail_kind": {
+  "ok": 184,
+  "goal_not_reached": 18,
+  "geo": 17,
+  "geo_place": 11,
+  "symbolic": 13,
+  "format": 1
+ },
+ "ungraspable_records": 61,
+ "ungraspable_tasks": 33,
+ "cand_outcomes": {
+  "failed": 120,
+  "no_ik": 84,
+  "too_wide": 20
+ },
+ "attempt_gates": {
+  "no_contact_angle": 56,
+  "no_path:cartesian_lift": 22,
+  "no_path:prep_no_ik": 66
+ },
+ "collision_objs": {},
+ "named_rounds": [
+  {
+   "key": "02d18d9188",
+   "scene": "stkb3_scene0198",
+   "round": 1,
+   "kind": "geo_place",
+   "feedback": "the placing pose is in collision with object O0, O2",
+   "named": [
+    "O0",
+    "O2"
+   ],
+   "next_round_exists": true,
+   "next_plan": [
+    {
+     "action": "pick",
+     "target": "obj1"
+    },
+    {
+     "action": "place",
+     "target": "obj1",
+     "destination": "table"
+    },
+    {
+     "action": "pick",
+     "target": "obj2"
+    },
+    {
+     "action": "place",
+     "target": "obj2",
+     "destination": "table"
+    },
+    {
+     "action": "pick",
+     "target": "tuna_fish_can"
+    },
+    {
+     "action": "place",
+     "target": "tuna_fish_can",
+     "destination": "pudding_box"
+    },
+    {
+     "action": "done"
+    }
+   ],
+   "next_first_pick": "obj1",
+   "next_fail_kind": "geo_place"
+  }
+ ]
+}

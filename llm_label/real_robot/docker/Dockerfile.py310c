@@ -1,0 +1,11 @@
+# llm_label/real_robot/docker/Dockerfile.py310c — 在 llm-arm-jazzy-py310（Dockerfile.py310b）上補 PyYAML 6.0.3 到 webots_visual_hull 環境。★ 新檔；py310b 不改。
+# 原因（3090 replay log）：oracle 的 gripper_kin.py import /opt/ros/jazzy 的 urdf_parser_py → import yaml → ModuleNotFoundError。
+# 本機查證：oracle 行程（webots_visual_hull）的 urdf_parser_py 來自 /opt/ros/jazzy/lib/python3.12/site-packages（與容器同），
+#   yaml 來自 webots_visual_hull 自己的 PyYAML 6.0.3。之前的套件清單漏掉是因為記錄時 oracle 在載入 gripper_kin 前就因缺 LLM_LVSF 結束。
+# 建置（無 context）：sudo docker build -t llm-arm-jazzy-py310c - < Dockerfile.py310c
+FROM llm-arm-jazzy-py310
+USER cho
+RUN /home/cho/venv/bin/uv pip install --python /home/cho/.pyenv/versions/webots_visual_hull/bin/python pyyaml==6.0.3 && \
+    /home/cho/.pyenv/versions/webots_visual_hull/bin/python3 -c "import yaml; print('yaml', yaml.__version__)"
+WORKDIR /home/cho
+CMD ["bash"]

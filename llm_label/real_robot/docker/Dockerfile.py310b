@@ -1,0 +1,38 @@
+# llm_label/real_robot/docker/Dockerfile.py310b — ＝Dockerfile.py310，只改 Python 3.10.10 的來源（★ 新檔；Dockerfile.py310 不改）。
+# 原因（3090 建置 log 第 25 行）：uv 0.5.11 `uv python install 3.10.10` → "No download found for request: cpython-3.10.10-linux-x86_64-gnu"。
+# 改法：與本機相同，從 python.org 原始碼編譯 3.10.10（本機 /home/cho/.pyenv/versions/3.10.10 為 pyenv 原始碼編譯），裝到 /home/cho/.pyenv/versions/3.10.10；
+#   兩個環境用 uv venv 以這個直譯器建立，路徑與套件版本同 Dockerfile.py310（說明見該檔）。
+# 建置：sudo docker build -t llm-arm-jazzy-py310 -f llm_label/real_robot/docker/Dockerfile.py310b llm_label/real_robot/docker
+FROM llm-arm-jazzy
+
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev libffi-dev liblzma-dev \
+      libncurses-dev uuid-dev xz-utils \
+    && rm -rf /var/lib/apt/lists/*
+
+USER cho
+RUN cd /tmp && curl -fsSL https://www.python.org/ftp/python/3.10.10/Python-3.10.10.tgz -o Python-3.10.10.tgz && \
+    tar xzf Python-3.10.10.tgz && cd Python-3.10.10 && \
+    ./configure --prefix=/home/cho/.pyenv/versions/3.10.10 > /dev/null && make -j"$(nproc)" > /dev/null && make install > /dev/null && \
+    cd /tmp && rm -rf Python-3.10.10 Python-3.10.10.tgz && \
+    /home/cho/.pyenv/versions/3.10.10/bin/python3.10 -c "import sys, ssl, sqlite3, lzma, bz2, ctypes; print(sys.version)"
+
+RUN PY=/home/cho/.pyenv/versions/3.10.10/bin/python3.10 && \
+    /home/cho/venv/bin/pip install --no-cache-dir "uv==0.5.11" && \
+    /home/cho/venv/bin/uv venv --python $PY /home/cho/.pyenv/versions/webots_visual_hull && \
+    /home/cho/venv/bin/uv pip install --python /home/cho/.pyenv/versions/webots_visual_hull/bin/python \
+      numpy==2.2.6 scipy==1.15.3 trimesh==4.12.2 python-fcl==0.7.0.11 networkx==3.4.2 \
+      embreex==4.4.0 rtree==1.4.1 shapely==2.1.2 manifold3d==3.4.1 lxml==6.1.0 pillow==12.2.0 xxhash==3.7.0 \
+      svg.path==7.0 charset-normalizer==3.4.7 defusedxml==0.7.1 && \
+    /home/cho/venv/bin/uv venv --python $PY /home/cho/.pyenv/versions/llava && \
+    /home/cho/venv/bin/uv pip install --python /home/cho/.pyenv/versions/llava/bin/python \
+      --index-url https://download.pytorch.org/whl/cpu torch==2.6.0 && \
+    /home/cho/venv/bin/uv pip install --python /home/cho/.pyenv/versions/llava/bin/python \
+      numpy==2.2.6 networkx==3.4.2 transformers==5.17.0 huggingface_hub==1.33.0 tokenizers==0.23.2 safetensors==0.8.0 \
+      accelerate==1.15.0 pillow==12.3.0 && \
+    /home/cho/.pyenv/versions/webots_visual_hull/bin/python3 -c "import sys, numpy, scipy, trimesh, fcl, networkx, embreex; print(sys.version.split()[0], numpy.__version__, scipy.__version__, trimesh.__version__)" && \
+    /home/cho/.pyenv/versions/llava/bin/python3 -c "import sys, numpy, torch, transformers, networkx; print(sys.version.split()[0], numpy.__version__, torch.__version__, transformers.__version__)"
+
+WORKDIR /home/cho
+CMD ["bash"]

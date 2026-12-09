@@ -170,3 +170,29 @@
 - 數字：搜尋 Simple 86.7%（兩環境）、Complex 73.3%；GPT-3.5 0–6.6%。規劃（Table 3）SayPlan Simple Corr 93.3/Exec 100、Long Corr 73.3/Exec 86.6；Table 17/18 逐條：Simple 正確 14/15、可執行 15/15；Long 正確 11/15、可執行 13/15，與 Table 3 一致。
 - 失敗型態（§5.1、§6）：否定（「沒有 X 的房間」）、距離推理、數量推理。附錄 H：房間節點 30→300，失敗全來自超過 8192 token 上限。
 - 和我們：同＝場景圖 JSON 給 LLM、圖模擬器前置條件回饋、重規劃；prompt 結構我們沿用。異＝行動機器人多房間、場景圖階層＋屬性、指令不給 ID（要先在圖上找到目標）、GPT-4、每條只跑 1 次、Correctness 為人工判定。
+
+# 第四輪：VLA 端到端對照候選（2026-12-09，使用者：要能直接跑、不微調、自然語言控制手臂）
+⚠ 以下由 web-fetch 讀 HTML 版；附錄多半只有模型摘要（標「摘要」者未逐字核對）。
+
+## π0（arXiv 2410.24164v3）
+- 讀到：正文 I–VII 逐字；附錄只摘要。
+- UR5e：「a wrist-mounted and over-the-shoulder camera, for a total of two camera images」、7 維狀態/動作；雙臂 UR5e 3 張影像。輸入＝多張 RGB＋語言＋本體狀態；不足 3 張的影像槽遮掉。action chunk H=50；UR5e 20 Hz 每 16 步重推論（摘要）。
+## openpi README（github Physical-Intelligence/openpi）
+- 官方唯一標 0-shot 的：pi0-FAST-DROID（「table-top manipulation tasks 0-shot in new scenes on the DROID robot platform」）、pi0.5-DROID（Inference）、ALOHA 固定任務。base 權重只標 Fine-Tuning。**無 UR5/UR5e 權重**，examples/ur5 只是微調範本。推論 >8 GB、LoRA >22.5 GB、全量 >70 GB。
+## OpenVLA on UR5e（arXiv 2606.30456v1，Luqia，預印本）
+- 讀到：摘要–5.5 前段；6–8 節未讀。UR5e＋Robotiq 2F-140＋D435 第三人稱＋手腕 webcam。零樣本：「stable but largely invariant motion」；微調（415 段示範、4×A100 約 72 h）後對影像內容不敏感；全篇無成功率數字。
+## DROID（arXiv 2403.12945v2）
+- 讀到：正文 I–VI 逐字；附錄 B/E/F 只摘要。Franka Panda＋**Robotiq 2F-85**；兩台外部 ZED 2（三腳架、可移動，1417 個視角）＋手腕 ZED Mini；15 Hz（摘要）；政策輸入 128×128。成功率只在圖上（相對：贏次佳 22%/17% 絕對值）。
+## π0.5（arXiv 2504.16054v1）
+- 讀到：正文 I–VI 逐字；附錄只摘要。評估全在真實行動雙臂機器人（家庭），正文無 DROID/Franka、無模擬、數字只在圖上。約 2B PaliGemma＋300M 動作專家（摘要）。
+## sim-evals（github arhanjain/sim-evals）
+- Isaac Sim 的 DROID 環境，「tuned to work zero-shot with DROID policies trained on the real-world DROID dataset」；範例跑 pi0-FAST-DROID、pi05_droid_jointpos；建議 joint position 動作空間。**無公開成功率**；相機配置 README 未寫。
+
+## LLM³（Wang et al., IROS 2024, arXiv 2403.11552v3）— 補讀全文（2026-12-09，使用者問「一般論文是不是先移除會碰撞的物體、路徑越直接越好」）
+- 讀到：arXiv HTML v3 全文（I–V、Alg. 1、Fig. 3 prompt 文字、Table I/II、參考文獻）；HTML 無附錄；圖 2/4/5/6 只讀到圖說；PDF 與 GitHub 程式碼（AssassinWS/LLM-TAMP）這次未讀（我們的檢查器句型先前是照該程式碼 pb_env.py 寫的）。
+- 運動失敗回饋（III-C）：分「碰撞」與「不可達」兩類，三個樣板：「The goal configuration is in collision with object.」「The goal configuration has no feasible IK solution.」「The goal configuration is collision-free and reachable.」（最後一個是可行）。
+  default planner 只回二值訊號，作者另加 IK solver＋碰撞檢查器產生這些回饋。Alg. 1：每個動作附 (action, mp_feedback)，第一個沒有軌跡的動作就停；計畫可行但目標未達時另給 task_feedback（文字未給）。
+- 有沒有點名擋路物體：**論文正文沒有說**（樣板寫 "in collision with object."，沒有填好的例子，看不出 object 是字面還是佔位符）。我們的「in collision with object O_a, O_b」點名做法依據是程式碼，不是論文正文。
+- LLM 怎麼用回饋（III-B、Fig. 3）：問 LLM 失敗原因、能否改該動作參數、要不要撤回之前成功的動作；backtrack／scratch 兩版。IV-B：backtrack 時 LLM 常只調直接失敗那個動作的參數、不回頭改前面的動作。**正文沒有描述「先把擋路物體移走」的例子**（Fig. 2(a) 圖說提到例子，圖未讀）。
+- 運動規劃（III-C、IV-A）：BiRRT（PyBullet），輸入末端目標位姿；**沒提直線接近／退開段、路徑簡化或平滑**。LLM＝GPT-4 Turbo。
+- 消融（Table I，box packing，每設定 10 次）：有回饋 vs 無回饋，%SR 例：Backtrack Hard 60 vs 40、Setting 2 Small 80 vs 30（抽取的 Hard 與 Small 欄每列相同，可能是抽字錯誤，待對 PDF）；作者結論：回饋使 #LM、#MP 下降、%SR 上升；backtrack 與 scratch 無明顯優劣。**沒有「有無點名物體」的消融**。

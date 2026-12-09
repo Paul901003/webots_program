@@ -1,0 +1,8 @@
+Unknown tag "material" in /robot[@name='ur5e_2f140']/link[@name='left_inner_finger_pad']/collision[1]
+Unknown tag "material" in /robot[@name='ur5e_2f140']/link[@name='right_inner_finger_pad']/collision[1]
+Unknown tag "ros2_control" in /robot[@name='ur5e_2f140']
+Exception ignored in atexit callback: <function _dump at 0x78ac1c555750>
+Traceback (most recent call last):
+  File "/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/diag_blocker_lift_oracle.py", line 84, in _dump
+    OUT.write_text(json.dumps(dict(script=str(Path(__file__).resolve()), entry=str(ENTRY), stat=STAT, diag=LOG), ensure_ascii=False, indent=1))
+NameError: name '__file__' is not defined

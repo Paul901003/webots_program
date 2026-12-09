@@ -1,0 +1,30 @@
+# llm_label/real_robot/docker/Dockerfile.py310 — 在 llm-arm-jazzy 上加兩個 Python 3.10.10 環境，版本照本機（SPEC_real_robot_consistency.md §5 第 1 步；使用者 2026-11-26「好」）。★ 新檔；Dockerfile 不改。
+# 路徑與本機 pyenv 相同（/home/cho/.pyenv/versions/{webots_visual_hull,llava}），腳本 shebang 不必改。
+# 套件＝本機重放時實際 import 到的第三方套件（sitecustomize atexit 記錄），版本照本機：
+#   webots_visual_hull（oracle）：numpy 2.2.6、scipy 1.15.3、trimesh 4.12.2、python-fcl 0.7.0.11、networkx 3.4.2，
+#     以及 trimesh 自動載入的 embreex、rtree、shapely、manifold3d、lxml、pillow、xxhash、svg.path、charset-normalizer、defusedxml。
+#   llava（主程式）：numpy 2.2.6、networkx 3.4.2、torch 2.6.0（本機 cu124；這裡用同版 CPU 版，檢查器不用 GPU 算）、transformers 5.17.0 與其相依。
+# faithful server 用系統 /usr/bin/python3.12＋apt numpy 1.26.4（與本機同），不在這裡裝。
+# 建置：sudo docker build -t llm-arm-jazzy-py310 -f llm_label/real_robot/docker/Dockerfile.py310 llm_label/real_robot/docker
+FROM llm-arm-jazzy
+
+USER cho
+ENV UV_PYTHON_INSTALL_DIR=/home/cho/.uv-python
+RUN /home/cho/venv/bin/pip install --no-cache-dir "uv==0.5.11" && \
+    /home/cho/venv/bin/uv python install 3.10.10 && \
+    /home/cho/venv/bin/uv venv --python 3.10.10 /home/cho/.pyenv/versions/webots_visual_hull && \
+    /home/cho/venv/bin/uv pip install --python /home/cho/.pyenv/versions/webots_visual_hull/bin/python \
+      numpy==2.2.6 scipy==1.15.3 trimesh==4.12.2 python-fcl==0.7.0.11 networkx==3.4.2 \
+      embreex==4.4.0 rtree==1.4.1 shapely==2.1.2 manifold3d==3.4.1 lxml==6.1.0 pillow==12.2.0 xxhash==3.7.0 \
+      svg.path==7.0 charset-normalizer==3.4.7 defusedxml==0.7.1 && \
+    /home/cho/venv/bin/uv venv --python 3.10.10 /home/cho/.pyenv/versions/llava && \
+    /home/cho/venv/bin/uv pip install --python /home/cho/.pyenv/versions/llava/bin/python \
+      --index-url https://download.pytorch.org/whl/cpu torch==2.6.0 && \
+    /home/cho/venv/bin/uv pip install --python /home/cho/.pyenv/versions/llava/bin/python \
+      numpy==2.2.6 networkx==3.4.2 transformers==5.17.0 huggingface_hub==1.33.0 tokenizers==0.23.2 safetensors==0.8.0 \
+      accelerate==1.15.0 pillow==12.3.0 && \
+    /home/cho/.pyenv/versions/webots_visual_hull/bin/python3 -c "import sys, numpy, scipy, trimesh, fcl, networkx, embreex; print(sys.version.split()[0], numpy.__version__, scipy.__version__, trimesh.__version__)" && \
+    /home/cho/.pyenv/versions/llava/bin/python3 -c "import sys, numpy, torch, transformers, networkx; print(sys.version.split()[0], numpy.__version__, torch.__version__, transformers.__version__)"
+
+WORKDIR /home/cho
+CMD ["bash"]
