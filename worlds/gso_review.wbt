@@ -1,0 +1,52 @@
+#VRML_SIM R2025a utf8
+# gso_review.wbt — GSO 194 候選逐一目視（srp/scene_gen/gso/SPEC_gso_review.md；2026-12-09）。★ 新檔。
+# 背景／燈／地板／UR5e＋D455＋2F-140 同 ycb_supervisor_four_view_capture_multi_fast.wbt；手臂用 arm_home 停 HOME；
+# gso_review_sup：N 下一個、P 上一個（先點一下 3D 畫面）；物體放 (0.35,0,0) 底貼地，旁邊 (0.35,0.25) 放 YCB 005 罐頭當尺寸參考。
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "../protos/blank_floor.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/universal_robots/protos/UR5e.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/devices/robotiq/protos/Robotiq2f140Gripper.proto"
+EXTERNPROTO "../protos/IntelRealsenseD455.proto"
+
+WorldInfo {
+  basicTimeStep 16
+}
+Viewpoint {
+  orientation -0.20907 0.07912 0.9747 2.43487
+  position 0.95 -0.45 0.42
+  followType "None"
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+  luminosity 1.2
+  castShadows FALSE
+}
+blank_floor {
+}
+DEF UR5E UR5e {
+  translation -0.4 0 0
+  controller "arm_home"
+  toolSlot [
+    DEF UR5E_CAMERA IntelRealsenseD455 {
+      translation 0 -0.03 0.1
+      rotation 0 0 1 1.5708
+      controller "<none>"
+    }
+    Pose {
+      rotation 0 1 0 1.5707996938995747
+      children [
+        Robotiq2f140Gripper {
+          rotation 1 0 0 -1.5707996938995747
+        }
+      ]
+    }
+  ]
+}
+Robot {
+  name "gso_review"
+  supervisor TRUE
+  controller "gso_review_sup"
+}

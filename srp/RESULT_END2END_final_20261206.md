@@ -22,8 +22,29 @@
 | 8 語意分群 | CLIP 語意類別 → MVS 點投票 → 同類別 26 連通 | `srp/stage2_instances/voxel_sem_cluster_mvssurf.py`(`MASK_ERODE=2`) | `srp_hull_semclusterMVSSe2_r640f16_am1_{g}` | 本檔 §8 |
 | 9 三維實例分割 | GNN 判相鄰群是否同物體 → 合併 → 長框 → 清掉 <50 後重長框 | `srp/stage5_gnn/run_formal_pipeline.sh occmalisBCEmpdp005` | `srp_hull_predbboxgrow_occmalisBCEmpdp005p9_drop50_{g}` | 本檔 §9 |
 | 10 場景圖(下游) | 由最終實例建 on/前後/左右等關係 | arm 端 `llm_label/experiments/task_design_20261115/build_sg_pred_bbox.py`、`eval_sg_pred_bbox.py` | `llm_label_sg_pred_occmalisBCEmpdp005p9_drop50_bbox` | 本檔 §10 |
+| 11 下游規劃與執行 | P-P:預測場景圖 → Qwen 規劃＋MoveIt 檢查 → Webots 物理;e2e v2 單次開啟流程;實機 | arm 端 `plan_formal_pp_bbox*.py`、`e2e_single_session_20261209/run_session_v2.sh` | `llm_label_plan_formal_pp_bbox_mpdp005_range0p2{,_maxw1285}` | 本檔 §10 |
 
 `{g}` = stkb / occb / nb。真值(只用於評估與訓練標籤,管線不讀):GT 網格歸屬 `srp_hull_meshowner_am1`(0 鬼影、1..N 物體、N+1 接觸)、GT 長框 `srp_hull_gtbboxgrow_am1`。
+
+## 各步驟參考文獻(2026-12-09 補)
+
+只列 repo 內有紀錄可查的出處;「讀到的程度」照各筆記原文。沒有文獻依據的步驟標「自訂」(依據為實測或使用者決定,見各節)。repo 內沒記出處的標「**出處未記,待補**」(不憑記憶補)。
+
+| 步驟 | 用到的方法/模型 | 文獻 | 用在哪一部分 | 閱讀程度/出處紀錄 |
+|---|---|---|---|---|
+| 1 視角 | A-0~A-3 選視角 | 自訂 | — | `PIPELINE.md` |
+| 2 拍攝 | Webots 拍攝 | 自訂 | — | — |
+| 3 二維實例分割 | MobileSAMv2(SegEvery,物體感知提示取樣) | MobileSAMv2: Faster Segment Anything to Everything(arXiv 2312.09579);底層 SAM:Kirillov et al., Segment Anything(arXiv 2304.02643) | class-agnostic 全遮罩 | 出處取自 `MobileSAM/README.md` 第 6 行與 BibTeX;論文未記閱讀紀錄 |
+| 4 手臂剪影 | FK 投影手臂/夾爪 mesh | 自訂 | — | — |
+| 5 Visual hull | 多視角剪影雕刻 | **出處未記,待補** | 硬交集→allow_miss=1 為實測決定(CLAUDE.md) | `plan/visual_hull_carving_spec.md` 未列論文 |
+| 6 MVS 深度 | MVSAnywhere | Niantic, CVPR 2025(官方 hero 權重,commit 5bd49bb) | RGB+位姿估深度 | 本檔 §6 |
+| 7 修正殼 | MVS 點落入 hull voxel 標為表面 | 自訂(使用者 11-28) | — | `SPEC_mvssurf_pipeline_20261128.md` |
+| 8 語意分群 | CLIP 影像特徵(open_clip `ViT-B-32`,`openai` 權重;`srp/stage2_instances/mask_clip_cluster.py:42`) | CLIP 論文**出處未記,待補**;2D 特徵→3D 合成方式的文獻比較:OpenScene(Peng et al., CVPR 2023)、ConceptFusion(RSS 2023)、OpenMask3D(NeurIPS 2023)、UnScene3D(CVPR 2024)、Segment3D、SAI3D、MaskClustering | 遮罩 CLIP 特徵分類、投票到 voxel;甜甜圈/內縮 2 像素為實測決定 | `srp/stage5_gnn/RESEARCH_clip_feature_3d_grouping_20261125.md`(各篇讀到全文/程式碼的程度列於其表) |
+| 9 三維實例分割 | 過切群→GNN 判邊→合併 | Hui et al., NeurIPS 2022(superpoint graph cut:鄰域上下文 §3.1.1、邊分數 Eq.(3)、L_edge);Landrieu & Simonovsky, CVPR 2018(SPG:Voronoi 鄰接 §3.2、邊特徵 Table 1、PointNet 嵌入 §3.3、ECC §3.4);Simonovsky & Komodakis 2017(ECC/NNConv,經 Hui、SPG 引用);Turaga et al., NIPS 2009(MALIS,照 BISSG Graph_MALIS 做法) | 建圖、節點/邊特徵、訊息傳遞、損失 | `srp/stage5_gnn/DESIGN_merge_gnn_v3_20261127.md`(Hui:正文＋補充 §B;SPG:正文＋附錄 A–D;程式碼皆未讀)、`DESIGN_formal_model_occmalisBCEmpdp005_20261204.md` |
+| 9 (上游錯誤調查,未採用) | 分割錯誤偵測/修正 | Zung et al., NIPS 2017(arXiv 1708.02599);SGS-3D(arXiv 2509.05144);Song et al., TNNLS 2022(雜訊標籤綜述) | 未用於正式模型 | `srp/stage5_gnn/RESEARCH_upstream_error_correction_20261126.md` |
+| 10 場景圖 | on:質心較高＋質心 xy 在支撐物外框內＋垂直接觸;前後/左右:桌面層、質心差分區 | SceneVerse(Jia et al., ECCV 2024):on 條件 (2) 取自官方 `support.py` 第 34–37 行;方向取自補充 A.2 Algorithm 1 與 `proximity.py` 第 5–44 行;條件 (1)(3) 為自訂 | 預測端 on;前後左右(GT 與預測共用) | arm 端 `on_rule_v6.py`、`sg_dir_sv.py` 檔頭;演變與反例見 arm 端 `TASK_SPEC.md` §16.9 |
+| 11 下游規劃 | LLM 規劃迴圈＋檢查器回饋 | SayPlan(Rana et al., CoRL 2023, arXiv 2307.06135):任務與 prompt(附錄 J);LLM³(Wang et al., IROS 2024, arXiv 2403.11552v3):逐動作回饋句型(照其程式碼 `pb_env.py`);模型 Qwen2.5-14B-Instruct(4-bit) | 規劃與回饋 | arm 端 `llm_label/experiments/plan_stkb3_geo_20261022/LITERATURE_NOTES.md`(LLM³ 12-09 補讀 HTML 全文,程式碼這次未讀) |
+| 11 下游運動 | MoveIt / OMPL RRTConnect(range 0.2)、直線下探/抬起 | 工具,無方法論文引用 | 夾取只從正上方 θ90(使用者 11-23 定、12-09 維持) | arm 端 `SPEC_grasp_top_only.md` |
 
 ## 步驟 0–5
 
@@ -74,15 +95,24 @@
 ## 10. 場景圖(下游,arm 端)
 
 - 評估摘要:`/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/eval_sg_pred_runs/bbox_occmalisBCEmpdp005p9_drop50_all_summary.json`(2026-11-30 產;4,350 場,GT 場景圖 `llm_label_sg_gt_v2`,物體對應 = GT 網格歸屬多數決)。尚未寫成 RESULT 文件。
-- 下游 P-P(LLM 規劃 + 物理):正式模型規劃 244 題只完成 149 題、物理未跑(2026-12-05 查);舊設定(BCE+MALIS s0)結果在 arm 端 `RESULT_pp_llm_bbox.md`。
+- 下游 P-P(LLM 規劃 + 物理):~~正式模型規劃 244 題只完成 149 題、物理未跑(2026-12-05 查)~~ → **2026-12-08 已完成**(下段)。舊設定(BCE+MALIS s0)結果在 arm 端 `RESULT_pp_llm_bbox.md`。
+- **P-P 正式結果(2026-12-08)**:arm 端 `llm_label/experiments/task_design_20261115/RESULT_pp_final_maxw1285.md`(`summarize_pp_final_maxw1285.py` 產)。244 題(場景在 4,350 場內;238 題 range0p2＋6 題夾取寬度上限 12.85 cm 重跑);預測場景圖 `occmalisBCEmpdp005p9_drop50`;LLM Qwen2.5-14B-Instruct;物理各 1 輪。
+  成功 149、場景圖錯 61、LLM 規劃錯 7、執行失敗 27(歸因順序:場景圖錯 → LLM 規劃錯 → 執行失敗;規則見該程式 docstring)。
+- **場景圖錯 61 題拆分(2026-12-09,只讀;arm 端 `task_design_20261115/RESULT_sg_error_fragment.md`,`summarize_sg_error_fragment.py` 產,含逐題表)**:碎片節點(GT 事後判定 node_role=frag)出現在名詞/目標/計畫中 25 題;無碎片但 CLIP 名詞對到另一個物體 34 題;名詞對但描述在預測圖上找不到唯一節點 2 題。碎片=25 為上限(同題可能有其他錯)。有碎片節點的場景 32/209(節點 38/970)。
+  機制(讀程式確認):碎片是獨立節點,on 條件 (2)「質心 xy 在支撐物外框內」使上方物體不算壓在碎片上;方向用碎片自己的質心 → 例 stkb3_scene0198、stkb3_scene0009 目標被解析成碎片。使用者 12-09 決定**不改關係規則**(放寬 (2) 會讓並排誤判變多:v4 在 GT 35 組並排反例多判 17 條)。
+- ⚠ arm 端 `RESULT_blocker_feedback.md`(12-09,P-P 幾何失敗是否被他物擋住)**未排除場景圖錯的題,數字不可引用**(33 題中 23 題屬場景圖錯);使用者 12-09 決定不重做,夾取維持只從正上方。
+- 單次開啟全流程(e2e v2,拍照→感知→規劃→執行→判定,Webots 只開一次):arm 端 `llm_label/experiments/e2e_single_session_20261209/`(`SPEC_stage4_runtime_flow.md`、`run_session_v2.sh`、`RESULT.md` 第四段)。c1 與正式紀錄逐檔相同;c2 整段三輪成功(nb3_scene0094)。使用者 12-09 定案:實機與測試一律用此流程。
+- 實機:arm 端 `SPEC_stage5_real_robot.md`。R0(網路/Dashboard)、R1、R2(夾爪 socket,OBJ 2 有物體停下)、R3a(URSim 5.16.1 執行軌跡,`task_design_20261115/SPEC_ursim_exec.md` §9)完成;R3b(實體手臂第一次動)待使用者在現場。
 
 ## 已知缺口
 
 1. MobileSAMv2 在平衡資料集上的二維準確率未量(只有舊 367 場)。
 2. 修正殼對 GT 的評估只有 100 場抽樣版(`RESULT_mvs_surface_hull_n100.md`);全量只有 `RESULT_formal_model…` §4 的組成表,沒有連通塊/新增 voxel 等指標。
 3. 修正殼鬼影的成因(MVS 誤差 vs 離散化)未驗證。
-4. 下游只用 seed 0(seed 1、2 只到最終實例);場景圖結果未成文;下游 P-P 未完成。
+4. 下游只用 seed 0(seed 1、2 只到最終實例);場景圖結果未成文;~~下游 P-P 未完成~~ P-P 12-08 已完成(§10),物理只跑 1 輪。
 5. 現有下游(場景圖、P-P)用的是交叉驗證輸出、題目從全部場景出;下游改為「最終權重 + 新生成場景(可含訓練沒出現的物品)」的規格尚未寫(使用者 12-06 同意方向)。新場景的邊打分程式(讀最終權重)尚未寫。未見物品候選:GSO 1,033 個模型外框尺寸表 `srp/scene_gen/gso/gso_size_table.csv`(`srp/scene_gen/gso_size_table.py`;對照 38 個可搬 YCB `ycb_movable_size.csv`),尺寸合格(三邊落在 38 個可搬 YCB 範圍內)427 個,依名稱分組 `gso_candidates_grouped.csv`(`gso_group_candidates.py`,關鍵字分組為 Claude 判斷);排除哪些組待使用者決定。
+   12-09 更新:使用者手動刪列後保留 194 個 → `srp/scene_gen/gso/gso_candidates_kept.csv`(來源與規則見 `gso_candidates_kept_meta.json`;刪 233 個)。逐一目視工具(`SPEC_gso_review.md`):`gso_fetch.py` 只下載 194 個的 obj/mtl/貼圖到 `data/assets/gso/`(`fetch_meta.json`),`worlds/gso_review{,2}.wbt` ＋ `controllers/gso_review_sup{,2}/` 把物體放到工作空間中心,`gso_go.sh <序號>` 切換;使用者在 `gso_review.csv` 填 use/note(194 列,12-09 尚未填)。
+   **測試資料集尚未定案**。已定方向(12-06):最終權重 full_es＋新生成場景＋涵蓋表,題目只從新場景出;「未見」＝沒參與訓練的物品。未決:涵蓋表維度與每格題數;第一版只用 YCB 或加 GSO(等目視結果);未分組 4 個去留;新場景評分程式未寫。
 
 ## 變更紀錄
 
@@ -93,4 +123,7 @@
 | 2026-12-06 | 9 | 補跑正式設定 seed 1、2(含長框、重長框、逐段記錄);RESULT_formal §5 加三 seed 比較;缺口 4 改寫 | 126cc8c |
 | 2026-12-06 | 9 | 補訓練最終權重(--mode full,10% 驗證);run_formal_pipeline.sh 加 full 步驟;缺口 5 | 2d4eef8 |
 | 2026-12-07 | 缺口 5 | 新增 GSO 尺寸表(未見物品候選的前置) | 071676f |
-| 2026-12-07 | 缺口 5 | GSO 尺寸合格 427 個依名稱分組 | (本次) |
+| 2026-12-07 | 缺口 5 | GSO 尺寸合格 427 個依名稱分組 | 84401aa |
+| 2026-12-09 | 全部 | 加「各步驟參考文獻」表(只列 repo 內可查出處,未記者標待補) | (未 commit) |
+| 2026-12-09 | 10 | P-P 正式結果(12-08)取代「未完成」;場景圖錯 61 題拆分(碎片 25)、不改關係規則;blocker 統計不可引用;e2e v2 與實機 R0–R3a 進度;缺口 4 改寫 | (未 commit) |
+| 2026-12-09 | 缺口 5 | GSO 194 個保留名單、目視工具與 gso_review.csv;測試集未定案與未決項目 | (未 commit) |

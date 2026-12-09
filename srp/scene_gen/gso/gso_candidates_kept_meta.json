@@ -1,0 +1,9 @@
+{
+ "script": "（Claude 一次性整理，無腳本檔）",
+ "when": "2026-12-09T15:14:05",
+ "source_full": "git 84401aa:srp/scene_gen/gso/gso_candidates_grouped.csv（427 個）",
+ "source_user_edit": "srp/scene_gen/gso/gso_candidates_grouped.csv 使用者 2026-12-09 手動刪列後版本 sha256=bbbdcf85e614f79182257daacac8f783842822a0d620c1a48c373c91a8630a75",
+ "rule": "保留使用者編輯版中仍存在的 name；欄位值一律取原版（編輯版 3M_Antislip 一列描述引號遺失被拆欄，不採用其欄位）",
+ "n_kept": 194,
+ "n_removed": 233
+}
