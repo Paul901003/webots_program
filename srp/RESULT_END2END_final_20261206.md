@@ -110,6 +110,10 @@
   紀錄:`train_meta_…_full.json`、`loss_curve_…_full.csv`、圖 `eval_mk/fig_loss_occmalisBCEmpdp005_full.png`。
 - seed:正式設定已跑 seed 0、1、2(`SEED=<k> run_formal_pipeline.sh occmalisBCEmpdp005s<k>`;測試場相同);三個 seed 的比較(seed 雜訊範圍)見 `RESULT_formal_model_occmalisBCEmpdp005.md` §5。下游(場景圖、P-P)只用 seed 0。
 - 限制:零樣本(沒見過的物體)只在實機測,不做物體留出交叉驗證(使用者決定)。
+- **3D IoU 一對一評估(2026-12-12,使用者同意規格)**:`eval_mk/eval_iou_gtbbox.py`(`--stage merge|final`)、`eval_mk/gen_iou_gtbbox_result.py` → `eval_mk/RESULT_iou_gtbbox_occmalisBCEmpdp005.md`;數據 `data/eval/srp_iou_gtbbox/`。
+  GT = 訓練同一份 `srp_hull_gtbboxgrow_am1`;Hungarian 一對一、門檻 0.5/0.25(取自 ScanNet 官方評估程式;無信心分數故報 recall/precision/F1,不算 AP)。兩段都報(使用者):模型直接(網路合併後,評估 voxel = 有群號者)與後處理完(重長框後,評估 voxel = occupancy;預測重疊給最高成員,同夾取規則)。
+  結果(seed 0,IoU 0.5,recall/precision):合併後 stkb 0.9434/0.6690、occb 0.9957/0.9903、nb 0.9993/0.9857;最終 stkb 0.9470/0.9173、occb 0.9957/0.9970、nb 0.9993/0.9969(三個 seed 全表見該檔)。stkb 最終有 1,887,935 個重疊 voxel(占 stkb occupancy 6.45%)依夾取規則改派。
+  ⚠ 與上方「沒找到」(GT 網格歸屬、無 IoU 門檻)是不同真值與不同判定,數字不可互換。
 
 ## 10. 場景圖(下游,arm 端)
 
@@ -147,3 +151,4 @@
 | 2026-12-09 | 10 | P-P 正式結果(12-08)取代「未完成」;場景圖錯 61 題拆分(碎片 25)、不改關係規則;blocker 統計不可引用;e2e v2 與實機 R0–R3a 進度;缺口 4 改寫 | 81c6bf0 |
 | 2026-12-09 | 缺口 5 | GSO 194 個保留名單、目視工具與 gso_review.csv;測試集未定案與未決項目 | 81c6bf0 |
 | 2026-12-09 | 全部 | 加「各步驟結果與限制」表(0–11 步各一列,數字附出處);新增分群 A 逐群跨物體統計 `eval_mk/RESULT_A_grouping_cross_object.md` | 4139692 |
+| 2026-12-12 | 9 | 新增 3D IoU 一對一評估(對訓練用 GT 長框;合併後與最終兩段;三個 seed) | 005423a |
