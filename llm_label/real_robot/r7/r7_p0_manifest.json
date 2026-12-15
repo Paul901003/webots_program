@@ -1,0 +1,3219 @@
+{
+ "build_meta": {
+  "script": "real_robot/r7/（本機一次性產生，程式見 SPEC_R7 §P0）",
+  "built": "2026-12-15T17:46:41",
+  "host": "cho",
+  "source": "/home/cho/webots_program_arm/llm_label/experiments/e2e_single_session_20261209/runs/r6b_real_s3_strace/logs/{w_sam,w_mvs,w_main}.strace（strace -f openat，成功開啟、存在的檔；.pyc 換成對應 .py）",
+  "note": "感知三個常駐 worker 實際開過的檔；排除 run 目錄（每次新產生）、/opt/ros、/usr、/etc、ROS ws、matplotlib 快取；env 內檔案改由 pip freeze 比對",
+  "env_used_by": {
+   "w_sam": [
+    "grounded_sam"
+   ],
+   "w_mvs": [
+    "mvsa",
+    "webots_visual_hull"
+   ],
+   "w_main": [
+    "webots_visual_hull"
+   ]
+  }
+ },
+ "files": [
+  {
+   "path": "/home/cho/.cache/huggingface/hub/models--timm--vit_base_patch32_clip_224.openai/blobs/e6d1bd7789aa45192b3bf90570a789b478bae1b74ebcce7eddd908e83a2b7c31",
+   "size": 605143284,
+   "sha256": "e6d1bd7789aa45192b3bf90570a789b478bae1b74ebcce7eddd908e83a2b7c31",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/.cache/huggingface/hub/models--timm--vit_base_patch32_clip_224.openai/refs/main",
+   "size": 40,
+   "sha256": "dde71657b976248793cefaa0b7e131e54b44d89aee152dc083b7c699ae0964cb",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/.cache/huggingface/hub/version.txt",
+   "size": 1,
+   "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+   "used_by": [
+    "w_main",
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/checkpoints/dinov2_vitb14_pretrain.pth",
+   "size": 346378731,
+   "sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/checkpoints/resnet18_lpf4_finetune-8cc58f59.pth",
+   "size": 46910513,
+   "sha256": "8cc58f59a3015f2a102d5c06dcdcfc7699af6df198fae8ea8bc2a2226a699ec7",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/__init__.py",
+   "size": 218,
+   "sha256": "0d2b87b7e71c7f7279ccc4b4f8b541d26071425284a0ea01a5a435fac4511cfe",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/hub/__init__.py",
+   "size": 195,
+   "sha256": "2932e94a2d67be87b717c49468214c1127be7864aedf37f5891d26be7bc1437f",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/hub/backbones.py",
+   "size": 5586,
+   "sha256": "871fca671b12a9ff02e810654baf509e97ccf461bf8196ce5ddeefff2fd87d3e",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/hub/cell_dino/backbones.py",
+   "size": 5082,
+   "sha256": "5e2be2a84f04bab20050f8e9c6e14870d5a2d3e7894631dd8747e00f3b5299d2",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/hub/classifiers.py",
+   "size": 8223,
+   "sha256": "e2dcf8c2aaec1c695bb20dae8f808811e28f27032338f3450f2ac17e309e0e1d",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/hub/depth/__init__.py",
+   "size": 287,
+   "sha256": "de8f3fbecabae6552ebb8f3d7dee27987b1dbc11e94143c95137c438e86a9123",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/hub/depth/decode_heads.py",
+   "size": 29268,
+   "sha256": "04eb9639a4441409b80651c3d019a6e850c32b7e709236ceb6dbbaeb9fa17713",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/hub/depth/encoder_decoder.py",
+   "size": 13909,
+   "sha256": "1baf6f59269fb99faf274900f12910a22e038a3bb6d81c6fc712c0c482041a57",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/hub/depth/ops.py",
+   "size": 1229,
+   "sha256": "85d58e303eff9a0a306d97101c8b35c24196bfe55e8da019df1e4817411a4dc7",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/hub/depthers.py",
+   "size": 8159,
+   "sha256": "098e10859c1e8188d5245318911025eef1c5f37331d01e6014167027b25cd5b7",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/hub/dinotxt.py",
+   "size": 2997,
+   "sha256": "9124df0f7f8f21995f33a86a4e6545c11e25591f7bafcbe96a299ae6bd070677",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/hub/utils.py",
+   "size": 1598,
+   "sha256": "579613e3d7b82c2a387eddc215ad9f076b8740f9618229628395fe5755dbd131",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/hub/xray_dino/backbones.py",
+   "size": 838,
+   "sha256": "23c4513ac900815772d6076d2dd8c6e8564cd85ec11873c8ebe62e5de0647d03",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/__init__.py",
+   "size": 498,
+   "sha256": "1b55deed39d5ab0b589bef421bbfe06f24a10cd590a0f8403234c9ee4e34109d",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/attention.py",
+   "size": 3298,
+   "sha256": "79c7be7a452b3aad96698ec38d5d5150b9f4d8ac084fa93324510dc9f624775d",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/block.py",
+   "size": 11609,
+   "sha256": "60c0ac7dfa4474be313fabfa5a23d82faf6f0cecd4e720a88be35de9788cb636",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/dino_head.py",
+   "size": 2007,
+   "sha256": "9fdb1fa61c0609dc0876f711f9d0d828c33bf9fd972aab3d9c968d44e16b98d1",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/drop_path.py",
+   "size": 1157,
+   "sha256": "b9f8236e86054b9d9a71275efcad2a9ecaa1f86b529d4b8d6109ddb5e806f67a",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/layer_scale.py",
+   "size": 1097,
+   "sha256": "dadd5aafe178f1bf72a205a02a6645c7e635cacbad585d4a7369c200c6e89135",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/mlp.py",
+   "size": 1269,
+   "sha256": "255825c73b60a916dd00eb1e38aacbcdbf316e40d6a005efb46e245b7edb43aa",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/patch_embed.py",
+   "size": 2829,
+   "sha256": "40da6add3d811198ea3e17cb99cdd4e5cda59e369efbbe3d18d89308618cf142",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/swiglu_ffn.py",
+   "size": 3200,
+   "sha256": "e46d2948fb97e497cf991ff82ce30cb59b59fdf2e12a19568417113716b4f119",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/models/__init__.py",
+   "size": 1574,
+   "sha256": "b93329ce676f3eb0c9a7790d1b3b2b114a0855ea8dc76e32e262d1a7dc6c55ae",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/models/vision_transformer.py",
+   "size": 16438,
+   "sha256": "7799a260f2d7d0fe197331d08502fb8c542f9b7424723650f6a39b64fa2639ea",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/hubconf.py",
+   "size": 1126,
+   "sha256": "c1f5090e78ff940b72c076d2bf9c0310d1707c946b3d10e2d6f2b0bdf56a6f64",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/trusted_list",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/mvsanywhere/configs/models/mvsanywhere_model.yaml",
+   "size": 638,
+   "sha256": "bef56676af50ece33b1c575c75ccd0f4cc99ac938d47e4ddac29acca8c617058",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/mvsanywhere/hubconf.py",
+   "size": 11014,
+   "sha256": "36d3f7ba7ecc586fd673b7cf5601b0ba3bd4f0568d12350ebaf89959a7c60d70",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/mvsanywhere/src/mvsanywhere/experiment_modules/sr_depth_model.py",
+   "size": 42046,
+   "sha256": "08452bd314d56ec666afc35de8695252e1bcf8725bdf20c34336f48f72d61b8a",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/mvsanywhere/src/mvsanywhere/losses.py",
+   "size": 8225,
+   "sha256": "1a1c30c458d37249248abd240de4db7128d3dba76563bfce3837137e98dfd64e",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/mvsanywhere/src/mvsanywhere/modules/cost_volume.py",
+   "size": 19724,
+   "sha256": "86a9f10d0a4080ee60adac8bcf48905a1edbcfe5a83c9c31b58a4c889f1eb1f4",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/mvsanywhere/src/mvsanywhere/modules/depth_anything_blocks.py",
+   "size": 11010,
+   "sha256": "9cbc428beeb40ce7d7067e1c285d4390e809c552ae1e11d1721489d1b32ecafe",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/mvsanywhere/src/mvsanywhere/modules/feature_volume.py",
+   "size": 29111,
+   "sha256": "03e6737bfeeaa8d4018234216d09d3dc9970429c378d74f29edceed0004ef937",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/mvsanywhere/src/mvsanywhere/modules/layers.py",
+   "size": 4178,
+   "sha256": "f9f0fe05a6eecafc8dacde88dbbada5960eb8f9c48ac7044f7cf37ed3198cbd1",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/mvsanywhere/src/mvsanywhere/modules/networks.py",
+   "size": 6917,
+   "sha256": "f6bac0344ff30d68475732ddc64b8d657a43bad9c59787ea572f89d36f306035",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/mvsanywhere/src/mvsanywhere/modules/networks_fast.py",
+   "size": 4828,
+   "sha256": "5ba08bbd23ea58ad2f3b9dc04888a3e33f49cda50f446607d6669fc94df1431a",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/mvsanywhere/src/mvsanywhere/modules/view_agnostic_feature_volume.py",
+   "size": 30611,
+   "sha256": "3c2d6bec042600e1dba437016f1168d529eedf0a8881a19adeedf660642f634c",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/mvsanywhere/src/mvsanywhere/modules/vit_modules.py",
+   "size": 9234,
+   "sha256": "ee16f607e82f447ff86e49d7c041516dff419e3223189fcff664be7ca4d1044d",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/mvsanywhere/src/mvsanywhere/options.py",
+   "size": 16552,
+   "sha256": "fb8d5013c484748a561b27628d4eb8e63de20723cc117e2b31f26b1bd8f084ab",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/mvsanywhere/src/mvsanywhere/utils/augmentation_utils.py",
+   "size": 1636,
+   "sha256": "47f1de623546e6119764d74ecb9ea524b180048bbd7d26cb9a5f6cdc9b7811f7",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/mvsanywhere/src/mvsanywhere/utils/generic_utils.py",
+   "size": 14544,
+   "sha256": "e22871f32d048163cc19c085855d3d09cd150d0bfef17102b6aa6592200e8146",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/mvsanywhere/src/mvsanywhere/utils/geometry_utils.py",
+   "size": 7547,
+   "sha256": "285310cb5e72e42850f215be145d8697c080b528cb0e01e2e7e3a8143b94adeb",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/mvsanywhere/src/mvsanywhere/utils/metrics_utils.py",
+   "size": 9415,
+   "sha256": "b0db5b98c9c791830ec6a72f92b96021ede0e83b37607f6891c2a2c09ab47705",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/mvsanywhere/src/mvsanywhere/utils/model_utils.py",
+   "size": 3855,
+   "sha256": "5c61f5c5def0559de82f3f6cdb82774329cab1427b6b748e0c1503949eb111bb",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/mvsanywhere/src/mvsanywhere/utils/visualization_utils.py",
+   "size": 13490,
+   "sha256": "b02d526b0e1be5a7e5493c1eb5d1d66177d4df2de9ce7c2ec2e03e0914dcffa2",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/mvsanywhere/weights/mvsanywhere_hero.ckpt",
+   "size": 2420601860,
+   "sha256": "00878bab903b1d384cd6bb9ea092e247a9036d429cb8bcc3d6dcbb81f67e556d",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/PromptGuidedDecoder/Prompt_guided_Mask_Decoder.pt",
+   "size": 16310784,
+   "sha256": "8771b38a57ad67750dbe18fff95e66c8d1789436096738cace37d58bfc06151e",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/efficientvit/__init__.py",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/efficientvit/apps/__init__.py",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/efficientvit/apps/trainer/__init__.py",
+   "size": 241,
+   "sha256": "64c05a6aa03e8e429ef8ed4744a9842aeda2bdca1ce032ea0eb16568357a2b32",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/efficientvit/apps/trainer/base.py",
+   "size": 10796,
+   "sha256": "f4105149f95b99cadca58ed58e93ef6480ee34f9199bb73459901654636a27b5",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/efficientvit/models/__init__.py",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/efficientvit/models/efficientvit/__init__.py",
+   "size": 276,
+   "sha256": "c8fad93ed18f53f7b05bd47f57ce910544596ab2f02bb96893bc4f072c53ca2e",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/efficientvit/models/efficientvit/backbone.py",
+   "size": 12022,
+   "sha256": "895a001b318a21c7c7ac921e859441d6349c1d3854114d3f1dac5f42d132912d",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/efficientvit/models/efficientvit/cls.py",
+   "size": 4749,
+   "sha256": "62bfa9c087990db145bf50fdbb4ccec10686dbf77de4eb7b12b1f3b4b8590918",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/efficientvit/models/efficientvit/sam.py",
+   "size": 5121,
+   "sha256": "6945ecea32efde5e34dea7e386d3845cb0aa30f93a23d78ef20d0df387628cc0",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/efficientvit/models/efficientvit/seg.py",
+   "size": 10625,
+   "sha256": "3d687ae67f5188dc4f7775d8822ea880c6c705625164428b913fa6ef0d840a8e",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/efficientvit/models/nn/__init__.py",
+   "size": 273,
+   "sha256": "1b685620865585d52a31a9c8a1f2a4d14be8e5edad5854bf08b2d0263cbb147a",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/efficientvit/models/nn/act.py",
+   "size": 853,
+   "sha256": "55e70012f0386127a39ea59faad233b19c34048783cd70115588e464a4e07079",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/efficientvit/models/nn/drop.py",
+   "size": 3076,
+   "sha256": "f57d01bcc652753fc6cd99340dd90919fcdbfbb3299052526a0b3589435c9f6c",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/efficientvit/models/nn/norm.py",
+   "size": 5168,
+   "sha256": "8830dd3a4c1716d6abd89bbbbcac1984c54305ec3d889ad4b77dfc5743c48816",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/efficientvit/models/nn/ops.py",
+   "size": 16321,
+   "sha256": "33697251e89c22d82cba332c47581c666c25e005202514b25bce42e5bd6a5051",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/efficientvit/models/utils/__init__.py",
+   "size": 260,
+   "sha256": "7b081cb59ca369b602d847302cb5bcef6ebdcc549a851ee7ddca718f18ba0d8e",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/efficientvit/models/utils/list.py",
+   "size": 1378,
+   "sha256": "7e352e3f48adc2b3d4a1f00cc58a82879d816a9b232c13261ca7acff7bde5800",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/efficientvit/models/utils/network.py",
+   "size": 2254,
+   "sha256": "040d975479c1771fbbc412b91334803d368e093180785ad1c1288e54f6534aa1",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/efficientvit/models/utils/random.py",
+   "size": 2178,
+   "sha256": "67a9c5cc98e31ed5d4efe21354d178d84ed07622695dd0ff692f5ad486589c88",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/mobilesamv2/__init__.py",
+   "size": 413,
+   "sha256": "c9c2093ae5035688785bf03a2510f04fcb06d8341e071715dfb3adb158f245fe",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/mobilesamv2/automatic_mask_generator.py",
+   "size": 17134,
+   "sha256": "21afaffa52ac4eb673da333323eba241d697f1615d352e15b0e7ffac8101b70d",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/mobilesamv2/build_sam.py",
+   "size": 7546,
+   "sha256": "4833524f786e4134a995ce9a786c792ae3bfd2e1e02e0e53cd4d274e54db3236",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/mobilesamv2/modeling/__init__.py",
+   "size": 385,
+   "sha256": "47f6363b86c0bfaa7a6abf723975136d17fae4a5f002d2814a5cce8834d18980",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/mobilesamv2/modeling/common.py",
+   "size": 1479,
+   "sha256": "59a53bfa5d0a4d446df7f2bb57d2e95808b130601592b934600fb663d256ce17",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/mobilesamv2/modeling/image_encoder.py",
+   "size": 14455,
+   "sha256": "f857388d89f44f604961e76b9d53b0ba5c8649daad39da83614fd5fc5a4ba64d",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/mobilesamv2/modeling/mask_decoder.py",
+   "size": 8461,
+   "sha256": "1ab55dc6e38404c39b83aeca75187a979acd7eb660770baee43867c94ede122c",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/mobilesamv2/modeling/prompt_encoder.py",
+   "size": 8704,
+   "sha256": "14d2fd6aa5527a6337406a8d2e03d1e72737aa2397bcd6cf595bd5ced593c845",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/mobilesamv2/modeling/sam.py",
+   "size": 8278,
+   "sha256": "6211f7d6ccec738509f79d7316b3434a45d83d9f3f2e6a415863d279dc6b9e25",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/mobilesamv2/modeling/transformer.py",
+   "size": 8525,
+   "sha256": "0377630279dffa7fa8fa3516ab71d1104e2eee78ee40dffbbfa54f296ded7786",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/mobilesamv2/predictor.py",
+   "size": 15508,
+   "sha256": "d21f391fdeb49192e83117eb68e8c75e2975001a8f60022e621256a0ae77276a",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/mobilesamv2/promt_mobilesamv2/__init__.py",
+   "size": 175,
+   "sha256": "533e41e72f627d7882545c8e4199411090752fc4ed36bf31e7494e3601d1d745",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/mobilesamv2/promt_mobilesamv2/model.py",
+   "size": 3601,
+   "sha256": "33b1a6c4df134b135b8637926f073c024034a1ba8432863e343e9d5c3a52e6b0",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/mobilesamv2/promt_mobilesamv2/predict.py",
+   "size": 2912,
+   "sha256": "10d16e537c5658941def4664377cbed6ab8de37467c75bbe678adb840589fcd2",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/mobilesamv2/utils/__init__.py",
+   "size": 197,
+   "sha256": "34bd8069c54764e7b8d73a78905dbe6467140a2f73170875128f6ca4d8cdd0aa",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/mobilesamv2/utils/amg.py",
+   "size": 12815,
+   "sha256": "a15ec385d390f6e3044f45cac668727c58ffb254a4d1a6f74b6f37faec033090",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/mobilesamv2/utils/transforms.py",
+   "size": 3977,
+   "sha256": "96320c7e294e0515c141047a6cf8b6da5339b77fe59588e87c4242f9340d677c",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/tinyvit/tiny_vit.py",
+   "size": 24905,
+   "sha256": "e23ba40a3f22caba7560877fd0382bf4dd49d1123eff96ca3311ef93c5003eb1",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/__init__.py",
+   "size": 427,
+   "sha256": "f4cbef1e445f7fea71865bb55842e8ee01c9f50eade3f829332e51a325681142",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/hub/__init__.py",
+   "size": 4408,
+   "sha256": "3f17e8fb637fa59c57f2b26ba33111c88bd1080e488a75eb556d750bbe05ad27",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/hub/auth.py",
+   "size": 5209,
+   "sha256": "2e28a0e0de033b32becb5eab9bdc359bf2f6e2c1e08491e456b28fcf89409f47",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/hub/utils.py",
+   "size": 9157,
+   "sha256": "722ec08e770271539a5d0c9282f137647b0c346c1c5f004b7f300bbb47ce6371",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/nn/__init__.py",
+   "size": 555,
+   "sha256": "ed3fc65b762c3e0d6403eef8524945d9471a6dc472b6d45962b08e5e236726a5",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/nn/autobackend.py",
+   "size": 24253,
+   "sha256": "55a5363f49f0a63d18d07c01264fabd7e3fab7cfbdeb9125e5bf43d642b0c4d8",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/nn/modules/__init__.py",
+   "size": 1587,
+   "sha256": "70e3ecdd3c89d7813f85332b8fa26dd9a9d19b3ee1fa4027ec9ea8e30247d9d3",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/nn/modules/block.py",
+   "size": 11816,
+   "sha256": "30472ed07c434d04db68598f124d3bf4ec16eee0cceab9029bdb5db2b4103626",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/nn/modules/conv.py",
+   "size": 11647,
+   "sha256": "1d1953af309e11b9ee301c61b0224dd47f7d102ee56d33201af916ed11ceb4c3",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/nn/modules/head.py",
+   "size": 15397,
+   "sha256": "39131d69449c80447ae01acfec9fe8ab42b74d63ade664740376db4f5f4c15d6",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/nn/modules/transformer.py",
+   "size": 15934,
+   "sha256": "ab144998177f6d90a4390d04b7b0da947a2d969788b81d0cbff46488dddce4eb",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/nn/modules/utils.py",
+   "size": 3244,
+   "sha256": "3df70484fb773b63541c21d01000c3f96c5d4b5203b4b78d381a607e52c20e63",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/nn/tasks.py",
+   "size": 34168,
+   "sha256": "ff10b2c5ce87233431d722914b5d6a1518c00af0f4aaeda41f772ca9ec3b8553",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/vit/__init__.py",
+   "size": 142,
+   "sha256": "0790292ac5b9463267788eefcbf209799224c75daad2b6edac49b7cfc49540a5",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/vit/rtdetr/__init__.py",
+   "size": 197,
+   "sha256": "d59a5ce99722cc53b410c84ff17e26dc31b6eef0c15f868ce115f4acc49ea3a1",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/vit/rtdetr/model.py",
+   "size": 7414,
+   "sha256": "77d4cb6b54655cc1cab0fc0f446dc47c623585df5c27eb1dc9f53a423c24a4ab",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/vit/rtdetr/predict.py",
+   "size": 1902,
+   "sha256": "cd8574739956afbf61fc9f240617053c1e707033b219d811d6aaff67f97a463e",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/vit/rtdetr/train.py",
+   "size": 2950,
+   "sha256": "36705b98e4c65492b02954b02ae2fafebfdca851851c406b61bc82bc90f0070d",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/vit/rtdetr/val.py",
+   "size": 6583,
+   "sha256": "fea7e6edc688a1c2ef9bec5944146c199734c95d6f9ac0ae74d18fe2fad6c9f6",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/vit/sam/__init__.py",
+   "size": 173,
+   "sha256": "946d83eeee16f8264f636e96bebde1bc68e08b9014bcda690e7178f722e96fbd",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/vit/sam/amg.py",
+   "size": 13296,
+   "sha256": "627a31f478e88fad801c329ccc81ffc9ac1ba39e8fddbdfee5b4d9662ada5e50",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/vit/sam/autosize.py",
+   "size": 3921,
+   "sha256": "bd1c8c6f14718ca69384ce096199695f34c578485b6bc20077012c553c4f3bfd",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/vit/sam/build.py",
+   "size": 3824,
+   "sha256": "c6d477de7b0384acaa538dac4cb9205bea8f41ea7f7f129df31bee3eed146ac6",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/vit/sam/model.py",
+   "size": 2364,
+   "sha256": "508ead17565729beb2b841976d81b321633b0d704c372592875b6c5c0067648c",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/vit/sam/modules/__init__.py",
+   "size": 42,
+   "sha256": "987b49b8ae21c05f1cb95f951c373bb69eaee83d601f3d99ec923c82b9900d3b",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/vit/sam/modules/decoders.py",
+   "size": 6372,
+   "sha256": "aa0462a7e3ae7136e9c1b2e6e858bc721a3e5cd43ee60f995e8ec962df56b93e",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/vit/sam/modules/encoders.py",
+   "size": 22545,
+   "sha256": "5f15e441558db8e7c024f544f9a13c11be188cf8c0765cbd99a9904a91944497",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/vit/sam/modules/mask_generator.py",
+   "size": 15293,
+   "sha256": "b900759ff24240ffb505fd267d380a389bf926e2647bb81ce56dd927e4477542",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/vit/sam/modules/prompt_predictor.py",
+   "size": 11244,
+   "sha256": "d72f2d3a5381d096ad7cf1edb35b3fa31c4972bf257873c76244089fd54bc029",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/vit/sam/modules/sam.py",
+   "size": 7309,
+   "sha256": "9d06ddcbf283fe8384c9cd7f4fda81189319b78892dc018c02273e9331a1eaac",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/vit/sam/modules/transformer.py",
+   "size": 8532,
+   "sha256": "6382ef12ed9bdfaabafe7dddb530193ed5ded4b833ff15b213fbf44091b807b4",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/vit/sam/predict.py",
+   "size": 2182,
+   "sha256": "5775c3b02b61e8b4347788b2c2c06282212681bf6355fe2eb72e8e5ddbbb1b49",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/__init__.py",
+   "size": 94,
+   "sha256": "88fc944f12e0966e618f770de80bdc6432c448c131868ede57c8c3ee93181031",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/cfg/__init__.py",
+   "size": 18267,
+   "sha256": "159e36906a8118f49835770ddcbfd1581de0ef8504aae284f50f6f8e1be327a2",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/cfg/default.yaml",
+   "size": 7303,
+   "sha256": "3600418c804d58e3477a17d06ff8bc65b3422ceed101283832f5b6df3593d9e9",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/data/__init__.py",
+   "size": 458,
+   "sha256": "1d0d1e1f521264e62da8781404cb723ead344617d1df3c0151fa9d591abf953c",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/data/augment.py",
+   "size": 37199,
+   "sha256": "096fd1ca5914b31b35fdc4bd00c8030f19ef14ca345c922e7fc39986f24af890",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/data/base.py",
+   "size": 12649,
+   "sha256": "516f52735d34878061a10e77e4e1451074f0f8fe38bed6bc30552b5bc9a41039",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/data/build.py",
+   "size": 6574,
+   "sha256": "f5e5661d7a7bf50a532d507eb1b69948ce9069eb7d61b8a28935b84ef880184b",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/data/dataloaders/__init__.py",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/data/dataloaders/stream_loaders.py",
+   "size": 14905,
+   "sha256": "d1b83b94f96834b9a5ef33bd41ef9fcf80b0ed56db4998eb1146c17be95fa737",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/data/dataloaders/v5augmentations.py",
+   "size": 17646,
+   "sha256": "b77f514ae1c20c25f8315f44908a0959a3ce8e462535b6e98bedf47e0ef6e6bc",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/data/dataloaders/v5loader.py",
+   "size": 51260,
+   "sha256": "4680566658df23b6667bf82a17a9eaebed9690c385eccb8bf980985299346c05",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/data/dataset.py",
+   "size": 13367,
+   "sha256": "81f08a8e8e6206f3c5bddce1f2bb3510e3096b898572f6cebe2b06269aa98d98",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/data/dataset_wrappers.py",
+   "size": 1776,
+   "sha256": "6b9bb058b8560d1086e5516da3a237ce49f16849719eb70e1e2b9300a9a69988",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/data/utils.py",
+   "size": 24052,
+   "sha256": "22117f3a4674e34ede35a08323a3a48e7f9a4c57d7c5453398fd9276460a7d59",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/engine/__init__.py",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/engine/exporter.py",
+   "size": 40996,
+   "sha256": "2961fca44feba5d6662708d5df6a45797af532e0ec0e619dff675fdd3e4dbace",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/engine/model.py",
+   "size": 22263,
+   "sha256": "6191c974cb2302fe3c0caadf22382d4186019fb34f07d1018098153755914322",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/engine/predictor.py",
+   "size": 16393,
+   "sha256": "e971334e9b204d3e72a1786342695b35c87be86b08b40d5a34eab91541955271",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/engine/results.py",
+   "size": 24286,
+   "sha256": "f20f23403c3ccefddfb1d932b0eb76eb47cfb3173c200b4dfef03bc20f119ed7",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/engine/trainer.py",
+   "size": 31298,
+   "sha256": "bd4c4b764a975d710e144cc4e96edf003a563a88ec630fc8b43a9b430026132d",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/engine/validator.py",
+   "size": 12274,
+   "sha256": "16f3661ce1d024f65ac0d57c6bda04211a88998d6998ebf45b0d4876963a3118",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/nas/__init__.py",
+   "size": 179,
+   "sha256": "3bbaaf82a26aa0b075357c234cd1cc247251843c0d1d2d8ffe8c9457f6f5aaaf",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/nas/model.py",
+   "size": 5227,
+   "sha256": "2659ca65bcc103430473b9e22ee6af1c396de814572231d7d0758c579f970469",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/nas/predict.py",
+   "size": 1465,
+   "sha256": "59b3bd7f13b6a3f580de733b2a48070e0af678959d62c4fbdb905c27afd0b6bb",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/nas/val.py",
+   "size": 953,
+   "sha256": "0fd8c815c69fb83efaf17e65f50e7a86b5c8cfe265e39b8445e22c3f2ae5360b",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/__init__.py",
+   "size": 28111,
+   "sha256": "12ed3ac7c81dbf5b5a483dc12edd591e91e78a2eec601f63948e5bd86c5224af",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/autobatch.py",
+   "size": 3874,
+   "sha256": "4102a279c7a3a7e515d986762acbd513922e25e940257fe5c5d97da28a750e19",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/callbacks/__init__.py",
+   "size": 214,
+   "sha256": "9e1ae730fa4f0dbe5f82ac38db0f1eedf0b94e310f0be8e9d3876942d690b645",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/callbacks/base.py",
+   "size": 5593,
+   "sha256": "56988c216f6a8b29dc32af5c2d19a6e561abdfc3a7d0b5532b65cd0e696211b1",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/callbacks/clearml.py",
+   "size": 5902,
+   "sha256": "558b6e353941f0ce6b20542ea66e77ba10c45def2a66bace8d75c74c8d1b214c",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/callbacks/comet.py",
+   "size": 13045,
+   "sha256": "61ebf8157f9a3972e3095dbbdfe11c24589b65927c7784e482f4de90370eddf3",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/callbacks/dvc.py",
+   "size": 4301,
+   "sha256": "ef13610e84d0a9aa4e50b115af0c65b9918e74a6552bbe043cb16ee119b8ed3c",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/callbacks/hub.py",
+   "size": 3310,
+   "sha256": "67e178f08706d8fb65268de69f3a77d58757ad2f27c8c9fad34e3e29ee8d2f23",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/callbacks/mlflow.py",
+   "size": 2532,
+   "sha256": "ff8ec624098da8680826bdff801f482838c4b74f60aae5430fef0dd3e223ded2",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/callbacks/neptune.py",
+   "size": 3679,
+   "sha256": "941bd7b979201df88391d79100ced36caef14014802b1610400c07b7b48c362f",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/callbacks/raytune.py",
+   "size": 495,
+   "sha256": "c07761a820ed2b519b0d04e2c69c493f34bc356b44917a647489614261197478",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/callbacks/tensorboard.py",
+   "size": 1525,
+   "sha256": "d3950f058e2c07387615a4265a06afd2c160a0b9612ea260fb981f4b3ec06296",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/callbacks/wb.py",
+   "size": 2170,
+   "sha256": "2df0d98716725a280ddb42d65ae1bd3444ada79e47c011d8ed5a576326f5b26e",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/checks.py",
+   "size": 17593,
+   "sha256": "3eaee510285c961a8ad84e36ea645453cc31a283d0e0aa33cbbc335c58e41e84",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/dist.py",
+   "size": 2596,
+   "sha256": "a9abc055c39ec8b574cf7d52a68d46f5b6ad5e58e7633a7534df18585a014f19",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/downloads.py",
+   "size": 12114,
+   "sha256": "c3f3e7c3fd3fb3aacd9e8e78275faa226f19cbf2348ebec1f5f49d0fe4f05fc8",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/files.py",
+   "size": 3588,
+   "sha256": "ef8df5531c81f7e0f6be1929f09a8efc85c0a58a16b167d21f71f924d7a62a35",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/instance.py",
+   "size": 14622,
+   "sha256": "7371ea3e85ecd339ab59d19da74805e5e2f34e5298136e730e603ed6ce54c8af",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/loss.py",
+   "size": 19159,
+   "sha256": "0835cf56833a464b92e47933a93ef0893e2fda540106368d7be2e886c5a23799",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/metrics.py",
+   "size": 42292,
+   "sha256": "e7fec83c2910dc02c84f4c76448c7db6ea8411eab72fdc41a335c23311cbd73a",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/ops.py",
+   "size": 28599,
+   "sha256": "0b162e2da8abc65ee8165b9da731640c140e92e6bb47b690271c1c454c10193e",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/patches.py",
+   "size": 1241,
+   "sha256": "9711bfa99953c6209c296ad516dbd2540f1650b45ae3cddf389e1f7d8c86439d",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/plotting.py",
+   "size": 24385,
+   "sha256": "1e2b6022b96f669190696803ab734e7f745e4ebd9005f6ff077c7c3b7156a45f",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/tal.py",
+   "size": 13645,
+   "sha256": "045a2facb9b49b9fcfbfe845cd83000f7a289d2d4cbc3a9dcb9d5ffc2c7a02af",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/torch_utils.py",
+   "size": 22342,
+   "sha256": "ee891651d65be3327c4c5c834e8865847d78735c7f3324c15cedf5234ee5291f",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/v8/__init__.py",
+   "size": 158,
+   "sha256": "4720b39d31e0fad4f651b00b774284ff29b395c8167251b528004c8729b86324",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/v8/classify/__init__.py",
+   "size": 391,
+   "sha256": "8c8b387996a0a62a208e4551a38e1d8841717a3fd7266820cac43debc7efd874",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/v8/classify/predict.py",
+   "size": 1929,
+   "sha256": "16066de4f0ba77ceb538a3f7ef01eac6bd4090fe7dab56c70cc8b4faa3f5a165",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/v8/classify/train.py",
+   "size": 6875,
+   "sha256": "d1e6803d3b799645e21e7960a8180b67b71cefb95603060b1ddc225825ae1769",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/v8/classify/val.py",
+   "size": 4676,
+   "sha256": "6fc549bae0140db3b04e6839204727fcda93149e410ae6dcf4519d63a969abc7",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/v8/detect/__init__.py",
+   "size": 277,
+   "sha256": "d70e3839934f2903a50c86f146a14350b97b469847f0a013e9c25ac0d636b8a5",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/v8/detect/predict.py",
+   "size": 1854,
+   "sha256": "05bb11429b30881bc5f3cb96b8e7f0360b916f25c824eec767b59805b95c0af6",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/v8/detect/train.py",
+   "size": 7199,
+   "sha256": "ba8ac3856aadd463235277379b8c5a9a710344e1c659cb72ddc24550035ba689",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/v8/detect/val.py",
+   "size": 14730,
+   "sha256": "b99192b3b560abc506120cfea0cb154986ab7cacff7335b4012d52d4526f767b",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/v8/pose/__init__.py",
+   "size": 247,
+   "sha256": "57d7a96605b705a36feb3a2e85d797fcc3305aa9b33e5e95f05f2e0487ec7c41",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/v8/pose/predict.py",
+   "size": 2375,
+   "sha256": "d174c95a0c5864cccdc8a1e0b304053129f31d871f25b6eb210edecacc823ed2",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/v8/pose/train.py",
+   "size": 2790,
+   "sha256": "95f8a6e7513caaf52672ec5af9f195c3c9cf3abe99e8d8acbf90172e6eaa573f",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/v8/pose/val.py",
+   "size": 10927,
+   "sha256": "4525703b80fadecf78749898ad9244233eac227a543069a0aa6a6e63f66b7eab",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/v8/segment/__init__.py",
+   "size": 295,
+   "sha256": "4ce75fde3bbe0f98528be3d8329113166bfec3284844a1ae8dda1e183c7b85bb",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/v8/segment/predict.py",
+   "size": 2839,
+   "sha256": "412c178c2eecabb97b913d16d54af0199ad45cdaa4bde446448b119e54255983",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/v8/segment/train.py",
+   "size": 2499,
+   "sha256": "020d2e1e5269dbdedd963b440aa6795557e75a3ee6f3aa03d43cb5fece2f204b",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/v8/segment/val.py",
+   "size": 12906,
+   "sha256": "4770ff8adba2d655348970b56aa999be6c065fbee826dfbe6d0ecc85312bb016",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/weight/ObjectAwareModel.pt",
+   "size": 140395126,
+   "sha256": "4d99244a9c7a4d7330af28d1801ebee362fa469ac564b57c8eab48b43e4e64a1",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/weight/l2.pt",
+   "size": 245724244,
+   "sha256": "f087f8287d5b3791020be8b0346a35dae0849dd191bf165178bf947e0df868cc",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/mobile_sam.egg-info/PKG-INFO",
+   "size": 471,
+   "sha256": "92dcd1db157ab108b00d7dbcc5777dd73ec287eaf5e6b1577e3594e3c545de46",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/data/viewpoints/selected_viewpoints_multi_n12_x+035.json",
+   "size": 102596,
+   "sha256": "b7083584af7e58e3b232bf0dbb9aa80d59ca57713e3270df04cc77b12450c86c",
+   "used_by": [
+    "w_main",
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/mobilesamv2/mobilesamv2_seg.py",
+   "size": 9026,
+   "sha256": "add43a1af7cc48e30f23f5c88d79dab70153895dd17b72ba60c19d735229557b",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/srp/io/camera.py",
+   "size": 2022,
+   "sha256": "9c60dc2a671c324fa40db04dfda42852fc82527450b4dabcf977f3b7261b0609",
+   "used_by": [
+    "w_main",
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/srp/io/labels.py",
+   "size": 1761,
+   "sha256": "4e8309558fb71fe29001ed46e607e8dd3959a4fa9579781d56f571af12187714",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/srp/io/masks.py",
+   "size": 2985,
+   "sha256": "919b52513a3ac644c157cc9e682ffcd7f5cdd30decc1e7fe2a7203e597053c4b",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/srp/io/viewpoints.py",
+   "size": 2219,
+   "sha256": "c95f0ef67547d4afd2e0886fe0dbc903be09511101e2880a25bd02bb2617fce7",
+   "used_by": [
+    "w_main",
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage1_hull/carve.py",
+   "size": 5584,
+   "sha256": "1d43d6c7c4b406e847070c29f094040e04a881c7955c830f1aacae405ea9eef4",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage1_hull/run_scene.py",
+   "size": 7431,
+   "sha256": "c552b252d20b746271983c428638f1b18d9a5399e3870b688e2fc9a79615b3bc",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage2_instances/add_surface_mask.py",
+   "size": 2076,
+   "sha256": "fa4aea0ed69018fdda56e4f02bce1647be461be24d0014651c0deec9b5b77ed2",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage2_instances/cg_associate.py",
+   "size": 14535,
+   "sha256": "6a6cb046d744cd7dc9387c8e41987f763415138ace4f449228da70392750bf25",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage2_instances/clip_fbg_vitb32.npy",
+   "size": 2176,
+   "sha256": "86cae718d6ccc9156114eb0cd9e3dbbde77610361005f72acb179ef677d16a37",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage2_instances/eval_mask_grouping.py",
+   "size": 10663,
+   "sha256": "a44bd98787f9beeb6ada9b5b0539ef235ad386812b86d6e22ba9ccf05bb75ac3",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage2_instances/eval_merge_methods.py",
+   "size": 6726,
+   "sha256": "3dd971b556d252c3f619acbb0afc803366424a636efcef9dbbb02670ca9fe819",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage2_instances/eval_merge_rules.py",
+   "size": 11209,
+   "sha256": "2da9bd861cac2bdb621d3640c74832198bf5ca21ced850cba52eae1d56cd523d",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage2_instances/mask_clip_cluster.py",
+   "size": 10607,
+   "sha256": "f6a84ed5f4fdb080e9905cde4c09f29fe0e752135fda5adb9d3d4b48f4446109",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage2_instances/merge_gbm_guard.py",
+   "size": 10170,
+   "sha256": "1605b6522af527cef0de96cc430e6d91aca0181835993a3af5cd24861ede4c07",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage2_instances/voxel_sem_cluster_donut.py",
+   "size": 11140,
+   "sha256": "0c799508e7fe9d1c075e11c3ae6d451cfdf130b45e1a35740016f17e234e8c2e",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage2_instances/voxel_sem_cluster_mvssurf.py",
+   "size": 17051,
+   "sha256": "93c7e41e68904c9027551807a72f073fd9598c2883058bfe386382cb3284b828",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage4_probe/mvs_surface_hull.py",
+   "size": 4349,
+   "sha256": "d905b7e20fab78683b0825666dbc99224f4dee4c7ac5dc360b07a6ace11498ac",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage4_probe/run_mvsanywhere.py",
+   "size": 9657,
+   "sha256": "fe46bb20c3eb26b0829343e5a5b38fa9dbd97b75c60d346a4a646c8ef62a8c19",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage5_gnn/build_graph_mvssurf_occ.py",
+   "size": 13211,
+   "sha256": "674932bce60c317646e735e8c6b255f972e52ca7f702587eea53418913b29930",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage5_gnn/ckpt_occmalisBCEmpdp005_pbn_lr1e4_fold1_es.pt",
+   "size": 22084778,
+   "sha256": "9500f675332505831172af3ee1aae29a815db718a15eb3a985bf74871adf45df",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage5_gnn/drop_small_regrow.py",
+   "size": 2584,
+   "sha256": "f197471a0c29b0e8c44e4cabff085eaaaba4ad57c417fabc706cf6577758af58",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage5_gnn/export_inst_masks.py",
+   "size": 4330,
+   "sha256": "9a7456928087f4613911a27c3e1b781bdf50baaec577634842c61f891d446fa0",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage5_gnn/model.py",
+   "size": 6269,
+   "sha256": "58259cf8d5c1263cca23e4a8fa0062ded3837f599eb3db531c327554a30e064b",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage5_gnn/model_v3.py",
+   "size": 2259,
+   "sha256": "80a7ee4fb1d1960b6ad0051f4adca04af106b760208bde0bcde9d9665bb7eed6",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage5_gnn/model_v4.py",
+   "size": 2551,
+   "sha256": "5aaea131389b91b0ffe088ebb18132acdb73bacc50fd00bceca9d2e73f9de0ca",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage5_gnn/pred_bbox_grow.py",
+   "size": 11312,
+   "sha256": "7c4709dbf45735616ca711928f86b0b5f4f2b0b137419bf4e5328174c21cf279",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage5_gnn/train_v3_malis.py",
+   "size": 20192,
+   "sha256": "9a72c64aede000ced5262212f11733f5b9ac1160f1bb8928f6aca0cabdaaf1c9",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/controllers/ycb_supervisor/ycb_geometries.json",
+   "size": 17869,
+   "sha256": "89774796637611d068d555af41c3d03077205fdfcff6b9d8fcb8a2d75d38079d",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/e2e_single_session_20261209/e2e_score_edges.py",
+   "size": 3667,
+   "sha256": "40a4234ed793513497edf6f858882f91967526bf12288937e58cde150c0f3a2c",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/e2e_single_session_20261209/workers/_proto.py",
+   "size": 1733,
+   "sha256": "a5134651dd4f27d58310a45ce278640bdb6cf188ac2a95ab2b344248d783f208",
+   "used_by": [
+    "w_main",
+    "w_mvs",
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/e2e_single_session_20261209/workers/main_worker.py",
+   "size": 6694,
+   "sha256": "17c0eb57f1dae8b8840c56e4bb679680ae7192b3e0097b25ada5cb050bf8ba8b",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/e2e_single_session_20261209/workers/main_worker_real.py",
+   "size": 2399,
+   "sha256": "30672fab63e5ca63ec0cd68cbd14e772f1ef56a5f0fc7150bcec17f20e17f309",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/e2e_single_session_20261209/workers/mvs_worker.py",
+   "size": 1191,
+   "sha256": "9298468914cb6da90df6c3a2975b89dbd86c84f753fc1d191892e6d984f3fe01",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/e2e_single_session_20261209/workers/mvs_worker_real.py",
+   "size": 1061,
+   "sha256": "0c628aaea1d1f549a7420bc31a081d6f890ec94abba2f2876b2005c735e1d0aa",
+   "used_by": [
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/e2e_single_session_20261209/workers/sam_worker.py",
+   "size": 1177,
+   "sha256": "24da078926e9fac9b0c9383ed585ef85f86a47c19983aec9ef4bc9ebe04f9cc3",
+   "used_by": [
+    "w_sam"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/e2e_single_session_20261209/wrap/e2e_common.py",
+   "size": 1595,
+   "sha256": "2050d5ff8cc3cc5e390d41f816155edb2bac56f4f6eb8930660e7d51b96ac365",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/e2e_single_session_20261209/wrap/w_build_graph_mvssurf_occ.py",
+   "size": 1843,
+   "sha256": "f50d2af5c45d5f29f5f4a334a3db83a1e7a393195299c63cabe701d53b0f3193",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/e2e_single_session_20261209/wrap/w_build_sg_pred_bbox.py",
+   "size": 1150,
+   "sha256": "61113e6ac6738091715e87d9135d5e2b8a285f2ca44645850e01393dc38ca069",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/e2e_single_session_20261209/wrap/w_clipnames_bbox_real.py",
+   "size": 2318,
+   "sha256": "c5a21b4c7892f5c2f23ba6478b452291bb111d630de60cfce2a61c1f641c49a0",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/e2e_single_session_20261209/wrap/w_export_inst_masks.py",
+   "size": 1255,
+   "sha256": "e8d122f21902b047e5ec361a9610ccf6ea0ea212375557d369aafbad18ab4cdb",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/e2e_single_session_20261209/wrap/w_merge_bbox.py",
+   "size": 3159,
+   "sha256": "90447e9393fd49131021bd7c2eb1e37f860c784a517824867758d2fa7ec23412",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/e2e_single_session_20261209/wrap/w_mvs_surface_hull.py",
+   "size": 710,
+   "sha256": "0b52531d0b7ec22f152d7192ff6f845edb118abab0c201157911182f977810dd",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/e2e_single_session_20261209/wrap/w_pp_bbox_build_real.py",
+   "size": 1870,
+   "sha256": "c284767f1b2e34c6faf1bd828dfa31459754f2cffc93985ccdb1d52f6614afee",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/e2e_single_session_20261209/wrap/w_voxel_sem_cluster_mvssurf.py",
+   "size": 1978,
+   "sha256": "3c516d3c913a101201f094c59ae6a02fb35af544892e96ebe6d6a2ed60cd4a6e",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/build_sg_pred_bbox.py",
+   "size": 6770,
+   "sha256": "b20c7ffb0465d1b47c60d8889ba6df7cbd1ffcf57542d77afaa4dfbe8f806390",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/clipnames_bbox.py",
+   "size": 6552,
+   "sha256": "14d372bda80ae6c927cdcfde8df24740bb1691eceab368f11b3e9b8a7dcb1c01",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/clipnames_c4.py",
+   "size": 10257,
+   "sha256": "4d6d5c15cd3165534c4b03f46b4acf5d0fc3aa05a28c369839267f6488dd8477",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/clipnames_final.py",
+   "size": 6416,
+   "sha256": "2cf30129b4fd9ecbab03dee5d26522c6775ce845d87cd11dcf15d1b64f33649e",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/eval_sg_pred.py",
+   "size": 7272,
+   "sha256": "f3254c8dcda369435dd90b3b6153c11401d3769795e85bb6e377ae51347e340c",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/eval_sg_pred_bbox.py",
+   "size": 8800,
+   "sha256": "d286665e3dfb509ee494b62a264b17fffe8bf83505838e6e96017bedcc6c6cc2",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/eval_sg_pred_v2.py",
+   "size": 3338,
+   "sha256": "e5004079f07e86e48c451a15209a9ba6e7d4bb778b84c15842852433bbc7d3ea",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/objmap_v2.py",
+   "size": 3682,
+   "sha256": "3b4efbcc2aa79023e9ef052647ac7a5e37079ebb839840af8a2a6bdd46dfd876",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/on_flow.py",
+   "size": 5646,
+   "sha256": "da0dde85ccdbda9b69c6626f521befbc753b6823ff75153930e3f559f0b2c625",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/on_rule_v5.py",
+   "size": 1625,
+   "sha256": "e50b8246b5e69ff43d29442e66fd386d11e277f8ccd758bb0cd279b59d3c966f",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/on_rule_v5_solid.py",
+   "size": 1603,
+   "sha256": "3ad47ee2fb03d4107059d9a7be4b8dba2519448ac4400905de1c301a97fe2217",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/on_rule_v6.py",
+   "size": 2840,
+   "sha256": "1bd454d5caada940c220ec987571d2fa7e6da53c5ab1f03bebc847df99582548",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/pp_bbox_build.py",
+   "size": 8502,
+   "sha256": "65206557177a246e325c2a7ec223fdd9ffe277a762b296251db2f81f775ea1ab",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/pp_shapes.py",
+   "size": 5653,
+   "sha256": "95a4b91f26a44c6f9deea9ffb0faeb763e94c973624675565b0dec4d841d2d8d",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/pp_v3bbox_build.py",
+   "size": 10167,
+   "sha256": "8de9666fb75d0f770af744356411a07fbbfb8bb54ee2aa6e9ce6f4372332480f",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/sg_dir_sv.py",
+   "size": 2568,
+   "sha256": "42adc5983575f140090bf9f1a67e79a395d329e4e023f94009da598f81f193da",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/sg_pred_common.py",
+   "size": 1436,
+   "sha256": "eeefe4026eef338ee7b29336d886185e08dac32a3e93480ef51835207ea13160",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/sg_pred_common_c4.py",
+   "size": 2972,
+   "sha256": "97e2b56f40f328ace91a362bad0ab1603afb32b91fb73cf5fc443d3fec97e556",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/prep_gt_node_views.py",
+   "size": 7668,
+   "sha256": "0bf8e335befabc82ef38b31f79522d3ea083898ffdf211ce2e374a74d5cd2e8b",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/real_robot/camera_realk.py",
+   "size": 1485,
+   "sha256": "bf1951f197ec0a6729215ee25868defa191629de180b937187657095ce62d0d1",
+   "used_by": [
+    "w_main",
+    "w_mvs"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/srp/io/labels.py",
+   "size": 1761,
+   "sha256": "4e8309558fb71fe29001ed46e607e8dd3959a4fa9579781d56f571af12187714",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/srp/io/viewpoints.py",
+   "size": 2219,
+   "sha256": "c95f0ef67547d4afd2e0886fe0dbc903be09511101e2880a25bd02bb2617fce7",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/srp/nk_lowel/scenes_common294.txt",
+   "size": 4704,
+   "sha256": "4458d009b7eb5bf9d53dd774fb4bbcc40b9dc514d5833049b7295f6c5cb690ef",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/srp/stage2_instances/eval_mesh.py",
+   "size": 8196,
+   "sha256": "93186412e8989bd0ccc8017ee304f6e0ceb1ecf2f616fd991112d2997c3a440c",
+   "used_by": [
+    "w_main"
+   ]
+  },
+  {
+   "path": "/home/cho/webots_program_arm/srp/stage2_instances/match_eval_v2.py",
+   "size": 12156,
+   "sha256": "952b7bfb48a558866a0aa0fb503cda0333b131551868af84ae27253c5289ea83",
+   "used_by": [
+    "w_main"
+   ]
+  }
+ ],
+ "envs": {
+  "grounded_sam": {
+   "python": "Python 3.8.10",
+   "root": "/home/cho/.pyenv/versions/3.8.10/envs/grounded_sam",
+   "freeze": [
+    "",
+    "# Editable install with no version control (groundingdino==0.1.0)",
+    "# Editable install with no version control (webots-ros2-crazyflie==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-epuck==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-husarion==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-importer==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-mavic==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-tesla==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-tests==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-tiago==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-turtlebot==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-universal-robot==2025.0.1)",
+    "# Editable install with no version control (webots-ros2==2025.0.1)",
+    "-e /home/cho/thesis/Grounded-Segment-Anything/GroundingDINO",
+    "-e /home/cho/webots_ws/build/webots_ros2",
+    "-e /home/cho/webots_ws/build/webots_ros2_crazyflie",
+    "-e /home/cho/webots_ws/build/webots_ros2_epuck",
+    "-e /home/cho/webots_ws/build/webots_ros2_husarion",
+    "-e /home/cho/webots_ws/build/webots_ros2_importer",
+    "-e /home/cho/webots_ws/build/webots_ros2_mavic",
+    "-e /home/cho/webots_ws/build/webots_ros2_tesla",
+    "-e /home/cho/webots_ws/build/webots_ros2_tests",
+    "-e /home/cho/webots_ws/build/webots_ros2_tiago",
+    "-e /home/cho/webots_ws/build/webots_ros2_turtlebot",
+    "-e /home/cho/webots_ws/build/webots_ros2_universal_robot",
+    "-e git+ssh://git@github.com/Paul901003/MobileSAM.git@f706ad9c4eb7f219c00d9050e46328518ffb65d2#egg=mobile_sam",
+    "Cython==3.2.4",
+    "Jinja2==3.1.6",
+    "MarkupSafe==2.1.5",
+    "PyYAML==6.0.3",
+    "Pygments==2.19.2",
+    "accelerate==1.0.1",
+    "ackermann-msgs==2.0.2",
+    "action-msgs==2.0.3",
+    "action-tutorials-interfaces==0.33.10",
+    "action-tutorials-py==0.33.10",
+    "actionlib-msgs==5.3.7",
+    "actuator-msgs==0.0.1",
+    "addict==2.4.0",
+    "aiofiles==23.2.1",
+    "aiohappyeyeballs==2.4.4",
+    "aiohttp==3.10.11",
+    "aiosignal==1.3.1",
+    "ament-cmake-test==2.5.6",
+    "ament-copyright==0.17.5",
+    "ament-cppcheck==0.17.5",
+    "ament-cpplint==0.17.5",
+    "ament-flake8==0.17.5",
+    "ament-index-python==1.8.2",
+    "ament-lint-cmake==0.17.5",
+    "ament-lint==0.17.5",
+    "ament-package==0.16.5",
+    "ament-pep257==0.17.5",
+    "ament-uncrustify==0.17.5",
+    "ament-xmllint==0.17.5",
+    "angles==1.16.1",
+    "annotated-doc==0.0.4",
+    "annotated-types==0.7.0",
+    "anyio==4.5.2",
+    "asttokens==3.0.1",
+    "async-timeout==5.0.1",
+    "attrs==25.3.0",
+    "autocommand==2.2.2",
+    "backcall==0.2.0",
+    "backports.tarfile==1.2.0",
+    "builtin-interfaces==2.0.3",
+    "certifi==2026.2.25",
+    "charset-normalizer==3.4.5",
+    "chumpy==0.70",
+    "click==8.1.8",
+    "clip @ git+https://github.com/openai/CLIP.git@ded190a052fdf4585bd685cee5bc96e0310d2c93",
+    "coloredlogs==15.0.1",
+    "comm==0.2.3",
+    "composition-interfaces==2.0.3",
+    "contourpy==1.1.1",
+    "control-msgs==5.9.0",
+    "controller-manager-msgs==4.44.0",
+    "controller-manager==4.44.0",
+    "controller==2025.0.1",
+    "cv-bridge==4.1.0",
+    "cycler==0.12.1",
+    "debugpy==1.8.20",
+    "decorator==5.2.1",
+    "defusedxml==0.7.1",
+    "demo-nodes-py==0.33.10",
+    "diagnostic-msgs==5.3.7",
+    "diagnostic-updater==4.2.6",
+    "diffusers==0.36.0",
+    "distro==1.9.0",
+    "domain-coordinator==0.12.0",
+    "example-interfaces==0.12.0",
+    "examples-rclpy-executors==0.19.7",
+    "examples-rclpy-minimal-action-client==0.19.7",
+    "examples-rclpy-minimal-action-server==0.19.7",
+    "examples-rclpy-minimal-client==0.19.7",
+    "examples-rclpy-minimal-publisher==0.19.7",
+    "examples-rclpy-minimal-service==0.19.7",
+    "examples-rclpy-minimal-subscriber==0.19.7",
+    "exceptiongroup==1.3.1",
+    "executing==2.2.1",
+    "fairscale==0.4.4",
+    "fastapi==0.124.4",
+    "fastuuid==0.14.0",
+    "ffmpy==0.5.0",
+    "filelock==3.16.1",
+    "flatbuffers==25.12.19",
+    "fonttools==4.57.0",
+    "frozenlist==1.5.0",
+    "fsspec==2025.3.0",
+    "ftfy==6.2.3",
+    "generate-parameter-library-py==0.7.1",
+    "geographic-msgs==1.0.6",
+    "geometry-msgs==5.3.7",
+    "gps-msgs==2.1.2",
+    "gradio==4.44.1",
+    "gradio_client==1.3.0",
+    "h11==0.16.0",
+    "hf-xet==1.3.2",
+    "httpcore==1.0.9",
+    "httpx==0.28.1",
+    "huggingface_hub==0.36.2",
+    "humanfriendly==10.0",
+    "idna==3.11",
+    "image-geometry==4.1.0",
+    "importlib_metadata==8.5.0",
+    "importlib_resources==6.4.5",
+    "inflect==7.3.1",
+    "interactive-markers==2.5.5",
+    "ipykernel==6.29.5",
+    "ipython==8.12.3",
+    "jaraco.collections==5.1.0",
+    "jaraco.context==5.3.0",
+    "jaraco.functools==4.0.1",
+    "jaraco.text==3.12.1",
+    "jedi==0.19.2",
+    "jiter==0.9.1",
+    "joint-state-publisher-gui==2.4.1",
+    "joint-state-publisher==2.4.1",
+    "json-tricks==3.17.3",
+    "jsonschema-specifications==2023.12.1",
+    "jsonschema==4.23.0",
+    "jupyter_client==8.6.3",
+    "jupyter_core==5.8.1",
+    "kiwisolver==1.4.7",
+    "laser-geometry==2.7.2",
+    "launch-param-builder==0.1.1",
+    "launch-ros==0.26.11",
+    "launch-testing-ros==0.26.11",
+    "launch-testing==3.4.10",
+    "launch-xml==3.4.10",
+    "launch-yaml==3.4.10",
+    "launch==3.4.10",
+    "lifecycle-msgs==2.0.3",
+    "litellm==1.80.0",
+    "logging-demo==0.33.10",
+    "map-msgs==2.4.1",
+    "marine-acoustic-msgs==2.1.0",
+    "markdown-it-py==3.0.0",
+    "matplotlib-inline==0.1.7",
+    "matplotlib==3.7.5",
+    "mdurl==0.1.2",
+    "message-filters==4.11.12",
+    "mmpose==0.28.0",
+    "more-itertools==10.3.0",
+    "moveit-configs-utils==2.12.4",
+    "moveit-msgs==2.6.0",
+    "mpmath==1.3.0",
+    "multidict==6.1.0",
+    "munkres==1.1.4",
+    "nav-msgs==5.3.7",
+    "nest-asyncio==1.6.0",
+    "networkx==3.1",
+    "ninja==1.13.0",
+    "numpy==1.24.4",
+    "nvidia-cublas-cu12==12.1.3.1",
+    "nvidia-cuda-cupti-cu12==12.1.105",
+    "nvidia-cuda-nvrtc-cu12==12.1.105",
+    "nvidia-cuda-runtime-cu12==12.1.105",
+    "nvidia-cudnn-cu12==9.1.0.70",
+    "nvidia-cufft-cu12==11.0.2.54",
+    "nvidia-curand-cu12==10.3.2.106",
+    "nvidia-cusolver-cu12==11.4.5.107",
+    "nvidia-cusparse-cu12==12.1.0.106",
+    "nvidia-nccl-cu12==2.20.5",
+    "nvidia-nvjitlink-cu12==12.9.86",
+    "nvidia-nvtx-cu12==12.1.105",
+    "object-recognition-msgs==2.0.0",
+    "octomap-msgs==2.0.1",
+    "onnx==1.17.0",
+    "onnxruntime==1.19.2",
+    "openai==2.2.0",
+    "opencv-python==4.13.0.92",
+    "orjson==3.10.15",
+    "osrf-pycommon==2.1.7",
+    "packaging==26.0",
+    "pal-statistics-msgs==2.7.0",
+    "pal-statistics==2.7.0",
+    "pandas==2.0.3",
+    "parso==0.8.6",
+    "pcl-msgs==1.0.0",
+    "pendulum-msgs==0.33.10",
+    "pexpect==4.9.0",
+    "pickleshare==0.7.5",
+    "pillow==10.4.0",
+    "pip==25.0.1",
+    "pkgutil_resolve_name==1.3.10",
+    "platformdirs==4.3.6",
+    "prompt_toolkit==3.0.52",
+    "propcache==0.2.0",
+    "protobuf==5.29.6",
+    "psutil==7.2.2",
+    "ptyprocess==0.7.0",
+    "pure_eval==0.2.3",
+    "py-spy==0.4.2",
+    "pycocoevalcap==1.2",
+    "pycocotools==2.0.7",
+    "pydantic==2.10.6",
+    "pydantic_core==2.27.2",
+    "pydub==0.25.1",
+    "pyparsing==3.1.4",
+    "python-dateutil==2.9.0.post0",
+    "python-dotenv==1.0.1",
+    "python-multipart==0.0.20",
+    "python-qt-binding==2.2.2",
+    "pytz==2026.2",
+    "pyzmq==27.1.0",
+    "qt-dotgraph==2.7.6",
+    "qt-gui-cpp==2.7.6",
+    "qt-gui-py-common==2.7.6",
+    "qt-gui==2.7.6",
+    "quality-of-service-demo-py==0.33.10",
+    "rcl-interfaces==2.0.3",
+    "rclpy==7.1.11",
+    "rcutils==6.7.5",
+    "referencing==0.35.1",
+    "regex==2024.11.6",
+    "requests==2.32.4",
+    "resource-retriever==3.4.4",
+    "rich==14.3.4",
+    "rmw-dds-common==3.1.1",
+    "robot-localization==3.8.3",
+    "ros-gz-bridge==1.0.22",
+    "ros-gz-interfaces==1.0.22",
+    "ros-gz-sim==1.0.22",
+    "ros2action==0.32.9",
+    "ros2bag-mcap-cli==0.26.10",
+    "ros2bag-sqlite3-cli==0.26.10",
+    "ros2bag==0.26.10",
+    "ros2cli==0.32.9",
+    "ros2component==0.32.9",
+    "ros2controlcli==4.44.0",
+    "ros2doctor==0.32.9",
+    "ros2interface==0.32.9",
+    "ros2launch==0.26.11",
+    "ros2lifecycle==0.32.9",
+    "ros2multicast==0.32.9",
+    "ros2node==0.32.9",
+    "ros2param==0.32.9",
+    "ros2pkg==0.32.9",
+    "ros2plugin==5.4.5",
+    "ros2run==0.32.9",
+    "ros2service==0.32.9",
+    "ros2topic==0.32.9",
+    "rosbag2-interfaces==0.26.10",
+    "rosbag2-py==0.26.10",
+    "rosgraph-msgs==2.0.3",
+    "rosidl-adapter==4.6.7",
+    "rosidl-cli==4.6.7",
+    "rosidl-cmake==4.6.7",
+    "rosidl-generator-c==4.6.7",
+    "rosidl-generator-cpp==4.6.7",
+    "rosidl-generator-py==0.22.2",
+    "rosidl-generator-rs==0.4.11",
+    "rosidl-generator-type-description==4.6.7",
+    "rosidl-parser==4.6.7",
+    "rosidl-pycommon==4.6.7",
+    "rosidl-runtime-py==0.13.1",
+    "rosidl-typesupport-c==3.2.2",
+    "rosidl-typesupport-cpp==3.2.2",
+    "rosidl-typesupport-fastrtps-c==3.6.3",
+    "rosidl-typesupport-fastrtps-cpp==3.6.3",
+    "rosidl-typesupport-introspection-c==4.6.7",
+    "rosidl-typesupport-introspection-cpp==4.6.7",
+    "rpds-py==0.20.1",
+    "rpyutils==0.4.2",
+    "rqt-action==2.2.1",
+    "rqt-bag-plugins==1.5.6",
+    "rqt-bag==1.5.6",
+    "rqt-console==2.2.2",
+    "rqt-graph==1.5.6",
+    "rqt-gui-py==1.6.3",
+    "rqt-gui==1.6.3",
+    "rqt-msg==1.5.2",
+    "rqt-plot==1.4.5",
+    "rqt-publisher==1.7.3",
+    "rqt-py-common==1.6.3",
+    "rqt-py-console==1.2.3",
+    "rqt-reconfigure==1.6.4",
+    "rqt-service-caller==1.2.2",
+    "rqt-shell==1.2.3",
+    "rqt-srv==1.2.3",
+    "rqt-topic==1.7.5",
+    "ruff==0.15.20",
+    "safetensors==0.5.3",
+    "scipy==1.10.0",
+    "semantic-version==2.10.0",
+    "sensor-msgs-py==5.3.7",
+    "sensor-msgs==5.3.7",
+    "service-msgs==2.0.3",
+    "setuptools==75.3.4",
+    "shape-msgs==5.3.7",
+    "shellingham==1.5.4",
+    "simulation-interfaces==1.5.0",
+    "six==1.17.0",
+    "sniffio==1.3.1",
+    "srdfdom==2.0.7",
+    "sros2==0.13.6",
+    "stack-data==0.6.3",
+    "starlette==0.44.0",
+    "statistics-msgs==2.0.3",
+    "std-msgs==5.3.7",
+    "std-srvs==5.3.7",
+    "stereo-msgs==5.3.7",
+    "supervision==0.6.0",
+    "sympy==1.13.3",
+    "teleop-twist-keyboard==2.4.1",
+    "tf-transformations==1.1.1",
+    "tf2-geometry-msgs==0.36.20",
+    "tf2-kdl==0.36.20",
+    "tf2-msgs==0.36.20",
+    "tf2-py==0.36.20",
+    "tf2-ros-py==0.36.20",
+    "tf2-sensor-msgs==0.36.20",
+    "tf2-tools==0.36.20",
+    "theora-image-transport==4.0.6",
+    "tiktoken==0.7.0",
+    "timm==0.4.12",
+    "tokenizers==0.13.3",
+    "tomli==2.4.0",
+    "tomlkit==0.12.0",
+    "topic-monitor==0.33.10",
+    "torch==2.4.1+cu121",
+    "torchaudio==2.4.1+cu121",
+    "torchvision==0.19.1+cu121",
+    "tornado==6.4.2",
+    "tqdm==4.67.3",
+    "traitlets==5.14.3",
+    "trajectory-msgs==5.3.7",
+    "transformers==4.30.2",
+    "triton==3.0.0",
+    "turtlesim==1.8.3",
+    "type-description-interfaces==2.0.3",
+    "typeguard==4.3.0",
+    "typer==0.20.1",
+    "typing_extensions==4.12.2",
+    "tzdata==2026.2",
+    "unique-identifier-msgs==2.5.0",
+    "ur5e-2f140-planning==0.1.0",
+    "ur5e-webots-planning==0.1.0",
+    "urdfdom-py==1.2.1",
+    "urllib3==2.2.3",
+    "uvicorn==0.33.0",
+    "vehicle==2025.0.1",
+    "vision-msgs==4.1.1",
+    "visualization-msgs==5.3.7",
+    "wcwidth==0.2.14",
+    "webots-ros2-driver==2025.0.1",
+    "webots-ros2-msgs==2025.0.1",
+    "websockets==12.0",
+    "wheel==0.45.1",
+    "xacro==2.1.1",
+    "xtcocotools==1.14.3",
+    "yapf==0.43.0",
+    "yarl==1.15.2",
+    "zipp==3.20.2"
+   ]
+  },
+  "webots_visual_hull": {
+   "python": "Python 3.10.10",
+   "root": "/home/cho/.pyenv/versions/3.10.10/envs/webots_visual_hull",
+   "freeze": [
+    "",
+    "# Editable install with no version control (webots-ros2-crazyflie==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-epuck==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-husarion==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-importer==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-mavic==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-tesla==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-tests==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-tiago==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-turtlebot==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-universal-robot==2025.0.1)",
+    "# Editable install with no version control (webots-ros2==2025.0.1)",
+    "-e /home/cho/webots_ws/build/webots_ros2",
+    "-e /home/cho/webots_ws/build/webots_ros2_crazyflie",
+    "-e /home/cho/webots_ws/build/webots_ros2_epuck",
+    "-e /home/cho/webots_ws/build/webots_ros2_husarion",
+    "-e /home/cho/webots_ws/build/webots_ros2_importer",
+    "-e /home/cho/webots_ws/build/webots_ros2_mavic",
+    "-e /home/cho/webots_ws/build/webots_ros2_tesla",
+    "-e /home/cho/webots_ws/build/webots_ros2_tests",
+    "-e /home/cho/webots_ws/build/webots_ros2_tiago",
+    "-e /home/cho/webots_ws/build/webots_ros2_turtlebot",
+    "-e /home/cho/webots_ws/build/webots_ros2_universal_robot",
+    "-e git+ssh://git@github.com/Paul901003/Grounded-Segment-Anything.git@b6f5c8291d8b9d148d744bde10127d1a009a4b8c#egg=groundingdino&subdirectory=GroundingDINO",
+    "-e git+ssh://git@github.com/Paul901003/MobileSAM.git@f706ad9c4eb7f219c00d9050e46328518ffb65d2#egg=mobile_sam",
+    "Cython==3.2.6",
+    "ImageIO==2.37.3",
+    "Jinja2==3.1.6",
+    "MarkupSafe==3.0.3",
+    "PyMCubes==0.1.6",
+    "PyOpenGL==3.1.0",
+    "PyYAML==6.0.3",
+    "Pygments==2.20.0",
+    "ackermann-msgs==2.0.2",
+    "action-msgs==2.0.3",
+    "action-tutorials-interfaces==0.33.10",
+    "action-tutorials-py==0.33.10",
+    "actionlib-msgs==5.3.7",
+    "actuator-msgs==0.0.1",
+    "addict==2.4.0",
+    "aiohappyeyeballs==2.7.1",
+    "aiohttp==3.14.3",
+    "aiosignal==1.4.0",
+    "ament-cmake-test==2.5.6",
+    "ament-copyright==0.17.5",
+    "ament-cppcheck==0.17.5",
+    "ament-cpplint==0.17.5",
+    "ament-flake8==0.17.5",
+    "ament-index-python==1.8.2",
+    "ament-lint-cmake==0.17.5",
+    "ament-lint==0.17.5",
+    "ament-package==0.16.5",
+    "ament-pep257==0.17.5",
+    "ament-uncrustify==0.17.5",
+    "ament-xmllint==0.17.5",
+    "angles==1.16.1",
+    "annotated-doc==0.0.4",
+    "anyio==4.13.0",
+    "async-timeout==5.0.1",
+    "attrs==26.1.0",
+    "builtin-interfaces==2.0.3",
+    "catkin-pkg==1.1.0",
+    "certifi==2026.2.25",
+    "charonload==0.3.1",
+    "charset-normalizer==3.4.7",
+    "click==8.3.2",
+    "cmake==4.3.1",
+    "colorama==0.4.6",
+    "colorlog==6.10.1",
+    "composition-interfaces==2.0.3",
+    "contourpy==1.3.2",
+    "control-msgs==5.9.0",
+    "controller-manager-msgs==4.44.0",
+    "controller-manager==4.44.0",
+    "controller==2025.0.1",
+    "cuda-toolkit==12.9.2.0",
+    "cv-bridge==4.1.0",
+    "cycler==0.12.1",
+    "cyclopts==4.25.2",
+    "defusedxml==0.7.1",
+    "demo-nodes-py==0.33.10",
+    "diagnostic-msgs==5.3.7",
+    "diagnostic-updater==4.2.6",
+    "distro==1.9.0",
+    "docstring_parser==0.18.0",
+    "docutils==0.22.4",
+    "domain-coordinator==0.12.0",
+    "embreex==4.4.0",
+    "example-interfaces==0.12.0",
+    "examples-rclpy-executors==0.19.7",
+    "examples-rclpy-minimal-action-client==0.19.7",
+    "examples-rclpy-minimal-action-server==0.19.7",
+    "examples-rclpy-minimal-client==0.19.7",
+    "examples-rclpy-minimal-publisher==0.19.7",
+    "examples-rclpy-minimal-service==0.19.7",
+    "examples-rclpy-minimal-subscriber==0.19.7",
+    "exceptiongroup==1.3.1",
+    "fast_simplification==0.1.13",
+    "filelock==3.25.2",
+    "fonttools==4.62.1",
+    "freetype-py==2.5.1",
+    "frozenlist==1.8.0",
+    "fsspec==2026.2.0",
+    "ftfy==6.3.1",
+    "generate-parameter-library-py==0.7.1",
+    "geographic-msgs==1.0.6",
+    "geometry-msgs==5.3.7",
+    "gps-msgs==2.1.2",
+    "h11==0.16.0",
+    "hf-xet==1.4.3",
+    "httpcore==1.0.9",
+    "httpx==0.28.1",
+    "huggingface_hub==0.36.2",
+    "idna==3.11",
+    "image-geometry==4.1.0",
+    "interactive-markers==2.5.5",
+    "joblib==1.5.3",
+    "joint-state-publisher-gui==2.4.1",
+    "joint-state-publisher==2.4.1",
+    "jsonschema-specifications==2025.9.1",
+    "jsonschema==4.26.0",
+    "kiwisolver==1.5.0",
+    "lark==1.3.1",
+    "laser-geometry==2.7.2",
+    "launch-param-builder==0.1.1",
+    "launch-ros==0.26.11",
+    "launch-testing-ros==0.26.11",
+    "launch-testing==3.4.10",
+    "launch-xml==3.4.10",
+    "launch-yaml==3.4.10",
+    "launch==3.4.10",
+    "lifecycle-msgs==2.0.3",
+    "logging-demo==0.33.10",
+    "lxml==6.1.0",
+    "manifold3d==3.4.1",
+    "map-msgs==2.4.1",
+    "mapbox_earcut==2.0.0",
+    "marine-acoustic-msgs==2.1.0",
+    "markdown-it-py==4.0.0",
+    "matplotlib==3.10.8",
+    "mdurl==0.1.2",
+    "message-filters==4.11.12",
+    "moveit-configs-utils==2.12.4",
+    "moveit-msgs==2.6.0",
+    "mpmath==1.3.0",
+    "multidict==6.7.1",
+    "nav-msgs==5.3.7",
+    "networkx==3.4.2",
+    "ninja==1.13.0",
+    "numpy==2.2.6",
+    "nvidia-cublas-cu12==12.4.5.8",
+    "nvidia-cuda-cupti-cu12==12.4.127",
+    "nvidia-cuda-nvrtc-cu12==12.4.127",
+    "nvidia-cuda-runtime-cu12==12.9.79",
+    "nvidia-cudnn-cu12==9.1.0.70",
+    "nvidia-cufft-cu12==11.2.1.3",
+    "nvidia-curand-cu12==10.3.10.19",
+    "nvidia-cusolver-cu12==11.6.1.9",
+    "nvidia-cusparse-cu12==12.3.1.170",
+    "nvidia-cusparselt-cu12==0.6.2",
+    "nvidia-nccl-cu12==2.21.5",
+    "nvidia-nvjitlink-cu12==12.4.127",
+    "nvidia-nvtx-cu12==12.4.127",
+    "object-recognition-msgs==2.0.0",
+    "octomap-msgs==2.0.1",
+    "open_clip_torch==3.3.0",
+    "opencv-python==4.12.0.88",
+    "osrf-pycommon==2.1.7",
+    "packaging==26.1",
+    "pal-statistics-msgs==2.7.0",
+    "pal-statistics==2.7.0",
+    "pcl-msgs==1.0.0",
+    "pendulum-msgs==0.33.10",
+    "pillow==12.2.0",
+    "pip==26.0.1",
+    "platformdirs==4.9.6",
+    "pooch==1.9.0",
+    "propcache==0.5.2",
+    "psutil==7.2.2",
+    "pyDeprecate==0.5.0",
+    "pybind11-stubgen==2.5.5",
+    "pycocotools==2.0.11",
+    "pycollada==0.9.3",
+    "pycolmap-cuda12==4.1.1",
+    "pyglet==2.1.14",
+    "pyparsing==3.3.2",
+    "pyrender==0.1.45",
+    "python-dateutil==2.9.0.post0",
+    "python-fcl==0.7.0.11",
+    "python-qt-binding==2.2.2",
+    "pyvista-validation==0.2.2",
+    "pyvista==0.49.0",
+    "qt-dotgraph==2.7.6",
+    "qt-gui-cpp==2.7.6",
+    "qt-gui-py-common==2.7.6",
+    "qt-gui==2.7.6",
+    "quality-of-service-demo-py==0.33.10",
+    "rcl-interfaces==2.0.3",
+    "rclpy==7.1.11",
+    "rcutils==6.7.5",
+    "referencing==0.37.0",
+    "regex==2026.4.4",
+    "requests==2.33.1",
+    "resource-retriever==3.4.4",
+    "rich-rst==2.1.0",
+    "rich==15.0.0",
+    "rmw-dds-common==3.1.1",
+    "robot-localization==3.8.3",
+    "ros-gz-bridge==1.0.22",
+    "ros-gz-interfaces==1.0.22",
+    "ros-gz-sim==1.0.22",
+    "ros2action==0.32.9",
+    "ros2bag-mcap-cli==0.26.10",
+    "ros2bag-sqlite3-cli==0.26.10",
+    "ros2bag==0.26.10",
+    "ros2cli==0.32.9",
+    "ros2component==0.32.9",
+    "ros2controlcli==4.44.0",
+    "ros2doctor==0.32.9",
+    "ros2interface==0.32.9",
+    "ros2launch==0.26.11",
+    "ros2lifecycle==0.32.9",
+    "ros2multicast==0.32.9",
+    "ros2node==0.32.9",
+    "ros2param==0.32.9",
+    "ros2pkg==0.32.9",
+    "ros2plugin==5.4.5",
+    "ros2run==0.32.9",
+    "ros2service==0.32.9",
+    "ros2topic==0.32.9",
+    "rosbag2-interfaces==0.26.10",
+    "rosbag2-py==0.26.10",
+    "rosgraph-msgs==2.0.3",
+    "rosidl-adapter==4.6.7",
+    "rosidl-cli==4.6.7",
+    "rosidl-cmake==4.6.7",
+    "rosidl-generator-c==4.6.7",
+    "rosidl-generator-cpp==4.6.7",
+    "rosidl-generator-py==0.22.2",
+    "rosidl-generator-rs==0.4.11",
+    "rosidl-generator-type-description==4.6.7",
+    "rosidl-parser==4.6.7",
+    "rosidl-pycommon==4.6.7",
+    "rosidl-runtime-py==0.13.1",
+    "rosidl-typesupport-c==3.2.2",
+    "rosidl-typesupport-cpp==3.2.2",
+    "rosidl-typesupport-fastrtps-c==3.6.3",
+    "rosidl-typesupport-fastrtps-cpp==3.6.3",
+    "rosidl-typesupport-introspection-c==4.6.7",
+    "rosidl-typesupport-introspection-cpp==4.6.7",
+    "rospkg==1.6.1",
+    "rpds-py==0.30.0",
+    "rpyutils==0.4.2",
+    "rqt-action==2.2.1",
+    "rqt-bag-plugins==1.5.6",
+    "rqt-bag==1.5.6",
+    "rqt-console==2.2.2",
+    "rqt-graph==1.5.6",
+    "rqt-gui-py==1.6.3",
+    "rqt-gui==1.6.3",
+    "rqt-msg==1.5.2",
+    "rqt-plot==1.4.5",
+    "rqt-publisher==1.7.3",
+    "rqt-py-common==1.6.3",
+    "rqt-py-console==1.2.3",
+    "rqt-reconfigure==1.6.4",
+    "rqt-service-caller==1.2.2",
+    "rqt-shell==1.2.3",
+    "rqt-srv==1.2.3",
+    "rqt-topic==1.7.5",
+    "rtree==1.4.1",
+    "safetensors==0.7.0",
+    "scikit-learn==1.7.2",
+    "scipy==1.15.3",
+    "scooby==0.12.0",
+    "sensor-msgs-py==5.3.7",
+    "sensor-msgs==5.3.7",
+    "service-msgs==2.0.3",
+    "setuptools==82.0.1",
+    "shape-msgs==5.3.7",
+    "shapely==2.1.2",
+    "shellingham==1.5.4",
+    "simulation-interfaces==1.5.0",
+    "six==1.17.0",
+    "srdfdom==2.0.7",
+    "sros2==0.13.6",
+    "statistics-msgs==2.0.3",
+    "std-msgs==5.3.7",
+    "std-srvs==5.3.7",
+    "stereo-msgs==5.3.7",
+    "supervision==0.27.0.post2",
+    "svg.path==7.0",
+    "sympy==1.13.1",
+    "teleop-twist-keyboard==2.4.1",
+    "tetgen==0.8.4",
+    "tf-transformations==1.1.1",
+    "tf2-geometry-msgs==0.36.20",
+    "tf2-kdl==0.36.20",
+    "tf2-msgs==0.36.20",
+    "tf2-py==0.36.20",
+    "tf2-ros-py==0.36.20",
+    "tf2-sensor-msgs==0.36.20",
+    "tf2-tools==0.36.20",
+    "theora-image-transport==4.0.6",
+    "threadpoolctl==3.6.0",
+    "timm==1.0.26",
+    "tokenizers==0.13.3",
+    "tomli==2.4.1",
+    "topic-monitor==0.33.10",
+    "torch-geometric==2.8.0.post1",
+    "torch==2.6.0+cu124",
+    "torchaudio==2.6.0+cu124",
+    "torchhull==0.3.0",
+    "torchvision==0.21.0+cu124",
+    "tqdm==4.67.3",
+    "trajectory-msgs==5.3.7",
+    "transformers==4.30.2",
+    "trimesh==4.12.2",
+    "triton==3.2.0",
+    "turtlesim==1.8.3",
+    "type-description-interfaces==2.0.3",
+    "typer==0.24.1",
+    "typing_extensions==4.15.0",
+    "unique-identifier-msgs==2.5.0",
+    "ur5e-2f140-planning==0.1.0",
+    "ur5e-webots-planning==0.1.0",
+    "urdf2webots==2025.0.0",
+    "urdfdom-py==1.2.1",
+    "urllib3==2.6.3",
+    "vehicle==2025.0.1",
+    "vhacdx==0.0.10",
+    "vision-msgs==4.1.1",
+    "visualization-msgs==5.3.7",
+    "vtk==9.7.0",
+    "wcwidth==0.8.2",
+    "webots-ros2-driver==2025.0.1",
+    "webots-ros2-msgs==2025.0.1",
+    "wheel==0.46.3",
+    "xacro==2.1.1",
+    "xxhash==3.7.0",
+    "yapf==0.43.0",
+    "yarl==1.24.5",
+    "yourdfpy==0.0.60"
+   ]
+  },
+  "mvsa": {
+   "python": "Python 3.10.10",
+   "root": "/home/cho/.venvs/mvsa",
+   "freeze": [
+    "",
+    "# Editable install with no version control (webots-ros2-crazyflie==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-epuck==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-husarion==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-importer==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-mavic==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-tesla==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-tests==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-tiago==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-turtlebot==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-universal-robot==2025.0.1)",
+    "# Editable install with no version control (webots-ros2==2025.0.1)",
+    "-e /home/cho/webots_ws/build/webots_ros2",
+    "-e /home/cho/webots_ws/build/webots_ros2_crazyflie",
+    "-e /home/cho/webots_ws/build/webots_ros2_epuck",
+    "-e /home/cho/webots_ws/build/webots_ros2_husarion",
+    "-e /home/cho/webots_ws/build/webots_ros2_importer",
+    "-e /home/cho/webots_ws/build/webots_ros2_mavic",
+    "-e /home/cho/webots_ws/build/webots_ros2_tesla",
+    "-e /home/cho/webots_ws/build/webots_ros2_tests",
+    "-e /home/cho/webots_ws/build/webots_ros2_tiago",
+    "-e /home/cho/webots_ws/build/webots_ros2_turtlebot",
+    "-e /home/cho/webots_ws/build/webots_ros2_universal_robot",
+    "-e git+ssh://git@github.com/Paul901003/Grounded-Segment-Anything.git@b6f5c8291d8b9d148d744bde10127d1a009a4b8c#egg=groundingdino&subdirectory=GroundingDINO",
+    "-e git+ssh://git@github.com/Paul901003/MobileSAM.git@f706ad9c4eb7f219c00d9050e46328518ffb65d2#egg=mobile_sam",
+    "Cython==3.2.6",
+    "ImageIO==2.37.3",
+    "Jinja2==3.1.6",
+    "MarkupSafe==3.0.3",
+    "PyMCubes==0.1.6",
+    "PyOpenGL==3.1.0",
+    "PyYAML==6.0.3",
+    "Pygments==2.20.0",
+    "ackermann-msgs==2.0.2",
+    "action-msgs==2.0.3",
+    "action-tutorials-interfaces==0.33.10",
+    "action-tutorials-py==0.33.10",
+    "actionlib-msgs==5.3.7",
+    "actuator-msgs==0.0.1",
+    "addict==2.4.0",
+    "aiohappyeyeballs==2.7.1",
+    "aiohttp==3.14.3",
+    "aiosignal==1.4.0",
+    "ament-cmake-test==2.5.6",
+    "ament-copyright==0.17.5",
+    "ament-cppcheck==0.17.5",
+    "ament-cpplint==0.17.5",
+    "ament-flake8==0.17.5",
+    "ament-index-python==1.8.2",
+    "ament-lint-cmake==0.17.5",
+    "ament-lint==0.17.5",
+    "ament-package==0.16.5",
+    "ament-pep257==0.17.5",
+    "ament-uncrustify==0.17.5",
+    "ament-xmllint==0.17.5",
+    "angles==1.16.1",
+    "annotated-doc==0.0.4",
+    "antialiased-cnns==0.3",
+    "anyio==4.13.0",
+    "async-timeout==5.0.1",
+    "attrs==26.1.0",
+    "builtin-interfaces==2.0.3",
+    "catkin-pkg==1.1.0",
+    "certifi==2026.2.25",
+    "charonload==0.3.1",
+    "charset-normalizer==3.4.7",
+    "click==8.3.2",
+    "cmake==4.3.1",
+    "colorama==0.4.6",
+    "colorlog==6.10.1",
+    "composition-interfaces==2.0.3",
+    "contourpy==1.3.2",
+    "control-msgs==5.9.0",
+    "controller-manager-msgs==4.44.0",
+    "controller-manager==4.44.0",
+    "controller==2025.0.1",
+    "cuda-toolkit==12.9.2.0",
+    "cv-bridge==4.1.0",
+    "cycler==0.12.1",
+    "cyclopts==4.25.2",
+    "decorator==5.3.2",
+    "defusedxml==0.7.1",
+    "demo-nodes-py==0.33.10",
+    "diagnostic-msgs==5.3.7",
+    "diagnostic-updater==4.2.6",
+    "distro==1.9.0",
+    "docstring_parser==0.18.0",
+    "docutils==0.22.4",
+    "domain-coordinator==0.12.0",
+    "einops==0.8.2",
+    "embreex==4.4.0",
+    "example-interfaces==0.12.0",
+    "examples-rclpy-executors==0.19.7",
+    "examples-rclpy-minimal-action-client==0.19.7",
+    "examples-rclpy-minimal-action-server==0.19.7",
+    "examples-rclpy-minimal-client==0.19.7",
+    "examples-rclpy-minimal-publisher==0.19.7",
+    "examples-rclpy-minimal-service==0.19.7",
+    "examples-rclpy-minimal-subscriber==0.19.7",
+    "exceptiongroup==1.3.1",
+    "fast_simplification==0.1.13",
+    "filelock==3.25.2",
+    "fonttools==4.62.1",
+    "freetype-py==2.5.1",
+    "frozenlist==1.8.0",
+    "fsspec==2026.2.0",
+    "ftfy==6.3.1",
+    "generate-parameter-library-py==0.7.1",
+    "geographic-msgs==1.0.6",
+    "geometry-msgs==5.3.7",
+    "gps-msgs==2.1.2",
+    "h11==0.16.0",
+    "hf-xet==1.4.3",
+    "httpcore==1.0.9",
+    "httpx==0.28.1",
+    "huggingface_hub==0.36.2",
+    "idna==3.11",
+    "image-geometry==4.1.0",
+    "imageio-ffmpeg==0.8.1",
+    "interactive-markers==2.5.5",
+    "joblib==1.5.3",
+    "joint-state-publisher-gui==2.4.1",
+    "joint-state-publisher==2.4.1",
+    "jsonschema-specifications==2025.9.1",
+    "jsonschema==4.26.0",
+    "kiwisolver==1.5.0",
+    "kornia==0.6.7",
+    "kornia_rs==0.2.0",
+    "lark==1.3.1",
+    "laser-geometry==2.7.2",
+    "launch-param-builder==0.1.1",
+    "launch-ros==0.26.11",
+    "launch-testing-ros==0.26.11",
+    "launch-testing==3.4.10",
+    "launch-xml==3.4.10",
+    "launch-yaml==3.4.10",
+    "launch==3.4.10",
+    "lifecycle-msgs==2.0.3",
+    "lightning-utilities==0.15.3",
+    "lightning==2.6.6",
+    "logging-demo==0.33.10",
+    "loguru==0.7.2",
+    "lxml==6.1.0",
+    "manifold3d==3.4.1",
+    "map-msgs==2.4.1",
+    "mapbox_earcut==2.0.0",
+    "marine-acoustic-msgs==2.1.0",
+    "markdown-it-py==4.0.0",
+    "matplotlib==3.10.8",
+    "mdurl==0.1.2",
+    "message-filters==4.11.12",
+    "moveit-configs-utils==2.12.4",
+    "moveit-msgs==2.6.0",
+    "moviepy==1.0.3",
+    "mpmath==1.3.0",
+    "multidict==6.7.1",
+    "nav-msgs==5.3.7",
+    "networkx==3.4.2",
+    "ninja==1.13.0",
+    "numpy==2.2.6",
+    "nvidia-cublas-cu12==12.4.5.8",
+    "nvidia-cuda-cupti-cu12==12.4.127",
+    "nvidia-cuda-nvrtc-cu12==12.4.127",
+    "nvidia-cuda-runtime-cu12==12.9.79",
+    "nvidia-cudnn-cu12==9.1.0.70",
+    "nvidia-cufft-cu12==11.2.1.3",
+    "nvidia-curand-cu12==10.3.10.19",
+    "nvidia-cusolver-cu12==11.6.1.9",
+    "nvidia-cusparse-cu12==12.3.1.170",
+    "nvidia-cusparselt-cu12==0.6.2",
+    "nvidia-nccl-cu12==2.21.5",
+    "nvidia-nvjitlink-cu12==12.4.127",
+    "nvidia-nvtx-cu12==12.4.127",
+    "object-recognition-msgs==2.0.0",
+    "octomap-msgs==2.0.1",
+    "open_clip_torch==3.3.0",
+    "opencv-python==4.12.0.88",
+    "osrf-pycommon==2.1.7",
+    "packaging==26.1",
+    "pal-statistics-msgs==2.7.0",
+    "pal-statistics==2.7.0",
+    "pcl-msgs==1.0.0",
+    "pendulum-msgs==0.33.10",
+    "pillow==12.2.0",
+    "pip==22.3.1",
+    "platformdirs==4.9.6",
+    "pooch==1.9.0",
+    "proglog==0.1.12",
+    "propcache==0.5.2",
+    "psutil==7.2.2",
+    "pyDeprecate==0.5.0",
+    "pybind11-stubgen==2.5.5",
+    "pycocotools==2.0.11",
+    "pycollada==0.9.3",
+    "pycolmap-cuda12==4.1.1",
+    "pyglet==2.1.14",
+    "pyparsing==3.3.2",
+    "pyrender==0.1.45",
+    "python-dateutil==2.9.0.post0",
+    "python-fcl==0.7.0.11",
+    "python-qt-binding==2.2.2",
+    "pyvista-validation==0.2.2",
+    "pyvista==0.49.0",
+    "qt-dotgraph==2.7.6",
+    "qt-gui-cpp==2.7.6",
+    "qt-gui-py-common==2.7.6",
+    "qt-gui==2.7.6",
+    "quality-of-service-demo-py==0.33.10",
+    "rcl-interfaces==2.0.3",
+    "rclpy==7.1.11",
+    "rcutils==6.7.5",
+    "referencing==0.37.0",
+    "regex==2026.4.4",
+    "requests==2.33.1",
+    "resource-retriever==3.4.4",
+    "rich-rst==2.1.0",
+    "rich==15.0.0",
+    "rmw-dds-common==3.1.1",
+    "robot-localization==3.8.3",
+    "ros-gz-bridge==1.0.22",
+    "ros-gz-interfaces==1.0.22",
+    "ros-gz-sim==1.0.22",
+    "ros2action==0.32.9",
+    "ros2bag-mcap-cli==0.26.10",
+    "ros2bag-sqlite3-cli==0.26.10",
+    "ros2bag==0.26.10",
+    "ros2cli==0.32.9",
+    "ros2component==0.32.9",
+    "ros2controlcli==4.44.0",
+    "ros2doctor==0.32.9",
+    "ros2interface==0.32.9",
+    "ros2launch==0.26.11",
+    "ros2lifecycle==0.32.9",
+    "ros2multicast==0.32.9",
+    "ros2node==0.32.9",
+    "ros2param==0.32.9",
+    "ros2pkg==0.32.9",
+    "ros2plugin==5.4.5",
+    "ros2run==0.32.9",
+    "ros2service==0.32.9",
+    "ros2topic==0.32.9",
+    "rosbag2-interfaces==0.26.10",
+    "rosbag2-py==0.26.10",
+    "rosgraph-msgs==2.0.3",
+    "rosidl-adapter==4.6.7",
+    "rosidl-cli==4.6.7",
+    "rosidl-cmake==4.6.7",
+    "rosidl-generator-c==4.6.7",
+    "rosidl-generator-cpp==4.6.7",
+    "rosidl-generator-py==0.22.2",
+    "rosidl-generator-rs==0.4.11",
+    "rosidl-generator-type-description==4.6.7",
+    "rosidl-parser==4.6.7",
+    "rosidl-pycommon==4.6.7",
+    "rosidl-runtime-py==0.13.1",
+    "rosidl-typesupport-c==3.2.2",
+    "rosidl-typesupport-cpp==3.2.2",
+    "rosidl-typesupport-fastrtps-c==3.6.3",
+    "rosidl-typesupport-fastrtps-cpp==3.6.3",
+    "rosidl-typesupport-introspection-c==4.6.7",
+    "rosidl-typesupport-introspection-cpp==4.6.7",
+    "rospkg==1.6.1",
+    "rpds-py==0.30.0",
+    "rpyutils==0.4.2",
+    "rqt-action==2.2.1",
+    "rqt-bag-plugins==1.5.6",
+    "rqt-bag==1.5.6",
+    "rqt-console==2.2.2",
+    "rqt-graph==1.5.6",
+    "rqt-gui-py==1.6.3",
+    "rqt-gui==1.6.3",
+    "rqt-msg==1.5.2",
+    "rqt-plot==1.4.5",
+    "rqt-publisher==1.7.3",
+    "rqt-py-common==1.6.3",
+    "rqt-py-console==1.2.3",
+    "rqt-reconfigure==1.6.4",
+    "rqt-service-caller==1.2.2",
+    "rqt-shell==1.2.3",
+    "rqt-srv==1.2.3",
+    "rqt-topic==1.7.5",
+    "rtree==1.4.1",
+    "safetensors==0.7.0",
+    "scikit-learn==1.7.2",
+    "scipy==1.15.3",
+    "scooby==0.12.0",
+    "sensor-msgs-py==5.3.7",
+    "sensor-msgs==5.3.7",
+    "service-msgs==2.0.3",
+    "setuptools==65.5.0",
+    "shape-msgs==5.3.7",
+    "shapely==2.1.2",
+    "shellingham==1.5.4",
+    "simulation-interfaces==1.5.0",
+    "six==1.17.0",
+    "srdfdom==2.0.7",
+    "sros2==0.13.6",
+    "statistics-msgs==2.0.3",
+    "std-msgs==5.3.7",
+    "std-srvs==5.3.7",
+    "stereo-msgs==5.3.7",
+    "supervision==0.27.0.post2",
+    "svg.path==7.0",
+    "sympy==1.13.1",
+    "teleop-twist-keyboard==2.4.1",
+    "tetgen==0.8.4",
+    "tf-transformations==1.1.1",
+    "tf2-geometry-msgs==0.36.20",
+    "tf2-kdl==0.36.20",
+    "tf2-msgs==0.36.20",
+    "tf2-py==0.36.20",
+    "tf2-ros-py==0.36.20",
+    "tf2-sensor-msgs==0.36.20",
+    "tf2-tools==0.36.20",
+    "theora-image-transport==4.0.6",
+    "threadpoolctl==3.6.0",
+    "timm==1.0.26",
+    "tokenizers==0.13.3",
+    "tomli==2.4.1",
+    "topic-monitor==0.33.10",
+    "torch-geometric==2.8.0.post1",
+    "torch==2.6.0+cu124",
+    "torchaudio==2.6.0+cu124",
+    "torchhull==0.3.0",
+    "torchmetrics==1.9.0",
+    "torchvision==0.21.0+cu124",
+    "tqdm==4.67.3",
+    "trajectory-msgs==5.3.7",
+    "transformers==4.30.2",
+    "trimesh==4.12.2",
+    "triton==3.2.0",
+    "turtlesim==1.8.3",
+    "type-description-interfaces==2.0.3",
+    "typer==0.24.1",
+    "typing_extensions==4.15.0",
+    "unique-identifier-msgs==2.5.0",
+    "ur5e-2f140-planning==0.1.0",
+    "ur5e-webots-planning==0.1.0",
+    "urdf2webots==2025.0.0",
+    "urdfdom-py==1.2.1",
+    "urllib3==2.6.3",
+    "vehicle==2025.0.1",
+    "vhacdx==0.0.10",
+    "vision-msgs==4.1.1",
+    "visualization-msgs==5.3.7",
+    "vtk==9.7.0",
+    "wcwidth==0.8.2",
+    "webots-ros2-driver==2025.0.1",
+    "webots-ros2-msgs==2025.0.1",
+    "wheel==0.46.3",
+    "xacro==2.1.1",
+    "xxhash==3.7.0",
+    "yapf==0.43.0",
+    "yarl==1.24.5",
+    "yourdfpy==0.0.60"
+   ]
+  }
+ }
+}
