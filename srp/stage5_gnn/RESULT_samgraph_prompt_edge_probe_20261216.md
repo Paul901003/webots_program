@@ -1,5 +1,7 @@
 # SAM-Graph 式點 prompt 邊分數 vs 全自動遮罩邊分數(stkb 20 場)
 
+> ⚠ **不可當依據(2026-12-17 使用者指出)**:本檔只量「邊分數」對同/異物體的 AUC,是邊層級指標,**不代表 3D 實例分割結果**(合併有傳遞性;97% 算不出分數的邊對實例的影響完全沒量到)。論文本身以實例層級 AP 評估。要判斷此做法有無用,須照論文用法產生實例、再用與正式模型相同的實例層級評估。本檔數字只能描述「邊分數本身的分佈」。
+
 - 產生:`srp/stage5_gnn/samgraph_prompt_edge_summary.py`(2026-12-16T23:54:33);來源 `data/eval/samgraph_prompt_edge_stkb/`(`samgraph_prompt_edge_probe.py`)。
 - 場景:stkb3_scene0001, stkb3_scene0003, stkb3_scene0004, stkb3_scene0005, stkb3_scene0006, stkb3_scene0007, stkb3_scene0008, stkb3_scene0009, stkb3_scene0010, stkb3_scene0011, stkb3_scene0012, stkb3_scene0013, stkb3_scene0014, stkb3_scene0015, stkb3_scene0016, stkb3_scene0018, stkb3_scene0019, stkb3_scene0020, stkb3_scene0021, stkb3_scene0022
 - build_meta(各場相同,去掉 scene/when):`{"arm": "srp_arm_masks", "auto_masks": "instances.json instances[].masks 原始遮罩檔聯集(非甜甜圈)", "bound_erode": 2, "captures": "captures_fast", "depth": "mvsanywhere/r640_dr", "graph": "gnn_graph_mvssurf_occ", "inst": "srp_hull_semclusterMVSSe2_r640f16_am1_stkb", "k_pts": 5, "min_cc": 100, "mv2_auto": "mobilesamv2_fast", "sam": "MobileSAMv2 efficientvit_l2 + Prompt_guided_Mask_Decoder, 點 prompt, multimask=True, select_mask 同 SAM-Graph", "script": "srp/stage5_gnn/samgraph_prompt_edge_probe.py", "views": ["view_el30_az135", "view_el30_az195", "view_el30_az210", "view_el30_az240", "view_el45_az135", "view_el45_az225", "view_el60_az180", "view_el60_az195", "view_el60_az255", "view_el75_az105", "view_el75_az225", "view_el90"], "w": "max(|A∩B|/|A|,|A∩B|/|B|);prompt c_v=2D距離×iou_a×iou_b;auto c_v=2D距離;沒共同視角=NaN"}`
