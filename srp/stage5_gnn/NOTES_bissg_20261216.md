@@ -19,6 +19,7 @@
 ## 1. 任務與整體流程【論文 §1、§3、圖 1】
 
 - 任務：生物影像 2D 實例分割（植物葉片 CVPPP、電子顯微鏡 AC3/AC4／CREMI／FIB-25、螢光顯微鏡 BBBC039）。
+- **全部是 2D**：EM 資料集雖然是 3D 體積，程式碼逐張 2D 切片處理——`data_EM/dataset.py:121–` 每筆讀一張切片 png；骨幹 `ResidualUNet2D`（`Unet_EGNN.py:28`）；superpixel、RAG、合併都在 2D（`utils_rag_matrix.py:133–138` 只看左右／上下鄰像素）；驗證的 VOI 也是逐張算（`solver.py:272`）。論文沒有跨切片的 3D 合併。（12-16 使用者指出後補查）
 - 兩階段，明確以「先過切、再合併」設計：
   - **第一階段**：產生「足夠多」的 superpixel 當節點，「to avoid over-merge」（摘要、§3.1）。
   - **第二階段**：GNN 預測相鄰節點關係，把 superpixel 合併成實例，「solve over-segmentation」（摘要、§4.2 EM 段：「we generate enough superpixels to avoid over-merge in the first stage and then solve over-segmentation in the second stage」）。
