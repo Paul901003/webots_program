@@ -1,0 +1,12 @@
+antialiased-cnns==0.3
+decorator==5.3.2
+einops==0.8.2
+imageio-ffmpeg==0.8.1
+kornia==0.6.7
+kornia_rs==0.2.0
+lightning-utilities==0.15.3
+lightning==2.6.6
+loguru==0.7.2
+moviepy==1.0.3
+proglog==0.1.12
+torchmetrics==1.9.0

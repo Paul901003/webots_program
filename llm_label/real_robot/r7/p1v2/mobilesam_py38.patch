@@ -1,0 +1,261 @@
+diff --git a/MobileSAMv2/efficientvit/apps/data_provider/augment/color_aug.py b/MobileSAMv2/efficientvit/apps/data_provider/augment/color_aug.py
+index e5462ac..70ee4b3 100644
+--- a/MobileSAMv2/efficientvit/apps/data_provider/augment/color_aug.py
++++ b/MobileSAMv2/efficientvit/apps/data_provider/augment/color_aug.py
+@@ -2,6 +2,7 @@
+ # Han Cai, Junyan Li, Muyan Hu, Chuang Gan, Song Han
+ # International Conference on Computer Vision (ICCV), 2023
+ 
++from __future__ import annotations
+ import numpy as np
+ import torchvision.transforms as transforms
+ from PIL import Image
+diff --git a/MobileSAMv2/efficientvit/apps/data_provider/base.py b/MobileSAMv2/efficientvit/apps/data_provider/base.py
+index 3e3cc55..ef1f996 100644
+--- a/MobileSAMv2/efficientvit/apps/data_provider/base.py
++++ b/MobileSAMv2/efficientvit/apps/data_provider/base.py
+@@ -2,6 +2,7 @@
+ # Han Cai, Junyan Li, Muyan Hu, Chuang Gan, Song Han
+ # International Conference on Computer Vision (ICCV), 2023
+ 
++from __future__ import annotations
+ import copy
+ import warnings
+ 
+diff --git a/MobileSAMv2/efficientvit/apps/setup.py b/MobileSAMv2/efficientvit/apps/setup.py
+index 5686dbf..8dbc71a 100644
+--- a/MobileSAMv2/efficientvit/apps/setup.py
++++ b/MobileSAMv2/efficientvit/apps/setup.py
+@@ -2,6 +2,7 @@
+ # Han Cai, Junyan Li, Muyan Hu, Chuang Gan, Song Han
+ # International Conference on Computer Vision (ICCV), 2023
+ 
++from __future__ import annotations
+ import os
+ import time
+ from copy import deepcopy
+diff --git a/MobileSAMv2/efficientvit/apps/trainer/base.py b/MobileSAMv2/efficientvit/apps/trainer/base.py
+index b97f37a..c71a3c4 100644
+--- a/MobileSAMv2/efficientvit/apps/trainer/base.py
++++ b/MobileSAMv2/efficientvit/apps/trainer/base.py
+@@ -2,6 +2,7 @@
+ # Han Cai, Junyan Li, Muyan Hu, Chuang Gan, Song Han
+ # International Conference on Computer Vision (ICCV), 2023
+ 
++from __future__ import annotations
+ import os
+ 
+ import torch
+diff --git a/MobileSAMv2/efficientvit/apps/utils/ema.py b/MobileSAMv2/efficientvit/apps/utils/ema.py
+index c4da96b..be6ef75 100644
+--- a/MobileSAMv2/efficientvit/apps/utils/ema.py
++++ b/MobileSAMv2/efficientvit/apps/utils/ema.py
+@@ -2,6 +2,7 @@
+ # Han Cai, Junyan Li, Muyan Hu, Chuang Gan, Song Han
+ # International Conference on Computer Vision (ICCV), 2023
+ 
++from __future__ import annotations
+ import copy
+ import math
+ 
+diff --git a/MobileSAMv2/efficientvit/apps/utils/opt.py b/MobileSAMv2/efficientvit/apps/utils/opt.py
+index 54f8e2e..d0764b7 100644
+--- a/MobileSAMv2/efficientvit/apps/utils/opt.py
++++ b/MobileSAMv2/efficientvit/apps/utils/opt.py
+@@ -2,6 +2,7 @@
+ # Han Cai, Junyan Li, Muyan Hu, Chuang Gan, Song Han
+ # International Conference on Computer Vision (ICCV), 2023
+ 
++from __future__ import annotations
+ import torch
+ 
+ __all__ = ["REGISTERED_OPTIMIZER_DICT", "build_optimizer"]
+diff --git a/MobileSAMv2/efficientvit/cls_model_zoo.py b/MobileSAMv2/efficientvit/cls_model_zoo.py
+index ee32e44..c889a4c 100644
+--- a/MobileSAMv2/efficientvit/cls_model_zoo.py
++++ b/MobileSAMv2/efficientvit/cls_model_zoo.py
+@@ -2,6 +2,7 @@
+ # Han Cai, Junyan Li, Muyan Hu, Chuang Gan, Song Han
+ # International Conference on Computer Vision (ICCV), 2023
+ 
++from __future__ import annotations
+ from efficientvit.models.efficientvit import (
+     EfficientViTCls,
+     efficientvit_cls_b0,
+diff --git a/MobileSAMv2/efficientvit/clscore/data_provider/imagenet.py b/MobileSAMv2/efficientvit/clscore/data_provider/imagenet.py
+index 3c5ba3f..8fcbff5 100644
+--- a/MobileSAMv2/efficientvit/clscore/data_provider/imagenet.py
++++ b/MobileSAMv2/efficientvit/clscore/data_provider/imagenet.py
+@@ -2,6 +2,7 @@
+ # Han Cai, Junyan Li, Muyan Hu, Chuang Gan, Song Han
+ # International Conference on Computer Vision (ICCV), 2023
+ 
++from __future__ import annotations
+ import copy
+ import math
+ import os
+diff --git a/MobileSAMv2/efficientvit/clscore/trainer/cls_trainer.py b/MobileSAMv2/efficientvit/clscore/trainer/cls_trainer.py
+index 69b80a2..1f7945a 100644
+--- a/MobileSAMv2/efficientvit/clscore/trainer/cls_trainer.py
++++ b/MobileSAMv2/efficientvit/clscore/trainer/cls_trainer.py
+@@ -2,6 +2,7 @@
+ # Han Cai, Junyan Li, Muyan Hu, Chuang Gan, Song Han
+ # International Conference on Computer Vision (ICCV), 2023
+ 
++from __future__ import annotations
+ import os
+ import sys
+ 
+diff --git a/MobileSAMv2/efficientvit/models/efficientvit/backbone.py b/MobileSAMv2/efficientvit/models/efficientvit/backbone.py
+index a97ec96..a5db70b 100644
+--- a/MobileSAMv2/efficientvit/models/efficientvit/backbone.py
++++ b/MobileSAMv2/efficientvit/models/efficientvit/backbone.py
+@@ -2,6 +2,7 @@
+ # Han Cai, Junyan Li, Muyan Hu, Chuang Gan, Song Han
+ # International Conference on Computer Vision (ICCV), 2023
+ 
++from __future__ import annotations
+ import torch
+ import torch.nn as nn
+ 
+diff --git a/MobileSAMv2/efficientvit/models/efficientvit/cls.py b/MobileSAMv2/efficientvit/models/efficientvit/cls.py
+index 7072a61..9f3c0dd 100644
+--- a/MobileSAMv2/efficientvit/models/efficientvit/cls.py
++++ b/MobileSAMv2/efficientvit/models/efficientvit/cls.py
+@@ -2,6 +2,7 @@
+ # Han Cai, Junyan Li, Muyan Hu, Chuang Gan, Song Han
+ # International Conference on Computer Vision (ICCV), 2023
+ 
++from __future__ import annotations
+ import torch
+ import torch.nn as nn
+ 
+diff --git a/MobileSAMv2/efficientvit/models/efficientvit/sam.py b/MobileSAMv2/efficientvit/models/efficientvit/sam.py
+index 1794e6d..3c831f7 100644
+--- a/MobileSAMv2/efficientvit/models/efficientvit/sam.py
++++ b/MobileSAMv2/efficientvit/models/efficientvit/sam.py
+@@ -2,6 +2,7 @@
+ # Han Cai, Junyan Li, Muyan Hu, Chuang Gan, Song Han
+ # International Conference on Computer Vision (ICCV), 2023
+ 
++from __future__ import annotations
+ import copy
+ 
+ import numpy as np
+diff --git a/MobileSAMv2/efficientvit/models/efficientvit/seg.py b/MobileSAMv2/efficientvit/models/efficientvit/seg.py
+index 37d4b4e..b086caa 100644
+--- a/MobileSAMv2/efficientvit/models/efficientvit/seg.py
++++ b/MobileSAMv2/efficientvit/models/efficientvit/seg.py
+@@ -2,6 +2,7 @@
+ # Han Cai, Junyan Li, Muyan Hu, Chuang Gan, Song Han
+ # International Conference on Computer Vision (ICCV), 2023
+ 
++from __future__ import annotations
+ import torch
+ import torch.nn as nn
+ 
+diff --git a/MobileSAMv2/efficientvit/models/nn/act.py b/MobileSAMv2/efficientvit/models/nn/act.py
+index 1b9c84c..41ffa0e 100644
+--- a/MobileSAMv2/efficientvit/models/nn/act.py
++++ b/MobileSAMv2/efficientvit/models/nn/act.py
+@@ -2,6 +2,7 @@
+ # Han Cai, Junyan Li, Muyan Hu, Chuang Gan, Song Han
+ # International Conference on Computer Vision (ICCV), 2023
+ 
++from __future__ import annotations
+ from functools import partial
+ 
+ import torch.nn as nn
+diff --git a/MobileSAMv2/efficientvit/models/nn/drop.py b/MobileSAMv2/efficientvit/models/nn/drop.py
+index 11dc978..1c6f26b 100644
+--- a/MobileSAMv2/efficientvit/models/nn/drop.py
++++ b/MobileSAMv2/efficientvit/models/nn/drop.py
+@@ -2,11 +2,15 @@
+ # Han Cai, Junyan Li, Muyan Hu, Chuang Gan, Song Han
+ # International Conference on Computer Vision (ICCV), 2023
+ 
++from __future__ import annotations
+ import numpy as np
+ import torch
+ import torch.nn as nn
+ 
+-from efficientvit.apps.trainer.run_config import Scheduler
++try:
++    from efficientvit.apps.trainer.run_config import Scheduler
++except ModuleNotFoundError:
++    Scheduler = None  # 訓練用(droppath),推論不需要 → 避開 torchpack
+ from efficientvit.models.nn.ops import IdentityLayer, ResidualBlock
+ from efficientvit.models.utils import build_kwargs_from_config
+ 
+diff --git a/MobileSAMv2/efficientvit/models/nn/norm.py b/MobileSAMv2/efficientvit/models/nn/norm.py
+index 62c3bd9..d890859 100644
+--- a/MobileSAMv2/efficientvit/models/nn/norm.py
++++ b/MobileSAMv2/efficientvit/models/nn/norm.py
+@@ -2,6 +2,7 @@
+ # Han Cai, Junyan Li, Muyan Hu, Chuang Gan, Song Han
+ # International Conference on Computer Vision (ICCV), 2023
+ 
++from __future__ import annotations
+ import torch
+ import torch.nn as nn
+ from torch.nn.modules.batchnorm import _BatchNorm
+diff --git a/MobileSAMv2/efficientvit/models/nn/ops.py b/MobileSAMv2/efficientvit/models/nn/ops.py
+index a3b0454..8f08997 100644
+--- a/MobileSAMv2/efficientvit/models/nn/ops.py
++++ b/MobileSAMv2/efficientvit/models/nn/ops.py
+@@ -2,6 +2,7 @@
+ # Han Cai, Junyan Li, Muyan Hu, Chuang Gan, Song Han
+ # International Conference on Computer Vision (ICCV), 2023
+ 
++from __future__ import annotations
+ import torch
+ import torch.nn as nn
+ import torch.nn.functional as F
+diff --git a/MobileSAMv2/efficientvit/models/utils/network.py b/MobileSAMv2/efficientvit/models/utils/network.py
+index ee85826..4b07c30 100644
+--- a/MobileSAMv2/efficientvit/models/utils/network.py
++++ b/MobileSAMv2/efficientvit/models/utils/network.py
+@@ -2,6 +2,7 @@
+ # Han Cai, Junyan Li, Muyan Hu, Chuang Gan, Song Han
+ # International Conference on Computer Vision (ICCV), 2023
+ 
++from __future__ import annotations
+ import os
+ from inspect import signature
+ 
+diff --git a/MobileSAMv2/efficientvit/models/utils/random.py b/MobileSAMv2/efficientvit/models/utils/random.py
+index ee207f5..ea04ba1 100644
+--- a/MobileSAMv2/efficientvit/models/utils/random.py
++++ b/MobileSAMv2/efficientvit/models/utils/random.py
+@@ -2,6 +2,7 @@
+ # Han Cai, Junyan Li, Muyan Hu, Chuang Gan, Song Han
+ # International Conference on Computer Vision (ICCV), 2023
+ 
++from __future__ import annotations
+ import numpy as np
+ import torch
+ 
+diff --git a/MobileSAMv2/efficientvit/sam_model_zoo.py b/MobileSAMv2/efficientvit/sam_model_zoo.py
+index 41947da..d27af91 100644
+--- a/MobileSAMv2/efficientvit/sam_model_zoo.py
++++ b/MobileSAMv2/efficientvit/sam_model_zoo.py
+@@ -2,6 +2,7 @@
+ # Han Cai, Junyan Li, Muyan Hu, Chuang Gan, Song Han
+ # International Conference on Computer Vision (ICCV), 2023
+ 
++from __future__ import annotations
+ from efficientvit.models.efficientvit import (
+     EfficientViTSam,
+     efficientvit_sam_l0,
+diff --git a/MobileSAMv2/efficientvit/seg_model_zoo.py b/MobileSAMv2/efficientvit/seg_model_zoo.py
+index 026534a..83d75e4 100644
+--- a/MobileSAMv2/efficientvit/seg_model_zoo.py
++++ b/MobileSAMv2/efficientvit/seg_model_zoo.py
+@@ -2,6 +2,7 @@
+ # Han Cai, Junyan Li, Muyan Hu, Chuang Gan, Song Han
+ # International Conference on Computer Vision (ICCV), 2023
+ 
++from __future__ import annotations
+ from efficientvit.models.efficientvit import (
+     EfficientViTSeg,
+     efficientvit_seg_b0,

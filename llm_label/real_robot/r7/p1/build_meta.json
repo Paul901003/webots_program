@@ -1,0 +1,18 @@
+{
+ "script": "llm_label/real_robot/r7/build_p1_bundle.py",
+ "built": "2026-12-15T17:52:25",
+ "host": "cho",
+ "manifest_sha256": "bfc64c7f9980a2e85979694250e6e604008c1e3928b9fbc750c4d809edd34576",
+ "n_files": 2344,
+ "tar_bytes": 2867056640,
+ "n_req": {
+  "grounded_sam": 358,
+  "webots_visual_hull": 327,
+  "mvsa_extra": 12
+ },
+ "python": {
+  "grounded_sam": "Python 3.8.10",
+  "webots_visual_hull": "Python 3.10.10",
+  "mvsa": "Python 3.10.10"
+ }
+}

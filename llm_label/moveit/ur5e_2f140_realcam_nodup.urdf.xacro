@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+<!-- ur5e_2f140_realcam_nodup.urdf.xacro — 複製 ur5e_2f140_camfix_nodup.urdf.xacro，唯一差別：相機換成實機 D435 標定位置＋保守方塊（R5-2，2026-12-10）。
+     以下為原檔頭：ur5e_2f140_camfix_nodup.urdf.xacro — 複製 ur5e_2f140_camfix.urdf.xacro，唯一差別：刪除自寫的 world_joint（2026-11-08）。
+     原因（已驗證，llm_label/experiments/moveit_fcl_dup_urdf_20261108/RESULT.md）：原檔自寫 world_joint(world→base_link)，又以 parent="world" 呼叫 ur_robot，
+     巨集（ur_macro.xacro base_joint）再建一個 world→base_link → MoveIt RobotModel 把 base_link 以下 19 個連桿建兩份，其中一份停在全 0° 姿態，
+     FCL 自碰撞回報幽靈手臂 ↔ 真夾爪的假碰撞。原檔說明：來源:主線 ros2_ws/src/ur5e_2f140_planning/urdf/ur5e_2f140.urdf.xacro 複製,僅改 camera_mount(見下方註解)。 -->
+<robot xmlns:xacro="http://wiki.ros.org/xacro" name="ur5e_2f140">
+
+  <!-- UR5e arm -->
+  <xacro:include filename="$(find ur_description)/urdf/ur_macro.xacro"/>
+
+  <!-- Robotiq 2F-140 gripper -->
+  <xacro:include filename="$(find robotiq_description)/urdf/robotiq_2f_140_macro.urdf.xacro"/>
+
+  <!-- World link（world → base_link 由下方 ur_robot 巨集的 base_joint 建立；不可再自寫 world_joint，見檔頭說明） -->
+  <link name="world"/>
+
+  <!-- UR5e arm: base_link → tool0 -->
+  <xacro:ur_robot
+    name="ur5e"
+    tf_prefix=""
+    parent="world"
+    joint_limits_parameters_file="$(find ur_description)/config/ur5e/joint_limits.yaml"
+    kinematics_parameters_file="$(find ur_description)/config/ur5e/default_kinematics.yaml"
+    physical_parameters_file="$(find ur_description)/config/ur5e/physical_parameters.yaml"
+    visual_parameters_file="$(find ur_description)/config/ur5e/visual_parameters.yaml">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </xacro:ur_robot>
+
+  <!-- Robotiq 2F-140: 接在 tool0，use_fake_hardware=true 用於規劃 -->
+  <xacro:robotiq_gripper
+    name="gripper"
+    prefix=""
+    parent="tool0"
+    use_fake_hardware="true">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </xacro:robotiq_gripper>
+
+  <!-- 實機 D435（R5-2，2026-12-10）：camera_link＝相機光學中心座標系（z＝光軸、x＝影像右、y＝影像下）。
+       mount＝手眼標定 X（法蘭 tool0→相機）：llm_label/real_robot/runs/calib 出廠內參版（3090 history/full_20261210_170714.json；
+       本機同值重算 t (−0.032305, −0.060980, 0.061214) m、rpy xyz (−0.002133, 0.007007, −0.004763) rad）。tool0＝UR DH 第 6 座標系（模擬 mount 對照一致）。
+       collision＝保守方塊（D435 機身 90×25×25 mm；彩色鏡頭在機身哪一側未量 → x 取 130 mm 涵蓋兩側；光學中心在前面板附近 → 方塊往後 z −0.03～+0.005）。
+       ⚠ 相機支架（法蘭↔相機）幾何未建模。 -->
+  <link name="camera_link">
+    <collision>
+      <origin xyz="0 0 -0.0125" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.13 0.035 0.035"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="camera_mount" type="fixed">
+    <parent link="tool0"/>
+    <child link="camera_link"/>
+    <origin xyz="-0.032305 -0.060980 0.061214" rpy="-0.002133 0.007007 -0.004763"/>
+  </joint>
+
+  <!-- 桌面/地面:平面用 box(頂面 world z=0)。base 坐桌上 → SRDF 設 base↔table 免碰撞。 -->
+  <link name="table_link">
+    <collision>
+      <origin xyz="0 0 -0.05" rpy="0 0 0"/>
+      <geometry>
+        <box size="3.0 3.0 0.1"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="table_mount" type="fixed">
+    <parent link="world"/>
+    <child link="table_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+</robot>

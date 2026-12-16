@@ -1,0 +1,79 @@
+#VRML_SIM R2025a utf8
+# llm_label_e2e_ros2_real.wbt — ★ 新檔（2026-12-14，SPEC_R6b_session_real.md §4）：＝ llm_label_e2e_ros2.wbt 複本，唯一差別：UR5e translation＝實機底座在新世界的位置（real_r6_to_pipeline_v4 base_world）。
+# llm_label_e2e_ros2.wbt — e2e_single_session_20261209/SPEC.md（使用者 2026-12-09「好」）。★ 新檔。
+#   ＝llm_label_grasp_ros2.wbt 複本，唯一差別：UR5E_CAMERA 的 controller "<none>" → "<extern>"
+#   （由 webots_ros2_driver 以 robot_name=IntelRealsenseD455 接管，發布彩色影像 topic；深度不發布）。
+# 2026-11-11 改：夾爪由官方 Robotiq2f140Gripper（maxTorque 0.12）換成 protos/llm_label/Robotiq2f140GripperF.proto（LL 版＋指墊力感測，力矩執行中可調；
+#   原複製來源誤用非 _ll 版 world）。EXTERNPROTO 用絕對路徑：WebotsLauncher 把 world 複製到 /tmp 開啟，相對路徑會失效。
+# llm_label_grasp_ros2.wbt — 同 llm_label_traj_viewer_noselfcol.wbt，差別：UR5e controller "<extern>"（由 webots_ros2_driver＋ros2_control 控制；使用者 2026-11-11「a」物理夾取測試走 ROS2），另加 Robot LABSUP（controller <extern>，由啟動檔以 webots-controller 執行 controllers/llm_label_grasp_sup；2026-11-11 原寫內建 controller 時程序未啟動、無輸出）負責生成/移除物體與讀位姿。原說明：
+# llm_label_traj_viewer_noselfcol.wbt — 同 llm_label_traj_viewer.wbt，唯一差別 UR5e selfCollision FALSE（2026-10-21：同官方 ure.wbt 掛夾爪做法；TRUE 時 2F-140 外指節↔內指節碰撞外形互卡、只能張到 0.317 rad，見 llm_label/experiments/webots_gripper_open_20261021）；原說明：執行並檢視一段完整夾取軌跡（arm-ros2-capture 題目，2026-10-20）
+# 手臂/夾爪/相機掛載逐字複製 worlds/ycb_supervisor_four_view_capture_multi.wbt（UR5e translation、toolSlot 內
+# IntelRealsenseD455 與 Pose{Ry(π/2)}→Robotiq2f140Gripper{Rx(−π/2)}），差異只有：
+#   UR5e.controller = "llm_label_traj_viewer"、supervisor TRUE（讀接觸點與節點位姿）、selfCollision TRUE（UR5e proto 預設即 TRUE，寫明）；
+#   相機 controller "<none>"（不拍照）；夾爪加 DEF GRIPPER（讀夾爪根節點位姿）；Viewpoint 同拍攝 world（orientation 1 0 -1 3.14、position 0 0 5.5）；不放 supervisor Robot；YCB 物體由 controller 依 annotations 生成。
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "../protos/blank_floor.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/universal_robots/protos/UR5e.proto"
+EXTERNPROTO "/home/cho/webots_program_arm/protos/llm_label/Robotiq2f140GripperF.proto"
+EXTERNPROTO "../protos/IntelRealsenseD455.proto"
+
+WorldInfo {
+  basicTimeStep 16
+  defaultDamping Damping {
+    linear 0.5
+    angular 0.5
+  }
+  contactProperties [
+    ContactProperties {
+      coulombFriction [ 1 ]
+      bounce 0
+      bounceVelocity 0
+      softCFM 0.0001
+    }
+  ]
+}
+Viewpoint {
+  orientation 1 0 -1 3.14
+  position 0 0 5.5
+  followType "None"
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+  luminosity 1.2
+  castShadows FALSE
+}
+blank_floor {
+}
+DEF UR5E UR5e {
+  translation -0.1476 0.4902 -0.00277
+  controller "<extern>"
+  supervisor TRUE
+  selfCollision FALSE
+  toolSlot [
+    DEF UR5E_CAMERA IntelRealsenseD455 {
+      translation 0 -0.03 0.1
+      rotation 0 0 1 1.5708
+      controller "<extern>"
+      resolution "HD"
+      minRange 0.3
+      maxRange 3.0
+      fps 30
+    }
+    Pose {
+      rotation 0 1 0 1.5707996938995747
+      children [
+        DEF GRIPPER Robotiq2f140GripperF {
+          rotation 1 0 0 -1.5707996938995747
+        }
+      ]
+    }
+  ]
+}
+Robot {
+  name "LABSUP"
+  controller "<extern>"
+  supervisor TRUE
+}

@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!-- e2e_d455_webots.urdf — e2e_single_session_20261209/SPEC.md（2026-12-09）。★ 新檔。
+     webots_ros2_driver 接管 world 中 UR5E_CAMERA（IntelRealsenseD455，Robot 節點 <extern>）：只發布彩色影像（webots_ros2 把 topicName 當前綴：影像＝/camera/color/image_color、內參＝/camera/color/camera_info）；
+     深度 RangeFinder 關閉（專案禁用感測器深度）。 -->
+<robot name="IntelRealsenseD455">
+  <link name="camera_link"/>
+  <webots>
+    <device reference="IntelRealsenseD455_rgb" type="Camera">
+      <ros>
+        <topicName>/camera/color</topicName>
+        <frameName>camera_color_optical_frame</frameName>
+        <alwaysOn>true</alwaysOn>
+      </ros>
+    </device>
+    <device reference="IntelRealsenseD455_depth" type="RangeFinder">
+      <ros>
+        <enabled>false</enabled>
+      </ros>
+    </device>
+  </webots>
+</robot>

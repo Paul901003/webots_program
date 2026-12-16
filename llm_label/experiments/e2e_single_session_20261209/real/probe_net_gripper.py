@@ -6,6 +6,7 @@ R1：63352 只送 GET：ACT、GTO、STA、OBJ、FLT、POS、PRE、SPE、FOR（Ro
 只用標準函式庫（3090 原生 python3 即可）。輸出 runs/probe_<tag>.json（已存在 raise）。
 用法：probe_net_gripper.py <tag> [--ip $UR_IP]（IP 預設取自範例 UR_connect_test.py:4）
 """
+import os
 import argparse
 import datetime
 import json
@@ -66,7 +67,7 @@ def gripper(ip):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("tag"); ap.add_argument("--ip", default="$UR_IP"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("tag"); ap.add_argument("--ip", default=os.environ.get("UR_IP"), required=not os.environ.get("UR_IP")); a = ap.parse_args()
     out = Path(__file__).resolve().parent / "runs" / f"probe_{a.tag}.json"
     if out.exists():
         raise SystemExit(f"[FAIL] {out} 已存在")

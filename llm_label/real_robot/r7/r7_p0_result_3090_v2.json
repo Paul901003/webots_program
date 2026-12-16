@@ -1,0 +1,2501 @@
+{
+ "script": "llm_label/real_robot/r7/real_r7_p0_check.py",
+ "host": "neaf-3090",
+ "when": "2026-12-15T21:57:34",
+ "manifest_built": "2026-12-15T17:46:41",
+ "files": [
+  {
+   "path": "/home/cho/.cache/huggingface/hub/models--timm--vit_base_patch32_clip_224.openai/blobs/e6d1bd7789aa45192b3bf90570a789b478bae1b74ebcce7eddd908e83a2b7c31",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "缺"
+  },
+  {
+   "path": "/home/cho/.cache/huggingface/hub/models--timm--vit_base_patch32_clip_224.openai/refs/main",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "缺"
+  },
+  {
+   "path": "/home/cho/.cache/huggingface/hub/version.txt",
+   "used_by": [
+    "w_main",
+    "w_mvs"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/checkpoints/dinov2_vitb14_pretrain.pth",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "缺"
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/checkpoints/resnet18_lpf4_finetune-8cc58f59.pth",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "缺"
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/__init__.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "缺"
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/hub/__init__.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "缺"
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/hub/backbones.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "缺"
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/hub/cell_dino/backbones.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "缺"
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/hub/classifiers.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "缺"
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/hub/depth/__init__.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "缺"
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/hub/depth/decode_heads.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "缺"
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/hub/depth/encoder_decoder.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "缺"
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/hub/depth/ops.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "缺"
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/hub/depthers.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "缺"
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/hub/dinotxt.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "缺"
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/hub/utils.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "缺"
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/hub/xray_dino/backbones.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "缺"
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/__init__.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "缺"
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/attention.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "缺"
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/block.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "缺"
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/dino_head.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "缺"
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/drop_path.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "缺"
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/layer_scale.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "缺"
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/mlp.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "缺"
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/patch_embed.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "缺"
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/swiglu_ffn.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "缺"
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/models/__init__.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "缺"
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/models/vision_transformer.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "缺"
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/facebookresearch_dinov2_main/hubconf.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "缺"
+  },
+  {
+   "path": "/home/cho/.cache/torch/hub/trusted_list",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "缺"
+  },
+  {
+   "path": "/home/cho/mvsanywhere/configs/models/mvsanywhere_model.yaml",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/mvsanywhere/hubconf.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/mvsanywhere/src/mvsanywhere/experiment_modules/sr_depth_model.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/mvsanywhere/src/mvsanywhere/losses.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/mvsanywhere/src/mvsanywhere/modules/cost_volume.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/mvsanywhere/src/mvsanywhere/modules/depth_anything_blocks.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/mvsanywhere/src/mvsanywhere/modules/feature_volume.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/mvsanywhere/src/mvsanywhere/modules/layers.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/mvsanywhere/src/mvsanywhere/modules/networks.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/mvsanywhere/src/mvsanywhere/modules/networks_fast.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/mvsanywhere/src/mvsanywhere/modules/view_agnostic_feature_volume.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/mvsanywhere/src/mvsanywhere/modules/vit_modules.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/mvsanywhere/src/mvsanywhere/options.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/mvsanywhere/src/mvsanywhere/utils/augmentation_utils.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/mvsanywhere/src/mvsanywhere/utils/generic_utils.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/mvsanywhere/src/mvsanywhere/utils/geometry_utils.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/mvsanywhere/src/mvsanywhere/utils/metrics_utils.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/mvsanywhere/src/mvsanywhere/utils/model_utils.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/mvsanywhere/src/mvsanywhere/utils/visualization_utils.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/mvsanywhere/weights/mvsanywhere_hero.ckpt",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/PromptGuidedDecoder/Prompt_guided_Mask_Decoder.pt",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/efficientvit/__init__.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/efficientvit/apps/__init__.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/efficientvit/apps/trainer/__init__.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/efficientvit/apps/trainer/base.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/efficientvit/models/__init__.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/efficientvit/models/efficientvit/__init__.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/efficientvit/models/efficientvit/backbone.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/efficientvit/models/efficientvit/cls.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/efficientvit/models/efficientvit/sam.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/efficientvit/models/efficientvit/seg.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/efficientvit/models/nn/__init__.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/efficientvit/models/nn/act.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/efficientvit/models/nn/drop.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/efficientvit/models/nn/norm.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/efficientvit/models/nn/ops.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/efficientvit/models/utils/__init__.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/efficientvit/models/utils/list.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/efficientvit/models/utils/network.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/efficientvit/models/utils/random.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/mobilesamv2/__init__.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/mobilesamv2/automatic_mask_generator.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/mobilesamv2/build_sam.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/mobilesamv2/modeling/__init__.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/mobilesamv2/modeling/common.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/mobilesamv2/modeling/image_encoder.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/mobilesamv2/modeling/mask_decoder.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/mobilesamv2/modeling/prompt_encoder.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/mobilesamv2/modeling/sam.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/mobilesamv2/modeling/transformer.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/mobilesamv2/predictor.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/mobilesamv2/promt_mobilesamv2/__init__.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/mobilesamv2/promt_mobilesamv2/model.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/mobilesamv2/promt_mobilesamv2/predict.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/mobilesamv2/utils/__init__.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/mobilesamv2/utils/amg.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/mobilesamv2/utils/transforms.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/tinyvit/tiny_vit.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/__init__.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/hub/__init__.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/hub/auth.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/hub/utils.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/nn/__init__.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/nn/autobackend.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/nn/modules/__init__.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/nn/modules/block.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/nn/modules/conv.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/nn/modules/head.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/nn/modules/transformer.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/nn/modules/utils.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/nn/tasks.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/vit/__init__.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/vit/rtdetr/__init__.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/vit/rtdetr/model.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/vit/rtdetr/predict.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/vit/rtdetr/train.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/vit/rtdetr/val.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/vit/sam/__init__.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/vit/sam/amg.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/vit/sam/autosize.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/vit/sam/build.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/vit/sam/model.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/vit/sam/modules/__init__.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/vit/sam/modules/decoders.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/vit/sam/modules/encoders.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/vit/sam/modules/mask_generator.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/vit/sam/modules/prompt_predictor.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/vit/sam/modules/sam.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/vit/sam/modules/transformer.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/vit/sam/predict.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/__init__.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/cfg/__init__.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/cfg/default.yaml",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/data/__init__.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/data/augment.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/data/base.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/data/build.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/data/dataloaders/__init__.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/data/dataloaders/stream_loaders.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/data/dataloaders/v5augmentations.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/data/dataloaders/v5loader.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/data/dataset.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/data/dataset_wrappers.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/data/utils.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/engine/__init__.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/engine/exporter.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/engine/model.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/engine/predictor.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/engine/results.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/engine/trainer.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/engine/validator.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/nas/__init__.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/nas/model.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/nas/predict.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/nas/val.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/__init__.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/autobatch.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/callbacks/__init__.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/callbacks/base.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/callbacks/clearml.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/callbacks/comet.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/callbacks/dvc.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/callbacks/hub.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/callbacks/mlflow.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/callbacks/neptune.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/callbacks/raytune.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/callbacks/tensorboard.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/callbacks/wb.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/checks.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/dist.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/downloads.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/files.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/instance.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/loss.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/metrics.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/ops.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/patches.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/plotting.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/tal.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/utils/torch_utils.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/v8/__init__.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/v8/classify/__init__.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/v8/classify/predict.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/v8/classify/train.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/v8/classify/val.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/v8/detect/__init__.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/v8/detect/predict.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/v8/detect/train.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/v8/detect/val.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/v8/pose/__init__.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/v8/pose/predict.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/v8/pose/train.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/v8/pose/val.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/v8/segment/__init__.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/v8/segment/predict.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/v8/segment/train.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/ultralytics/yolo/v8/segment/val.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/weight/ObjectAwareModel.pt",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/MobileSAMv2/weight/l2.pt",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/MobileSAM/mobile_sam.egg-info/PKG-INFO",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "缺"
+  },
+  {
+   "path": "/home/cho/webots_program/data/viewpoints/selected_viewpoints_multi_n12_x+035.json",
+   "used_by": [
+    "w_main",
+    "w_mvs"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/mobilesamv2/mobilesamv2_seg.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/srp/io/camera.py",
+   "used_by": [
+    "w_main",
+    "w_mvs"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/srp/io/labels.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/srp/io/masks.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/srp/io/viewpoints.py",
+   "used_by": [
+    "w_main",
+    "w_mvs"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage1_hull/carve.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage1_hull/run_scene.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage2_instances/add_surface_mask.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage2_instances/cg_associate.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage2_instances/clip_fbg_vitb32.npy",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage2_instances/eval_mask_grouping.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage2_instances/eval_merge_methods.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage2_instances/eval_merge_rules.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage2_instances/mask_clip_cluster.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage2_instances/merge_gbm_guard.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage2_instances/voxel_sem_cluster_donut.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage2_instances/voxel_sem_cluster_mvssurf.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage4_probe/mvs_surface_hull.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage4_probe/run_mvsanywhere.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage5_gnn/build_graph_mvssurf_occ.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage5_gnn/ckpt_occmalisBCEmpdp005_pbn_lr1e4_fold1_es.pt",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage5_gnn/drop_small_regrow.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage5_gnn/export_inst_masks.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage5_gnn/model.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage5_gnn/model_v3.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage5_gnn/model_v4.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage5_gnn/pred_bbox_grow.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program/srp/stage5_gnn/train_v3_malis.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/controllers/ycb_supervisor/ycb_geometries.json",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/e2e_single_session_20261209/e2e_score_edges.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/e2e_single_session_20261209/workers/_proto.py",
+   "used_by": [
+    "w_main",
+    "w_mvs",
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/e2e_single_session_20261209/workers/main_worker.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/e2e_single_session_20261209/workers/main_worker_real.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/e2e_single_session_20261209/workers/mvs_worker.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/e2e_single_session_20261209/workers/mvs_worker_real.py",
+   "used_by": [
+    "w_mvs"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/e2e_single_session_20261209/workers/sam_worker.py",
+   "used_by": [
+    "w_sam"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/e2e_single_session_20261209/wrap/e2e_common.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/e2e_single_session_20261209/wrap/w_build_graph_mvssurf_occ.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/e2e_single_session_20261209/wrap/w_build_sg_pred_bbox.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/e2e_single_session_20261209/wrap/w_clipnames_bbox_real.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/e2e_single_session_20261209/wrap/w_export_inst_masks.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/e2e_single_session_20261209/wrap/w_merge_bbox.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/e2e_single_session_20261209/wrap/w_mvs_surface_hull.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/e2e_single_session_20261209/wrap/w_pp_bbox_build_real.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/e2e_single_session_20261209/wrap/w_voxel_sem_cluster_mvssurf.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/build_sg_pred_bbox.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/clipnames_bbox.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/clipnames_c4.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/clipnames_final.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/eval_sg_pred.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/eval_sg_pred_bbox.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/eval_sg_pred_v2.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/objmap_v2.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/on_flow.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/on_rule_v5.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/on_rule_v5_solid.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/on_rule_v6.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/pp_bbox_build.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/pp_shapes.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/pp_v3bbox_build.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/sg_dir_sv.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/sg_pred_common.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/experiments/task_design_20261115/sg_pred_common_c4.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/prep_gt_node_views.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/llm_label/real_robot/camera_realk.py",
+   "used_by": [
+    "w_main",
+    "w_mvs"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/srp/io/labels.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/srp/io/viewpoints.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/srp/nk_lowel/scenes_common294.txt",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/srp/stage2_instances/eval_mesh.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  },
+  {
+   "path": "/home/cho/webots_program_arm/srp/stage2_instances/match_eval_v2.py",
+   "used_by": [
+    "w_main"
+   ],
+   "status": "一致"
+  }
+ ],
+ "envs": {
+  "grounded_sam": {
+   "python": "Python 3.8.10",
+   "python_local": "Python 3.8.10",
+   "missing": [
+    "# Editable install with no version control (groundingdino==0.1.0)",
+    "# Editable install with no version control (webots-ros2-crazyflie==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-epuck==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-husarion==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-importer==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-mavic==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-tesla==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-tests==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-tiago==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-turtlebot==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-universal-robot==2025.0.1)",
+    "# Editable install with no version control (webots-ros2==2025.0.1)",
+    "-e /home/cho/thesis/Grounded-Segment-Anything/GroundingDINO",
+    "-e /home/cho/webots_ws/build/webots_ros2",
+    "-e /home/cho/webots_ws/build/webots_ros2_crazyflie",
+    "-e /home/cho/webots_ws/build/webots_ros2_epuck",
+    "-e /home/cho/webots_ws/build/webots_ros2_husarion",
+    "-e /home/cho/webots_ws/build/webots_ros2_importer",
+    "-e /home/cho/webots_ws/build/webots_ros2_mavic",
+    "-e /home/cho/webots_ws/build/webots_ros2_tesla",
+    "-e /home/cho/webots_ws/build/webots_ros2_tests",
+    "-e /home/cho/webots_ws/build/webots_ros2_tiago",
+    "-e /home/cho/webots_ws/build/webots_ros2_turtlebot",
+    "-e /home/cho/webots_ws/build/webots_ros2_universal_robot",
+    "-e git+ssh://git@github.com/Paul901003/MobileSAM.git@f706ad9c4eb7f219c00d9050e46328518ffb65d2#egg=mobile_sam",
+    "ackermann-msgs==2.0.2",
+    "action-msgs==2.0.3",
+    "action-tutorials-interfaces==0.33.10",
+    "action-tutorials-py==0.33.10",
+    "actionlib-msgs==5.3.7",
+    "actuator-msgs==0.0.1",
+    "ament-cmake-test==2.5.6",
+    "ament-copyright==0.17.5",
+    "ament-cppcheck==0.17.5",
+    "ament-cpplint==0.17.5",
+    "ament-flake8==0.17.5",
+    "ament-index-python==1.8.2",
+    "ament-lint-cmake==0.17.5",
+    "ament-lint==0.17.5",
+    "ament-package==0.16.5",
+    "ament-pep257==0.17.5",
+    "ament-uncrustify==0.17.5",
+    "ament-xmllint==0.17.5",
+    "angles==1.16.1",
+    "builtin-interfaces==2.0.3",
+    "chumpy==0.70",
+    "clip @ git+https://github.com/openai/CLIP.git@ded190a052fdf4585bd685cee5bc96e0310d2c93",
+    "composition-interfaces==2.0.3",
+    "control-msgs==5.9.0",
+    "controller-manager-msgs==4.44.0",
+    "controller-manager==4.44.0",
+    "controller==2025.0.1",
+    "cv-bridge==4.1.0",
+    "demo-nodes-py==0.33.10",
+    "diagnostic-msgs==5.3.7",
+    "diagnostic-updater==4.2.6",
+    "domain-coordinator==0.12.0",
+    "example-interfaces==0.12.0",
+    "examples-rclpy-executors==0.19.7",
+    "examples-rclpy-minimal-action-client==0.19.7",
+    "examples-rclpy-minimal-action-server==0.19.7",
+    "examples-rclpy-minimal-client==0.19.7",
+    "examples-rclpy-minimal-publisher==0.19.7",
+    "examples-rclpy-minimal-service==0.19.7",
+    "examples-rclpy-minimal-subscriber==0.19.7",
+    "generate-parameter-library-py==0.7.1",
+    "geographic-msgs==1.0.6",
+    "geometry-msgs==5.3.7",
+    "gps-msgs==2.1.2",
+    "image-geometry==4.1.0",
+    "interactive-markers==2.5.5",
+    "joint-state-publisher-gui==2.4.1",
+    "joint-state-publisher==2.4.1",
+    "laser-geometry==2.7.2",
+    "launch-param-builder==0.1.1",
+    "launch-ros==0.26.11",
+    "launch-testing-ros==0.26.11",
+    "launch-testing==3.4.10",
+    "launch-xml==3.4.10",
+    "launch-yaml==3.4.10",
+    "launch==3.4.10",
+    "lifecycle-msgs==2.0.3",
+    "logging-demo==0.33.10",
+    "map-msgs==2.4.1",
+    "marine-acoustic-msgs==2.1.0",
+    "message-filters==4.11.12",
+    "moveit-configs-utils==2.12.4",
+    "moveit-msgs==2.6.0",
+    "nav-msgs==5.3.7",
+    "object-recognition-msgs==2.0.0",
+    "octomap-msgs==2.0.1",
+    "osrf-pycommon==2.1.7",
+    "pal-statistics-msgs==2.7.0",
+    "pal-statistics==2.7.0",
+    "pcl-msgs==1.0.0",
+    "pendulum-msgs==0.33.10",
+    "python-qt-binding==2.2.2",
+    "qt-dotgraph==2.7.6",
+    "qt-gui-cpp==2.7.6",
+    "qt-gui-py-common==2.7.6",
+    "qt-gui==2.7.6",
+    "quality-of-service-demo-py==0.33.10",
+    "rcl-interfaces==2.0.3",
+    "rclpy==7.1.11",
+    "rcutils==6.7.5",
+    "resource-retriever==3.4.4",
+    "rmw-dds-common==3.1.1",
+    "robot-localization==3.8.3",
+    "ros-gz-bridge==1.0.22",
+    "ros-gz-interfaces==1.0.22",
+    "ros-gz-sim==1.0.22",
+    "ros2action==0.32.9",
+    "ros2bag-mcap-cli==0.26.10",
+    "ros2bag-sqlite3-cli==0.26.10",
+    "ros2bag==0.26.10",
+    "ros2cli==0.32.9",
+    "ros2component==0.32.9",
+    "ros2controlcli==4.44.0",
+    "ros2doctor==0.32.9",
+    "ros2interface==0.32.9",
+    "ros2launch==0.26.11",
+    "ros2lifecycle==0.32.9",
+    "ros2multicast==0.32.9",
+    "ros2node==0.32.9",
+    "ros2param==0.32.9",
+    "ros2pkg==0.32.9",
+    "ros2plugin==5.4.5",
+    "ros2run==0.32.9",
+    "ros2service==0.32.9",
+    "ros2topic==0.32.9",
+    "rosbag2-interfaces==0.26.10",
+    "rosbag2-py==0.26.10",
+    "rosgraph-msgs==2.0.3",
+    "rosidl-adapter==4.6.7",
+    "rosidl-cli==4.6.7",
+    "rosidl-cmake==4.6.7",
+    "rosidl-generator-c==4.6.7",
+    "rosidl-generator-cpp==4.6.7",
+    "rosidl-generator-py==0.22.2",
+    "rosidl-generator-rs==0.4.11",
+    "rosidl-generator-type-description==4.6.7",
+    "rosidl-parser==4.6.7",
+    "rosidl-pycommon==4.6.7",
+    "rosidl-runtime-py==0.13.1",
+    "rosidl-typesupport-c==3.2.2",
+    "rosidl-typesupport-cpp==3.2.2",
+    "rosidl-typesupport-fastrtps-c==3.6.3",
+    "rosidl-typesupport-fastrtps-cpp==3.6.3",
+    "rosidl-typesupport-introspection-c==4.6.7",
+    "rosidl-typesupport-introspection-cpp==4.6.7",
+    "rpyutils==0.4.2",
+    "rqt-action==2.2.1",
+    "rqt-bag-plugins==1.5.6",
+    "rqt-bag==1.5.6",
+    "rqt-console==2.2.2",
+    "rqt-graph==1.5.6",
+    "rqt-gui-py==1.6.3",
+    "rqt-gui==1.6.3",
+    "rqt-msg==1.5.2",
+    "rqt-plot==1.4.5",
+    "rqt-publisher==1.7.3",
+    "rqt-py-common==1.6.3",
+    "rqt-py-console==1.2.3",
+    "rqt-reconfigure==1.6.4",
+    "rqt-service-caller==1.2.2",
+    "rqt-shell==1.2.3",
+    "rqt-srv==1.2.3",
+    "rqt-topic==1.7.5",
+    "sensor-msgs-py==5.3.7",
+    "sensor-msgs==5.3.7",
+    "service-msgs==2.0.3",
+    "shape-msgs==5.3.7",
+    "simulation-interfaces==1.5.0",
+    "srdfdom==2.0.7",
+    "sros2==0.13.6",
+    "statistics-msgs==2.0.3",
+    "std-msgs==5.3.7",
+    "std-srvs==5.3.7",
+    "stereo-msgs==5.3.7",
+    "teleop-twist-keyboard==2.4.1",
+    "tf-transformations==1.1.1",
+    "tf2-geometry-msgs==0.36.20",
+    "tf2-kdl==0.36.20",
+    "tf2-msgs==0.36.20",
+    "tf2-py==0.36.20",
+    "tf2-ros-py==0.36.20",
+    "tf2-sensor-msgs==0.36.20",
+    "tf2-tools==0.36.20",
+    "theora-image-transport==4.0.6",
+    "topic-monitor==0.33.10",
+    "trajectory-msgs==5.3.7",
+    "turtlesim==1.8.3",
+    "type-description-interfaces==2.0.3",
+    "unique-identifier-msgs==2.5.0",
+    "ur5e-2f140-planning==0.1.0",
+    "ur5e-webots-planning==0.1.0",
+    "urdfdom-py==1.2.1",
+    "vehicle==2025.0.1",
+    "vision-msgs==4.1.1",
+    "visualization-msgs==5.3.7",
+    "webots-ros2-driver==2025.0.1",
+    "webots-ros2-msgs==2025.0.1",
+    "wheel==0.45.1",
+    "xacro==2.1.1"
+   ],
+   "version_diff": [
+    "setuptools==75.3.4  ↔ 3090 setuptools==56.0.0"
+   ],
+   "extra_on_3090": [],
+   "pip_rc": 0,
+   "pip_err": ""
+  },
+  "webots_visual_hull": {
+   "python": "Python 3.10.10",
+   "python_local": "Python 3.10.10",
+   "missing": [
+    "# Editable install with no version control (webots-ros2-crazyflie==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-epuck==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-husarion==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-importer==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-mavic==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-tesla==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-tests==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-tiago==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-turtlebot==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-universal-robot==2025.0.1)",
+    "# Editable install with no version control (webots-ros2==2025.0.1)",
+    "-e /home/cho/webots_ws/build/webots_ros2",
+    "-e /home/cho/webots_ws/build/webots_ros2_crazyflie",
+    "-e /home/cho/webots_ws/build/webots_ros2_epuck",
+    "-e /home/cho/webots_ws/build/webots_ros2_husarion",
+    "-e /home/cho/webots_ws/build/webots_ros2_importer",
+    "-e /home/cho/webots_ws/build/webots_ros2_mavic",
+    "-e /home/cho/webots_ws/build/webots_ros2_tesla",
+    "-e /home/cho/webots_ws/build/webots_ros2_tests",
+    "-e /home/cho/webots_ws/build/webots_ros2_tiago",
+    "-e /home/cho/webots_ws/build/webots_ros2_turtlebot",
+    "-e /home/cho/webots_ws/build/webots_ros2_universal_robot",
+    "-e git+ssh://git@github.com/Paul901003/Grounded-Segment-Anything.git@b6f5c8291d8b9d148d744bde10127d1a009a4b8c#egg=groundingdino&subdirectory=GroundingDINO",
+    "-e git+ssh://git@github.com/Paul901003/MobileSAM.git@f706ad9c4eb7f219c00d9050e46328518ffb65d2#egg=mobile_sam",
+    "ackermann-msgs==2.0.2",
+    "action-msgs==2.0.3",
+    "action-tutorials-interfaces==0.33.10",
+    "action-tutorials-py==0.33.10",
+    "actionlib-msgs==5.3.7",
+    "actuator-msgs==0.0.1",
+    "ament-cmake-test==2.5.6",
+    "ament-copyright==0.17.5",
+    "ament-cppcheck==0.17.5",
+    "ament-cpplint==0.17.5",
+    "ament-flake8==0.17.5",
+    "ament-index-python==1.8.2",
+    "ament-lint-cmake==0.17.5",
+    "ament-lint==0.17.5",
+    "ament-package==0.16.5",
+    "ament-pep257==0.17.5",
+    "ament-uncrustify==0.17.5",
+    "ament-xmllint==0.17.5",
+    "angles==1.16.1",
+    "builtin-interfaces==2.0.3",
+    "composition-interfaces==2.0.3",
+    "control-msgs==5.9.0",
+    "controller-manager-msgs==4.44.0",
+    "controller-manager==4.44.0",
+    "controller==2025.0.1",
+    "cv-bridge==4.1.0",
+    "demo-nodes-py==0.33.10",
+    "diagnostic-msgs==5.3.7",
+    "diagnostic-updater==4.2.6",
+    "domain-coordinator==0.12.0",
+    "example-interfaces==0.12.0",
+    "examples-rclpy-executors==0.19.7",
+    "examples-rclpy-minimal-action-client==0.19.7",
+    "examples-rclpy-minimal-action-server==0.19.7",
+    "examples-rclpy-minimal-client==0.19.7",
+    "examples-rclpy-minimal-publisher==0.19.7",
+    "examples-rclpy-minimal-service==0.19.7",
+    "examples-rclpy-minimal-subscriber==0.19.7",
+    "generate-parameter-library-py==0.7.1",
+    "geographic-msgs==1.0.6",
+    "geometry-msgs==5.3.7",
+    "gps-msgs==2.1.2",
+    "image-geometry==4.1.0",
+    "interactive-markers==2.5.5",
+    "joint-state-publisher-gui==2.4.1",
+    "joint-state-publisher==2.4.1",
+    "laser-geometry==2.7.2",
+    "launch-param-builder==0.1.1",
+    "launch-ros==0.26.11",
+    "launch-testing-ros==0.26.11",
+    "launch-testing==3.4.10",
+    "launch-xml==3.4.10",
+    "launch-yaml==3.4.10",
+    "launch==3.4.10",
+    "lifecycle-msgs==2.0.3",
+    "logging-demo==0.33.10",
+    "map-msgs==2.4.1",
+    "marine-acoustic-msgs==2.1.0",
+    "message-filters==4.11.12",
+    "moveit-configs-utils==2.12.4",
+    "moveit-msgs==2.6.0",
+    "nav-msgs==5.3.7",
+    "object-recognition-msgs==2.0.0",
+    "octomap-msgs==2.0.1",
+    "osrf-pycommon==2.1.7",
+    "pal-statistics-msgs==2.7.0",
+    "pal-statistics==2.7.0",
+    "pcl-msgs==1.0.0",
+    "pendulum-msgs==0.33.10",
+    "python-qt-binding==2.2.2",
+    "qt-dotgraph==2.7.6",
+    "qt-gui-cpp==2.7.6",
+    "qt-gui-py-common==2.7.6",
+    "qt-gui==2.7.6",
+    "quality-of-service-demo-py==0.33.10",
+    "rcl-interfaces==2.0.3",
+    "rclpy==7.1.11",
+    "rcutils==6.7.5",
+    "resource-retriever==3.4.4",
+    "rmw-dds-common==3.1.1",
+    "robot-localization==3.8.3",
+    "ros-gz-bridge==1.0.22",
+    "ros-gz-interfaces==1.0.22",
+    "ros-gz-sim==1.0.22",
+    "ros2action==0.32.9",
+    "ros2bag-mcap-cli==0.26.10",
+    "ros2bag-sqlite3-cli==0.26.10",
+    "ros2bag==0.26.10",
+    "ros2cli==0.32.9",
+    "ros2component==0.32.9",
+    "ros2controlcli==4.44.0",
+    "ros2doctor==0.32.9",
+    "ros2interface==0.32.9",
+    "ros2launch==0.26.11",
+    "ros2lifecycle==0.32.9",
+    "ros2multicast==0.32.9",
+    "ros2node==0.32.9",
+    "ros2param==0.32.9",
+    "ros2pkg==0.32.9",
+    "ros2plugin==5.4.5",
+    "ros2run==0.32.9",
+    "ros2service==0.32.9",
+    "ros2topic==0.32.9",
+    "rosbag2-interfaces==0.26.10",
+    "rosbag2-py==0.26.10",
+    "rosgraph-msgs==2.0.3",
+    "rosidl-adapter==4.6.7",
+    "rosidl-cli==4.6.7",
+    "rosidl-cmake==4.6.7",
+    "rosidl-generator-c==4.6.7",
+    "rosidl-generator-cpp==4.6.7",
+    "rosidl-generator-py==0.22.2",
+    "rosidl-generator-rs==0.4.11",
+    "rosidl-generator-type-description==4.6.7",
+    "rosidl-parser==4.6.7",
+    "rosidl-pycommon==4.6.7",
+    "rosidl-runtime-py==0.13.1",
+    "rosidl-typesupport-c==3.2.2",
+    "rosidl-typesupport-cpp==3.2.2",
+    "rosidl-typesupport-fastrtps-c==3.6.3",
+    "rosidl-typesupport-fastrtps-cpp==3.6.3",
+    "rosidl-typesupport-introspection-c==4.6.7",
+    "rosidl-typesupport-introspection-cpp==4.6.7",
+    "rpyutils==0.4.2",
+    "rqt-action==2.2.1",
+    "rqt-bag-plugins==1.5.6",
+    "rqt-bag==1.5.6",
+    "rqt-console==2.2.2",
+    "rqt-graph==1.5.6",
+    "rqt-gui-py==1.6.3",
+    "rqt-gui==1.6.3",
+    "rqt-msg==1.5.2",
+    "rqt-plot==1.4.5",
+    "rqt-publisher==1.7.3",
+    "rqt-py-common==1.6.3",
+    "rqt-py-console==1.2.3",
+    "rqt-reconfigure==1.6.4",
+    "rqt-service-caller==1.2.2",
+    "rqt-shell==1.2.3",
+    "rqt-srv==1.2.3",
+    "rqt-topic==1.7.5",
+    "sensor-msgs-py==5.3.7",
+    "sensor-msgs==5.3.7",
+    "service-msgs==2.0.3",
+    "shape-msgs==5.3.7",
+    "simulation-interfaces==1.5.0",
+    "srdfdom==2.0.7",
+    "sros2==0.13.6",
+    "statistics-msgs==2.0.3",
+    "std-msgs==5.3.7",
+    "std-srvs==5.3.7",
+    "stereo-msgs==5.3.7",
+    "teleop-twist-keyboard==2.4.1",
+    "tf-transformations==1.1.1",
+    "tf2-geometry-msgs==0.36.20",
+    "tf2-kdl==0.36.20",
+    "tf2-msgs==0.36.20",
+    "tf2-py==0.36.20",
+    "tf2-ros-py==0.36.20",
+    "tf2-sensor-msgs==0.36.20",
+    "tf2-tools==0.36.20",
+    "theora-image-transport==4.0.6",
+    "topic-monitor==0.33.10",
+    "trajectory-msgs==5.3.7",
+    "turtlesim==1.8.3",
+    "type-description-interfaces==2.0.3",
+    "unique-identifier-msgs==2.5.0",
+    "ur5e-2f140-planning==0.1.0",
+    "ur5e-webots-planning==0.1.0",
+    "urdfdom-py==1.2.1",
+    "vehicle==2025.0.1",
+    "vision-msgs==4.1.1",
+    "visualization-msgs==5.3.7",
+    "webots-ros2-driver==2025.0.1",
+    "webots-ros2-msgs==2025.0.1",
+    "wheel==0.46.3",
+    "xacro==2.1.1"
+   ],
+   "version_diff": [
+    "pip==26.0.1  ↔ 3090 pip==26.3.1",
+    "setuptools==82.0.1  ↔ 3090 setuptools==65.5.0"
+   ],
+   "extra_on_3090": [],
+   "pip_rc": 0,
+   "pip_err": ""
+  },
+  "mvsa": {
+   "python": "Python 3.10.10",
+   "python_local": "Python 3.10.10",
+   "missing": [
+    "# Editable install with no version control (webots-ros2-crazyflie==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-epuck==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-husarion==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-importer==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-mavic==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-tesla==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-tests==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-tiago==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-turtlebot==2025.0.1)",
+    "# Editable install with no version control (webots-ros2-universal-robot==2025.0.1)",
+    "# Editable install with no version control (webots-ros2==2025.0.1)",
+    "-e /home/cho/webots_ws/build/webots_ros2",
+    "-e /home/cho/webots_ws/build/webots_ros2_crazyflie",
+    "-e /home/cho/webots_ws/build/webots_ros2_epuck",
+    "-e /home/cho/webots_ws/build/webots_ros2_husarion",
+    "-e /home/cho/webots_ws/build/webots_ros2_importer",
+    "-e /home/cho/webots_ws/build/webots_ros2_mavic",
+    "-e /home/cho/webots_ws/build/webots_ros2_tesla",
+    "-e /home/cho/webots_ws/build/webots_ros2_tests",
+    "-e /home/cho/webots_ws/build/webots_ros2_tiago",
+    "-e /home/cho/webots_ws/build/webots_ros2_turtlebot",
+    "-e /home/cho/webots_ws/build/webots_ros2_universal_robot",
+    "-e git+ssh://git@github.com/Paul901003/Grounded-Segment-Anything.git@b6f5c8291d8b9d148d744bde10127d1a009a4b8c#egg=groundingdino&subdirectory=GroundingDINO",
+    "-e git+ssh://git@github.com/Paul901003/MobileSAM.git@f706ad9c4eb7f219c00d9050e46328518ffb65d2#egg=mobile_sam",
+    "ackermann-msgs==2.0.2",
+    "action-msgs==2.0.3",
+    "action-tutorials-interfaces==0.33.10",
+    "action-tutorials-py==0.33.10",
+    "actionlib-msgs==5.3.7",
+    "actuator-msgs==0.0.1",
+    "ament-cmake-test==2.5.6",
+    "ament-copyright==0.17.5",
+    "ament-cppcheck==0.17.5",
+    "ament-cpplint==0.17.5",
+    "ament-flake8==0.17.5",
+    "ament-index-python==1.8.2",
+    "ament-lint-cmake==0.17.5",
+    "ament-lint==0.17.5",
+    "ament-package==0.16.5",
+    "ament-pep257==0.17.5",
+    "ament-uncrustify==0.17.5",
+    "ament-xmllint==0.17.5",
+    "angles==1.16.1",
+    "builtin-interfaces==2.0.3",
+    "composition-interfaces==2.0.3",
+    "control-msgs==5.9.0",
+    "controller-manager-msgs==4.44.0",
+    "controller-manager==4.44.0",
+    "controller==2025.0.1",
+    "cv-bridge==4.1.0",
+    "demo-nodes-py==0.33.10",
+    "diagnostic-msgs==5.3.7",
+    "diagnostic-updater==4.2.6",
+    "domain-coordinator==0.12.0",
+    "example-interfaces==0.12.0",
+    "examples-rclpy-executors==0.19.7",
+    "examples-rclpy-minimal-action-client==0.19.7",
+    "examples-rclpy-minimal-action-server==0.19.7",
+    "examples-rclpy-minimal-client==0.19.7",
+    "examples-rclpy-minimal-publisher==0.19.7",
+    "examples-rclpy-minimal-service==0.19.7",
+    "examples-rclpy-minimal-subscriber==0.19.7",
+    "generate-parameter-library-py==0.7.1",
+    "geographic-msgs==1.0.6",
+    "geometry-msgs==5.3.7",
+    "gps-msgs==2.1.2",
+    "image-geometry==4.1.0",
+    "interactive-markers==2.5.5",
+    "joint-state-publisher-gui==2.4.1",
+    "joint-state-publisher==2.4.1",
+    "laser-geometry==2.7.2",
+    "launch-param-builder==0.1.1",
+    "launch-ros==0.26.11",
+    "launch-testing-ros==0.26.11",
+    "launch-testing==3.4.10",
+    "launch-xml==3.4.10",
+    "launch-yaml==3.4.10",
+    "launch==3.4.10",
+    "lifecycle-msgs==2.0.3",
+    "logging-demo==0.33.10",
+    "map-msgs==2.4.1",
+    "marine-acoustic-msgs==2.1.0",
+    "message-filters==4.11.12",
+    "moveit-configs-utils==2.12.4",
+    "moveit-msgs==2.6.0",
+    "nav-msgs==5.3.7",
+    "object-recognition-msgs==2.0.0",
+    "octomap-msgs==2.0.1",
+    "osrf-pycommon==2.1.7",
+    "pal-statistics-msgs==2.7.0",
+    "pal-statistics==2.7.0",
+    "pcl-msgs==1.0.0",
+    "pendulum-msgs==0.33.10",
+    "python-qt-binding==2.2.2",
+    "qt-dotgraph==2.7.6",
+    "qt-gui-cpp==2.7.6",
+    "qt-gui-py-common==2.7.6",
+    "qt-gui==2.7.6",
+    "quality-of-service-demo-py==0.33.10",
+    "rcl-interfaces==2.0.3",
+    "rclpy==7.1.11",
+    "rcutils==6.7.5",
+    "resource-retriever==3.4.4",
+    "rmw-dds-common==3.1.1",
+    "robot-localization==3.8.3",
+    "ros-gz-bridge==1.0.22",
+    "ros-gz-interfaces==1.0.22",
+    "ros-gz-sim==1.0.22",
+    "ros2action==0.32.9",
+    "ros2bag-mcap-cli==0.26.10",
+    "ros2bag-sqlite3-cli==0.26.10",
+    "ros2bag==0.26.10",
+    "ros2cli==0.32.9",
+    "ros2component==0.32.9",
+    "ros2controlcli==4.44.0",
+    "ros2doctor==0.32.9",
+    "ros2interface==0.32.9",
+    "ros2launch==0.26.11",
+    "ros2lifecycle==0.32.9",
+    "ros2multicast==0.32.9",
+    "ros2node==0.32.9",
+    "ros2param==0.32.9",
+    "ros2pkg==0.32.9",
+    "ros2plugin==5.4.5",
+    "ros2run==0.32.9",
+    "ros2service==0.32.9",
+    "ros2topic==0.32.9",
+    "rosbag2-interfaces==0.26.10",
+    "rosbag2-py==0.26.10",
+    "rosgraph-msgs==2.0.3",
+    "rosidl-adapter==4.6.7",
+    "rosidl-cli==4.6.7",
+    "rosidl-cmake==4.6.7",
+    "rosidl-generator-c==4.6.7",
+    "rosidl-generator-cpp==4.6.7",
+    "rosidl-generator-py==0.22.2",
+    "rosidl-generator-rs==0.4.11",
+    "rosidl-generator-type-description==4.6.7",
+    "rosidl-parser==4.6.7",
+    "rosidl-pycommon==4.6.7",
+    "rosidl-runtime-py==0.13.1",
+    "rosidl-typesupport-c==3.2.2",
+    "rosidl-typesupport-cpp==3.2.2",
+    "rosidl-typesupport-fastrtps-c==3.6.3",
+    "rosidl-typesupport-fastrtps-cpp==3.6.3",
+    "rosidl-typesupport-introspection-c==4.6.7",
+    "rosidl-typesupport-introspection-cpp==4.6.7",
+    "rpyutils==0.4.2",
+    "rqt-action==2.2.1",
+    "rqt-bag-plugins==1.5.6",
+    "rqt-bag==1.5.6",
+    "rqt-console==2.2.2",
+    "rqt-graph==1.5.6",
+    "rqt-gui-py==1.6.3",
+    "rqt-gui==1.6.3",
+    "rqt-msg==1.5.2",
+    "rqt-plot==1.4.5",
+    "rqt-publisher==1.7.3",
+    "rqt-py-common==1.6.3",
+    "rqt-py-console==1.2.3",
+    "rqt-reconfigure==1.6.4",
+    "rqt-service-caller==1.2.2",
+    "rqt-shell==1.2.3",
+    "rqt-srv==1.2.3",
+    "rqt-topic==1.7.5",
+    "sensor-msgs-py==5.3.7",
+    "sensor-msgs==5.3.7",
+    "service-msgs==2.0.3",
+    "shape-msgs==5.3.7",
+    "simulation-interfaces==1.5.0",
+    "srdfdom==2.0.7",
+    "sros2==0.13.6",
+    "statistics-msgs==2.0.3",
+    "std-msgs==5.3.7",
+    "std-srvs==5.3.7",
+    "stereo-msgs==5.3.7",
+    "teleop-twist-keyboard==2.4.1",
+    "tf-transformations==1.1.1",
+    "tf2-geometry-msgs==0.36.20",
+    "tf2-kdl==0.36.20",
+    "tf2-msgs==0.36.20",
+    "tf2-py==0.36.20",
+    "tf2-ros-py==0.36.20",
+    "tf2-sensor-msgs==0.36.20",
+    "tf2-tools==0.36.20",
+    "theora-image-transport==4.0.6",
+    "topic-monitor==0.33.10",
+    "trajectory-msgs==5.3.7",
+    "turtlesim==1.8.3",
+    "type-description-interfaces==2.0.3",
+    "unique-identifier-msgs==2.5.0",
+    "ur5e-2f140-planning==0.1.0",
+    "ur5e-webots-planning==0.1.0",
+    "urdfdom-py==1.2.1",
+    "vehicle==2025.0.1",
+    "vision-msgs==4.1.1",
+    "visualization-msgs==5.3.7",
+    "webots-ros2-driver==2025.0.1",
+    "webots-ros2-msgs==2025.0.1",
+    "wheel==0.46.3",
+    "xacro==2.1.1"
+   ],
+   "version_diff": [],
+   "extra_on_3090": [],
+   "pip_rc": 0,
+   "pip_err": ""
+  }
+ },
+ "files_summary": {
+  "total": 262,
+  "same": 231,
+  "missing": 31,
+  "different": 0
+ },
+ "gpu": "NVIDIA GeForce RTX 3090, 24576 MiB, 560.35.05",
+ "git /home/cho/webots_program_arm": "a64fc4d 2026-12-15 18:05:06 +0800 real-robot：R7 安裝腳本 v3（mvsanywhere 權重優先取自已傳的 code.tar，sha256 核對）",
+ "git /home/cho/webots_program": "22ce875 2026-12-12 19:47:16 +0800 srp: 全流程文件 §9 加 3D IoU 一對一評估(005423a)與變更紀錄"
+}

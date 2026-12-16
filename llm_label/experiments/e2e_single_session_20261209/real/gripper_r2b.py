@@ -8,6 +8,7 @@
 速度 SPE 64、力 FOR 50（低值；空爪不夾物）。輸出 runs/gripper_r2b_<tag>.json（已存在 raise）；--spe 預設 64。
 用法：gripper_r2b.py <tag> [--ip $UR_IP] [--spe 0–255]
 """
+import os
 import argparse
 import datetime
 import json
@@ -29,7 +30,7 @@ def ask(msg):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("tag"); ap.add_argument("--ip", default="$UR_IP"); ap.add_argument("--spe", type=int, default=SPE); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("tag"); ap.add_argument("--ip", default=os.environ.get("UR_IP"), required=not os.environ.get("UR_IP")); ap.add_argument("--spe", type=int, default=SPE); a = ap.parse_args()
     spe = a.spe
     out = Path(__file__).resolve().parent / "runs" / f"gripper_r2b_{a.tag}.json"
     if out.exists():

@@ -5,6 +5,7 @@
 SPE 0、FOR 50（低速低力）。輸出 runs/gripper_obj2_<tag>.json（已存在 raise）。
 用法：gripper_obj2.py <tag> [--ip $UR_IP] [--obj-name 名稱]
 """
+import os
 import argparse
 import datetime
 import json
@@ -24,7 +25,7 @@ def ask(msg):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("tag"); ap.add_argument("--ip", default="$UR_IP"); ap.add_argument("--obj-name", default=None); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("tag"); ap.add_argument("--ip", default=os.environ.get("UR_IP"), required=not os.environ.get("UR_IP")); ap.add_argument("--obj-name", default=None); a = ap.parse_args()
     out = Path(__file__).resolve().parent / "runs" / f"gripper_obj2_{a.tag}.json"
     if out.exists():
         raise SystemExit(f"[FAIL] {out} 已存在")

@@ -1,0 +1,22 @@
+#!/usr/bin/env python3
+"""real_calib_auto_v7.py — ＝ v6（角點順序統一），實機模式開跑前先張開夾爪（real_gripper_open.ensure_open）。★ 新檔（2026-12-14）。v6 不動。
+--offline 不碰夾爪（不連實機）。張開紀錄寫到 runs/calib/<session>/gripper_open.json。
+X（相機↔法蘭）不受夾爪開合影響；張開是為了讓校正動作時實機夾爪與 MoveIt／規劃的碰撞模型（開度 0）一致。
+用法同 v6：python3 real_calib_auto_v7.py full --session <名> [--plan-only]
+⚠ 含實驗室 IP：只在本機 commit，不 push。
+"""
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import real_gripper_open as GO  # noqa: E402
+import real_calib_auto_v6 as V6  # noqa: E402
+
+if __name__ == "__main__":
+    rec = None if "--offline" in sys.argv else GO.ensure_open()
+    V6.main()
+    if rec is not None:
+        sess = sys.argv[sys.argv.index("--session") + 1]
+        (V6.CALIB / sess / "gripper_open.json").write_text(json.dumps(dict(script="real_calib_auto_v7.py", argv=sys.argv, gripper=rec), indent=1, ensure_ascii=False))

@@ -101,3 +101,34 @@ r0_3 內容：
 - 完成：R0、R1、R2（含 OBJ 2 補驗）、R3a（URSim 5.16.1，見 SPEC_ursim_exec.md §9）。
 - 下一步 R3b（實體手臂第一次動）待決：(1) 直接「目前姿勢→HOME」或先單軸小角度；(2) 新啟動腳本 robot_ip $UR_IP、reverse_ip $UR_REVERSE_IP（待驗證）；(3) 教導器速度 10%、急停、淨空。
 - 3090 網路：r0_3 時 $UR_REVERSE_IP/24 在某網卡上、Wi-Fi <3090 Wi-Fi IP> 消失；使用者如何設定的未記錄，下次開始前先 `ip -br -4 addr` 確認。
+
+## 9. R3b-1 結果（2026-12-10，3090 neaf-3090，使用者貼的輸出；json 在 3090 llm_label/real_robot/runs/real_*.json）
+- 先試 ur_robot_driver（`real_r3b_run.sh`＋`real_jog.py`，docker）：
+  - r3b1：輸出接 `| tee | grep` 時畫面無任何輸出；Ctrl-C 後容器未結束（4 分鐘後仍在）、json 未寫出 → 第二次啟動的驅動報 `speed_slider_mask is currently controlled by another RTDE client`、硬體 configure 失敗（r3b1b）。`docker stop` 後恢復。
+  - r3b1c（`-it`、不接管線、容器命名 r3b_run）：robot_mode 7、resend 成功、reverse interface 連上；第一段送出後 wrist_3 −26.85 → −21.90（+4.95°），使用者以為沒動並中斷（KeyboardInterrupt）。驅動 log 有校正參數不符 ERROR（未用 ur_calibration）。
+- 改用使用者 12-09 給的實驗室範例方式（socket 30003 送 URScript movej、讀即時封包 q_actual bytes 252:300，封包長度 1220）：`real_jog_urscript.py`（a=v=0.1）。
+  - r3b1u：wrist_3 −21.90 → −16.91（+5.0°），同樣被中斷。
+  - r3b1u2（+10°）：段末誤差 0.0011°，但到位判定逾時（30.19 s）。原因已驗：到位後相鄰讀數最大差 3.8e-5–（中位 5.3e-5）rad，100% ≥ 1e-5，「讀數不變 <1e-5 rad」條件永不成立。t=26.68 s 第一次到目標 0.1° 內。
+  - `real_jog_urscript_v2.py`（拿掉該條件；sha f82d8542…）r3b1v2（−10° 再回）：兩段 ok，t_exec 28.99 s／29.32 s，段末誤差 0.002°／0.0013°。**R3b-1 完成。**
+- 觀察：速度滑桿 10%、movej v=0.1 rad/s 時，10° 約 29 s，肉眼幾乎看不出動作。
+- 決定（使用者 12-10「我已經給你程式了」）：實機手臂控制改走實驗室範例的 URScript socket，不用 ur_robot_driver。
+- R3b-2 未做：程式 HOME=[0,−90,90,−90,−90,0]，目前實機 [292.44,−78.47,−114.07,−77.72,87.66,−6.91]，底座差 −292°、手肘差 +204°（手肘換邊），不可直接送。
+
+## 10. R3b-2 結果（2026-12-10，3090，使用者貼的輸出）
+- 程式 `llm_label/real_robot/real_home_urscript.py`（sha a5082014…；沿用 real_jog_urscript_v2；v=a=0.5、逾時 300 s）。HOME＝e2e_capture.py:38。
+- r3b2（段 shape，底座不動）：q0 [292.29,−78.08,−113.70,−78.12,86.99,−27.54] → [292.29,−90,90,−90,−90,0]，83.88 s，段末誤差 0.0014°，ok。使用者目視：形狀正確（上臂朝上、前臂水平、手腕朝下）→ 控制器回報與實體一致。
+- 確認 $UR_IP 即現場手臂：Dashboard popup 出現在現場教導器；序號 20245500657；get robot model 回 UR5；PolyScope 5.16.0.127960。
+- r3b2b（--pan 359.5）：shape 段 4.16 s（已在位）；pan 段 +67.20°，35.81 s，段末誤差 0.0026°，ok。
+- 未解釋：r3b1v2 結束（wrist_3 −6.91）到 r3b2 開始（−27.54）之間 wrist_3 變 −20.63°、其他軸 ±0.2–0.7°；使用者表示期間沒跑其他程式、沒人動手臂。待查。
+- 選 359.5 而非 0：0 需 −292°（線材纏繞風險）；360 落在關節極限 ±360°（待驗證會否保護停止）。
+
+## 11. 實機底座朝向（2026-12-10，使用者目視）
+- 模擬：世界＝(−0.4,0,0)＋Rz(180°)·UR Base（12 視角擬合，最大殘差 1.07 mm；ur_macro.xacro:378-384 base_link↔base 亦為 π）。
+- 使用者：實機底座關節要轉到約 **315°** 才接近模擬中手臂朝桌子的初始姿態（模擬底座 0°）→ 實機底座相對桌子約差 −45°（實機底座角 ≈ 模擬底座角 + 315°）。
+- 315° 為目視估計；底座到桌子的距離（模擬 0.4 m）是否相同未量。兩者都要 R4 量測確認。
+
+## 12. 3090 網路（2026-12-10 修正，使用者執行）
+- 網卡：enp4s0＝Aquantia（atlantic，04:d9:f5:60:e7:29）、enp5s0＝Intel（igb，04:d9:f5:60:e7:28）。學校固定 IP $HOST_3090 必須走 Intel。
+- 原因（nmcli 讀出）：`ur5e-direct`（$UR_REVERSE_IP，never-default yes）綁在 enp5s0（Intel），啟動就把 Intel 從學校網路切走 → 這也是 12-09／12-10 SSH 斷線的原因。
+- 修正：`ur5e-direct` 改綁 enp4s0＋MAC …:29；`Profile 3`（學校）綁 enp5s0＋MAC …:28。結果：enp4s0 $UR_REVERSE_IP、enp5s0 $HOST_3090 同時在，default 走 enp5s0，ping $UR_IP 0% loss。
+- Wired connection 1–4 的網卡名與 MAC 互相矛盾（不會啟用），未動。

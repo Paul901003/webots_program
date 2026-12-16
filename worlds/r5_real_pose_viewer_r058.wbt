@@ -1,0 +1,103 @@
+#VRML_SIM R2025a utf8
+# r5_real_pose_viewer_r058.wbt — 同 r5_real_pose_viewer.wbt，只改標記位置：拍攝半徑 0.58、場景中心 d＝0.7151（runs/r5/radius_fixed_58.json）→ Webots world (0.1057, -0.5057, 0)；另加綠色圓盤＝物體擺放範圍 r 0.20。
+# 以下為 r5_real_pose_viewer.wbt 原說明（d 0.645 的數字已不適用於本檔標記）：
+# r5_real_pose_viewer.wbt — R5 做法 A 姿態目視（2026-12-10）。複製 llm_label_pose_viewer.wbt，差異只有：
+#   (1) 相機節點移到實機標定位置（toolSlot 內 translation −0.03176 0.05552 0.06039、rotation 軸 (−0.00345,−0.00132,0.99999) 1.56379 rad；
+#       由手眼 X（出廠內參版）換算，見 llm_label/real_robot/runs/r5/webots_view/poses_d0645.json camera_node；同公式回推模擬節點得 (0,−0.03,0.1) 自檢通過）。
+#       外觀仍是 D455 模型（實機是 D435，機身較短）。
+#   (2) 場景中心紅色圓盤＋半透明藍色工作空間球（r 0.35，只有外觀、無碰撞）：d＝0.645 m、底座方位 135°（DH）→ Webots world (0.0561, −0.4561, 0)。
+#   手臂關節＝實機關節（底座含 −45°），Webots 手臂底座朝向同模擬 → 畫面中相對位置與實機一致（場景中心不在模擬的 +x 方向，而在右前方）。
+# 以下為原檔頭：
+# llm_label_pose_viewer.wbt — 檢視/檢查手臂姿態（arm-ros2-capture 題目，2026-10-20）
+# 手臂/夾爪/相機掛載逐字複製 worlds/ycb_supervisor_four_view_capture_multi.wbt（UR5e translation、toolSlot 內
+# IntelRealsenseD455 與 Pose{Ry(π/2)}→Robotiq2f140Gripper{Rx(−π/2)}），差異只有：
+#   UR5e.controller = "llm_label_pose_viewer"、supervisor TRUE（讀接觸點與節點位姿）、selfCollision TRUE（UR5e proto 預設即 TRUE，寫明）；
+#   相機 controller "<none>"（不拍照）；夾爪加 DEF GRIPPER（讀夾爪根節點位姿）；不放 YCB 物體、Viewpoint 同拍攝 world（orientation 1 0 -1 3.14、position 0 0 5.5）；不放 supervisor Robot。
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "../protos/blank_floor.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/universal_robots/protos/UR5e.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/devices/robotiq/protos/Robotiq2f140Gripper.proto"
+EXTERNPROTO "../protos/IntelRealsenseD455.proto"
+
+WorldInfo {
+  basicTimeStep 16
+  defaultDamping Damping {
+    linear 0.5
+    angular 0.5
+  }
+  contactProperties [
+    ContactProperties {
+      coulombFriction [ 1 ]
+      bounce 0
+      bounceVelocity 0
+      softCFM 0.0001
+    }
+  ]
+}
+Viewpoint {
+  orientation 1 0 -1 3.14
+  position 0 0 5.5
+  followType "None"
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+  luminosity 1.2
+  castShadows FALSE
+}
+blank_floor {
+}
+DEF UR5E UR5e {
+  translation -0.4 0 0
+  controller "llm_label_pose_viewer"
+  supervisor TRUE
+  selfCollision TRUE
+  toolSlot [
+    DEF UR5E_CAMERA IntelRealsenseD455 {
+      translation -0.03176 0.05552 0.06039
+      rotation -0.00345 -0.00132 0.99999 1.56379
+      controller "<none>"
+      resolution "HD"
+      minRange 0.3
+      maxRange 3.0
+      fps 30
+    }
+    Pose {
+      rotation 0 1 0 1.5707996938995747
+      children [
+        DEF GRIPPER Robotiq2f140Gripper {
+          rotation 1 0 0 -1.5707996938995747
+        }
+      ]
+    }
+  ]
+}
+DEF SCENE_CENTER Pose {
+  translation 0.1057 -0.5057 0.002
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 1 0 0 roughness 1 metalness 0 }
+      geometry Cylinder { height 0.002 radius 0.03 }
+    }
+  ]
+}
+DEF WS_SPHERE Pose {
+  translation 0.1057 -0.5057 0
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0 0.5 1 transparency 0.8 roughness 1 metalness 0 }
+      geometry Sphere { radius 0.35 subdivision 3 }
+    }
+  ]
+}
+DEF PLACE_AREA Pose {
+  translation 0.1057 -0.5057 0.001
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0 0.8 0 transparency 0.5 roughness 1 metalness 0 }
+      geometry Cylinder { height 0.001 radius 0.20 }
+    }
+  ]
+}
