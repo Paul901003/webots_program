@@ -12,8 +12,8 @@
   4. 每條邊:same_frac = 同一遮罩視角數 / 共同視角數;n_covis = 共同視角數;clip_cos = gnn_graph_mvssurf_occ e_feat[:,8]。
 重疊數用 srp/stage2_instances/mask_overlap_fast.py(多格編號);--verify 另以原版 donut_masks 與逐像素 AND 重算,
   逐視角比對挖洞輸出、逐邊比對 same/covis 計數,不同即 raise。
-用法: ./diag_premask_same_sem.py --first N [--verify] | <scene ...>  ;  --summary [--out md]
-輸出: data/eval/diag_premask_stkb/<scene>.npz
+用法: ./diag_premask_same_sem.py --group {stkb,occb,nb} (--first N | all | <scene ...>) [--verify]  ;  --summary --out md
+輸出: data/eval/diag_premask_<group>/<scene>.npz(12-17 起支援 occb/nb;stkb 輸出不變)
 """
 import argparse, json, os, sys, datetime as _dt
 from pathlib import Path
@@ -26,10 +26,11 @@ from voxel_sem_cluster_donut import donut_masks   # noqa: E402
 from mask_overlap_fast import overlap_counts, donut_masks_slots   # noqa: E402
 
 EV = REPO / "data" / "eval"
-INST_ROOT = "srp_hull_semclusterMVSSe2_r640f16_am1_stkb"
+GROUPS = ("stkb", "occb", "nb")
+INST_FMT = "srp_hull_semclusterMVSSe2_r640f16_am1_{g}"
 GRAPH_ROOT = "gnn_graph_mvssurf_occ"
 MV2 = EV / "mobilesamv2_fast"; ARM = EV / "srp_arm_masks"
-OUT = EV / "diag_premask_stkb"
+OUT_FMT = "diag_premask_{g}"
 THR, ARM_DROP_THR, N_VIEWS = 0.8, 0.5, 12
 
 
@@ -70,7 +71,8 @@ def edge_counts(ms, names, srcv, pairs, fast):
     return don, res
 
 
-def run(sc, verify):
+def run(sc, verify, grp):
+    INST_ROOT = INST_FMT.format(g=grp); OUT = EV / OUT_FMT.format(g=grp)
     g = np.load(EV / GRAPH_ROOT / f"{sc}.npz")
     gid = g["n_gid"]; es, ed = g["e_src"], g["e_dst"]
     pairs = [(int(gid[a]), int(gid[b])) for a, b in zip(es, ed)]
@@ -98,63 +100,81 @@ def run(sc, verify):
                         n_covis=covis, n_same=same, same_frac=frac, build_meta=json.dumps(meta, ensure_ascii=False))
 
 
-def summary(out_md):
-    fs = sorted(OUT.glob("*.npz"))
-    Y = []; F = []; C = []; NV = []; ex = {-1: 0, -2: 0}; grp = {}
+def _load(grp):
+    fs = sorted((EV / OUT_FMT.format(g=grp)).glob("*.npz"))
+    Y, F, C = [], [], []; ex = {-1: 0, -2: 0}; sub = {}
     for f in fs:
         z = np.load(f); y = z["e_y"]
         for k in ex: ex[k] += int((y == k).sum())
-        m = y >= 0; Y.append(y[m]); F.append(z["same_frac"][m]); C.append(z["clip_cos"][m]); NV.append(z["n_covis"][m])
-        g = f.stem.split("_")[0]; grp[g] = grp.get(g, 0) + 1
-    Y, F, C, NV = map(np.concatenate, (Y, F, C, NV))
-    has = ~np.isnan(F)
-    L = [f"# 挖洞前同一遮罩 × 單純語意/單純遮罩的同異物分佈(stkb {len(fs)} 場)", "",
-         "> ⚠ 只描述邊的分佈,**不代表 3D 實例分割結果**,不可當方法好壞的依據。", "",
-         f"- 產生:`srp/stage5_gnn/diag_premask_same_sem.py --summary`({_dt.datetime.now().isoformat(timespec='seconds')});資料 `data/eval/diag_premask_stkb/`。",
-         f"- 場景數:{grp}", "",
-         "## 圖例", "",
-         "- **邊** = 一對相鄰語意分群實例(`gnn_graph_mvssurf_occ` 的邊);**同物體/不同物體** = `e_y` 1/0(長框多數決,正式模型訓練標籤)。",
-         "- **共同視角** = 兩群在該視角都有來源遮罩。**同一遮罩視角比例(same_frac)** = 有某張挖洞前遮罩同時蓋住兩群位置各 ≥80% 的視角數 ÷ 共同視角數,0～1。",
-         "- **CLIP cosine** = 正式網路邊特徵第 9 維(兩群 CLIP 特徵 cosine),-1～1。",
-         "- 表內數字 = 邊數。", "",
-         "## 分母與排除", "",
-         "| 項目 | 邊數 | 同物體 | 不同物體 |", "|---|---|---|---|",
-         f"| e_y∈{{0,1}} | {len(Y)} | {int((Y==1).sum())} | {int((Y==0).sum())} |",
-         f"| 有共同視角 | {int(has.sum())} | {int((has&(Y==1)).sum())} | {int((has&(Y==0)).sum())} |",
-         f"| 無共同視角(不列入分佈) | {int((~has).sum())} | {int((~has&(Y==1)).sum())} | {int((~has&(Y==0)).sum())} |", "",
-         f"另排除 e_y=-1(無物體){ex[-1]} 條、e_y=-2(GEX){ex[-2]} 條。", "",
-         "## 單純遮罩:同一遮罩視角比例的分佈(有共同視角的邊)", "",
-         "| 同一遮罩視角比例 | 同物體 | 不同物體 |", "|---|---|---|"]
-    bins = [(0, 0, "= 0"), (0, .5, "(0, 0.5)"), (.5, 1, "[0.5, 1)"), (1, 1, "= 1")]
-    def inb(x, lo, hi, nm):
-        return (x == 0) if nm == "= 0" else (x == 1) if nm == "= 1" else ((x > lo) & (x < hi)) if nm.startswith("(") else ((x >= lo) & (x < hi))
-    for lo, hi, nm in bins:
-        L.append(f"| {nm} | {int((has&(Y==1)&inb(F,lo,hi,nm)).sum())} | {int((has&(Y==0)&inb(F,lo,hi,nm)).sum())} |")
-    for title, sel in (("同一遮罩視角比例 > 0 的邊", has & (F > 0)), ("同一遮罩視角比例 = 1 的邊", has & (F == 1))):
-        L += ["", f"## 單純語意:{title}的 CLIP cosine 分佈", "", "| CLIP cosine | 同物體 | 不同物體 |", "|---|---|---|"]
+        m = y >= 0; Y.append(y[m]); F.append(z["same_frac"][m]); C.append(z["clip_cos"][m])
+        g = f.stem.split("_")[0]; sub[g] = sub.get(g, 0) + 1
+    if not fs: raise ValueError(f"{grp}: 沒有輸出")
+    return np.concatenate(Y), np.concatenate(F), np.concatenate(C), ex, sub, len(fs)
+
+
+def _pct(a, b):
+    return f"{a:,}({a / b:.1%})" if b else f"{a:,}"
+
+
+def _tables(name, Y, F, C, ex, sub, n):
+    has = ~np.isnan(F); P = has & (Y == 1); N = has & (Y == 0); nP, nN = int(P.sum()), int(N.sum())
+    L = [f"## {name}({n:,} 場;{', '.join(f'{k} {v}' for k, v in sorted(sub.items()))})", "",
+         "**分母與排除**", "", "| 項目 | 邊數 | 同物體 | 不同物體 |", "|---|---|---|---|",
+         f"| e_y∈{{0,1}} | {len(Y):,} | {int((Y==1).sum()):,} | {int((Y==0).sum()):,} |",
+         f"| 有共同視角(下表分母) | {int(has.sum()):,} | {nP:,} | {nN:,} |",
+         f"| 無共同視角(不列入分佈) | {int((~has).sum()):,} | {int((~has&(Y==1)).sum()):,} | {int((~has&(Y==0)).sum()):,} |", "",
+         f"另排除 e_y=-1(無物體){ex[-1]:,} 條、e_y=-2(GEX){ex[-2]:,} 條。", "",
+         "**單純遮罩:同一遮罩視角比例**(括號 = 佔該類有共同視角邊)", "", "| 同一遮罩視角比例 | 同物體 | 不同物體 |", "|---|---|---|"]
+    for nm, sel in (("= 0", F == 0), ("(0, 0.5)", (F > 0) & (F < .5)), ("[0.5, 1)", (F >= .5) & (F < 1)), ("= 1", F == 1)):
+        L.append(f"| {nm} | {_pct(int((P&sel).sum()), nP)} | {_pct(int((N&sel).sum()), nN)} |")
+    for title, sel in (("同一遮罩視角比例 > 0", has & (F > 0)), ("同一遮罩視角比例 = 1", has & (F == 1))):
+        sp, sn = int((sel&(Y==1)).sum()), int((sel&(Y==0)).sum())
+        L += ["", f"**單純語意:{title} 的邊的 CLIP cosine**(括號 = 佔本表該類合計)", "", "| CLIP cosine | 同物體 | 不同物體 |", "|---|---|---|"]
         edges = [-1, .5, .6, .7, .8, .9, 1.0001]
         for lo, hi in zip(edges[:-1], edges[1:]):
             r = sel & (C >= lo) & (C < hi)
-            L.append(f"| [{lo:.1f}, {min(hi,1):.1f}{']' if hi > 1 else ')'} | {int((r&(Y==1)).sum())} | {int((r&(Y==0)).sum())} |")
-        L.append(f"| 合計 | {int((sel&(Y==1)).sum())} | {int((sel&(Y==0)).sum())} |")
+            L.append(f"| [{lo:.1f}, {min(hi,1):.1f}{']' if hi > 1 else ')'} | {_pct(int((r&(Y==1)).sum()), sp)} | {_pct(int((r&(Y==0)).sum()), sn)} |")
+        L.append(f"| 合計 | {sp:,} | {sn:,} |")
+    return L + [""]
+
+
+def summary(out_md):
+    D = {g: _load(g) for g in GROUPS}
+    L = ["# 挖洞前同一遮罩 × 單純語意/單純遮罩的同異物分佈(stkb / occb / nb 各自與合計)", "",
+         "> ⚠ 只描述邊的分佈,**不代表 3D 實例分割結果**,不可當方法好壞的依據。", "",
+         "**用途(使用者 2026-12-17)**:記錄「遮罩與 CLIP 特徵都不能單獨用來分實例,所以需要訓練網路」的數據依據。", "",
+         f"- 產生:`srp/stage5_gnn/diag_premask_same_sem.py --summary`({_dt.datetime.now().isoformat(timespec='seconds')});"
+         "資料 `data/eval/diag_premask_{stkb,occb,nb}/`(各場 build_meta 記來源;挖洞用 `mask_overlap_fast`,已驗證與原版相同)。", "",
+         "## 圖例", "",
+         "- **邊** = 一對相鄰語意分群實例(`gnn_graph_mvssurf_occ` 的邊);**同物體/不同物體** = `e_y` 1/0(長框多數決,正式模型訓練標籤)。",
+         "- **共同視角** = 兩群在該視角都有來源遮罩。**同一遮罩視角比例** = 有某張挖洞前遮罩同時蓋住兩群位置各 ≥80% 的視角數 ÷ 共同視角數,0～1。",
+         "- **CLIP cosine** = 正式網路邊特徵第 9 維(兩群 CLIP 特徵 cosine),-1～1。表內數字 = 邊數。", ""]
+    for g in GROUPS: L += _tables(g, *D[g])
+    cat = [np.concatenate([D[g][i] for g in GROUPS]) for i in range(3)]
+    ex = {k: sum(D[g][3][k] for g in GROUPS) for k in (-1, -2)}
+    sub = {k: v for g in GROUPS for k, v in D[g][4].items()}
+    L += _tables("合計(stkb + occb + nb)", *cat, ex, sub, sum(D[g][5] for g in GROUPS))
     Path(out_md).write_text("\n".join(L) + "\n", encoding="utf-8"); print("\n".join(L))
 
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("scenes", nargs="*"); ap.add_argument("--first", type=int, default=0)
-    ap.add_argument("--verify", action="store_true"); ap.add_argument("--summary", action="store_true"); ap.add_argument("--out")
+    ap.add_argument("--verify", action="store_true"); ap.add_argument("--summary", action="store_true"); ap.add_argument("--out"); ap.add_argument("--group", default="stkb")
     a = ap.parse_args()
     if a.summary:
         if not a.out: raise SystemExit("--summary 需 --out")
         summary(a.out); return
+    if a.group not in GROUPS: raise SystemExit(f"--group 需為 {GROUPS}")
+    OUT = EV / OUT_FMT.format(g=a.group); inst = EV / INST_FMT.format(g=a.group)
     sc = a.scenes
     if a.first or a.scenes == ["all"]:
-        have = {p.stem for p in (EV / GRAPH_ROOT).glob("stkb*.npz")}
-        sc = sorted(s for s in os.listdir(EV / INST_ROOT) if s in have)
+        have = {p.stem for p in (EV / GRAPH_ROOT).glob(f"{a.group}[0-9]*.npz")}
+        sc = sorted(s for s in os.listdir(inst) if s in have)
         if a.first: sc = sc[:a.first]
     for s in sc:
+        if not s.startswith(a.group) or not s[len(a.group)].isdigit(): raise ValueError(f"{s} 不屬於 {a.group}")
         if (OUT / f"{s}.npz").is_file() and os.environ.get("FORCE") != "1": continue
-        run(s, a.verify); print(s, flush=True)
+        run(s, a.verify, a.group); print(s, flush=True)
 
 
 if __name__ == "__main__":
