@@ -4,6 +4,17 @@
 - 場景:stkb3_scene0001, stkb3_scene0003, stkb3_scene0004, stkb3_scene0005, stkb3_scene0006, stkb3_scene0007, stkb3_scene0008, stkb3_scene0009, stkb3_scene0010, stkb3_scene0011, stkb3_scene0012, stkb3_scene0013, stkb3_scene0014, stkb3_scene0015, stkb3_scene0016, stkb3_scene0018, stkb3_scene0019, stkb3_scene0020, stkb3_scene0021, stkb3_scene0022
 - build_meta(各場相同,去掉 scene/when):`{"arm": "srp_arm_masks", "auto_masks": "instances.json instances[].masks 原始遮罩檔聯集(非甜甜圈)", "bound_erode": 2, "captures": "captures_fast", "depth": "mvsanywhere/r640_dr", "graph": "gnn_graph_mvssurf_occ", "inst": "srp_hull_semclusterMVSSe2_r640f16_am1_stkb", "k_pts": 5, "min_cc": 100, "mv2_auto": "mobilesamv2_fast", "sam": "MobileSAMv2 efficientvit_l2 + Prompt_guided_Mask_Decoder, 點 prompt, multimask=True, select_mask 同 SAM-Graph", "script": "srp/stage5_gnn/samgraph_prompt_edge_probe.py", "views": ["view_el30_az135", "view_el30_az195", "view_el30_az210", "view_el30_az240", "view_el45_az135", "view_el45_az225", "view_el60_az180", "view_el60_az195", "view_el60_az255", "view_el75_az105", "view_el75_az225", "view_el90"], "w": "max(|A∩B|/|A|,|A∩B|/|B|);prompt c_v=2D距離×iou_a×iou_b;auto c_v=2D距離;沒共同視角=NaN"}`
 
+## 圖例(欄位定義;12-16 使用者指出原表看不懂後補)
+
+- **一條邊** = 一對相鄰的語意分群實例 (a, b)(`gnn_graph_mvssurf_occ` 的邊)。
+- **單視角權重** = 兩實例遮罩 A、B 的重疊像素數 ÷ 較小那張的像素數(= max(|A∩B|/|A|, |A∩B|/|B|)),無單位、0～1;1 = 小的整張落在大的裡面,0 = 不重疊。
+- **邊權重(w)** = 兩實例都看得到的視角上,單視角權重的加權平均(點 prompt:權重 = 2D 距離 × 兩張遮罩 iou_pred;全自動:權重 = 2D 距離)。
+- **w_prompt**:A、B 為實例可見區域取 5 點 → MobileSAMv2 點 prompt 新出的遮罩。**w_auto**:A、B 為 instances.json 記的該實例全自動來源遮罩聯集。
+- **AUC**(0.5～1):隨機抽一條同物體邊與一條不同物體邊,同物體那條權重較高的機率;0.5 = 亂猜。
+- **同物體平均 / 不同物體平均**:該類邊的 w 平均(0～1)。
+- **≥0.5 / ≥0.9 欄**:w 達門檻的邊數 / 該類邊總數。
+- **NaN**:兩實例沒有任何一個視角都有 ≥100 像素可見區域,依 SAM-Graph 規則不給 prompt,權重算不出來。
+
 ## 分母與排除
 
 | 項目 | 邊數 | 同物體 | 不同物體 |
