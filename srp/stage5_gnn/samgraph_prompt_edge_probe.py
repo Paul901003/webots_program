@@ -1,7 +1,7 @@
 #!/home/cho/.pyenv/versions/webots_visual_hull/bin/python3
-"""samgraph_prompt_edge_probe.py — 照 SAM-guided Graph Cut(Guo et al., ECCV 2024)的邊權重做法,
-在我們的語意分群實例(分群 A)上,用 MobileSAMv2「以實例取 5 點當 prompt」重新出遮罩算邊權重,
-與「同公式、改用全自動來源遮罩」的邊權重比較區分同/異物體的能力。
+"""samgraph_prompt_edge_probe.py — 照 SAM-guided Graph Cut(Guo et al., ECCV 2024)的邊分數做法,
+在我們的語意分群實例(分群 A)上,用 MobileSAMv2「以實例取 5 點當 prompt」重新出遮罩算邊分數,
+與「同公式、改用全自動來源遮罩」的邊分數比較區分同/異物體的能力。
 
 ★ 新檔(2026-12-16,使用者同意規格「好」)。唯讀既有資料,只寫新 root。不訓練、不改管線。
 ★ 參考:論文筆記 srp/stage5_gnn/NOTES_samgraph_20261216.md;官方程式碼 zju3dv/SAM-Graph b390572
@@ -21,7 +21,8 @@
   5. 對照 w_auto:同一條邊、同樣那些視角,A/B 改用 instances.json instances[].masks 記錄的該實例在 v 的
      全自動來源遮罩(mobilesamv2_fast 原始遮罩檔,非甜甜圈)聯集;沒有信心分數 → c_v = 2D 距離。
      某實例在 v 沒有來源遮罩 → 該視角不進 w_auto。
-  另存逐視角 w_v,可算不加權平均作兩者同權重對照。
+  另存逐視角 w_v,可算不加權平均(各視角係數相同)作對照。
+★ 命名:「邊分數」= 論文原名 edge weight(圖論用語),內容是同物體分數;本檔只對應論文直接拿它判斷的用法。
 
 邊與標籤:gnn_graph_mvssurf_occ/<scene>.npz 的 e_src/e_dst(節點序)、n_gid(節點→實例號)、e_y
   (1 同物體/0 不同/-1 無物體/-2 GEX;正式模型訓練用同一份)。

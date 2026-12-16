@@ -38,19 +38,20 @@ def main():
     Y, WP, WA, MP, MA, NV = map(np.concatenate, (Y, WP, WA, MP, MA, NV))
     nP, nN = int((Y == 1).sum()), int((Y == 0).sum())
     okp = ~np.isnan(WP); both = okp & ~np.isnan(WA)
-    L = [f"# SAM-Graph 式點 prompt 邊權重 vs 全自動遮罩邊權重(stkb {len(fs)} 場)", "",
+    L = [f"# SAM-Graph 式點 prompt 邊分數 vs 全自動遮罩邊分數(stkb {len(fs)} 場)", "",
          f"- 產生:`srp/stage5_gnn/samgraph_prompt_edge_summary.py`({_dt.datetime.now().isoformat(timespec='seconds')});"
          f"來源 `data/eval/samgraph_prompt_edge_stkb/`(`samgraph_prompt_edge_probe.py`)。",
          f"- 場景:{', '.join(f.stem for f in fs)}", f"- build_meta(各場相同,去掉 scene/when):`{next(iter(metas))}`", "",
          "## 圖例(欄位定義)", "",
+         "- **命名**:「邊分數」= 論文原名 edge weight(圖論用語:圖上這條邊帶的值),內容是同物體分數。本探測只對應論文「直接拿它判斷」的用法(表 3 w/o GNN、附錄 H Graph partition),**不回答**它當 GNN 輸入時的貢獻。",
          "- **一條邊** = 一對相鄰的語意分群實例 (a, b)(`gnn_graph_mvssurf_occ` 的邊)。",
-         "- **單視角權重** = 兩實例遮罩 A、B 的重疊像素數 ÷ 較小那張的像素數(= max(|A∩B|/|A|, |A∩B|/|B|)),無單位、0～1;1 = 小的整張落在大的裡面,0 = 不重疊。",
-         "- **邊權重(w)** = 兩實例都看得到的視角上,單視角權重的加權平均(點 prompt:權重 = 2D 距離 × 兩張遮罩 iou_pred;全自動:權重 = 2D 距離)。",
+         "- **單視角分數** = 兩實例遮罩 A、B 的重疊像素數 ÷ 較小那張的像素數(= max(|A∩B|/|A|, |A∩B|/|B|)),無單位、0～1;1 = 小的整張落在大的裡面,0 = 不重疊。",
+         "- **邊分數(w)** = 兩實例都看得到的視角上,單視角分數的加權平均(各視角的平均係數 c_v——點 prompt:c_v = 2D 距離 × 兩張遮罩 iou_pred;全自動:c_v = 2D 距離)。",
          "- **w_prompt**:A、B 為實例可見區域取 5 點 → MobileSAMv2 點 prompt 新出的遮罩。**w_auto**:A、B 為 instances.json 記的該實例全自動來源遮罩聯集。",
-         "- **AUC**(0.5～1):隨機抽一條同物體邊與一條不同物體邊,同物體那條權重較高的機率;0.5 = 亂猜。",
+         "- **AUC**(0.5～1):隨機抽一條同物體邊與一條不同物體邊,同物體那條分數較高的機率;0.5 = 亂猜。",
          "- **同物體平均 / 不同物體平均**:該類邊的 w 平均(0～1)。",
          "- **≥0.5 / ≥0.9 欄**:w 達門檻的邊數 / 該類邊總數。",
-         "- **NaN**:兩實例沒有任何一個視角都有 ≥100 像素可見區域,依 SAM-Graph 規則不給 prompt,權重算不出來。", "",
+         "- **NaN**:兩實例沒有任何一個視角都有 ≥100 像素可見區域,依 SAM-Graph 規則不給 prompt,分數算不出來。", "",
          "## 分母與排除", "",
          "| 項目 | 邊數 | 同物體 | 不同物體 |", "|---|---|---|---|",
          f"| e_y ∈ {{0,1}} 全部 | {len(Y)} | {nP} | {nN} |",
@@ -59,7 +60,7 @@ def main():
          f"| 沒有 w_prompt(NaN) | {int((~okp).sum())} | {int((~okp & (Y == 1)).sum())} | {int((~okp & (Y == 0)).sum())} |", "",
          f"另外排除:e_y=-1(無物體){excl[-1]} 條、e_y=-2(GEX){excl[-2]} 條。", "",
          "## AUC(正類 = 同物體)", "",
-         "| 邊集合 | 權重 | 邊數 | AUC |", "|---|---|---|---|",
+         "| 邊集合 | 分數 | 邊數 | AUC |", "|---|---|---|---|",
          f"| 兩者都有 | w_prompt(加權平均,c=距離×iou×iou) | {int(both.sum())} | {auc(Y[both], WP[both]):.4f} |",
          f"| 兩者都有 | w_auto(加權平均,c=距離) | {int(both.sum())} | {auc(Y[both], WA[both]):.4f} |",
          f"| 兩者都有 | w_prompt 不加權平均 | {int(both.sum())} | {auc(Y[both], MP[both]):.4f} |",
@@ -67,7 +68,7 @@ def main():
          f"| 全部 e_y∈{{0,1}},NaN 記 0(論文規則) | w_prompt | {len(Y)} | {auc(Y, np.nan_to_num(WP)):.4f} |",
          f"| 全部 e_y∈{{0,1}},NaN 記 0(論文規則) | w_auto | {len(Y)} | {auc(Y, np.nan_to_num(WA)):.4f} |", "",
          "## 分佈(兩者都有的邊)", "",
-         "| 權重 | 同物體平均 | 不同物體平均 | 同物體 ≥0.5 | 不同物體 ≥0.5 | 同物體 ≥0.9 | 不同物體 ≥0.9 |", "|---|---|---|---|---|---|---|"]
+         "| 分數 | 同物體平均 | 不同物體平均 | 同物體 ≥0.5 | 不同物體 ≥0.5 | 同物體 ≥0.9 | 不同物體 ≥0.9 |", "|---|---|---|---|---|---|---|"]
     for nm, W in (("w_prompt", WP), ("w_auto", WA)):
         p, n = W[both & (Y == 1)], W[both & (Y == 0)]
         L.append(f"| {nm} | {p.mean():.3f} | {n.mean():.3f} | {int((p >= .5).sum())}/{len(p)} | {int((n >= .5).sum())}/{len(n)} | "

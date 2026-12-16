@@ -16,6 +16,8 @@
 | **程式碼沒有釋出的部分** | README TODO 未勾：「Segmentation with / without GNN」「Processing of point clouds」。`run.py:99–111` 的 `graph_segmentation.py` 是註解掉的 TODO，repo 裡沒有這支。所以 **GNN 架構、偽標籤產生、訓練、損失、最終合併都只有論文描述，沒有程式碼可核對** |
 | 授權 | repo 標「Project Registration License v1.0」（commit 訊息），授權內容未讀 |
 
+> **用語**:論文的 edge weight 是圖論用語(圖上這條邊帶的值),內容是 0～1 的同物體分數,不是模型裡乘在某處的權重;它有兩種用法:直接過門檻判斷(表 3 w/o GNN、附錄 H),或當 GNN 的 MLP 輸入(附錄 D)。本檔「邊權重」皆指此。
+
 ## 1. 四條件判定（條件為 12-16 先定好再搜尋）
 
 | 條件 | 結果 | 原文 |
