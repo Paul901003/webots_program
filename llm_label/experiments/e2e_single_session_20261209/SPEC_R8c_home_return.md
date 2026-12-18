@@ -265,3 +265,16 @@ r8/rviz_live_pub.py（等檔案再發布）、real_r8_exec_v3.py（預先連線�
 - r8j_arm.tar（41 檔，路徑相對 /home/cho/webots_program_arm）＋r8j_main.tar（srp/stage5_gnn/pred_bbox_grow_fast.py，相對 /home/cho/webots_program，主 repo 未 commit）；
   各附 sha256 清單；本機解到空目錄自我檢查 42 檔全對。檔內無 IP。不帶 real/gripper_socket2.py（本機只改說明裡的 IP 字樣）。
 - 3090 解壓用 tar -k（既有同名檔不覆蓋、遇到即報錯），再 sha256sum -c。
+
+### 7.19 3090 解壓結果、commit 與 push、模擬端新流程（2026-12-17～18）
+- 3090 解壓（使用者貼的輸出）：tar -k 拒絕 SPEC_R8c_home_return.md（已存在）；其餘 arm 40 檔、主 repo 1 檔 sha256 全對。3090 上舊 SPEC sha 前綴 ce49d40c02f3d084＝r8c 送去的版本（未被改過）。
+  已給使用者「備份舊檔→單獨解出新版→sha256sum -c 全清單」的指令；**使用者是否已執行、3090 乾跑（run_r8d.sh --from-session r6a1 --no-exec）都尚未回報**。
+- commit（arm-ros2-capture）：遮罩多格編號＋基準測試＋RESULT（11 檔）；實機流程 R3b–R8 與 SPEC、MoveIt/ROS2/world（255 檔；不含 runs/、r7 的 *.tar）；拿掉 19 檔中的 IP。
+- IP（使用者 12-17「ip就是一律使用指令填入」）：ursim_run.sh 讀 URSIM_IP、remote/*.sh 讀 LLM_HOST（沒給即報錯）；文件與說明字串寫變數名。
+  在另一份 clone 以同規則 filter-branch 改寫 11a89aa..HEAD 共 148 commit：逐 commit git grep IP＝0、commit 訊息＝0、最終 tree 與改寫前相同（c32123d）。
+  已 push origin/arm-ros2-capture（e68763c）；本機分支對齊並追蹤；改寫前歷史留 backup/arm-ros2-capture-preIP（含 IP，不可 push）。commit 編號已變（遮罩加速 a81849c→4efa9ec、實機流程 d474f8f→e9b1402）。
+- 模擬端（simulation session）：多格編號逐字複製為主 repo srp/stage2_instances/mask_overlap_fast.py（檔頭來源寫 a81849c，舊編號），stkb3 前 20 場 2,995 個邊×視角與原版相同；只用在它的分析，模擬批次未換。
+- 模擬端 12-18 通知新流程（空場景去背＋不重疊區域＋重訓 GNN，srp/RESULT_partition_pipeline_gnn_20261218.md，我未讀全文）。實機 session 仍走舊流程，換不換待使用者決定。
+  - 空場景：所有場景共用一組（partition_masks_bg.py:36 預設 empty_scene0001；使用者 12-18 確認不用每個配置各拍）。
+  - 換到實機前要處理的兩個嚴格條件（讀碼得知）：RGB 三通道最大差 > 0 即算變化、無容許值（partition_masks_bg.py:49；使用者：光線去不乾淨時再看容許值）；
+    空場景與有物體場景相機位姿必須完全相同否則 raise（partition_masks_bg_gpu.py:31；實機重複到位有誤差→會觸發，待驗證假設）。
