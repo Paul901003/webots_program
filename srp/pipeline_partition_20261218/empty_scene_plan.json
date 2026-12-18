@@ -1,0 +1,10 @@
+{
+ "_provenance": "2026-12-17 新增:空場景(無物體),供背景相減(逐像素與有物體場景比對)。視角由 MULTICAM_VIEWPOINTS 決定,此處 viewpoints 不使用。",
+ "scenes": [
+  {
+   "scene_name": "empty_scene0001",
+   "objects": [],
+   "viewpoints": []
+  }
+ ]
+}

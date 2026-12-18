@@ -1,0 +1,11 @@
+{
+ "script": "srp/stage5_gnn/score_edges_ckpt_partition.py",
+ "when": "2026-12-18T05:24:51",
+ "ckpt": "srp/stage5_gnn/ckpt_occmalisBCEmpdp005_pbn_lr1e4_full_es.pt",
+ "ckpt_fold": "full",
+ "ckpt_rule": "es",
+ "graph_dir": "/home/cho/webots_program/data/eval/gnn_graph_partition",
+ "scenes_file": "data/eval/srp_formal_logs/partition_oldgnn20/scenes20.txt",
+ "n_scenes": 20,
+ "n_edges_group": 6325
+}

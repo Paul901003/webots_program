@@ -36,3 +36,22 @@
 
 - SPG 的消融顯示「邊特徵」是必要的(拿掉就掉回只看節點的水準)——我們已有邊點雲,方向一致。
 - 兩篇的節點都有**外觀或語意**資訊,我們沒有。若要加,最直接的是把 `srp_voxel_clipidx_am1` 的逐 voxel CLIP 特徵池化到節點(群)上;要零樣本就不可綁類別(只用特徵相似度,不用分類)。
+
+## 4. 補記：SPG 的 superpoint 有沒有保證不跨物體（2026-12-17）
+
+來源：arXiv 1711.09869 PDF，本機 `pdftotext -layout` 轉文字後核對原文（只讀以下引用段落與附錄表 6，不是全文重讀）。
+- **切法**【§3.1】：「We follow the global energy model described by [13]」，以「ℓ0-cut pursuit」（[26] Landrieu & Obozinski）求解；「The factor µ is the regularization strength and determines the coarseness of the resulting partition.」
+- **目標是切成簡單形狀的部件、不是物體**【§3.1】：「Our objective is not to retrieve individual objects such as cars ... but rather to break down the objects into simple parts」。
+- **不跨類別是預期、不是保證**【§3.1】：「one can expect them to be semantically homogeneous as well, i.e. not to cover objects of different classes」。
+- **代價有量化**【§4】：「about 12 mIoU points are forfeited to the semantic inhomogeneity of superpoints」；並舉例 partition「merges white boards with walls」。
+- **µ 的取法**【附錄 A】：Semantic3D µ=0.8、S3DIS µ=0.03，「strikes a balance between semantic homogeneity of superpoints and the potential for their successful discrimination」。
+- **附錄表 6(f)（S3DIS）**：
+
+| µ | 0.01 | 0.02 | 0.03 | 0.04 |
+|---|---|---|---|---|
+| # superpoints | 785,010 | 385,091 | 251,266 | 186,108 |
+| perfect mIoU（每個 superpoint 都分對時的上限） | 90.6 | 88.2 | 86.6 | 85.2 |
+| mIoU | 59.1 | 59.2 | 62.1 | 58.8 |
+
+- 不用 2D 遮罩；輸入為 3D 點雲（Semantic3D LiDAR、S3DIS）。
+- 與本專案的關係（只列事實）：SPG、Hui、SAI3D、UnScene3D、BISSG 的過切都來自不靠遮罩的低層切分（ℓ0-cut pursuit、Felzenszwalb、法向 graph cut、watershed），且都沒有保證不跨物體；本專案 2026-12-17 起改以 SAM 遮罩組合（扣空場景、切後區域邊界 1 px 不參與）當 2D 過切單位，這做法在上述論文中沒有對應（SuperGSeg arXiv 2412.10231 §3.2 有同樣的切法，但只當訓練目標）。
